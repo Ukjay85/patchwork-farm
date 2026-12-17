@@ -517,6 +517,13 @@ button:disabled{opacity:.45}
 #cele #cgo{margin:2px 0 0;width:auto;min-width:170px;padding:12px 26px;font-size:20px;background:linear-gradient(180deg,#8fce4e,#4f8f27);color:#fff;box-shadow:0 4px 0 #2f5c14}
 .cfly{position:fixed;z-index:21;color:#ffe14d;text-align:center;text-shadow:0 0 14px rgba(255,240,150,.9);pointer-events:none}
 @media (max-width:350px){#cpan{gap:9px;padding:10px 8px 18px}#cst{height:66px}#cst i{width:60px;height:60px;font-size:58px;line-height:60px}#cele #cgo{padding:10px 22px;font-size:18px}}
+#first{position:fixed;inset:0;z-index:19;display:none;align-items:center;justify-content:center;background:rgba(30,6,14,.55);padding:16px}#first.show{display:flex}#first .bbox{width:min(88vw,340px);animation:bpop .3s cubic-bezier(.2,1.4,.4,1);position:relative;padding-top:22px}
+.fnew{position:absolute;left:50%;top:-15px;transform:translateX(-50%) rotate(-3deg);padding:4px 16px;border-radius:14px;background:#7bb53c;color:#fff;font:800 15px system-ui,sans-serif;border:2px solid #fff3cf;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+#fpic{height:96px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}#fpic img,#fpic .p{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}#fpic .p .ic{width:100%;height:100%}#fpic .cratechip{width:84px;height:84px}#fpic .icechip,#fpic .deepchip{width:78px;height:84px;background-size:contain,66px 66px}
+#ftxt{font-size:18px;font-weight:700;line-height:1.35;margin:8px 4px 2px;color:#fff3df}
+#upd{position:fixed;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translate(-50%,-150%);z-index:40;padding:9px 20px;border-radius:22px;background:linear-gradient(180deg,#8fce4e,#4f8f27);color:#fff;font:800 16px/1.15 system-ui,sans-serif;text-align:center;white-space:nowrap;border:2px solid #fff3cf;box-shadow:0 6px 18px rgba(0,0,0,.5);cursor:pointer;transition:transform .4s cubic-bezier(.2,1.4,.4,1)}#upd.show{transform:translate(-50%,0)}#upd b{display:block;font-size:12px;font-weight:600;opacity:.92}
+#sredo{grid-column:1/-1}#sredo.sure{background:#e8930c;color:#fff}#set.menu #sredo{display:none}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -538,7 +545,7 @@ button:disabled{opacity:.45}
 <div class="srow" id="rowvib"><span class="sn">📳 Vibration</span><button class="tog" role="switch" data-s="vib" aria-label="Vibration"></button></div>
 <div class="srow"><span class="sn">💡 Hints<small>Pulse a match when you pause</small></span><button class="tog" role="switch" data-s="hints" aria-label="Hints"></button></div>
 <div class="srow"><span class="sn">💥 Screen shake</span><button class="tog" role="switch" data-s="shake" aria-label="Screen shake"></button></div>
-<div class="sbtns"><button id="shome" class="hpill">🏠 Main menu</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
+<div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill">🏠 Main menu</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
 <div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
 <div id="help"><div class="bbox"><div class="pt">How to Play</div><div id="hlist"></div><div id="hok" class="bpbtn">Got it</div></div></div>
@@ -569,6 +576,8 @@ button:disabled{opacity:.45}
 <button id="restart" style="display:none">Try again</button>
 <div class="tiers" id="tiers"></div>
 </div>
+<div id="first"><div class="bbox"><div class="fnew">New!</div><div id="fpic"></div><div class="pt" id="fname"></div><div id="ftxt"></div><div id="fok" class="bpbtn">Got it</div></div></div>
+<div id="upd">✨ Update ready<b>Tap to get it</b></div>
 <div id="cele"><div id="cpan"><div id="clv"></div><div id="cti">Complete!</div><div id="cst"></div><div id="cinfo"></div><div id="cgo" class="bpbtn">Continue</div></div></div>
 <div id="ghost"></div><canvas id="fx"></canvas>
 <script>
@@ -607,7 +616,7 @@ const LEVELS=[
  {m:18,st:0.3,x:[12],f:[11],c:0,ic:10,hi:0,o:[{k:'ice',n:10},{k:'collect',t:12,n:22}]},
  {m:18,st:0.4,x:[],f:[12, 11],c:4,ic:6,hi:0,o:[{k:'crates',n:4},{k:'ice',n:6},{k:'make',t:4,n:3}]},
  {m:20,st:0.45,x:[13],f:[11],c:0,ic:0,hi:0,o:[{k:'collect',t:13,n:27},{k:'make',t:4,n:2}]},
- {m:19,st:0.5,x:[11],f:[13],c:6,ic:12,hi:0,o:[{k:'crates',n:6},{k:'ice',n:12},{k:'collect',t:11,n:21}]},
+ {m:18,st:0.5,x:[11],f:[13],c:6,ic:12,hi:0,o:[{k:'crates',n:6},{k:'ice',n:12},{k:'collect',t:11,n:21}]},
  {m:22,st:0.5,x:[],f:[12, 13],c:0,ic:0,hi:0,o:[{k:'make',t:5,n:1}]},
  {m:22,st:0.55,x:[12],f:[13],c:6,ic:8,hi:0,o:[{k:'crates',n:6},{k:'collect',t:12,n:21},{k:'make',t:4,n:3}]},
  {m:24,st:0.4,x:[14],f:[11],c:0,ic:0,hi:0,o:[{k:'collect',t:14,n:31},{k:'make',t:3,n:7}]},
@@ -617,7 +626,7 @@ const LEVELS=[
  {m:28,st:0.5,x:[14, 12],f:[11],c:0,ic:0,hi:0,o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}]},
  {m:19,st:0.55,x:[],f:[14, 13],c:5,ic:0,hi:5,o:[{k:'crates',n:5},{k:'ice',n:5},{k:'make',t:4,n:3}]},
  {m:24,st:0.55,x:[13],f:[14],c:0,ic:13,hi:0,o:[{k:'ice',n:13},{k:'collect',t:13,n:30}]},
- {m:23,st:0.55,x:[14],f:[13],c:0,ic:0,hi:7,o:[{k:'ice',n:7},{k:'collect',t:14,n:28}]},
+ {m:22,st:0.55,x:[14],f:[13],c:0,ic:0,hi:7,o:[{k:'ice',n:7},{k:'collect',t:14,n:28}]},
  {m:22,st:0.55,x:[],f:[14, 12],c:6,ic:0,hi:0,o:[{k:'crates',n:6},{k:'make',t:5,n:1}]},
  {m:24,st:0.55,x:[14],f:[12],c:0,ic:4,hi:5,o:[{k:'ice',n:9},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}]},
  {m:22,st:0.55,x:[15],f:[11],c:0,ic:0,hi:0,o:[{k:'collect',t:15,n:27},{k:'make',t:3,n:5}]},
@@ -661,7 +670,7 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:15,f:[19,11],v:6,vg:1,c:4,a:'',s:1,o:[{k:'vine',n:6},{k:'crates',n:4},{k:'make',t:3,n:6}]},
  {m:21,x:[19],f:[11],v:4,vg:1,h:4,a:'t',s:0,o:[{k:'hay',n:4},{k:'vine',n:4},{k:'collect',t:19,n:18}]},
  {m:19,x:[19],f:[17],v:7,vg:1,a:'w',s:1,o:[{k:'vine',n:7},{k:'collect',t:19,n:26}]},
- {m:21,f:[19,11],v:5,vg:1,hi:4,a:'',s:2,o:[{k:'vine',n:5},{k:'ice',n:4},{k:'make',t:5,n:1}]},
+ {m:20,f:[19,11],v:5,vg:1,hi:4,a:'',s:2,o:[{k:'vine',n:5},{k:'ice',n:4},{k:'make',t:5,n:1}]},
  // chapter 7: baskets and apples
  {m:15,f:[20],a:'',s:3,o:[{k:'basket',n:2},{k:'make',t:3,n:5}]},
  {m:19,x:[20],f:[11],a:'q',s:3,o:[{k:'basket',n:2},{k:'collect',t:20,n:22}]},
@@ -724,6 +733,22 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
   if((s.v||1)<5){[1,3,2,3,2,1,1,2].forEach((c,k)=>{if(J.built['4-'+k]){J.stars+=c;delete J.built['4-'+k]}});['wins','pz'].forEach(q=>{if(J[q])delete J[q][4]});if(J.due===4)J.due=null;if(J.ch>4)J.ch=4;J.later=null}}}catch(e){}
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
+// the level in play is saved after every move, so a closed app picks up where it stopped
+const VERSION='fea90563f0';
+// a reload for an update drops you straight back on the board
+let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
+const LVK='mw-level';let LV0=null;try{LV0=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
+function dropLvl(){try{localStorage.removeItem(LVK)}catch(e){}}
+function saveLvl(){
+  if(over||busy||falling||moves<=0)return;
+  try{localStorage.setItem(LVK,JSON.stringify({n:lvlNo,g,K,KV,ICE,DECO,AR:AR.map(a=>({x:a.x,y:a.y,w:a.w,h:a.h,k:a.k})),moves,prog,score,bst,xtra,BQ,vLast,quiet,on:LEVELS[lvl].o.map(o=>o.n),T:TARGET}))}catch(e){}
+}
+function loadLvl(s){
+  const L=LEVELS[lvl];
+  if(!s||s.n!==lvlNo||!Array.isArray(s.g)||s.g.length!==N||!s.on||s.on.length!==L.o.length||!(s.moves>0))return false;
+  g=s.g;K=s.K;KV=s.KV;ICE=s.ICE;DECO=s.DECO;AR=s.AR||[];moves=s.moves;prog=s.prog;score=s.score||0;bst=s.bst;xtra=s.xtra||0;BQ=s.BQ||0;vLast=s.vLast||moves;quiet=s.quiet||0;TARGET=s.T;
+  L.o.forEach((o,i)=>o.n=s.on[i]);vCut=false;sel=null;return true;
+}
 let lvlNo=J.lvlNo||1;
 const lvlIdx=n=>n<=LEVELS.length?n-1:40+(n-LEVELS.length-1)%40;
 const CH=[
@@ -1420,8 +1445,8 @@ function openGames(){
 function closeGames(){ARC=false;$h('games').classList.remove('show');openHome()}
 function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e.target.closest('.grow.no');if(l){initAudio();FX.poor();const i=l.querySelector('.plock');i.classList.remove('wig');void i.offsetWidth;i.classList.add('wig')}return}initAudio();FX.pick();SG[t.dataset.t].f(+t.dataset.k,true)}
 // ---- tester menu: tap the level number 5 times (take this out before the game goes public) ----
-function goLevel(n){lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
-function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
+function goLevel(n){lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;J.won=null;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
+function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.won=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
   const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
@@ -1448,7 +1473,9 @@ function showPage(n){
 }
 function turnPage(){if(page<book.length-1){FX.page();showPage(page+1)}else endStory()}
 function endStory(){if(chEnd){const c=J.due;chEnd=false;J.due=null;saveJ();document.getElementById('story').classList.remove('show');FX.page();openQuilt(c);return}J.story=1;saveJ();document.getElementById('story').classList.remove('show');openHome()}
-function startPlay(){document.getElementById('home').classList.remove('show');mood();resetHint()}
+function startPlay(){document.getElementById('home').classList.remove('show');mood();resetHint();
+  // closed the game right after a win: carry on from the repair screen
+  if(J.won===lvlNo&&!busy&&!over){busy=true;openBuild()}else firstCard()}
 function openHome(){
   document.getElementById('hplay').innerHTML='PLAY<small>Level '+lvlNo+'</small>';document.getElementById('hstars').textContent='⭐ '+J.stars;document.getElementById('home').classList.add('show');mood();
 }
@@ -2010,7 +2037,7 @@ function fillClean(){
     if(![...g.keys()].some(i=>can(g[i])&&group(i).size>=3)&&canMove()&&mudMove())break;
   }
 }
-function startLevel(){document.getElementById('lose').classList.remove('show');fixCh();setScene();bst={hammer:2+(J.gift||0),glove:2+(J.gift||0)};boost=null;gsel=null;moves=LEVELS[lvl].m;xtra=0;prog=LEVELS[lvl].o.map(()=>0);loadBoard();fillClean();easeDeep();placeBaskets();vCut=false;vLast=moves;quiet=0;drawChain()}
+function startLevel(){dropLvl();document.getElementById('lose').classList.remove('show');fixCh();setScene();bst={hammer:2+(J.gift||0),glove:2+(J.gift||0)};boost=null;gsel=null;moves=LEVELS[lvl].m;xtra=0;prog=LEVELS[lvl].o.map(()=>0);loadBoard();fillClean();easeDeep();placeBaskets();vCut=false;vLast=moves;quiet=0;drawChain()}
 function easeDeep(){for(let k=0;k<N;k++)if(ICE[k]===3&&g[k]>2&&g[k]<10){const o=g[k];for(const t of Math.random()<.6?[1,2]:[2,1]){g[k]=t;if(group(k).size<3)break;g[k]=o}}}
 let g=Array(N).fill(0),score=0,lvl=0,prog=[],sel=null,drag=null,over=false,moves=0;
 const board=document.getElementById('board'),ghost=document.getElementById('ghost'),msg=document.getElementById('msg');
@@ -2209,7 +2236,7 @@ function noteMerge(t,nb,ni){
   });
   if(L.o.every((o,k)=>prog[k]>=o.n)){J.gift=null;
     const bonus=(lvl+1)*100+moves*20;score+=bonus;
-    const earn=starsFor(starMoves(),L.m);J.stars+=earn;J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
+    const earn=starsFor(starMoves(),L.m);J.stars+=earn;J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
     celebrate(lvlNo,bonus,earn);
   }
 }
@@ -2281,9 +2308,9 @@ function nextLevel(){
   document.getElementById('build').classList.remove('show');
   board.classList.add('out');
   setTimeout(()=>{
-    lvlNo++;lvl=lvlIdx(lvlNo);J.lvlNo=lvlNo;saveJ();startLevel();msg.textContent=levelTip();
+    lvlNo++;lvl=lvlIdx(lvlNo);J.lvlNo=lvlNo;J.won=null;saveJ();startLevel();msg.textContent=levelTip();
     render();board.classList.remove('out');board.classList.add('in');
-    setTimeout(()=>{board.classList.remove('in');busy=false;resetHint();afterMove()},550);
+    setTimeout(()=>{board.classList.remove('in');busy=false;resetHint();afterMove();firstCard()},550);
   },450);
 }
 function drop(a,b){
@@ -2456,9 +2483,10 @@ function land(hit,mags,jobs,seen,at,fix){
 }
 function afterMove(){setTimeout(()=>{
   if(over||busy||falling)return;if(deliver())return;
-  if(moves<=0){over=true;sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
+  if(moves<=0){over=true;dropLvl();sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
   if(K.includes(7)){if(moves<vLast){if(vCut)quiet=0;else if(++quiet>=(LEVELS[lvl].vg||1)){quiet=0;growVine()}vLast=moves}vCut=false}
   if(!canMove())shuffle();else if(!mudMove())shuffle('Shuffled so you can reach the mud!');
+  saveLvl();
 },700)}
 const tellDry=()=>{msg.textContent='Clear the mud above and pieces will fall in here.'};
 function mudMove(){
@@ -2595,6 +2623,7 @@ window.addEventListener('pointerup',e=>{
 });
 
 lvl=lvlIdx(lvlNo);startLevel();msg.textContent=levelTip();
+if(loadLvl(LV0)){msg.textContent='Welcome back! You have '+moves+' move'+(moves===1?'':'s')+' left.';saveLvl()}
 refill();
 render();
 resetHint();
@@ -2606,7 +2635,7 @@ document.getElementById('hplay').onclick=()=>{initAudio();FX.pick();startPlay()}
 $h('hquilt').onclick=()=>{initAudio();FX.page();openQuilt()};$h('qok').onclick=()=>{$h('quilt').classList.remove('show');FX.page()};$h('gl').onclick=()=>{initAudio();mgLeft()};$h('gr').onclick=mgClose;
 document.getElementById('hstory').onclick=()=>{initAudio();openStory()};
 document.getElementById('snext').onclick=turnPage;document.getElementById('spics').onclick=turnPage;document.getElementById('sskip').onclick=e=>{e.stopPropagation();endStory()};
-if(location.hash!=='#play'){openHome();if(!J.story&&lvlNo===1&&J.ch===0)showPage(0)}
+if(RESUME)setTimeout(()=>{if(J.won===lvlNo){busy=true;openBuild()}else firstCard()},0);else if(location.hash!=='#play'){openHome();if(!J.story&&lvlNo===1&&J.ch===0)showPage(0)}
 document.getElementById('blat').onclick=offerLater;document.getElementById('bact').onclick=()=>{initAudio();const a=actNow();if(a)SG[a[0]].f(a[1],false,!!a[2])};
 document.getElementById('pgrid').onclick=e=>{const c=e.target.closest('.pc');if(c){initAudio();turnPipe(+c.dataset.p)}};
 document.getElementById('phint').onclick=hintPipe;$h('hpic').onclick=e=>{initAudio();if(G&&G.slid){G.slid=false;return}if(LMP&&LMP.slid){LMP.slid=false;return}huntTap(e)};
@@ -2622,7 +2651,7 @@ function paintSet(){
   ['fx','music'].forEach(k=>{const v=Math.round(SET[k]*100);$h('r'+k).value=v;$h('r'+k).style.setProperty('--v',v+'%');$h('v'+k).textContent=v?v+'%':'Off'});
   document.querySelectorAll('.tog').forEach(b=>b.setAttribute('aria-checked',!!SET[b.dataset.s]));
 }
-function openSet(){const w=$h('swipe');w.classList.remove('sure');w.textContent='Erase progress and start over';$h('set').classList.toggle('menu',$h('home').classList.contains('show'));paintSet();$h('set').classList.add('show')}
+function openSet(){const w=$h('swipe');w.classList.remove('sure');w.textContent='Erase progress and start over';const r=$h('sredo');r.classList.remove('sure');r.textContent='↺ Restart this level';r.style.display=over||busy||falling?'none':'';$h('set').classList.toggle('menu',$h('home').classList.contains('show'));paintSet();$h('set').classList.add('show')}
 const closeSet=()=>{$h('set').classList.remove('show');resetHint()};
 $h('rowvib').hidden=!navigator.vibrate;
 ['fx','music'].forEach(k=>$h('r'+k).oninput=e=>{SET[k]=e.target.value/100;saveSet();initAudio();setVol();paintSet()});
@@ -2631,15 +2660,61 @@ document.querySelectorAll('.tog').forEach(b=>b.onclick=()=>{const k=b.dataset.s;
 $h('gear').onclick=$h('hgear').onclick=openSet;$h('sdone').onclick=closeSet;
 $h('set').onclick=e=>{if(e.target.id==='set')closeSet()};
 $h('shome').onclick=()=>{closeSet();openHome()};
-$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey')}catch(_){}location.hash='';location.reload()};
+$h('sredo').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to restart';return}closeSet();if(!over&&!busy&&!falling)$h('restart').onclick()};
+$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
 // phones only allow sound after a tap, and it should stop when the game is put away
 document.addEventListener('click',initAudio,true);
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume()}catch(e){}});
+// ---- comfort: first-time cards, and updates that arrive by themselves ----
+// the first time something new is on the board, a card shows how it works
+const FIRST={
+  ice:['<span class="icechip"></span>','Ice','Match the frozen piece with two more like it to break the ice.'],
+  rock:[()=>'<img alt="" src="'+SCENE.rock+'">','Rocks and plants','They are part of the farm. Nothing breaks them, so play around them.'],
+  crate:[()=>'<span class="cratechip">'+CRATE+'</span>','Crates','Make a match right beside a crate to break it open.'],
+  dark:['<span class="deepchip"></span>','Dark ice','Only a match that uses the piece inside will break it. A power-up or the hammer works too.'],
+  hay:[()=>'<img alt="" src="'+THING.hay3+'">','Hay stacks','Make a match right beside a hay stack. It takes 3 matches to clear.'],
+  mud:[()=>'<img alt="" src="'+THING.mud1+'">','Mud','Pieces cannot fall past mud. Make a match right beside it to wash it away.'],
+  vine:[()=>'<img alt="" src="'+THING.vine+'">','Vines','Make a match right beside a vine to cut it. Leave them alone and they spread!'],
+  basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
+  lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.']
+};
+function firstCard(){
+  if(busy||over||$h('home').classList.contains('show')||$h('first').classList.contains('show'))return;
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6),vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8)};
+  J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
+  const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
+}
+$h('fok').onclick=()=>{$h('first').classList.remove('show');FX.pick();resetHint();setTimeout(firstCard,250)};
+// players who are already past a level have seen what was on it
+(()=>{if(J.seen||lvlNo<2)return;J.seen={};[[2,'ice'],[3,'rock'],[4,'crate'],[12,'dark'],[22,'hay'],[31,'mud'],[41,'vine'],[51,'basket'],[61,'lock']].forEach(([n,k])=>{if(lvlNo>n)J.seen[k]=1})})();
+
+// updates: ask the web for the newest version now and then; when it is ready, switch at a quiet moment
+let updReady=false;
+function applyUpdate(){try{if(sessionStorage.getItem('mw-upd')===updReady)return;sessionStorage.setItem('mw-upd',updReady);if(!$h('home').classList.contains('show')){saveLvl();sessionStorage.setItem('mw-resume','1')}}catch(e){}location.reload()}
+function offerUpdate(v){
+  updReady=v;const quiet=$h('home').classList.contains('show')&&!document.querySelector('#set.show,#story.show,#games.show,#help.show,#quilt.show');
+  if(quiet)applyUpdate();else $h('upd').classList.add('show');
+}
+$h('upd').onclick=applyUpdate;
+function watchUpdates(reg){
+  const check=async()=>{
+    if(updReady||document.hidden)return;
+    try{const r=await fetch('sw.js',{cache:'no-store'});if(!r.ok)return;const m=/patchwork-([0-9a-f]+)/.exec(await r.text());if(!m||m[1]===VERSION)return;
+      // newer game on the web: let the phone fetch its pictures first, then switch
+      await reg.update().catch(()=>{});const w=reg.installing||reg.waiting;
+      if(w&&w.state!=='activated')await new Promise(d=>{w.addEventListener('statechange',()=>{if(w.state==='activated'||w.state==='redundant')d()});setTimeout(d,90000)});
+      offerUpdate(m[1])}catch(e){}
+  };
+  check();document.addEventListener('visibilitychange',check);setInterval(check,20*60*1000);
+}
+// going back to the main menu is a quiet moment too
+{const oh=openHome;openHome=function(){oh();if(updReady)setTimeout(()=>offerUpdate(updReady),400)}}
+
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
 <script async src="img/c4bb48b535a3.js"></script>
 <script>
-if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
 // keep the phone from zooming on a pinch (the game's touch-action rules already stop double-tap zoom)
 document.addEventListener('gesturestart',e=>e.preventDefault());
 </script>
