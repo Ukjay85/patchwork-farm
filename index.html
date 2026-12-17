@@ -720,9 +720,15 @@ function heapUp(){
 }
 function placeBins(){const W=S.W,n=S.z.bins,w=Math.min(112,(W-12)/n-6),g=(W-n*w)/(n+1);S.bx=[];S.order.forEach((b,p)=>{const e=$h('bins').children[b];e.style.width=w+'px';e.style.left=g+p*(w+g)+'px';S.bx[b]=g+p*(w+g)+w/2})}
 const binAt=x=>S.order.reduce((a,b)=>Math.abs(S.bx[b]-x)<Math.abs(S.bx[a]-x)?b:a);
-const sortStars=()=>S.miss<=2?3:S.miss<=6?2:1;
-function sortInfo(){const n=sortStars(),l=n===3?2-S.miss:6-S.miss;$h('sinfo').textContent='Sorted '+S.good+' of '+S.z.n+' · '+(n>1?n+' stars, '+(l?l+' miss'+(l===1?'':'es')+' to spare':'no misses to spare'):'1 star when you finish')}
+const JAM=8; // this many misses jams the belt and ends the round
+const sortStars=()=>S.miss<=2?3:S.miss<=5?2:1;
+function sortInfo(){$h('sinfo').textContent='Sorted '+S.good+' of '+S.z.n+' · Misses '+S.miss+' of '+JAM+' · '+'⭐'.repeat(sortStars())}
+function jamSort(){
+  S.done=S.jam=true;big('The belt jammed!');sLose();buzz([80,40,120]);
+  $h('sinfo').textContent='Too many misses. Give it another go!';$h('sgo').textContent='Try again';$h('sback').textContent='Back to farm';
+}
 function sortGo(){
+  if(S&&S.jam){openSort(S.k,S.test);return}
   if(!S||S.done)return;
   if(S.run){S.paused=!S.paused;$h('sgo').textContent=S.paused?'▶ Resume':'⏸ Pause';return}
   S.run=true;$h('sgo').textContent='⏸ Pause';FX.roll();
@@ -758,12 +764,13 @@ function stepSort(dt){
 }
 function chaff(x,y,vx,vy,g){if(S.fx.length<130)S.fx.push({x,y,vx,vy,g:g?170:14,t:0,d:g?.9:rnd(2.4,4.5),r:rnd(0,6),vr:rnd(-5,5),l:rnd(3,8),c:['#ffe08a','#f3c14b','#d99b2b','#fff3c4'][Math.random()*4|0]})}
 function landCrop(o){
+  if(S.done)return;
   const e=$h('bins').children[o.b],x=S.bx[o.b],y=S.H-92;
   if(o.ok){S.good++;S.streak++;S.got[o.b]++;FX.toss(Math.min(8,S.streak-1));buzz(12);flash(e,'ok');for(let i=0;i<9;i++)chaff(x+rnd(-18,18),y,rnd(-120,120),rnd(-190,-60),1);
     const im=e.querySelectorAll('.pile img');[1,3,6].forEach((n,i)=>{if(S.got[o.b]>=n)im[i].classList.add('in')});
     if(S.streak%10===0){big(S.streak+' in a row!');FX.earn()}}
   else{S.miss++;S.streak=0;FX.miss();buzz(25);flash(e,'bad');S.fx.push({x,y:y-12,vx:0,vy:-60,g:0,t:0,d:.8,r:0,vr:0,txt:'✖'})}
-  sortInfo();const d=S.good+S.miss,z=S.z;
+  sortInfo();if(S.miss>=JAM){jamSort();return}const d=S.good+S.miss,z=S.z;
   if(z.swap&&z.swap.includes(d)){S.hold=1.2;big('The bins moved!');const was=S.order.slice();do S.order.sort(()=>Math.random()-.5);while(S.order.filter((q,i)=>q===was[i]).length>1);placeBins();FX.crate()}
   else if(d===Math.round(z.n*.7))big('Harvest rush!');
   if(d>=z.n)endSort();
