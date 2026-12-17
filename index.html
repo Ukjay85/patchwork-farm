@@ -495,6 +495,8 @@ button:disabled{opacity:.45}
 @media (max-width:340px){#goal.g3{gap:2px;padding-left:3px;padding-right:3px}#goal.g3 .chip{gap:2px}#goal.g3 b{font-size:12.5px}#goal.g3 small{font-size:11px}}
 #lose #lbreak{display:flex;align-items:center;justify-content:center;gap:12px}#lbreak i{font-style:normal;font-size:16px;background:rgba(20,50,5,.45);border-radius:12px;padding:3px 11px;white-space:nowrap}#ll{line-height:1.35}
 #lbreak span{white-space:nowrap}
+.tico{display:inline-block;width:1.5em;height:1.5em;object-fit:contain;vertical-align:-.4em;pointer-events:none}.bb span{display:flex;width:80%;height:80%}.bb span .tico{width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.hp .tico{width:38px;height:38px}#spic .tico{width:104px;height:104px;vertical-align:top}#lbreak .tico{width:34px;height:34px;flex:none;margin:-6px -4px -6px 0}.toolwin .tico{width:34px;height:34px;vertical-align:-10px}.sweeper .tico{width:100%;height:100%;transform:scale(1.5)}.opick .tico{width:34px;height:34px;vertical-align:-9px}
 #hgames{width:min(58vw,220px);margin:0;padding:11px 18px 12px;border:3px solid #fff3cf;border-radius:24px;background:linear-gradient(180deg,#ffc04d,#f08a1e 55%,#d26a0c);box-shadow:0 5px 0 #8a4206,0 10px 16px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.45);color:#fff;text-shadow:0 2px 0 #8a4206;font:900 21px/1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;cursor:pointer}#hgames:active{transform:translateY(4px);box-shadow:0 1px 0 #8a4206}
 #games{position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(rgba(40,14,8,.35),rgba(40,14,8,.35)),var(--front) center 60%/cover no-repeat #5a3322}#games.show{display:flex}
 #games .bbox{max-height:100%;display:flex;flex-direction:column;padding:16px 14px}#gmsg{font-size:15px;line-height:1.35;color:#ffe9d6;margin:4px 0 10px}#glist{overflow-y:auto;touch-action:pan-y;flex:1;min-height:0}
@@ -552,7 +554,7 @@ button:disabled{opacity:.45}
 <div id="starmsg"></div>
 <div id="board"></div>
 <div id="msg"></div>
-<div class="boosts"><div class="bb" data-b="hammer"><span>🔨</span><em>2</em></div><div class="bb" data-b="glove"><span>🧤</span><em>2</em></div><div class="bb keep" data-b="broom"><span>🧹</span><em>1</em></div><div class="bb keep" data-b="lunch"><span>🥪</span><em>1</em></div><div id="ask" role="button" aria-label="How to play">?</div></div>
+<div class="boosts"><div class="bb" data-b="hammer"><span></span><em>2</em></div><div class="bb" data-b="glove"><span></span><em>2</em></div><div class="bb keep" data-b="broom"><span></span><em>1</em></div><div class="bb keep" data-b="lunch"><span></span><em>1</em></div><div id="ask" role="button" aria-label="How to play">?</div></div>
 <button id="restart" style="display:none">Try again</button>
 <div class="tiers" id="tiers"></div>
 </div>
@@ -1370,7 +1372,7 @@ function orGive(i,t){
 }
 function orDone(){
   const m=M,n=orStars(m.b);if(ARC){mgWin(n,'What a night!');return}m.pick=true;FX.earn();$h('gtip').textContent='The neighbors want to thank you. Pick your reward!';$h('ginfo').textContent='Everyone is happy!';
-  $h('gst').innerHTML='<div class="opick" data-r="0"><b>'+'⭐'.repeat(n)+'</b><span>Keep all '+(n===1?'your star':n+' stars')+'</span></div><div class="opick" data-r="1"><b>⭐ 🔨🔨 🧤🧤</b><span>One star, plus 2 extra hammers and gloves for your next level</span></div>';
+  $h('gst').innerHTML='<div class="opick" data-r="0"><b>'+'⭐'.repeat(n)+'</b><span>Keep all '+(n===1?'your star':n+' stars')+'</span></div><div class="opick" data-r="1"><b>⭐ '+tico('hammer')+tico('glove')+'</b><span>One star, plus 2 extra hammers and gloves for your next level</span></div>';
   $h('gst').onclick=e=>{const t=e.target.closest('[data-r]');if(!t||m.done)return;t.classList.add('on');if(t.dataset.r==='1'){if(!m.test)J.gift=2;mgWin(1,'Extra tools packed!')}else mgWin(n,'What a night!')};
 }
 
@@ -2015,7 +2017,7 @@ function openHelp(){
     '<h3>Match 3 to make the next part</h3><div class="hch">'+[1,2,3,4,5].map(tile).join('<i>▸</i>')+'</div>'+
     '<h3>Bigger matches earn power-ups</h3>'+row(tile(6),'4 in a row:','hay bale clears a whole row or column')+row(tile(10),'Square:','hen helps with 3 things your goal needs')+row(tile(8),'L or T shape:','toolbox upgrades the parts around it')+row(tile(9),'5 in a row:','magnet pulls in 6 of the same piece')+
     '<h3>In the way</h3>'+row(thing('weeds')+thing('barrel'),'Weeds, barrels, crates:','match beside them')+row(thing('hay3')+thing('hay1'),'Hay stacks:','match beside them 3 times')+row(thing('mud1'),'Mud:','pieces cannot fall past it. Match beside it to wash it away')+row(thing('vine'),'Vines:','match beside them to cut them. They spread if you leave them alone')+row(thing('lock'),'Locked boxes:','match 3 keys anywhere to open the nearest one')+row(tile(BK),'Apple baskets:','clear the pieces below to bring them down to the bottom row')+row('<img alt="" src="'+SCENE.rock+'"><img alt="" src="'+SCENE.lav+'">','Big rocks and plants:','part of the farm. Nothing breaks them, so play around them')+row('<span class="icechip"></span>','Ice:','match the frozen piece to break it. A match beside it only cracks it')+row('<span class="deepchip"></span>','Dark ice:','only a match with the piece inside, a power-up or the hammer breaks it')+
-    '<h3>Tools</h3>'+row('<span class="he">🔨</span>','Hammer:','smash one thing')+row('<span class="he">🧤</span>','Glove:','swap any two pieces')+row('<span class="he">🧹</span>','Broom:','sweep a whole row')+row('<span class="he">🥪</span>','Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
+    '<h3>Tools</h3>'+row(tico('hammer'),'Hammer:','smash one thing')+row(tico('glove'),'Glove:','swap any two pieces')+row(tico('broom'),'Broom:','sweep a whole row')+row(tico('lunch'),'Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
   document.getElementById('help').classList.add('show');J.helped=1;saveJ();document.getElementById('ask').classList.remove('new');
 }
 function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k;e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+SCENE[a.k]+'">';a.e=e;board.appendChild(e)})}
@@ -2246,17 +2248,18 @@ function drop(a,b){
 }
 function tellThing(i){const v=KV[i];msg.textContent=K[i]===7?'Match beside the vines to cut them. They spread if you wait!':K[i]===8?'🗝️ Locked! Match 3 keys anywhere to open a box.':K[i]===3?'📦 Match beside the crate to break it.':K[i]===6?'Match right beside the mud to wash it away.':K[i]===5?'Match beside the hay stack '+(+v[3]>1?v[3]+' more times':'once more')+' to clear it.':K[i]===4?(v==='weeds'?'Match beside the weeds to clear them.':'Match beside the barrel to break it.'):(v[0]==='l'&&v[1]==='a'?'The purple grass is part of the farm. Play around it!':v==='log'?'The old log is part of the farm. Play around it!':'The rocks are part of the farm. Play around them!');const A=AR.find(a=>{const x=i%W,y=i/W|0;return x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h}),c=K[i]===2&&A?A.e:cells[i];c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');K[i]===2?FX.rumble():FX.poor();buzz(20)}
 // ---- tools you keep: the broom and the lunch break. Win them in side games or buy them with stars ----
-const TL={broom:{e:'🧹',n:'Broom',d:'Sweeps a whole row clean.'},lunch:{e:'🥪',n:'Lunch break',d:'Gives you 5 more moves.'}},PRICE=3;
+const TIC={"hammer": "img/12dee847eb11.webp", "glove": "img/a62b95c02fef.webp", "broom": "img/f24b2ae9b37c.webp", "lunch": "img/dcf97ac2dfa1.webp"},tico=k=>'<img class="tico" alt="" draggable="false" src="'+TIC[k]+'">';
+const TL={broom:{n:'Broom',d:'Sweeps a whole row clean.'},lunch:{n:'Lunch break',d:'Gives you 5 more moves.'}},PRICE=3;
 let xtra=0,shopFor=null;
 const starMoves=()=>Math.max(0,moves-xtra); // moves from a lunch break never earn extra stars
 function prize(){
   const I=J.inv,t=I.broom===I.lunch?(Math.random()<.5?'broom':'lunch'):I.broom<I.lunch?'broom':'lunch';I[t]++;
-  setTimeout(()=>{const e=document.createElement('div');e.className='toolwin';e.innerHTML='<span>'+TL[t].e+'</span> You also won a '+TL[t].n.toLowerCase()+'!';document.body.appendChild(e);FX.earn();setTimeout(()=>e.remove(),2700)},1000);
+  setTimeout(()=>{const e=document.createElement('div');e.className='toolwin';e.innerHTML=tico(t)+' You also won a '+TL[t].n.toLowerCase()+'!';document.body.appendChild(e);FX.earn();setTimeout(()=>e.remove(),2700)},1000);
 }
 function payTool(t){if(J.inv[t]>0){J.inv[t]--;saveJ();return true}if(J.stars<PRICE){FX.poor();return false}J.stars-=PRICE;saveJ();return true}
 function openShop(t){
   shopFor=t;const n=J.inv[t],T=TL[t],use=t==='lunch'&&n>0,ok=use||J.stars>=PRICE;
-  $h('spic').textContent=T.e;$h('sname').textContent=T.n;$h('sdesc').textContent=T.d;
+  $h('spic').innerHTML=tico(t);$h('sname').textContent=T.n;$h('sdesc').textContent=T.d;
   $h('swal').textContent=use?'You have '+n+'.':ok?'You have '+J.stars+' ⭐. Side games give tools too.':'You need '+PRICE+' ⭐ and you have '+J.stars+'. Win one in any side game!';
   $h('sbuy').textContent=use?'Use it':'Buy for '+PRICE+' ⭐';$h('sbuy').style.display=ok?'':'none';$h('sno').textContent=ok?'Not now':'OK';$h('shop').classList.add('show');
 }
@@ -2266,21 +2269,21 @@ function shopBuy(){
   if(J.stars<PRICE)return;J.stars-=PRICE;J.inv[t]++;saveJ();FX.earn();setBoost(t);
 }
 function eatLunch(){
-  moves+=5;xtra+=5;vLast=moves;FX.earn();buzz(30);msg.textContent='🥪 Back to work! 5 more moves.';render();resetHint();
+  moves+=5;xtra+=5;vLast=moves;FX.earn();buzz(30);msg.textContent='Back to work! 5 more moves.';render();resetHint();
   const e=document.getElementById('moves');try{e.animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(1)'}],{duration:520})}catch(_){}
 }
 function loseLunch(){if(!over||!payTool('lunch'))return;over=false;document.getElementById('lose').classList.remove('show');document.getElementById('restart').style.display='none';eatLunch();afterMove()}
-function paintLunch(){const e=$h('lbreak'),n=J.inv.lunch;e.style.display=n>0||J.stars>=PRICE?'':'none';e.innerHTML='<span>🥪 Add 5 moves</span><i>'+(n>0?n+' left':PRICE+' ⭐')+'</i>'}
+function paintLunch(){const e=$h('lbreak'),n=J.inv.lunch;e.style.display=n>0||J.stars>=PRICE?'':'none';e.innerHTML=tico('lunch')+'<span>Add 5 moves</span><i>'+(n>0?n+' left':PRICE+' ⭐')+'</i>'}
 function sweep(i){
   const y=i/W|0,row=[...Array(W).keys()].map(x=>y*W+x),dirt=row.filter(k=>(K[k]>2&&K[k]<8)||(K[k]===0&&g[k]>0&&g[k]!==BK&&g[k]!==MAX-1));
   if(!dirt.length){msg.textContent='Nothing to sweep in that row. Try another!';FX.poor();return}
   J.inv.broom--;saveJ();setBoost(null);combo=0;
-  const A=cells[row[0]].getBoundingClientRect(),B=cells[row[W-1]].getBoundingClientRect(),e=document.createElement('div');e.className='flyer sweeper';e.textContent='🧹';
+  const A=cells[row[0]].getBoundingClientRect(),B=cells[row[W-1]].getBoundingClientRect(),e=document.createElement('div');e.className='flyer sweeper';e.innerHTML=tico('broom');
   e.style.cssText='left:'+A.left+'px;top:'+A.top+'px;width:'+A.width+'px;height:'+A.height+'px;font-size:'+A.width*1.15+'px';document.body.appendChild(e);const dx=B.left-A.left;
   try{e.animate([0,1,2,3,4,5,6].map(n=>({transform:'translate('+dx*n/6+'px,0) rotate('+(n%2?22:-22)+'deg)'})),{duration:430,fill:'forwards'})}catch(_){}setTimeout(()=>e.remove(),440);
   plow(row[W>>1],6);FX.grass();fire(dirt.filter(k=>isPU(g[k])),0,dirt);
 }
-function setBoost(b){boost=b;gsel=null;sel=null;if(b)msg.textContent=b==='hammer'?'🔨 Tap a piece or anything in the way to smash it.':b==='broom'?'🧹 Tap any row to sweep it clean.':'🧤 Tap any two parts to swap them.';render()}
+function setBoost(b){boost=b;gsel=null;sel=null;if(b)msg.textContent=b==='hammer'?'Tap a piece or anything in the way to smash it.':b==='broom'?'Tap any row to sweep it clean.':'Tap any two parts to swap them.';render()}
 function useBoost(i){
   if(over||busy||falling)return;
   if(boost==='broom'){sweep(i);return}
@@ -2559,7 +2562,7 @@ $h('hpic').onpointermove=e=>{if(LMP&&(e.buttons||e.pointerType!=='mouse')){lampM
 {let n=0,t;document.getElementById('lvlname').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;openTester()}}}
 document.getElementById('blist').onclick=e=>{const b=e.target.closest('.br');if(b){initAudio();buyPart(+b.dataset.i)}};
 document.getElementById('bsvg').onclick=e=>{const s=e.target.closest('.slot');if(s)buyPart(+s.dataset.i)};
-$h('sbuy').onclick=()=>{initAudio();shopBuy()};$h('sno').onclick=()=>{$h('shop').classList.remove('show')};$h('lbreak').onclick=()=>{initAudio();loseLunch()};
+document.querySelectorAll('.bb').forEach(e=>e.querySelector('span').innerHTML=tico(e.dataset.b));$h('sbuy').onclick=()=>{initAudio();shopBuy()};$h('sno').onclick=()=>{$h('shop').classList.remove('show')};$h('lbreak').onclick=()=>{initAudio();loseLunch()};
 document.querySelectorAll('.bb').forEach(e=>e.onclick=()=>{initAudio();if(over||busy||falling)return;const k=e.dataset.b;if(TL[k]&&(k==='lunch'||J.inv[k]<=0)){if(boost)setBoost(null);openShop(k);return}if(bst[k]<=0){msg.textContent='No '+k+'s left this level.';return}setBoost(boost===k?null:k)});
 // ---- settings ----
 function paintSet(){
