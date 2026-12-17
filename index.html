@@ -235,14 +235,14 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 #ptip{font-size:14px;color:#e4f5ff;margin:4px 0 10px;min-height:18px}
 #pgrid{display:grid;gap:3px;justify-content:center;touch-action:manipulation}
 .pc{width:var(--c);height:var(--c);border-radius:9px;background:linear-gradient(145deg,#9b6a44,#6d4527);box-shadow:inset 0 0 0 1.5px rgba(255,225,180,.18),inset 0 -3px 0 rgba(0,0,0,.22);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s}
+.pc.crack{background:linear-gradient(145deg,#5b6a72,#36434b)}
 .pc.wet{background:linear-gradient(145deg,#6b4c38,#44301f)}
 .pc.rock{cursor:default}
 .pc svg{width:100%;height:100%;display:block;transition:transform .16s ease-out}
-.pc .wa{stroke:#22303b;transition:stroke .25s}.pc .wf{opacity:0}
-.pc.wet .wa{stroke:#2ea8f2}.pc.wet .wf{opacity:.9;animation:pflow .7s linear infinite}
+.pc .wa{opacity:0;transition:opacity .25s}.pc .wf{opacity:0}.pc>svg{overflow:visible;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}.prock{width:92%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+.pc.wet .wa{opacity:1}.pc.wet .wf{opacity:.9;animation:pflow .7s linear infinite}
 @keyframes pflow{to{stroke-dashoffset:-12}}
-.pc.crack svg{filter:sepia(.75) saturate(1.7) hue-rotate(-18deg) brightness(.88)}
-.pc.crack .dr{opacity:0}.pc.crack.wet svg{filter:none}
+.pc.crack .dr{opacity:0}
 .pc.crack.wet{background:linear-gradient(145deg,#b5402f,#6b1f18);animation:leak .5s ease-in-out infinite}
 .pc.crack.wet .dr{opacity:1}
 @keyframes leak{50%{box-shadow:0 0 12px 2px #8fdcff}}
@@ -257,11 +257,11 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 #phint.stuck{animation:stuck 1s ease-in-out infinite}
 @keyframes stuck{50%{transform:scale(1.04);box-shadow:0 0 0 4px #ffe08a,0 0 16px #ffe08a}}
 .pe{position:relative}.pe img{position:relative;z-index:1}
-.pe.pin::before,.pe.pout::before{content:"";position:absolute;top:50%;width:11px;height:24px;margin-top:-12px;background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#22303b 34% 66%,#a9b9c5 70%,#5c6b77);border:1.5px solid #2c3741;box-sizing:border-box}
-.pe.pin svg{width:46px;height:33px;flex:none;margin:-10px 8px 0 -14px;transform:scaleX(-1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45))}
-.pe.pin::before{right:-3px;width:16px;z-index:1}
+.pe.pout::before{content:"";position:absolute;top:50%;width:11px;height:24px;margin-top:-12px;background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#22303b 34% 66%,#a9b9c5 70%,#5c6b77);border:1.5px solid #2c3741;box-sizing:border-box}
+.pe .pump{position:absolute;right:-5px;top:50%;height:calc(var(--c)*1.6);width:auto;max-width:none;transform:translateY(-50.2%);z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.tl{color:#ffe08a}.tl.low{color:#ff9d8a}
 #pgrid{transform:translateX(8px)}.pe.pout::before{left:-3px}
-.pe.pin::before,.pe.on.pout::before{background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#2ea8f2 34% 66%,#a9b9c5 70%,#5c6b77)}
+.pe.on.pout::before{background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#2ea8f2 34% 66%,#a9b9c5 70%,#5c6b77)}
 .pe.pout img{width:32px;margin-left:8px}
 .pe svg{height:calc(var(--c)*1.25);width:100%}
 .pe img{width:100%;filter:sepia(.9) saturate(.7) brightness(.72);transform:rotate(16deg) scale(.82);transform-origin:50% 90%;transition:filter .5s,transform .5s cubic-bezier(.2,1.8,.4,1)}
@@ -577,7 +577,9 @@ function renderBuild(pi){
   document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!J.built[J.ch+'-'+C.lean.till]?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!J.built[J.ch+'-'+C.lean.till]?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=J.built[J.ch+'-'+k];return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>J.built[J.ch+'-'+k]?'':`<g class='slot' data-i='${k}'><g class='tag'><rect x='${p.x-20}' y='${p.y-12}' width='40' height='24' rx='12'/><text x='${p.x}' y='${p.y+5}'>${p.c} <tspan fill='#ffd75e'>★</tspan></text></g></g>`).join('');
 }
 // ---- pipe puzzle: turn the pipes so water runs from the pump to every dry crop ----
-const PZ=[{w:4,h:4,out:1,len:[7,10],easy:1},{w:5,h:5,out:2,len:[10,15]},{w:5,h:6,out:3,len:[14,21]},{w:5,h:6,out:2,len:[11,17],leak:7}],DX=[0,1,0,-1],DY=[-1,0,1,0];
+const PIPE={"ok5": "img/a18b82b85340.webp", "ok3": "img/2464b897fe6d.webp", "ok7": "img/fe88ad5a0e68.webp", "ok15": "img/3b75d965799d.webp", "bad5": "img/cd442d8bb874.webp", "bad3": "img/b829970df453.webp", "bad7": "img/631c6e57f7a7.webp", "bad15": "img/a1e8c7621735.webp", "pump": "img/7c957409b658.webp"};
+// cap = turns allowed: cap[0] x the fewest turns possible, plus cap[1]
+const PZ=[{w:4,h:4,out:1,len:[7,10],easy:1,cap:[3,6]},{w:5,h:5,out:2,len:[10,15],cap:[2.1,4]},{w:5,h:6,out:3,len:[14,21],cap:[2,4]},{w:5,h:6,out:2,len:[11,17],leak:7,cap:[2.1,4]}],DX=[0,1,0,-1],DY=[-1,0,1,0];
 const turn=(m,k)=>{for(k=((k%4)+4)%4;k>0;k--)m=((m<<1)|(m>>3))&15;return m};
 let Z=null;
 const pzDone=()=>(J.pz||{})[J.ch]||0;
@@ -621,25 +623,30 @@ function wetCells(z){
   const leaks=[...wet].filter(c=>z.cells[c].crack).length;return{wet,on,leaks,ok:!leaks&&on.every(Boolean)};
 }
 function pipeSvg(m,crack){
-  if(!m)return '<svg viewBox="0 0 60 60"><ellipse cx="30" cy="47" rx="21" ry="5" fill="#000" opacity=".25"/><path d="M9 44Q8 28 20 22Q27 11 39 17Q52 22 51 38Q53 46 44 48H16Q10 48 9 44Z" fill="#8f979e"/><path d="M14 36Q16 26 24 23Q30 16 37 20Q28 24 25 31Q20 32 14 36Z" fill="#c9d0d5"/><path d="M33 46Q42 40 50 38Q52 46 44 48H33Z" fill="#646c73"/></svg>';
-  const E=[[30,0],[60,30],[30,60],[0,30]],ds=[0,1,2,3].filter(d=>m&(1<<d)),straight=ds.length===2&&(ds[1]-ds[0])===2,elbow=ds.length===2&&!straight;
-  const p=elbow?'M'+E[ds[0]]+'Q30 30 '+E[ds[1]]:ds.map(d=>'M30 30L'+E[d]).join('');
+  if(!m)return '<img class="prock" alt="" src="'+SCENE.rock+'">';
+  const E=[[30,0],[60,30],[30,60],[0,30]],ds=[0,1,2,3].filter(d=>m&(1<<d)),n=ds.length,base=n===4?15:n===3?7:ds[1]-ds[0]===2?5:3;
+  let r=0;while(turn(base,r)!==m)r++;
+  const p=base===3?'M'+E[ds[0]]+'Q30 30 '+E[ds[1]]:ds.map(d=>'M30 30L'+E[d]).join('');
   const L=(c,w,x)=>'<path d="'+p+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linejoin="round" '+(x||'')+'/>';
-  const cap=ds.map(d=>{const v=d%2===0,x=v?16:(d===1?52:1),y=v?(d===2?52:1):16;return '<rect x="'+x+'" y="'+y+'" width="'+(v?28:7)+'" height="'+(v?7:28)+'" rx="2.5" fill="#b9c6d0" stroke="#39454f" stroke-width="1.5"/>'}).join('');
-  return '<svg viewBox="0 0 60 60">'+L('#2c3741',25)+L('#8fa1af',21)+L('#dfe8ee',15)+L('#a9b9c5',12)+L('#22303b',8,'class="wa"')+L('#d6f3ff',3,'class="wf" stroke-dasharray="5 7" stroke-linecap="round"')+cap+(crack?'<g class="dr"><path d="M30 8Q21 22 12 20M34 8Q42 18 50 15M26 40Q16 44 11 54M37 40Q46 42 51 52" stroke="#8fdcff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="9" cy="26" r="3" fill="#d6f3ff"/><circle cx="53" cy="23" r="3" fill="#d6f3ff"/><circle cx="8" cy="47" r="2.5" fill="#d6f3ff"/><circle cx="54" cy="44" r="2.5" fill="#d6f3ff"/></g><path d="M20 24L27 27L25 31L33 30L31 36L41 38" stroke="#1a1210" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/><path d="M27 27L30 21M31 36L27 41" stroke="#1a1210" stroke-width="3" stroke-linecap="round"/>':'')+'</svg>';
+  // the water shows inside the glass window, so it stops at the steel collars
+  return '<svg viewBox="0 0 60 60"><image href="'+PIPE[(crack?'bad':'ok')+base]+'" x="-3" y="-3" width="66" height="66" transform="rotate('+r*90+' 30 30)"/><svg x="8.6" y="8.6" width="42.8" height="42.8" viewBox="8.6 8.6 42.8 42.8"><g class="wa">'+L('#0f6fc4',8.6)+L('#35b4f7',6)+'</g>'+L('#d6f3ff',2.4,'class="wf" stroke-dasharray="5 7" stroke-linecap="round"')+'</svg>'+(crack?'<g class="dr"><path d="M30 8Q21 22 12 20M34 8Q42 18 50 15M26 40Q16 44 11 54M37 40Q46 42 51 52" stroke="#8fdcff" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="9" cy="26" r="3" fill="#d6f3ff"/><circle cx="53" cy="23" r="3" fill="#d6f3ff"/><circle cx="8" cy="47" r="2.5" fill="#d6f3ff"/><circle cx="54" cy="44" r="2.5" fill="#d6f3ff"/></g>':'')+'</svg>';
 }
-function openPipes(n,test){
+function openPipes(n,test,again){
   document.getElementById('ptitle').textContent=PZ[n].leak?'💧 Leaky Pipes':'💧 Water the Fields';
-  Z=makePipes(n);Z.test=!!test;const g0=document.getElementById('pgrid'),P=CH[1].parts[6].s,q=k=>(P.match(new RegExp(" "+k+"='([^']+)'"))||[])[1];
-  const pump='<svg viewBox="'+[q('x'),q('y'),q('width'),q('height')].join(' ')+'">'+P+'</svg>';
+  Z=again||makePipes(n);Z.test=!!test;Z.k0=Z.k0||Z.cells.map(c=>c.k);{const[m,a]=PZ[n].cap,top=Math.ceil(Z.par*m+a),best=Math.ceil(Z.par*1.4)+2;Z.lim=[0,top,Math.round((top+best)/2),best]}const g0=document.getElementById('pgrid'),pump='<img class="pump" alt="" src="'+PIPE.pump+'">';
   g0.style.setProperty('--c','min(58px,calc((min(94vw,440px) - 112px - '+(Z.w*3+6)+'px)/'+Z.w+'))');g0.style.setProperty('--e','40px');
   g0.style.gridTemplateColumns='var(--e) repeat('+Z.w+',var(--c)) var(--e)';
   let h='';for(let y=0;y<Z.h;y++){h+='<div class="pe'+(y===Z.src?' pin':'')+'">'+(y===Z.src?pump:'')+'</div>';for(let x=0;x<Z.w;x++){const i=y*Z.w+x,c=Z.cells[i];h+='<div class="pc'+(c.m?'':' rock')+(c.crack?' crack':'')+'" data-p="'+i+'">'+pipeSvg(c.m,c.crack)+'</div>'}h+='<div class="pe'+(Z.rows.includes(y)?' pout':'')+'" data-o="'+Z.rows.indexOf(y)+'">'+(Z.rows.includes(y)?'<img alt="" src="'+ART[11]+'">':'')+'</div>'}
-  g0.innerHTML=h;document.getElementById('ptip').textContent=PZ[Z.n].leak?'Cracked pipes leak! Keep water out of them and reach both crops.':PZ[Z.n].easy?'Tap pipes to turn them. Join every pipe from the tank to the crop.':Z.rows.length>1?'Tap pipes to turn them. Get water to '+(Z.rows.length===2?'both':'all '+Z.rows.length)+' dry crops.':'Tap pipes to turn them. Get water from the tank to the dry crop.';
-  document.getElementById('phint').style.display='';document.getElementById('pgo').textContent='Back to farm';
+  g0.innerHTML=h;document.getElementById('ptip').textContent=PZ[Z.n].leak?'Cracked pipes leak! Keep water out of them and reach both crops.':PZ[Z.n].easy?'Tap pipes to turn them. Join every pipe from the pump to the crop.':Z.rows.length>1?'Tap pipes to turn them. Get water to '+(Z.rows.length===2?'both':'all '+Z.rows.length)+' dry crops.':'Tap pipes to turn them. Get water from the pump to the dry crop.';
+  document.getElementById('phint').style.display='';document.getElementById('phint').textContent='💡 Hint (-4)';document.getElementById('pgo').textContent='Back to farm';
   document.getElementById('pipe').classList.add('show');drawPipes();
 }
-const pzStars=z=>z.taps<=Math.ceil(z.par*1.4)+2?3:z.taps<=Math.ceil(z.par*2.2)+4?2:1;
+const pzStars=z=>z.taps<=z.lim[3]?3:z.taps<=z.lim[2]?2:1;
+function pipesOut(){
+  Z.out=true;sLose();buzz([80,40,120]);document.getElementById('pinfo').textContent='Out of turns! Try it once more.';
+  const h=document.getElementById('phint');h.textContent='Try again';h.classList.add('stuck');
+}
+function pipesAgain(){const z=Z;z.cells.forEach((c,i)=>c.k=z.k0[i]);z.taps=0;z.last=0;z.out=false;openPipes(z.n,z.test,z)}
 function drawPipes(){
   const F=wetCells(Z),was=Z.last||0;
   document.querySelectorAll('.pc').forEach(e=>{const i=+e.dataset.p,c=Z.cells[i];e.classList.toggle('wet',F.wet.has(i));e.classList.remove('tip');if(c.m)e.firstChild.style.transform='rotate('+c.k*90+'deg)'});
@@ -650,23 +657,24 @@ function drawPipes(){
     const e=document.createElement('i');e.className='drip d'+d;e.innerHTML='<b></b><b></b><b></b>';document.querySelector('.pc[data-p="'+i+'"]').appendChild(e)}});
   document.getElementById('phint').classList.toggle('stuck',!F.ok&&pzStars(Z)===1);
   if(F.wet.size>was)FX.water(Math.min(4,F.wet.size-was));
-  Z.last=F.wet.size;const n=pzStars(Z),lim=n===3?Math.ceil(Z.par*1.4)+2:Math.ceil(Z.par*2.2)+4;
+  Z.last=F.wet.size;const n=pzStars(Z),rest=Math.max(0,Z.lim[1]-Z.taps);
   const info=document.getElementById('pinfo');
   if(F.ok&&!Z.done){
     Z.done=true;info.textContent='Water is flowing! You earned '+'⭐'.repeat(n);document.getElementById('phint').style.display='none';document.getElementById('pgo').textContent=Z.test?'Close':'Collect '+n+' ⭐';
     if(!Z.test){J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}
     setTimeout(sWin,250);buzz([40,40,90]);
-  }else if(!Z.done)info.textContent=F.leaks?(F.leaks>1?F.leaks+' leaks!':'A leak!')+' Turn a pipe to stop it':'Turns: '+Z.taps+' · '+(n>1?n+' stars if you finish in '+lim:'Stuck? Tap Hint to fix a pipe');
+  }else if(!Z.done){info.innerHTML='<b class="tl'+(rest<6?' low':'')+'">'+rest+(rest===1?' turn':' turns')+' left</b> · '+(F.leaks?(F.leaks>1?F.leaks+' leaks!':'A leak!')+' Stop it':'⭐'.repeat(n));if(!rest)pipesOut()}
 }
 function turnPipe(i){
-  if(!Z||Z.done||!Z.cells[i].m)return;Z.cells[i].k++;Z.taps++;FX.pipe();buzz(12);drawPipes();
+  if(!Z||Z.done||Z.out||!Z.cells[i].m)return;Z.cells[i].k++;Z.taps++;FX.pipe();buzz(12);drawPipes();
 }
 function hintPipe(){
+  if(Z&&Z.out){pipesAgain();return}
   if(!Z||Z.done)return;const F=wetCells(Z),bad=Z.cells.map((c,i)=>i).filter(i=>Z.cells[i].need&&left(Z.cells[i]));
   if(!bad.length)return;
   const near=i=>[0,1,2,3].some(d=>{const x=i%Z.w+DX[d],y=(i/Z.w|0)+DY[d];return x>=0&&y>=0&&x<Z.w&&y<Z.h&&F.wet.has(y*Z.w+x)});
-  const i=bad.find(k=>k===Z.src*Z.w)??bad.find(near)??bad[0];Z.cells[i].k+=left(Z.cells[i]);Z.taps+=3;drawPipes();
-  if(!Z.done){const e=document.querySelector('.pc[data-p="'+i+'"]');e.classList.add('tip');setTimeout(()=>e.classList.remove('tip'),1400)}FX.hint();
+  const i=bad.find(k=>k===Z.src*Z.w)??bad.find(near)??bad[0];Z.cells[i].k+=left(Z.cells[i]);Z.taps+=4;drawPipes();
+  if(!Z.done&&!Z.out){const e=document.querySelector('.pc[data-p="'+i+'"]');e.classList.add('tip');setTimeout(()=>e.classList.remove('tip'),1400)}FX.hint();
 }
 function closePipes(){const t=Z&&Z.test;Z=null;document.getElementById('pipe').classList.remove('show');if(!t){renderBuild();document.getElementById('jst').textContent=J.stars;bmsg('Spend your stars on the next repair!')}}
 // ---- tester menu: tap the level number 5 times (take this out before the game goes public) ----
