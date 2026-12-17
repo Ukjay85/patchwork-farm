@@ -480,6 +480,21 @@ button:disabled{opacity:.45}
 #hunt.attic #hdark{--r:min(24vw,108px)}#hunt.attic #hpic>img{filter:brightness(1.45) saturate(1.08)}
 @media (max-width:350px){#mg .pt{font-size:18px}#gtip{font-size:13px}#cnote{font-size:13px;padding:5px 9px}#cnote>div{padding:3px 0}#crow b{font-size:9.5px}#otab small{font-size:10.5px}#otab img{width:30px;height:30px}#otab div{gap:3px}#mg .prow .bpbtn{font-size:14px}}
 @media (max-height:600px){#mg .pt,#hunt .pt{font-size:18px}#crow{margin-top:7px}#crow>div{padding:2px 1px 4px}#ctry,#lktry{padding:8px!important;margin-top:7px}#mg .prow .bpbtn{padding:8px}#hunt .prow .bpbtn{padding:8px}#htip{font-size:12.5px}}
+.boosts{gap:12px}.boosts .bb{width:56px;height:56px;font-size:30px}.boosts #ask{width:36px;height:36px;border-width:2px;font-size:19px;line-height:32px;align-self:center;flex:none}.boosts .bb{flex:none}
+.bb.keep{background:radial-gradient(circle at 35% 30%,#c8ec86,#5f9a2c);box-shadow:0 4px 0 #3b661a,0 6px 10px rgba(0,0,0,.35)}.bb.keep.on{box-shadow:0 0 0 4px #ffd75e,0 0 18px #ffd75e}.bb.buy span{opacity:.6}.bb.buy em{background:#3fae4a;color:#fff;border-color:#fff}
+@media (max-height:720px){.boosts .bb{width:48px;height:48px;font-size:26px}.boosts #ask{width:34px;height:34px;line-height:30px}}
+@media (max-width:340px){.boosts{gap:9px}.boosts .bb{width:46px;height:46px;font-size:25px}}
+#shop{position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;background:rgba(30,6,14,.6);padding:16px}#shop.show{display:flex}#shop .bbox{width:min(88vw,340px);animation:bpop .3s cubic-bezier(.2,1.4,.4,1)}#spic{font-size:64px;line-height:1.15}#sdesc{font-size:18px;font-weight:700;margin-top:4px;color:#fff3df}#swal{font-size:14px;margin-top:8px;color:#ffd9a8}
+#lose #lbreak{margin-top:14px;background:linear-gradient(180deg,#8fce4e,#4f8f27);color:#fff}.sweeper{display:flex;align-items:center;justify-content:center;z-index:30}
+.toolwin{position:fixed;left:50%;top:16%;transform:translateX(-50%);z-index:60;white-space:nowrap;padding:10px 18px;border-radius:18px;background:#fff6e0;color:#5b2a12;font:800 17px system-ui,sans-serif;border:3px solid #7bb53c;box-shadow:0 8px 24px rgba(0,0,0,.5);animation:toolin 2.7s both;pointer-events:none}.toolwin span{font-size:26px;vertical-align:-4px}@keyframes toolin{0%{opacity:0;transform:translateX(-50%) scale(.5)}10%{opacity:1;transform:translateX(-50%) scale(1.1)}16%,86%{opacity:1;transform:translateX(-50%)}100%{opacity:0;transform:translateX(-50%) translateY(-24px)}}
+#lose{background:rgba(30,6,14,.5)}#lose .bbox{padding:24px 18px 20px}#lose .pt{font-size:28px}#ll{font-size:18px;margin:8px 0 18px}
+#lg .chip small{font-size:16px}#lg .chip b{font-size:22px}#lg .ic{width:46px;height:46px}#lg .cratechip{width:44px;height:44px}#lg .icechip,#lg .deepchip{flex:none}
+#lg.n3{gap:8px}#lg.n3 .chip{flex-direction:column;text-align:center;gap:4px;padding:10px 4px}#lg.n3 .ic{width:46px;height:46px}#lg.n3 .cratechip{width:44px;height:44px}#lg.n3 .icechip,#lg.n3 .deepchip{width:40px;height:43px;background-size:contain,34px 34px}#lg.n3 .chip small{font-size:15px}#lg.n3 .chip b{font-size:20px}
+#lose #lbreak{margin-top:20px}#lose .bpbtn,#lose #restart{font-size:19px;padding-top:14px;padding-bottom:14px}
+@media (max-height:600px){#lose .bbox{padding:16px 14px}#ll{margin:6px 0 12px}#lose #lbreak{margin-top:14px}}
+@media (max-width:340px){#goal.g3{gap:2px;padding-left:3px;padding-right:3px}#goal.g3 .chip{gap:2px}#goal.g3 b{font-size:12.5px}#goal.g3 small{font-size:11px}}
+#lose #lbreak{display:flex;align-items:center;justify-content:center;gap:12px}#lbreak i{font-style:normal;font-size:16px;background:rgba(20,50,5,.45);border-radius:12px;padding:3px 11px;white-space:nowrap}#ll{line-height:1.35}
+#lbreak span{white-space:nowrap}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -492,7 +507,7 @@ button:disabled{opacity:.45}
 <style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}</style>
 </head>
 <body>
-<div id="build"><div class="bbox"><div id="bt"></div><div id="bhead"><div id="bs"></div><div id="bprog"></div></div><svg id="bsvg" viewBox="0 0 320 220"></svg><div id="blist"></div><div id="bmsg"></div><div id="bofr"><div class="ot"></div><div class="ol">Win up to 3 ⭐ for your repairs.</div><div class="prow"><div id="bact" class="bpbtn half">Play</div><div id="blat" class="bpbtn half">Later</div></div><div class="os">Skip anytime. Levels earn stars too.</div></div><div id="bnext" class="bpbtn">Next level ▶</div></div></div>
+<div id="build"><div class="bbox"><div id="bt"></div><div id="bhead"><div id="bs"></div><div id="bprog"></div></div><svg id="bsvg" viewBox="0 0 320 220"></svg><div id="blist"></div><div id="bmsg"></div><div id="bofr"><div class="ot"></div><div class="ol">Win up to 3 ⭐ and a free tool.</div><div class="prow"><div id="bact" class="bpbtn half">Play</div><div id="blat" class="bpbtn half">Later</div></div><div class="os">Skip anytime. Levels earn stars too.</div></div><div id="bnext" class="bpbtn">Next level ▶</div></div></div>
 <div id="pipe"><div class="bbox"><div class="pt" id="ptitle"></div><div id="ptip"></div><div id="pgrid"></div><div id="pinfo"></div><div class="prow"><div id="phint" class="bpbtn half">💡 Hint</div><div id="pgo" class="bpbtn half"></div></div></div></div>
 <div id="home"><div id="hstars"></div><button id="hgear" aria-label="Settings">⚙️</button><div><div class="hlogo">Patchwork<br>Farm</div><div class="htag" style="text-align:center">Bring the old farm back to life</div></div><div class="hbtn"><button id="hplay">PLAY</button><div class="hrow"><button id="hstory" class="hpill">📖 Story</button><button id="hquilt" class="hpill">🧵 Quilt</button><button id="hhow" class="hpill">❓ Help</button></div></div></div>
 <div id="set"><div class="bbox"><div class="pt">Settings</div>
@@ -511,7 +526,8 @@ button:disabled{opacity:.45}
 <div id="mg"><div class="bbox"><div class="pt" id="gt"></div><div id="gtip"></div><div id="gst"></div><div id="ginfo"></div><div class="prow"><div id="gl" class="bpbtn half"></div><div id="gr" class="bpbtn half"></div></div></div></div>
 <div id="quilt"><div class="bbox"><div class="pt">🧵 The Family Quilt</div><div id="qgrid"></div><div id="qmsg"></div><div id="qok" class="bpbtn">Lovely!</div></div></div>
 <div id="sort"><div class="bbox"><div class="pt">🌽 Sort the Harvest</div><div id="stip"></div><div id="stage"><canvas id="scv"></canvas><div id="bins"></div><div id="sbig"></div></div><div id="sinfo"></div><div class="prow"><div id="sgo" class="bpbtn half">Start</div><div id="sback" class="bpbtn half">Back to farm</div></div></div></div>
-<div id="lose"><div class="bbox"><div class="pt" id="lt"></div><div id="ll"></div><div id="lg"></div></div></div>
+<div id="lose"><div class="bbox"><div class="pt" id="lt"></div><div id="ll"></div><div id="lg"></div><div id="lbreak" class="bpbtn"></div></div></div>
+<div id="shop"><div class="bbox"><div id="spic"></div><div class="pt" id="sname"></div><div id="sdesc"></div><div id="swal"></div><div class="prow"><div id="sbuy" class="bpbtn half"></div><div id="sno" class="bpbtn half">Not now</div></div></div></div>
 <div id="tester"><div class="bbox"><div class="pt">🧪 Tester menu</div><div id="tlist"></div></div></div>
 <div id="scene"><svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 <g><circle class="em" cx="40" cy="700" r="2.5"/><circle class="em" cx="95" cy="720" r="2" style="animation-delay:-1.5s;animation-duration:8s"/><circle class="em" cx="150" cy="690" r="3" style="animation-delay:-3s"/><circle class="em" cx="210" cy="730" r="2" style="animation-delay:-4.5s;animation-duration:9s"/><circle class="em" cx="260" cy="700" r="2.5" style="animation-delay:-2s"/><circle class="em" cx="320" cy="720" r="3" style="animation-delay:-5.5s;animation-duration:6s"/><circle class="em" cx="370" cy="690" r="2" style="animation-delay:-.8s;animation-duration:8s"/><circle class="em" cx="120" cy="750" r="2.5" style="animation-delay:-6s"/><circle class="em" cx="290" cy="760" r="2" style="animation-delay:-3.8s;animation-duration:9s"/></g>
@@ -526,7 +542,7 @@ button:disabled{opacity:.45}
 <div id="starmsg"></div>
 <div id="board"></div>
 <div id="msg"></div>
-<div class="boosts"><div class="bb" data-b="hammer"><span>🔨</span><em>2</em></div><div class="bb" data-b="glove"><span>🧤</span><em>2</em></div><div id="ask" role="button" aria-label="How to play">?</div></div>
+<div class="boosts"><div class="bb" data-b="hammer"><span>🔨</span><em>2</em></div><div class="bb" data-b="glove"><span>🧤</span><em>2</em></div><div class="bb keep" data-b="broom"><span>🧹</span><em>1</em></div><div class="bb keep" data-b="lunch"><span>🥪</span><em>1</em></div><div id="ask" role="button" aria-label="How to play">?</div></div>
 <button id="restart" style="display:none">Try again</button>
 <div class="tiers" id="tiers"></div>
 </div>
@@ -651,11 +667,11 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:22,x:[21],f:[22],a:'q',s:3,o:[{k:'basket',n:3},{k:'collect',t:21,n:22}]},
  {m:18,x:[22],f:[21],mud:MS[1],a:'t',s:0,o:[{k:'mud',n:9},{k:'collect',t:22,n:27}]},
  {m:20,x:[24,21],f:[22],k:5,a:'',s:2,o:[{k:'lock',n:5},{k:'collect',t:21,n:20}]},
- {m:29,x:[21,22],f:[11],a:'qqt',s:4,o:[{k:'collect',t:21,n:22},{k:'collect',t:22,n:22}]},
+ {m:31,x:[21,22],f:[11],a:'qqt',s:4,o:[{k:'collect',t:21,n:22},{k:'collect',t:22,n:22}]},
  {m:20,x:[22],f:[21],h:4,v:5,vg:1,a:'',s:0,o:[{k:'hay',n:4},{k:'vine',n:5},{k:'collect',t:22,n:18}]},
  {m:26,x:[24],f:[21,22],k:4,hi:4,a:'t',s:1,o:[{k:'basket',n:3},{k:'lock',n:4},{k:'ice',n:4}]},
  {m:20,x:[21],f:[22],mud:MS[4],hi:4,a:'',s:0,o:[{k:'mud',n:14},{k:'ice',n:4},{k:'collect',t:21,n:22}]},
- {m:31,x:[21,22],f:[19],v:4,vg:1,a:'q',s:2,o:[{k:'basket',n:3},{k:'collect',t:21,n:20},{k:'collect',t:22,n:20}]}
+ {m:35,x:[21,22],f:[19],v:4,vg:1,a:'q',s:2,o:[{k:'basket',n:3},{k:'collect',t:21,n:20},{k:'collect',t:22,n:20}]}
 ].forEach(L=>LEVELS.push(Object.assign({st:.55,x:[],f:[],c:0,ic:0,hi:0,a:''},L)));
 const pick=()=>{const L=LEVELS[lvl],g1=L.x,f1=L.f||[],w=g1.length>1?.19:.25,q=Math.random();if(q<w*g1.length)return g1[q/w|0];const z=(q-w*g1.length)/.15;if(z<f1.length)return f1[z|0];const r=Math.random();return r<.5?1:r<.85?2:3};
 function randomShape(){
@@ -683,7 +699,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
   if((s.v||1)<4){const mv=o=>{const r={};Object.keys(o||{}).forEach(k=>r[k.replace(/^3(?=-|$)/,'4')]=o[k]);return r};J.built=mv(J.built);J.wins=mv(J.wins);J.pz=mv(J.pz);J.later=null}
   // the farmhouse moved to the end of the book: give back the stars already spent on it
   if((s.v||1)<5){[1,3,2,3,2,1,1,2].forEach((c,k)=>{if(J.built['4-'+k]){J.stars+=c;delete J.built['4-'+k]}});['wins','pz'].forEach(q=>{if(J[q])delete J[q][4]});if(J.due===4)J.due=null;if(J.ch>4)J.ch=4;J.later=null}}}catch(e){}
-J.v=5;
+J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 let lvlNo=J.lvlNo||1;
 const lvlIdx=n=>n<=LEVELS.length?n-1:40+(n-LEVELS.length-1)%40;
@@ -885,7 +901,7 @@ function drawPipes(){
   const info=document.getElementById('pinfo');
   if(F.ok&&!Z.done){
     Z.done=true;info.textContent='Water is flowing! You earned '+'⭐'.repeat(n);document.getElementById('phint').style.display='none';document.getElementById('pgo').textContent=Z.test?'Close':'Collect '+n+' ⭐';
-    if(!Z.test){J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}
+    if(!Z.test){prize();J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}
     setTimeout(sWin,250);buzz([40,40,90]);
   }else if(!Z.done){info.innerHTML='<b class="tl'+(rest<6?' low':'')+'">'+rest+(rest===1?' turn':' turns')+' left</b> · '+(F.leaks?(F.leaks>1?F.leaks+' leaks!':'A leak!')+' Stop it':'⭐'.repeat(n));if(!rest)pipesOut()}
 }
@@ -955,7 +971,7 @@ function hamHit(){
 }
 function hamWin(){
   const t=T_,n=hamStars();t.done=true;$h('minfo').textContent=(t.z.eve?'The fence is straight and strong!':'The roof is tight and dry!')+' You earned '+'⭐'.repeat(n);$h('mgo').classList.add('win');$h('mgo').textContent=t.test?'Close':'Collect '+n+' ⭐';
-  if(!t.test){J.stars+=n;if(t.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,350);buzz([40,40,90]);
+  if(!t.test){prize();J.stars+=n;if(t.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,350);buzz([40,40,90]);
 }
 function closeHammer(){const t=T_&&T_.test;T_=null;$h('ham').classList.remove('show');if(!t){renderBuild();$h('jst').textContent=J.stars;bmsg('Spend your stars on the next repair!')}}
 function hamTick(now){
@@ -1027,7 +1043,7 @@ function slideDraw(){
   const r=Math.max(0,P.lim[1]-P.n);
   if(P.s==='123456780'&&!P.done){
     P.done=true;const n=slideStars();$h('lgrid').className='whole';$h('linfo').textContent='The photo is whole again! You earned '+'⭐'.repeat(n);$h('ltip').textContent='On the back it says: "Look where the rooster points."';$h('lhint').style.display='none';$h('lgo').textContent=P.test?'Close':'Collect '+n+' ⭐';
-    if(!P.test){J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}setTimeout(sWin,300);buzz([40,40,90]);return}
+    if(!P.test){prize();J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}setTimeout(sWin,300);buzz([40,40,90]);return}
   $h('linfo').innerHTML='<b class="tl'+(r<6?' low':'')+'">'+r+(r===1?' move':' moves')+' left</b> · '+'⭐'.repeat(slideStars());
   if(!r){P.out=true;sLose();buzz([80,40,120]);$h('linfo').textContent='Out of moves! Try it once more.';$h('lhint').textContent='Try again';$h('lhint').classList.add('stuck')}
 }
@@ -1056,7 +1072,7 @@ function mgOpen(o){
 const mgLeftTxt=(n,w,ws,s)=>'<b class="tl'+(n<3?' low':'')+'">'+n+' '+(n===1?w:ws)+' left</b> · '+'⭐'.repeat(s);
 function mgWin(n,txt){
   const m=M;if(!m||m.done)return;m.done=true;$h('ginfo').textContent=txt+' You earned '+'⭐'.repeat(n);$h('gl').style.display='none';$h('gr').classList.add('win');$h('gr').textContent=m.test?'Close':'Collect '+n+' ⭐';
-  if(!m.test){J.stars+=n;if(m.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,300);buzz([40,40,90]);
+  if(!m.test){prize();J.stars+=n;if(m.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,300);buzz([40,40,90]);
 }
 function mgLose(txt){if(!M||M.done||M.out)return;M.out=true;sLose();buzz([80,40,120]);$h('ginfo').textContent=txt;const l=$h('gl');l.style.display='';l.textContent='Try again';l.classList.add('stuck')}
 function mgLeft(){const m=M;if(!m||m.done)return;if(m.out)m.again();else if(m.hintf)m.hintf()}
@@ -1367,7 +1383,7 @@ function openQuilt(n){ // n = the chapter whose square is being sewn on right no
 function goLevel(n){lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
-  const L=[['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -1540,7 +1556,7 @@ function big(t){const e=$h('sbig');e.textContent=t;e.classList.add('on');clearTi
 function flash(e,c){e.classList.remove('ok','bad');void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),380)}
 function endSort(){
   S.done=true;const n=sortStars();$h('sinfo').textContent='The harvest is sorted! You earned '+'⭐'.repeat(n);$h('sgo').style.display='none';$h('sback').classList.add('win');$h('sback').textContent=S.test?'Close':'Collect '+n+' ⭐';
-  if(!S.test){J.stars+=n;if(S.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,400);buzz([40,40,90]);
+  if(!S.test){prize();J.stars+=n;if(S.bonus){J.bonus=lvlNo;J.bn=(J.bn||0)+1}else{J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1}saveJ()}setTimeout(sWin,400);buzz([40,40,90]);
 }
 function closeSort(){const t=S&&S.test;S=null;$h('sort').classList.remove('show');if(!t){renderBuild();$h('jst').textContent=J.stars;bmsg(CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k])?'Every repair is done. Nice sorting!':'Spend your stars on the next repair!')}}
 // ---- parts hunt: tap the missing parts in the barn (r = boxes in % of the picture) ----
@@ -1626,7 +1642,7 @@ function huntTap(e){
   setTimeout(()=>{im.remove();c.classList.add('got');if(c.querySelector('img[alt=shadow]'))c.innerHTML='<div class="pic"><img alt="" src="'+HI[i].d+'"></div><small>'+HI[i].n+'</small>'},470);
   if(Q.got.size<Q.want.length){huntInfo();return}
   Q.done=true;const n=huntStars();$h('hinfo').textContent='You found them all! You earned '+'⭐'.repeat(n);$h('hhint').style.display='none';$h('hgo').textContent=Q.test?'Close':'Collect '+n+' ⭐';
-  if(!Q.test){J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}setTimeout(sWin,300);buzz([40,40,90]);
+  if(!Q.test){prize();J.stars+=n;J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}setTimeout(sWin,300);buzz([40,40,90]);
 }
 // the tall grass: clumps drawn once, then leaned away from the finger
 let G=null,grassShut=false,TUFT=null;
@@ -1954,7 +1970,7 @@ function fillClean(){
     if(![...g.keys()].some(i=>can(g[i])&&group(i).size>=3)&&canMove()&&mudMove())break;
   }
 }
-function startLevel(){document.getElementById('lose').classList.remove('show');fixCh();setScene();bst={hammer:2+(J.gift||0),glove:2+(J.gift||0)};boost=null;gsel=null;moves=LEVELS[lvl].m;prog=LEVELS[lvl].o.map(()=>0);loadBoard();fillClean();easeDeep();placeBaskets();vCut=false;vLast=moves;quiet=0;drawChain()}
+function startLevel(){document.getElementById('lose').classList.remove('show');fixCh();setScene();bst={hammer:2+(J.gift||0),glove:2+(J.gift||0)};boost=null;gsel=null;moves=LEVELS[lvl].m;xtra=0;prog=LEVELS[lvl].o.map(()=>0);loadBoard();fillClean();easeDeep();placeBaskets();vCut=false;vLast=moves;quiet=0;drawChain()}
 function easeDeep(){for(let k=0;k<N;k++)if(ICE[k]===3&&g[k]>2&&g[k]<10){const o=g[k];for(const t of Math.random()<.6?[1,2]:[2,1]){g[k]=t;if(group(k).size<3)break;g[k]=o}}}
 let g=Array(N).fill(0),score=0,lvl=0,prog=[],sel=null,drag=null,over=false,moves=0;
 const board=document.getElementById('board'),ghost=document.getElementById('ghost'),msg=document.getElementById('msg');
@@ -1972,7 +1988,7 @@ function openHelp(){
     '<h3>Match 3 to make the next part</h3><div class="hch">'+[1,2,3,4,5].map(tile).join('<i>▸</i>')+'</div>'+
     '<h3>Bigger matches earn power-ups</h3>'+row(tile(6),'4 in a row:','hay bale clears a whole row or column')+row(tile(10),'Square:','hen helps with 3 things your goal needs')+row(tile(8),'L or T shape:','toolbox upgrades the parts around it')+row(tile(9),'5 in a row:','magnet pulls in 6 of the same piece')+
     '<h3>In the way</h3>'+row(thing('weeds')+thing('barrel'),'Weeds, barrels, crates:','match beside them')+row(thing('hay3')+thing('hay1'),'Hay stacks:','match beside them 3 times')+row(thing('mud1'),'Mud:','pieces cannot fall past it. Match beside it to wash it away')+row(thing('vine'),'Vines:','match beside them to cut them. They spread if you leave them alone')+row(thing('lock'),'Locked boxes:','match 3 keys anywhere to open the nearest one')+row(tile(BK),'Apple baskets:','clear the pieces below to bring them down to the bottom row')+row('<img alt="" src="'+SCENE.rock+'"><img alt="" src="'+SCENE.lav+'">','Big rocks and plants:','part of the farm. Nothing breaks them, so play around them')+row('<span class="icechip"></span>','Ice:','match the frozen piece to break it. A match beside it only cracks it')+row('<span class="deepchip"></span>','Dark ice:','only a match with the piece inside, a power-up or the hammer breaks it')+
-    '<h3>Tools</h3>'+row('<span class="he">🔨</span>','Hammer:','smash one thing')+row('<span class="he">🧤</span>','Glove:','swap any two pieces');
+    '<h3>Tools</h3>'+row('<span class="he">🔨</span>','Hammer:','smash one thing')+row('<span class="he">🧤</span>','Glove:','swap any two pieces')+row('<span class="he">🧹</span>','Broom:','sweep a whole row')+row('<span class="he">🥪</span>','Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
   document.getElementById('help').classList.add('show');J.helped=1;saveJ();document.getElementById('ask').classList.remove('new');
 }
 function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k;e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+SCENE[a.k]+'">';a.e=e;board.appendChild(e)})}
@@ -2151,7 +2167,7 @@ function noteMerge(t,nb,ni){
   });
   if(L.o.every((o,k)=>prog[k]>=o.n)){J.gift=null;
     const bonus=(lvl+1)*100+moves*20;score+=bonus;
-    const earn=starsFor(moves,L.m);J.stars+=earn;J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
+    const earn=starsFor(starMoves(),L.m);J.stars+=earn;J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
     celebrate(lvlNo,bonus,earn);
   }
 }
@@ -2177,7 +2193,7 @@ function celebrate(n,bonus,earn){
     openBuild();
   },3400);
 }
-function levelTip(){const L=LEVELS[lvl],ice='❄️ Match a frozen piece to break its ice.';return lvlNo===1?'Match beside weeds and barrels to clear them.':lvlNo===2?ice:lvlNo===3&&K.includes(2)?'🪨 Big rocks and plants are part of the farm. Play around them!':lvlNo===11?'🌾 Harvest time! Match wheat to collect it.':lvlNo===21?'🪵 The barn needs wood! Match boards to collect them.':lvlNo===22?'Match beside a hay stack 3 times to clear it.':lvlNo===23?'🔩 Match nails to collect them.':lvlNo===41?'Vines! Match beside them to cut them before they spread.':lvlNo===51?'🧺 Bring the apple baskets down to the glowing bottom row!':lvlNo===61?'🗝️ Match 3 keys anywhere to open a locked box.':L.mud?(lvlNo===MUD0+1?'Mud! Nothing falls past it. Match beside it to wash it away.':'Match beside the mud to let pieces fall through.'):L.v?'Cut the vines by matching beside them.':L.k?'Match keys to open the boxes.':L.o.some(o=>o.k==='basket')?'Clear the pieces under the baskets to bring them down.':L.h?'Hay stacks take 3 matches to clear.':L.hi?'Match the piece inside dark ice to break it.':L.ic?ice:'Level '+lvlNo+': go!'}
+function levelTip(){const L=LEVELS[lvl],ice='❄️ Match a frozen piece to break its ice.';return lvlNo===1?'':lvlNo===2?ice:lvlNo===3&&K.includes(2)?'🪨 Big rocks and plants are part of the farm. Play around them!':lvlNo===11?'🌾 Harvest time! Match wheat to collect it.':lvlNo===21?'🪵 The barn needs wood! Match boards to collect them.':lvlNo===22?'Match beside a hay stack 3 times to clear it.':lvlNo===23?'🔩 Match nails to collect them.':lvlNo===41?'Vines! Match beside them to cut them before they spread.':lvlNo===51?'🧺 Bring the apple baskets down to the glowing bottom row!':lvlNo===61?'🗝️ Match 3 keys anywhere to open a locked box.':L.mud?(lvlNo===MUD0+1?'Mud! Nothing falls past it. Match beside it to wash it away.':'Match beside the mud to let pieces fall through.'):L.v?'Cut the vines by matching beside them.':L.k?'Match keys to open the boxes.':L.o.some(o=>o.k==='basket')?'Clear the pieces under the baskets to bring them down.':L.h?'Hay stacks take 3 matches to clear.':L.hi?'Match the piece inside dark ice to break it.':L.ic?ice:'Level '+lvlNo+': go!'}
 function nextLevel(){
   document.getElementById('build').classList.remove('show');
   board.classList.add('out');
@@ -2202,9 +2218,45 @@ function drop(a,b){
   [[a,b],[b,a]].forEach(([to,from])=>{const e=cells[to].firstChild;if(e&&e.classList&&g[to]>0&&!e.classList.contains('pop')){e.style.setProperty('--fx',((from%W)-(to%W))*125+'%');e.style.setProperty('--fy',(((from/W)|0)-((to/W)|0))*125+'%');e.classList.add('slide')}});
 }
 function tellThing(i){const v=KV[i];msg.textContent=K[i]===7?'Match beside the vines to cut them. They spread if you wait!':K[i]===8?'🗝️ Locked! Match 3 keys anywhere to open a box.':K[i]===3?'📦 Match beside the crate to break it.':K[i]===6?'Match right beside the mud to wash it away.':K[i]===5?'Match beside the hay stack '+(+v[3]>1?v[3]+' more times':'once more')+' to clear it.':K[i]===4?(v==='weeds'?'Match beside the weeds to clear them.':'Match beside the barrel to break it.'):(v[0]==='l'&&v[1]==='a'?'The purple grass is part of the farm. Play around it!':v==='log'?'The old log is part of the farm. Play around it!':'The rocks are part of the farm. Play around them!');const A=AR.find(a=>{const x=i%W,y=i/W|0;return x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h}),c=K[i]===2&&A?A.e:cells[i];c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');K[i]===2?FX.rumble():FX.poor();buzz(20)}
-function setBoost(b){boost=b;gsel=null;sel=null;if(b)msg.textContent=b==='hammer'?'🔨 Tap a piece or anything in the way to smash it.':'🧤 Tap any two parts to swap them.';render()}
+// ---- tools you keep: the broom and the lunch break. Win them in side games or buy them with stars ----
+const TL={broom:{e:'🧹',n:'Broom',d:'Sweeps a whole row clean.'},lunch:{e:'🥪',n:'Lunch break',d:'Gives you 5 more moves.'}},PRICE=3;
+let xtra=0,shopFor=null;
+const starMoves=()=>Math.max(0,moves-xtra); // moves from a lunch break never earn extra stars
+function prize(){
+  const I=J.inv,t=I.broom===I.lunch?(Math.random()<.5?'broom':'lunch'):I.broom<I.lunch?'broom':'lunch';I[t]++;
+  setTimeout(()=>{const e=document.createElement('div');e.className='toolwin';e.innerHTML='<span>'+TL[t].e+'</span> You also won a '+TL[t].n.toLowerCase()+'!';document.body.appendChild(e);FX.earn();setTimeout(()=>e.remove(),2700)},1000);
+}
+function payTool(t){if(J.inv[t]>0){J.inv[t]--;saveJ();return true}if(J.stars<PRICE){FX.poor();return false}J.stars-=PRICE;saveJ();return true}
+function openShop(t){
+  shopFor=t;const n=J.inv[t],T=TL[t],use=t==='lunch'&&n>0,ok=use||J.stars>=PRICE;
+  $h('spic').textContent=T.e;$h('sname').textContent=T.n;$h('sdesc').textContent=T.d;
+  $h('swal').textContent=use?'You have '+n+'.':ok?'You have '+J.stars+' ⭐. Side games give tools too.':'You need '+PRICE+' ⭐ and you have '+J.stars+'. Win one in any side game!';
+  $h('sbuy').textContent=use?'Use it':'Buy for '+PRICE+' ⭐';$h('sbuy').style.display=ok?'':'none';$h('sno').textContent=ok?'Not now':'OK';$h('shop').classList.add('show');
+}
+function shopBuy(){
+  const t=shopFor;$h('shop').classList.remove('show');if(!t)return;shopFor=null;
+  if(t==='lunch'){if(!over&&payTool('lunch'))eatLunch();return}
+  if(J.stars<PRICE)return;J.stars-=PRICE;J.inv[t]++;saveJ();FX.earn();setBoost(t);
+}
+function eatLunch(){
+  moves+=5;xtra+=5;vLast=moves;FX.earn();buzz(30);msg.textContent='🥪 Back to work! 5 more moves.';render();resetHint();
+  const e=document.getElementById('moves');try{e.animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(1)'}],{duration:520})}catch(_){}
+}
+function loseLunch(){if(!over||!payTool('lunch'))return;over=false;document.getElementById('lose').classList.remove('show');document.getElementById('restart').style.display='none';eatLunch();afterMove()}
+function paintLunch(){const e=$h('lbreak'),n=J.inv.lunch;e.style.display=n>0||J.stars>=PRICE?'':'none';e.innerHTML='<span>🥪 Add 5 moves</span><i>'+(n>0?n+' left':PRICE+' ⭐')+'</i>'}
+function sweep(i){
+  const y=i/W|0,row=[...Array(W).keys()].map(x=>y*W+x),dirt=row.filter(k=>(K[k]>2&&K[k]<8)||(K[k]===0&&g[k]>0&&g[k]!==BK&&g[k]!==MAX-1));
+  if(!dirt.length){msg.textContent='Nothing to sweep in that row. Try another!';FX.poor();return}
+  J.inv.broom--;saveJ();setBoost(null);combo=0;
+  const A=cells[row[0]].getBoundingClientRect(),B=cells[row[W-1]].getBoundingClientRect(),e=document.createElement('div');e.className='flyer sweeper';e.textContent='🧹';
+  e.style.cssText='left:'+A.left+'px;top:'+A.top+'px;width:'+A.width+'px;height:'+A.height+'px;font-size:'+A.width*1.15+'px';document.body.appendChild(e);const dx=B.left-A.left;
+  try{e.animate([0,1,2,3,4,5,6].map(n=>({transform:'translate('+dx*n/6+'px,0) rotate('+(n%2?22:-22)+'deg)'})),{duration:430,fill:'forwards'})}catch(_){}setTimeout(()=>e.remove(),440);
+  plow(row[W>>1],6);FX.grass();fire(dirt.filter(k=>isPU(g[k])),0,dirt);
+}
+function setBoost(b){boost=b;gsel=null;sel=null;if(b)msg.textContent=b==='hammer'?'🔨 Tap a piece or anything in the way to smash it.':b==='broom'?'🧹 Tap any row to sweep it clean.':'🧤 Tap any two parts to swap them.';render()}
 function useBoost(i){
   if(over||busy||falling)return;
+  if(boost==='broom'){sweep(i);return}
   if(boost==='hammer'&&K[i]===3){burst(i,['#c98b4b','#8a5a2b','#e0b27a','#6b4220'],12);K[i]=0;g[i]=0;score+=50;sThud();buzz(30);bst.hammer--;setBoost(null);noteMerge(0,1,0);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]===5){hitHay(i,1);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]===6){clearMud(i);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
@@ -2253,8 +2305,8 @@ function usePU(i){
   moves--;combo=0;sel=null;fire([i]);
 }
 const MAG=6; // most pieces one magnet can grab
-function fire(list,kind){
-  const hit=new Set(),done=new Set(),q=[...list],mags=[],hens=[],seen=[],boxes=[],fix=new Set();let wait=180;
+function fire(list,kind,extra){
+  const hit=new Set(extra||[]),done=new Set(),q=[...list],mags=[],hens=[],seen=[],boxes=[],fix=new Set();let wait=extra?430:180;
   while(q.length){
     const p=q.pop(),v=g[p];if(done.has(p)||!isPU(v))continue;done.add(p);hit.add(p);seen.push(v);
     if(v===9){const t=kind||usual(mags.map(m=>m.t));kind=0;if(t)mags.push({p,t})}
@@ -2278,7 +2330,7 @@ function fire(list,kind){
   if(boxes.length)FX.box();
   if(hens.length)FX.hen();
   if(mags.length)FX.magnet();
-  setTimeout(()=>land(hit,mags,jobs,seen,list[0],fix),wait);
+  setTimeout(()=>land(hit,mags,jobs,seen,extra?extra[extra.length>>1]:list[0],fix),wait);
 }
 const dist=(a,b)=>Math.abs(a%W-b%W)+Math.abs(((a/W)|0)-((b/W)|0));
 function land(hit,mags,jobs,seen,at,fix){
@@ -2346,9 +2398,9 @@ function shuffle(why){
 }
 function showRestart(){
   const o=LEVELS[lvl].o,done=o.reduce((t,x,k)=>t+Math.min(1,(prog[k]||0)/x.n),0)/o.length,q=i=>document.getElementById(i);
-  q('lt').textContent=done>.8?'So close!':'Out of moves';q('ll').textContent=done>.8?'You almost had it. One more try?':'Here is how far you got.';
+  q('lt').textContent=done>.8?'So close!':'Out of moves';q('ll').textContent=done>.8?'You almost had it!':'Here is how far you got.';
   q('lg').innerHTML=o.map((x,k)=>chip(x,prog[k]||0,o.length).replace('✔ Done','✔')).join('');q('lg').className='n'+o.length;
-  q('restart').style.display='block';document.querySelector('#lose .bbox').appendChild(q('restart'));q('lose').classList.add('show')}
+  paintLunch();q('restart').style.display='block';document.querySelector('#lose .bbox').appendChild(q('restart'));q('restart').textContent='Start over';q('lose').classList.add('show')}
 document.getElementById('restart').onclick=()=>{
   falling=false;g=Array(N).fill(0);score=0;startLevel();sel=null;over=false;
   msg.textContent='Match 3 or more. Bigger matches earn power-ups!';
@@ -2393,12 +2445,12 @@ function chip(o,p,few){
   return '<div class="chip'+(ok?' ok':'')+'"><span class="ci">'+ic+'</span><div><small>'+txt+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}
 const need=(n,m)=>Math.ceil(m*(n===3?2:1)/10),starsFor=(mv,m)=>mv>=need(3,m)?3:mv>=need(2,m)?2:1;
 function hud(){
-  const m=LEVELS[lvl].m,m3=need(3,m),m2=need(2,m),n=starsFor(moves,m);
-  const w=moves>=m3?67+33*(moves-m3)/Math.max(1,m-m3):moves>=m2?34+33*(moves-m2)/(m3-m2):34*moves/m2;
+  const m=LEVELS[lvl].m,m3=need(3,m),m2=need(2,m),mv=starMoves(),n=starsFor(mv,m);
+  const w=mv>=m3?67+33*(mv-m3)/Math.max(1,m-m3):mv>=m2?34+33*(mv-m2)/(m3-m2):34*mv/m2;
   document.getElementById('sfill').style.width=w+'%';
   document.querySelectorAll('.stars i').forEach((e,k)=>{const on=n>k,was=e.classList.contains('on');e.classList.toggle('on',on);if(on)e.classList.remove('lost');else if(was)e.classList.add('lost')});
-  document.getElementById('starmsg').textContent=n>1?n+' stars: finish with '+need(n,m)+'+ moves left':'1 star: finish before you run out';
-  document.querySelectorAll('.bb').forEach(e=>{const k=e.dataset.b;e.classList.toggle('on',boost===k);e.classList.toggle('off',bst[k]<=0);e.querySelector('em').textContent=bst[k]});
+  document.getElementById('starmsg').textContent=n>1?n+' stars: finish with '+(need(n,m)+xtra)+'+ moves left':'1 star: finish before you run out';
+  document.querySelectorAll('.bb').forEach(e=>{const k=e.dataset.b;e.classList.toggle('on',boost===k);const own=TL[k],c=own?J.inv[k]:bst[k];e.classList.toggle('off',!own&&c<=0);e.classList.toggle('buy',!!own&&c<=0);e.querySelector('em').textContent=own&&c<=0?'+':c});
 }
 function spawn(){
   const e=g.map((v,i)=>v?-1:i).filter(i=>i>=0);
@@ -2479,7 +2531,8 @@ $h('hpic').onpointermove=e=>{if(LMP&&(e.buttons||e.pointerType!=='mouse')){lampM
 {let n=0,t;document.getElementById('lvlname').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;openTester()}}}
 document.getElementById('blist').onclick=e=>{const b=e.target.closest('.br');if(b){initAudio();buyPart(+b.dataset.i)}};
 document.getElementById('bsvg').onclick=e=>{const s=e.target.closest('.slot');if(s)buyPart(+s.dataset.i)};
-document.querySelectorAll('.bb').forEach(e=>e.onclick=()=>{initAudio();if(over||busy||falling)return;const k=e.dataset.b;if(bst[k]<=0){msg.textContent='No '+k+'s left this level.';return}setBoost(boost===k?null:k)});
+$h('sbuy').onclick=()=>{initAudio();shopBuy()};$h('sno').onclick=()=>{$h('shop').classList.remove('show')};$h('lbreak').onclick=()=>{initAudio();loseLunch()};
+document.querySelectorAll('.bb').forEach(e=>e.onclick=()=>{initAudio();if(over||busy||falling)return;const k=e.dataset.b;if(TL[k]&&(k==='lunch'||J.inv[k]<=0)){if(boost)setBoost(null);openShop(k);return}if(bst[k]<=0){msg.textContent='No '+k+'s left this level.';return}setBoost(boost===k?null:k)});
 // ---- settings ----
 function paintSet(){
   ['fx','music'].forEach(k=>{const v=Math.round(SET[k]*100);$h('r'+k).value=v;$h('r'+k).style.setProperty('--v',v+'%');$h('v'+k).textContent=v?v+'%':'Off'});
