@@ -1,10 +1,20 @@
-const CACHE='patchwork-a5a004b197';
-const FILES=['./','./index.html','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/maskable-512.png','./icons/apple-touch-icon.png'];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
+const CACHE='patchwork-e3d5f8b991';
+const FILES=["./", "./index.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
+const ART=["./img/1368cb76bcf2.jpg", "./img/a3aee0fcebce.jpg", "./img/976e7f5a9d88.webp", "./img/806860978053.webp", "./img/0a9477f589df.webp", "./img/0cb8bb6c740d.webp", "./img/1cef485ae2f4.webp", "./img/67420812b845.webp", "./img/89174606c691.webp", "./img/f7e96616944c.webp", "./img/34c5f667d074.webp", "./img/2d37433ce72e.webp", "./img/7f48ef559e01.webp", "./img/c8f5ac5c69e4.webp", "./img/a7bd0b7e29af.webp", "./img/845a0049d870.webp", "./img/bb65c907f676.webp", "./img/85a97d158c3a.webp", "./img/0fa5b955239a.webp", "./img/0dc37b50f2ae.webp", "./img/2041ba2443ca.webp", "./img/9f074bc08feb.webp", "./img/5afc47f693ba.webp", "./img/435764269236.webp", "./img/921ebc48185c.webp", "./img/6bda547b9711.webp", "./img/a06e54335e85.webp", "./img/2ae34b826f9a.webp", "./img/ac5d39cc5034.webp", "./img/ea88f224f4a2.jpg", "./img/2695c7ca57d4.jpg", "./img/221f98d6250e.webp", "./img/c119fe6ad53b.webp", "./img/fa386426a889.webp", "./img/fae909b0cc68.webp", "./img/8424e5fe3d9c.webp", "./img/40941ab29904.webp", "./img/68d8f76e2568.webp", "./img/8894e5b26acd.webp", "./img/9a6b96065f70.jpg", "./img/e3c6e444f374.jpg", "./img/85000147fc7d.webp", "./img/eb4da77eb8da.webp", "./img/cc892a24f806.webp", "./img/45ec7e7fc12f.webp", "./img/50a33b0b6a64.webp", "./img/bb06374f18a7.webp", "./img/ab3ea26823d0.webp", "./img/f4ec7fd76d64.webp", "./img/f5a2d6a5f84f.webp", "./img/bf43b659a257.webp", "./img/53d9add2340d.webp", "./img/bc3ae3b18242.webp", "./img/b50da62edcae.jpg", "./img/e2f7a6b3d178.jpg", "./img/e04da34df5ed.webp", "./img/c067a44b71fc.webp", "./img/dea9415dd251.webp", "./img/2c0d8914b955.webp", "./img/8c85e8d6b34f.webp", "./img/2a82ae97ffb9.webp", "./img/1c1a41bbbeef.webp", "./img/2877da806b9f.webp", "./img/2700950622c6.webp", "./img/90ed6b01d878.webp", "./img/a038cf437fe3.webp", "./img/c58ce58150d2.webp", "./img/94e410c20696.webp", "./img/599ebc0604c9.webp", "./img/b6836319550b.webp", "./img/e0a1d2008b81.webp", "./img/22a6eedb5a4f.webp", "./img/595d5c98d92f.webp", "./img/240d9c8554aa.webp", "./img/326fd6bf8659.webp", "./img/b92694de564d.webp", "./img/d02a5916f32e.webp", "./img/dc74b20fb473.webp", "./img/73f5769f176d.webp", "./img/c5f477485246.webp", "./img/bfc1aa8999d0.webp", "./img/2f8ffd394ff8.webp", "./img/2e628b859e21.webp", "./img/f58f35496b6d.webp", "./img/54f20598bcf1.webp", "./img/ed1d4d48230e.webp", "./img/f703057509f7.webp", "./img/f1c37db4dff4.webp", "./img/d07e29c1671a.webp", "./img/5f674ef72faa.webp", "./img/9bbc44b306c5.webp", "./img/f6b5bbc8a0d1.webp", "./img/e177cb119830.webp", "./img/daa50d1ccc32.webp", "./img/8adf5801e69b.webp", "./img/d3c2e03b9483.webp", "./img/53ee2cffe57d.webp", "./img/c4bb48b535a3.js"];
+
+self.addEventListener('install',e=>{e.waitUntil((async()=>{
+  const c=await caches.open(CACHE);
+  await c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})));
+  // pictures that have not changed are copied from the last version instead of downloaded again
+  const get=async f=>{if(await c.match(f))return;const old=await caches.match(f);if(old)return c.put(f,old);const r=await fetch(f);if(!r.ok)throw new Error(f);return c.put(f,r)};
+  const q=ART.slice();await Promise.all([1,2,3,4,5,6].map(async()=>{while(q.length)await get(q.shift())}));
+  await self.skipWaiting();
+})())});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET')return;
-  // the game page: try the network first so updates show up, fall back to the saved copy offline
-  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(x=>x.put('./index.html',c));return r}).catch(()=>caches.match('./index.html')));return}
+  // the game page: always ask for the newest one, fall back to the saved copy offline.
+  // The saved copy only changes together with its pictures (at install), so the two always match.
+  if(e.request.mode==='navigate'){e.respondWith(fetch(e.request.url,{cache:'no-cache'}).catch(()=>caches.match('./index.html')));return}
   e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));
 });
