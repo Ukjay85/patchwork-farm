@@ -503,6 +503,7 @@ button:disabled{opacity:.45}
 @media (max-height:600px){#home .hbtn{gap:9px}#hgames{font-size:18px;padding:8px 16px 9px}}
 .grow>div{max-width:none;flex-wrap:nowrap}.grow.r4,.grow.r5{flex-wrap:wrap;padding-bottom:9px}.grow.r4>b,.grow.r5>b{flex:1 0 60%}.grow.r4>div,.grow.r5>div{width:100%}.grow.r4 button,.grow.r5 button{flex:1;width:auto}
 @media (max-width:360px){.grow.r3{flex-wrap:wrap;padding-bottom:9px}.grow.r3>b{flex:1 0 60%}.grow.r3>div{width:100%}.grow.r3 button{flex:1;width:auto}}
+.grow.no>span{opacity:.55}.grow.no>b{font-size:16px;font-weight:700;color:#f3dccb}.grow.no small{display:block;margin-top:3px;font-size:13px;font-weight:600;line-height:1.2;color:#ffcf8a}.plock{flex:none;width:44px;height:44px;border-radius:12px;background:rgba(20,6,10,.45);box-shadow:inset 0 0 0 2px rgba(255,220,170,.3);font:normal 22px/44px system-ui,sans-serif;text-align:center}.plock.wig{animation:wig .4s}@keyframes wig{20%,60%{transform:rotate(-14deg)}40%,80%{transform:rotate(14deg)}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -1392,18 +1393,19 @@ function openQuilt(n){ // n = the chapter whose square is being sewn on right no
 let ARC=false;
 const ern=()=>ARC?'Your score: ':'You earned ',backTxt=()=>ARC?'Back to games':'Back to farm';
 const ARCADE=[['hunt','🔍','Parts hunt'],['pipe','💧','Pipe puzzle'],['sort','🌽','Sort the harvest'],['hammer','🔨','Hammer time'],['slide','🖼️','Picture puzzle'],['bridge','🪵','Build a bridge'],['map','🗺️','The torn map'],['plant','🌱','Planting rows'],['code','🗝️','Scarecrow code'],['catch','🍎','Apple catch'],['lock','🔒','Counting lock'],['chest','🧰','Attic chest'],['orders','🏮','Festival orders']];
+const MYST=['map','code','lock','chest'];
 function arcRounds(t){ // rounds found so far, and the chapter the first one lives in
   const r=[];let first=0;CH.forEach((c,n)=>(c.acts||[]).forEach((a,i)=>{if(a[1]!==t)return;first=first||n+1;if(n<J.ch||chDone(n)||(n===J.ch&&i<pzDone()))r.push(a[2])}));
   if(chDone(CH.length-1))r.push(...({sort:[3,4],hammer:[2],slide:[1]}[t]||[]));return{r,first};
 }
 function openGames(){
   ARC=true;const A=ARCADE.map(a=>({a,...arcRounds(a[0])})),n=A.filter(x=>x.r.length).length;
-  $h('gmsg').textContent=n?'Play for fun, as often as you like. Games you find in the story show up here.':'Keep playing the story. Every side game you find shows up here!';
-  $h('glist').innerHTML=A.map(({a,r,first})=>r.length?'<div class="grow r'+r.length+'"><span>'+a[1]+'</span><b>'+a[2]+'</b><div>'+r.map((k,i)=>'<button data-t="'+a[0]+'" data-k="'+k+'" aria-label="'+a[2]+(r.length>1?' round '+(i+1):'')+'">'+(r.length>1?i+1:'▶')+'</button>').join('')+'</div></div>':'<div class="grow no"><span>❔</span><b>Found in chapter '+first+'</b></div>').join('');
+  $h('gmsg').textContent=n?'Play for fun, as often as you like. Unlock more in the story!':'Keep playing the story. Each side game you win unlocks here!';
+  $h('glist').innerHTML=A.map(({a,r,first})=>r.length?'<div class="grow r'+r.length+'"><span>'+a[1]+'</span><b>'+a[2]+'</b><div>'+r.map((k,i)=>'<button data-t="'+a[0]+'" data-k="'+k+'" aria-label="'+a[2]+(r.length>1?' round '+(i+1):'')+'">'+(r.length>1?i+1:'▶')+'</button>').join('')+'</div></div>':'<div class="grow no"><span>'+(MYST.includes(a[0])?'❔':a[1])+'</span><b>'+(MYST.includes(a[0])?'Mystery puzzle':a[2])+'<small>'+(first-1>J.ch?'First finish: '+CH[first-2].name:'Keep playing this chapter')+'</small></b><i class="plock" role="img" aria-label="Locked">🔒</i></div>').join('');
   $h('home').classList.remove('show');$h('games').classList.add('show');
 }
 function closeGames(){ARC=false;$h('games').classList.remove('show');openHome()}
-function pickGame(e){const t=e.target.closest('button[data-t]');if(!t)return;initAudio();FX.pick();SG[t.dataset.t].f(+t.dataset.k,true)}
+function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e.target.closest('.grow.no');if(l){initAudio();FX.poor();const i=l.querySelector('.plock');i.classList.remove('wig');void i.offsetWidth;i.classList.add('wig')}return}initAudio();FX.pick();SG[t.dataset.t].f(+t.dataset.k,true)}
 // ---- tester menu: tap the level number 5 times (take this out before the game goes public) ----
 function goLevel(n){lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
