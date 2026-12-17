@@ -258,7 +258,7 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 @keyframes stuck{50%{transform:scale(1.04);box-shadow:0 0 0 4px #ffe08a,0 0 16px #ffe08a}}
 .pe{position:relative}.pe img{position:relative;z-index:1}
 .pe.pout::before{content:"";position:absolute;top:50%;width:11px;height:24px;margin-top:-12px;background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#22303b 34% 66%,#a9b9c5 70%,#5c6b77);border:1.5px solid #2c3741;box-sizing:border-box}
-.pe .pump{position:absolute;right:-5px;top:50%;height:calc(var(--c)*1.6);width:auto;max-width:none;transform:translateY(-50.2%);z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.pe .pump{position:absolute;right:-4px;top:50%;height:min(calc(var(--c)*1.72),68px);width:auto;max-width:none;transform:translateY(-50.3%);z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
 .tl{color:#ffe08a}.tl.low{color:#ff9d8a}
 #pgrid{transform:translateX(8px)}.pe.pout::before{left:-3px}
 .pe.on.pout::before{background:linear-gradient(180deg,#8fa1af,#f0f5f8 30%,#2ea8f2 34% 66%,#a9b9c5 70%,#5c6b77)}
@@ -577,7 +577,7 @@ function renderBuild(pi){
   document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!J.built[J.ch+'-'+C.lean.till]?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!J.built[J.ch+'-'+C.lean.till]?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=J.built[J.ch+'-'+k];return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>J.built[J.ch+'-'+k]?'':`<g class='slot' data-i='${k}'><g class='tag'><rect x='${p.x-20}' y='${p.y-12}' width='40' height='24' rx='12'/><text x='${p.x}' y='${p.y+5}'>${p.c} <tspan fill='#ffd75e'>★</tspan></text></g></g>`).join('');
 }
 // ---- pipe puzzle: turn the pipes so water runs from the pump to every dry crop ----
-const PIPE={"ok5": "img/a18b82b85340.webp", "ok3": "img/2464b897fe6d.webp", "ok7": "img/fe88ad5a0e68.webp", "ok15": "img/3b75d965799d.webp", "bad5": "img/cd442d8bb874.webp", "bad3": "img/b829970df453.webp", "bad7": "img/631c6e57f7a7.webp", "bad15": "img/a1e8c7621735.webp", "pump": "img/7c957409b658.webp"};
+const PIPE={"ok5": "img/a18b82b85340.webp", "ok3": "img/2464b897fe6d.webp", "ok7": "img/fe88ad5a0e68.webp", "ok15": "img/3b75d965799d.webp", "bad5": "img/cd442d8bb874.webp", "bad3": "img/b829970df453.webp", "bad7": "img/631c6e57f7a7.webp", "bad15": "img/a1e8c7621735.webp", "pump": "img/cbedea09547c.webp"};
 // cap = turns allowed: cap[0] x the fewest turns possible, plus cap[1]
 const PZ=[{w:4,h:4,out:1,len:[7,10],easy:1,cap:[3,6]},{w:5,h:5,out:2,len:[10,15],cap:[2.1,4]},{w:5,h:6,out:3,len:[14,21],cap:[2,4]},{w:5,h:6,out:2,len:[11,17],leak:7,cap:[2.1,4]}],DX=[0,1,0,-1],DY=[-1,0,1,0];
 const turn=(m,k)=>{for(k=((k%4)+4)%4;k>0;k--)m=((m<<1)|(m>>3))&15;return m};
