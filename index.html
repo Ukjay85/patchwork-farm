@@ -62,15 +62,29 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 #build.show{display:flex}
 .bbox{width:min(94vw,440px);background:linear-gradient(180deg,#5a1a2a,#2e0c16);border:3px solid #ffcf8a;border-radius:24px;padding:16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 #bt{font-size:22px;font-weight:900;color:#ffd75e}
-#bs{font-size:20px;font-weight:800;margin:4px 0 8px}
+#bhead{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:2px 0 8px}#bs{font-size:20px;font-weight:800}
 #bsvg{width:100%;height:auto;border-radius:16px;display:block;touch-action:manipulation}
 .slot{cursor:pointer}
 .slot .art{opacity:.22;transform-box:fill-box;transform-origin:center bottom}
 .slot.on .art{opacity:1}
 .slot.new .art{animation:bpop .5s cubic-bezier(.2,1.6,.4,1)}
-.slot.on .tag{display:none}
-.tag rect{fill:#2e0c16;stroke:#ffd75e;stroke-width:2}
-.tag text{font:800 14px system-ui;fill:#fff;text-anchor:middle}
+.pin .dot{fill:#fff3d0;stroke:#5a1a2a;stroke-width:1.6}
+.pin.next .dot{fill:#ffd75e;stroke:#5a1a2a;stroke-width:2}.pin text{font-size:11px;text-anchor:middle}
+.pin .ring{fill:none;stroke:#ffe9a0;stroke-width:2.5;animation:pinr 1.6s ease-out infinite}
+@keyframes pinr{0%{transform:scale(1);opacity:.95}100%{transform:scale(1.9);opacity:0}}
+.pin.want .dot{animation:pinw .45s ease-in-out 2}
+@keyframes pinw{50%{transform:scale(1.9);fill:#ff9d7a}}
+#blist{display:grid;grid-template-columns:1fr 1fr;gap:5px 6px;margin-top:9px}
+.br{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;margin:0;box-shadow:none;height:34px;padding:0 9px;border-radius:10px;border:1.5px solid rgba(255,207,138,.22);background:rgba(0,0,0,.2);color:#d9b9a6;font:700 13px system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.br span{white-space:nowrap;letter-spacing:-.1px;overflow:hidden;text-overflow:ellipsis}.br b{flex:none;font-weight:800;white-space:nowrap}.br i{font-style:normal;color:#c79a3a}
+.br.can{background:rgba(255,215,94,.14);border-color:rgba(255,215,94,.6);color:#fff}.br.can i{color:#ffd75e}
+.br.next{border-color:#ffd75e;box-shadow:0 0 0 1.5px #ffd75e}.br.next.can{background:linear-gradient(#ffd75e,#f0a92b);color:#4a1a10}.br.next.can i{color:#8a3a08}
+.br.done{background:none;border-color:transparent;color:#b89a8b;cursor:default;opacity:.85}.br.done b{color:#8fd46a;font-size:16px}
+.br.want{animation:brw .3s ease-in-out 2}@keyframes brw{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+#build .bbox{max-height:100%;overflow-y:auto}
+@media (max-height:700px){#build{padding:8px}#build .bbox{padding:10px 12px}#bsvg{width:88%;margin:0 auto}.br{height:30px}#build .bpbtn{padding:11px;margin-top:8px}#bmsg{margin-top:6px}}
+@media (max-height:600px){#bsvg{width:72%}.br{height:27px;font-size:12px;padding:0 7px}#blist{gap:4px 5px;margin-top:6px}#bofr .ol{font-size:12.5px}}
+@media (max-height:700px){#bmsg:has(+#bofr.on:not(.small)){display:none}}
 @keyframes bpop{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:1}}
 .spin{transform-box:fill-box;transform-origin:center;animation:gspin 6s linear infinite}
 .sm2{fill:#fff;opacity:0;transform-box:fill-box;transform-origin:center;animation:smk 3s ease-out infinite}
@@ -413,7 +427,7 @@ button:disabled{opacity:.45}
 <style>html,body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}</style>
 </head>
 <body>
-<div id="build"><div class="bbox"><div id="bt"></div><div id="bs"></div><svg id="bsvg" viewBox="0 0 320 220"></svg><div id="bprog"></div><div id="bmsg"></div><div id="bofr"><div class="ot"></div><div class="ol">Win up to 3 ⭐ for your repairs, or skip it and earn them in merge 3 levels.</div><div class="prow"><div id="bact" class="bpbtn half">Play</div><div id="blat" class="bpbtn half">Later</div></div></div><div id="bnext" class="bpbtn">Next level ▶</div></div></div>
+<div id="build"><div class="bbox"><div id="bt"></div><div id="bhead"><div id="bs"></div><div id="bprog"></div></div><svg id="bsvg" viewBox="0 0 320 220"></svg><div id="blist"></div><div id="bmsg"></div><div id="bofr"><div class="ot"></div><div class="ol">Win up to 3 ⭐ for your repairs, or skip it and earn them in merge 3 levels.</div><div class="prow"><div id="bact" class="bpbtn half">Play</div><div id="blat" class="bpbtn half">Later</div></div></div><div id="bnext" class="bpbtn">Next level ▶</div></div></div>
 <div id="pipe"><div class="bbox"><div class="pt" id="ptitle"></div><div id="ptip"></div><div id="pgrid"></div><div id="pinfo"></div><div class="prow"><div id="phint" class="bpbtn half">💡 Hint</div><div id="pgo" class="bpbtn half"></div></div></div></div>
 <div id="home"><div id="hstars"></div><button id="hgear" aria-label="Settings">⚙️</button><div class="hlogo">Patchwork<br>Farm</div><div class="htag">Bring the old farm back to life</div><svg id="hart" viewBox="44 24 224 158" aria-hidden="true"></svg><div class="hbtn"><button id="hplay">PLAY</button><div class="hrow"><button id="hstory" class="hpill">📖 Story</button><button id="hhow" class="hpill">❓ How to play</button></div></div></div>
 <div id="set"><div class="bbox"><div class="pt">Settings</div>
@@ -568,13 +582,18 @@ const bmsg=t=>{document.getElementById('bmsg').textContent=t};
 function fixCh(){while(J.ch<CH.length-1&&CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k]))J.ch++}
 function renderBuild(pi){
   showAct();
-  const C=CH[J.ch],done=C.parts.filter((_,k)=>J.built[J.ch+'-'+k]).length;
+  const C=CH[J.ch],done=C.parts.filter((_,k)=>J.built[J.ch+'-'+k]).length,todo=C.parts.map((_,k)=>k).filter(k=>!J.built[J.ch+'-'+k]);
+  // next repair: the first one you can afford, or else the cheapest one to save up for
+  const nx=todo.find(k=>C.parts[k].c<=J.stars)??todo.slice().sort((a,b)=>C.parts[a].c-C.parts[b].c)[0];
   document.getElementById('bsvg').classList.toggle('photo',!!C.photo);document.getElementById('bsvg').classList.toggle('still',!!C.still);
   document.getElementById('bsvg').classList.toggle('lit',!C.photo&&done===C.parts.length);
   document.getElementById('bt').textContent=C.icon+' '+C.name;
   document.getElementById('bs').textContent='⭐ '+J.stars;
-  document.getElementById('bprog').textContent=done+' / '+C.parts.length+' fixed';
-  document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!J.built[J.ch+'-'+C.lean.till]?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!J.built[J.ch+'-'+C.lean.till]?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=J.built[J.ch+'-'+k];return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>J.built[J.ch+'-'+k]?'':`<g class='slot' data-i='${k}'><g class='tag'><rect x='${p.x-20}' y='${p.y-12}' width='40' height='24' rx='12'/><text x='${p.x}' y='${p.y+5}'>${p.c} <tspan fill='#ffd75e'>★</tspan></text></g></g>`).join('');
+  document.getElementById('bprog').textContent=done+' of '+C.parts.length+' fixed';
+  document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!J.built[J.ch+'-'+C.lean.till]?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!J.built[J.ch+'-'+C.lean.till]?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=J.built[J.ch+'-'+k];return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>J.built[J.ch+'-'+k]?'':`<g class='slot pin${k===nx?' next':''}' data-i='${k}' transform='translate(${p.x} ${p.y})'><circle r='15' fill='transparent'/>${k===nx?"<circle class='ring' r='10'/><circle class='dot' r='10'/><path d='M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0' fill='none' stroke='#5a1a2a' stroke-width='2.600' stroke-linecap='round'/>":"<circle class='dot' r='4'/>"}</g>`).join('');
+  // the same repairs as a list: finished, ready to buy, or still saving up
+  document.getElementById('blist').style.display=done===C.parts.length?'none':'';
+  document.getElementById('blist').innerHTML=C.parts.map((p,k)=>{const on=J.built[J.ch+'-'+k];return '<button class="br'+(on?' done':J.stars>=p.c?' can':'')+(k===nx?' next':'')+'" data-i="'+k+'"'+(on?' disabled':'')+'><span>'+p.n.replace(' and ',' & ')+'</span><b>'+(on?'✓':p.c+' <i>★</i>')+'</b></button>'}).join('');
 }
 // ---- pipe puzzle: turn the pipes so water runs from the pump to every dry crop ----
 const PIPE={"ok5": "img/a18b82b85340.webp", "ok3": "img/2464b897fe6d.webp", "ok7": "img/fe88ad5a0e68.webp", "ok15": "img/3b75d965799d.webp", "bad5": "img/cd442d8bb874.webp", "bad3": "img/b829970df453.webp", "bad7": "img/631c6e57f7a7.webp", "bad15": "img/a1e8c7621735.webp", "pump": "img/cbedea09547c.webp"};
@@ -966,7 +985,7 @@ function openBuild(){fixCh();renderBuild();bmsg(CH[J.ch].parts.every((_,k)=>J.bu
 function buyPart(i){
   const C=CH[J.ch],p=C.parts[i],key=J.ch+'-'+i;
   if(J.built[key])return;
-  if(J.stars<p.c){bmsg('Need '+(p.c-J.stars)+' more ⭐. Win levels to earn them!');FX.poor();buzz(30);return}
+  if(J.stars<p.c){bmsg('Need '+(p.c-J.stars)+' more ⭐. Win levels to earn them!');FX.poor();buzz(30);document.querySelectorAll('.pin[data-i="'+i+'"],.br[data-i="'+i+'"]').forEach(e=>{e.classList.remove('want');e.getBoundingClientRect();e.classList.add('want')});return}
   J.stars-=p.c;J.built[key]=1;saveJ();FX.build();buzz(30);renderBuild(i);
   if(C.parts.every((_,k)=>J.built[J.ch+'-'+k])){
     const svg=document.getElementById('bsvg');svg.classList.add(C.photo?'run':'lit');sWin();buzz([60,40,60,40,140]);
@@ -1687,6 +1706,7 @@ document.getElementById('phint').onclick=hintPipe;$h('hpic').onclick=e=>{initAud
 $h('hpic').onpointerdown=e=>{if(G){grassShut=!grassOpen(e);G.from=[e.clientX,e.clientY];G.slid=false;grassAt(e)}};
 $h('hpic').onpointermove=e=>{if(!G)return;if(G.from&&e.buttons&&Math.hypot(e.clientX-G.from[0],e.clientY-G.from[1])>12)G.slid=true;grassAt(e)};$h('hhint').onclick=huntHint;$h('hgo').onclick=closeHunt;$h('stage').onpointerdown=e=>{e.preventDefault();initAudio();try{$h('stage').setPointerCapture(e.pointerId)}catch(_){}sortAim(e)};$h('stage').onpointermove=e=>{if(e.buttons||e.pointerType==='mouse')sortAim(e)};$h('sgo').onclick=()=>{initAudio();sortGo()};$h('sback').onclick=closeSort;document.getElementById('pgo').onclick=closePipes;
 {let n=0,t;document.getElementById('lvlname').onclick=()=>{clearTimeout(t);t=setTimeout(()=>n=0,1500);if(++n>=5){n=0;openTester()}}}
+document.getElementById('blist').onclick=e=>{const b=e.target.closest('.br');if(b){initAudio();buyPart(+b.dataset.i)}};
 document.getElementById('bsvg').onclick=e=>{const s=e.target.closest('.slot');if(s)buyPart(+s.dataset.i)};
 document.querySelectorAll('.bb').forEach(e=>e.onclick=()=>{initAudio();if(over||busy||falling)return;const k=e.dataset.b;if(bst[k]<=0){msg.textContent='No '+k+'s left this level.';return}setBoost(boost===k?null:k)});
 // ---- settings ----
