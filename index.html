@@ -572,10 +572,9 @@ img.ui{width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.3em;object
 .md.an img{animation:mdb 2.8s ease-in-out infinite}.md.an.nod img{animation:mdn 4.2s ease-in-out infinite}
 @keyframes mdb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.955)}}
 @keyframes mdn{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(7deg)}78%{transform:rotate(-3deg)}86%{transform:rotate(5deg)}}
-.wn .wme{position:absolute;right:-30px;bottom:-12px;width:48px;height:48px;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmpr 7s linear infinite,wmwad .42s ease-in-out infinite}
-.wn .wme.lf{right:auto;left:-30px;animation-name:wmpl,wmwad}
-@keyframes wmpr{0%{translate:0 0;scale:-1 1}40%{translate:12px 0;scale:-1 1}50%{translate:12px 0;scale:1 1}90%{translate:0 0;scale:1 1}100%{translate:0 0;scale:-1 1}}
-@keyframes wmpl{0%{translate:0 0;scale:1 1}40%{translate:-12px 0;scale:1 1}50%{translate:-12px 0;scale:-1 1}90%{translate:0 0;scale:-1 1}100%{translate:0 0;scale:1 1}}
+.wn .wme{position:absolute;right:-30px;bottom:-12px;width:48px;height:48px;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));scale:-1 1;animation:wmsit 2.8s ease-in-out infinite}
+.wn .wme.lf{right:auto;left:-30px;scale:1 1}
+@keyframes wmsit{0%,100%{rotate:-3deg}50%{rotate:4deg}}
 @keyframes wmwad{0%,100%{rotate:-5deg}50%{rotate:5deg}}
 .wmwalk{position:absolute;width:48px;height:48px;translate:-50% -50%;pointer-events:none;z-index:2;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmwad .3s ease-in-out infinite}
 #wmroad.walking .wme{visibility:hidden}
@@ -609,6 +608,11 @@ img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:
 #board{align-self:center;width:min(calc(100% + 20px),calc((100dvh - 410px)*.9));margin-left:0;margin-right:0}
 @media (max-height:720px){#board{width:min(calc(100% + 20px),calc((100dvh - 260px)*.9))}}
 @media (max-height:640px){#board{width:min(calc(100% + 20px),calc((100dvh - 226px)*.9))}}
+
+/* a tapped animal: its head is a second copy of the picture, laid exactly over the first */
+.mhead{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 92%;pointer-events:none}
+/* after a win the map has one big button to carry on */
+#wmgo{display:none;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;min-width:210px;text-align:center;white-space:nowrap}#wmap.after #wmgo{display:block}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -662,7 +666,7 @@ img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:
 <button id="restart" style="display:none">Try again</button>
 <div class="tiers" id="tiers"></div>
 </div>
-<div id="wmap"><div id="wmtop"><button id="wmback" class="hpill">‹ Back</button><div id="wmtitle">Farm Map</div><div id="wmstars"></div></div><div id="wmscroll"><div id="wmroad"></div></div><div id="wmcard"><div class="bbox"><div class="pt" id="wct"></div><div id="wcs"></div><div id="wcm"></div><div id="wcgo" class="bpbtn">Play again</div><div id="wcno" class="hpill">Close</div></div></div></div>
+<div id="wmap"><div id="wmtop"><button id="wmback" class="hpill">‹ Back</button><div id="wmtitle">Farm Map</div><div id="wmstars"></div></div><div id="wmscroll"><div id="wmroad"></div></div><div id="wmgo" class="bpbtn"></div><div id="wmcard"><div class="bbox"><div class="pt" id="wct"></div><div id="wcs"></div><div id="wcm"></div><div id="wcgo" class="bpbtn">Play again</div><div id="wcno" class="hpill">Close</div></div></div></div>
 <div id="install"><div class="bbox"><div class="pt">Keep the farm handy</div><img id="inspic" alt="" src="icons/icon-192.png"><div id="instxt"></div><div id="insgo" class="bpbtn"></div><div id="insno" class="hpill">Not now</div></div></div>
 <div id="daily"><div class="bbox"><div class="pt">Today on the farm</div><div class="dsec"><b>Daily gift</b><div id="dgifts"></div><div id="dmsg"></div><div id="dgo" class="bpbtn">Open today's gift</div></div><div class="dsec"><b>Daily puzzle</b><div id="dpz"></div><div id="dplay" class="bpbtn">Play today's puzzle</div></div><div id="dclose" class="hpill">Close</div></div></div>
 <div id="first"><div class="bbox"><div class="fnew">New!</div><div id="fpic"></div><div class="pt" id="fname"></div><div id="ftxt"></div><div id="fok" class="bpbtn">Got it</div></div></div>
@@ -823,7 +827,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='69771e0fb3';
+const VERSION='492c5d360e';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2418,7 +2422,7 @@ function nextLevel(){
   board.classList.add('out');
   setTimeout(()=>{
     lvlNo++;lvl=lvlIdx(lvlNo);J.lvlNo=lvlNo;J.won=null;saveJ();startLevel();msg.textContent=levelTip();
-    render();board.classList.remove('out');board.classList.add('in');
+    render();board.classList.remove('out');board.classList.add('in');mapAfterWin();
     setTimeout(()=>{board.classList.remove('in');busy=false;resetHint();afterMove();firstCard()},550);
   },450);
 }
@@ -2793,7 +2797,7 @@ const FIRST={
   lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.']
 };
 function firstCard(){
-  if(busy||over||$h('home').classList.contains('show')||$h('first').classList.contains('show'))return;
+  if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
   const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6),vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8)};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
@@ -2857,7 +2861,7 @@ function mapDeco(Wd,px){
     for(let q=0;ok&&q<8;q++)if(Math.abs(cy-(mapH-MPB-((10*q-.5)*MSTEP+(q+.5)*MBAN)))<sz/2+56)ok=false;
     if(!ok){used[b]--;continue}
     const an=MDAN.indexOf(k)>=0;last=k;
-    h+='<div class="md'+(an?' an'+(i%2?' nod':''):'')+(an&&mapRnd(i+50)<.5?' fl':'')+'" style="left:'+cx+'px;top:'+cy+'px;width:'+sz+'px"><img src="'+MD[k]+'" alt="" style="animation-delay:-'+(mapRnd(i+9)*3).toFixed(2)+'s"></div>'}
+    h+='<div class="md'+(an?' an'+(i%2?' nod':''):'')+(an&&mapRnd(i+50)<.5?' fl':'')+'" style="left:'+cx+'px;top:'+cy+'px;width:'+sz+'px"><img src="'+MD[k]+'" data-k="'+k+'" alt="" style="animation-delay:-'+(mapRnd(i+9)*3).toFixed(2)+'s"></div>'}
   return h;
 }
 function drawMap(){
@@ -2869,30 +2873,32 @@ function drawMap(){
     h+='<div class="wmb'+(open?'':' shut')+'" style="top:'+(y-52)+'px;background-image:url('+mapPic(CH[b])+')"><div><b>'+MPLACE[b]+'</b><small>Levels '+(b*10+1)+' to '+(b*10+10)+(open?' · <s class="on">★</s> '+st+'/30':' · locked')+'</small></div></div>'}
   h+='<div class="wmb wfin" style="top:'+(MPT-178)+'px;background-image:url('+mapPic(CH[8])+')"><div><b>The Harvest Festival</b><small>'+(lvlNo>MAPN?'You made it! Level '+lvlNo+' is next.':'The road ends here... for now')+'</small></div></div>';
   for(let i=0;i<MAPN;i++){const n=i+1,k=n<lvlNo?'done':n===lvlNo?'cur':'lock';tot+=bestOf(n);
-    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><img class="wme'+(mapX(i)>55?' lf':'')+'" src="'+MD.rooster+'" alt="">':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
+    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><img class="wme'+(mapX(i)>55?' lf':'')+'" src="'+MD.dog+'" alt="">':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
   R.style.height=mapH+'px';R.innerHTML=h;$h('wmstars').innerHTML='<s class="on">★</s> '+tot+'/'+MAPN*3;
 }
 function openMap(n){
   $h('wmcard').classList.remove('show');$h('wmap').classList.add('show');drawMap();
   const S=$h('wmscroll'),i=Math.max(0,Math.min(MAPN,n||lvlNo)-1);S.scrollTop=lvlNo>MAPN&&!n?0:mapY(i)-S.clientHeight*.55;
-  // the rooster walks up the road the first time the map is opened after a win
+  // the dog walks up the road the first time the map is opened after a win
   if(!n&&!RP){const from=J.mapAt;if(from!==lvlNo){J.mapAt=lvlNo;saveJ()}if(from&&from<lvlNo&&lvlNo<=MAPN&&lvlNo-from<=3)mapWalk(from)}
 }
 let mapWalkEnd=null;
 function mapWalk(from){
   const R=$h('wmroad'),S=$h('wmscroll'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100,a=from-1,b=lvlNo-1,dur=Math.min(2600,1100*(b-a));
-  const w=document.createElement('img');w.className='wmwalk';w.src=MD.rooster;w.alt='';R.appendChild(w);R.classList.add('walking');
+  const w=document.createElement('img');w.className='wmwalk';w.src=MD.dog;w.alt='';R.appendChild(w);R.classList.add('walking');
   const s0=mapY(a)-S.clientHeight*.55,s1=mapY(b)-S.clientHeight*.55,side=mapX(b)>55?-1:1,t0=performance.now();let done=false,lx=px(a);
   const end=()=>{if(done)return;done=true;mapWalkEnd=null;w.remove();R.classList.remove('walking');S.scrollTop=s1;const c=R.querySelector('.wn.cur');try{if(c)c.animate([{scale:1},{scale:1.2},{scale:1}],{duration:380})}catch(_){}};
   const step=now=>{if(done)return;const f=Math.max(0,Math.min(1,(now-t0)/dur)),p=a+(b-a)*f,j=Math.min(b-1,p|0),t=p-j,u=1-t,w0=u*u*u+3*u*u*t,k=f>.8?(f-.8)/.2:0;
     // along the curve of the road, then a last step off it to stand beside the button
     const x=px(j)*w0+px(j+1)*(1-w0)+side*41*k,y=mapY(j)*u*u*u+(mapY(j)+mapY(j+1))/2*3*u*t+mapY(j+1)*t*t*t-14+37*k;
-    w.style.left=x+'px';w.style.top=y+'px';if(Math.abs(x-lx)>.3)w.style.scale=(x>lx?-1:1)+' 1';lx=x;S.scrollTop=s0+(s1-s0)*f;
+    w.style.left=x+'px';w.style.top=y+'px';if(Math.abs(x-lx)>.3)w.style.scale=(x>lx?1:-1)+' 1';lx=x;S.scrollTop=s0+(s1-s0)*f;
     if(f<1)requestAnimationFrame(step);else end()};
   mapWalkEnd=end;S.scrollTop=s0;step(t0);requestAnimationFrame(step);
 }
 $h('wmap').addEventListener('pointerdown',()=>{if(mapWalkEnd)mapWalkEnd()},true);
-function closeMap(){if(mapWalkEnd)mapWalkEnd();$h('wmap').classList.remove('show')}
+function closeMap(){if(mapWalkEnd)mapWalkEnd();$h('wmap').classList.remove('show','after')}
+// after every win: the dog walks to the next level, and a big button starts it
+function mapAfterWin(){if(lvlNo>MAPN)return;J.mapAt=lvlNo-1;$h('wmgo').textContent='Play level '+lvlNo;$h('wmap').classList.add('after');openMap()}
 let mapPick=0;
 function mapTap(e){
   const b=e.target.closest('.wn');if(!b)return;initAudio();const n=+b.dataset.n;
@@ -2902,7 +2908,7 @@ function mapTap(e){
   mapPick=n;const s=bestOf(n);$h('wct').textContent='Level '+n;$h('wcs').innerHTML=starRow(s);
   $h('wcm').textContent=s>=3?'A perfect 3 stars! Play it again just for fun.':'Beat your best to earn the star'+(s<2?'s':'')+' you missed.';$h('wmcard').classList.add('show');
 }
-$h('hmap').onclick=()=>{initAudio();FX.page();openMap()};$h('wmback').onclick=()=>{FX.page();closeMap()};$h('wmroad').onclick=mapTap;
+$h('hmap').onclick=()=>{initAudio();FX.page();openMap()};$h('wmback').onclick=()=>{FX.page();closeMap();firstCard()};$h('wmgo').onclick=()=>{initAudio();FX.pick();closeMap();$h('hplay').onclick()};$h('wmroad').onclick=mapTap;
 $h('wcno').onclick=()=>{$h('wmcard').classList.remove('show');FX.back()};$h('wmcard').onclick=e=>{if(e.target.id==='wmcard')$h('wmcard').classList.remove('show')};
 $h('wcgo').onclick=()=>{$h('wmcard').classList.remove('show');startReplay(mapPick)};
 addEventListener('resize',()=>{if($h('wmap').classList.contains('show'))drawMap()});
@@ -2989,12 +2995,13 @@ if($h('home').classList.contains('show'))openHome();
   R.insertAdjacentHTML('beforeend',h)}}
 // the sky layer sits over the scrolling map and never takes a tap
 $h('wmap').insertAdjacentHTML('beforeend','<div id="wmsky"><u class="cl c1"></u><u class="cl c2"></u><span class="bd b1"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span><span class="bd b2"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span><span class="bd b3"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span></div>');
-// tap an animal and it jumps and turns round; scenery gives a little wobble
+// tap an animal and it moves its head and calls; scenery gives a little wobble
 {const mt=mapTap;mapTap=function(e){
   const d=e.target.closest&&e.target.closest('.md');if(!d)return mt(e);
-  if(d.dataset.busy)return;d.dataset.busy=1;initAudio();FX.pick();buzz(12);const an=d.classList.contains('an');
-  const dur=an?560:420;setTimeout(()=>{delete d.dataset.busy;if(an)d.classList.toggle('fl')},dur);
-  try{d.animate(an?[{translate:'0 0'},{translate:'0 -18px',offset:.3},{translate:'0 0',offset:.6},{translate:'0 -7px',offset:.8},{translate:'0 0'}]:[{rotate:'0deg'},{rotate:'-7deg'},{rotate:'6deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:dur,easing:'ease-out'})}catch(_){}
+  if(d.dataset.busy)return;d.dataset.busy=1;initAudio();buzz(12);let dur=420;
+  if(d.classList.contains('an')){const k=kindOf(d);animalSound(k);dur=moveHead(d,k)||dur}
+  else{FX.pick();try{d.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'6deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:dur,easing:'ease-out'})}catch(_){}}
+  setTimeout(()=>{delete d.dataset.busy},dur);
 };$h('wmroad').onclick=mapTap}
 
 // ---- "keep the farm on your home screen": shown once, on the main menu, after a few levels ----
@@ -3044,6 +3051,74 @@ try{
   paintEmoji(document.body);
   new MutationObserver(list=>{for(const r of list){if(r.type==='characterData')paintEmoji(r.target);else for(const n of r.addedNodes)if(n.nodeType===3||n.nodeType===1)paintEmoji(n)}}).observe(document.body,{childList:true,subtree:true,characterData:true});
 }catch(e){}
+
+// ---- tapped animals on the map: the head moves by itself and the animal makes its own soft sound ----
+// h: the head (with some neck), c: the part of the head that stands clear of the body, p: where the neck bends, m: the move. All in % of the picture
+const HEADS={
+  hen:[['70 42,100 42,100 84,72 84,66 72','78 40,100 40,100 84,76 84','70 58','peck']],
+  chicks:[['33 45,63 45,63 69,33 69','33 45,63 45,63 64,33 64','48 69','tilt'],['4 60,31 60,31 80,4 80','4 60,31 60,31 76,4 76','17 81','tilt'],['68 59,94 59,94 79,68 79','68 59,94 59,94 75,68 75','80 80','tilt']],
+  cow:[['0 12,58 12,58 35,42 44,38 58,28 61,0 62','0 12,58 12,58 30,44 31,30 50,24 62,0 62','42 45','call']],
+  sheep:[['0 0,52 0,58 28,54 38,36 40,30 50,0 50','0 0,52 0,56 24,44 26,26 44,12 47,0 47','38 38','call']],
+  pig:[['0 0,76 0,76 28,66 40,60 56,40 62,10 58,0 48','0 0,76 0,76 25,62 28,56 40,10 46,0 48','45 52','tilt']],
+  duck:[['8 0,56 0,56 38,8 38','8 0,56 0,56 31,8 31','40 38','call']],
+  horse:[['0 0,40 0,46 8,42 30,30 44,16 49,0 49','0 0,36 0,36 10,26 36,16 49,0 49','38 32','call']],
+  goat:[['3 0,62 0,62 28,48 34,38 44,30 54,3 54','3 0,62 0,62 26,47 26,32 38,28 54,3 54','40 38','call']],
+  cat:[['5 0,66 0,66 46,50 50,26 50,5 46','5 0,66 0,66 42,20 42,5 46','38 48','tilt']],
+  dog:[['30 0,90 0,90 28,82 44,76 51,64 51,50 42,44 39,30 39','30 0,90 0,90 28,80 34,46 34,42 39,30 39','64 44','tilt']],
+  rabbit:[['12 0,68 0,68 30,56 50,48 56,24 57,12 54','12 0,68 0,68 30,55 40,22 48,12 54','42 52','tilt']],
+  goose:[['13 0,52 0,52 30,13 30','13 0,52 0,52 22,13 22','40 30','call']],
+  donkey:[['5 0,50 0,50 22,44 38,30 48,24 56,5 56','5 0,46 0,46 14,32 34,24 56,5 56','42 36','call']],
+  fox:[['10 0,66 0,66 46,48 50,26 50,10 46','10 0,66 0,66 42,10 42','38 48','tilt']]};
+const HEADMV={tilt:[0,-9,-9,7,7,0],call:[0,-4,11,9,11,0],peck:[0,13,0,13,2,0]};
+const pts=s=>s.split(',').map(p=>p.split(' ').map(v=>v+'%').join(' '));
+const kindOf=d=>((d.querySelector('img').dataset.k)||'');
+function moveHead(d,k){
+  const im=d.querySelector('img'),T=HEADS[k];if(!im||!T)return 0;const ms=1150,lay=[];
+  // hold the breathing still while the head is a separate piece, so the two stay together
+  const tf=getComputedStyle(im).transform;im.style.animationPlayState='paused';
+  // cut the moving part out of the body: the outline of the picture, then in and out of each head
+  let cut=['0% 0%','100% 0%','100% 100%','0% 100%','0% 0%'];T.forEach(h=>{const q=pts(h[1]);cut=cut.concat(q,[q[0],'0% 0%'])});
+  im.style.clipPath='polygon(evenodd,'+cut.join(',')+')';
+  T.forEach((h,i)=>{const w=document.createElement('span');w.className='mhead';w.style.transform=tf;const e=im.cloneNode();e.style.cssText='animation:none;transform-origin:'+h[2].split(' ').map(v=>v+'%').join(' ')+';clip-path:polygon('+pts(h[0]).join(',')+')';w.appendChild(e);d.appendChild(w);lay.push(w);
+    const A=HEADMV[h[3]],f=i===1?-1:1;try{e.animate(A.map(a=>({transform:'rotate('+a*f+'deg)'})),{duration:ms-120,delay:i*60,easing:'ease-in-out'})}catch(_){}});
+  setTimeout(()=>{lay.forEach(w=>w.remove());im.style.clipPath='';im.style.animationPlayState=''},ms);return ms;
+}
+// ---- animal voices: a buzzing throat and some breath, shaped by a mouth that opens and closes ----
+// each call: d length, f pitch over time, a and b the two mouth tones over time, n breath, w [wobble per second, depth], v loudness, g wait before it
+const VOICE={
+  cat:[{d:.75,f:[430,620,690,600,400],a:[500,900,1050,900,480],b:[1700,2300,2100,1700,1100],n:.04,v:.75}],
+  dog:[{d:.17,f:[210,330,260,140],a:[500,850,700,400],b:[1100,1500,1300,900],n:.35,v:1},{g:.16,d:.19,f:[200,310,240,125],a:[500,820,680,380],b:[1100,1450,1250,850],n:.35,v:.85}],
+  cow:[{d:1.45,f:[105,128,140,136,112,95],a:[240,320,560,600,480,300],b:[700,800,1000,1050,900,700],n:.05,v:1.1}],
+  sheep:[{d:.95,f:[300,335,330,320,285],a:[600,850,900,850,650],b:[1500,1800,1850,1750,1500],n:.08,w:[7.5,.5],v:.8}],
+  goat:[{d:.8,f:[380,450,440,425,360],a:[650,950,1000,900,700],b:[1700,2100,2100,2000,1700],n:.08,w:[10.5,.6],v:.75}],
+  pig:[{d:.17,f:[95,150,120],a:[400,700,450],b:[1000,1700,1200],n:.7,w:[32,.6],v:1},{g:.12,d:.24,f:[105,190,110],a:[420,850,450],b:[1100,1900,1100],n:.7,w:[32,.6],v:.95}],
+  duck:[.2,.2,.16].map((d,i)=>({g:i?.07:0,d,f:[290-i*12,265-i*12,205],a:[1000,1150,850],b:[2300,2500,2100],n:.18,w:[45,.35],v:.6-i*.1})),
+  goose:[{d:.24,f:[330,470,400],a:[800,1100,900],b:[1800,2200,1900],n:.15,v:.65},{g:.1,d:.3,f:[310,450,340],a:[800,1100,800],b:[1800,2200,1700],n:.15,v:.6}],
+  horse:[{d:1.25,f:[620,900,960,820,640,430,330],a:[900,1300,1300,1100,900,700,600],b:[2200,2700,2600,2300,2000,1600,1400],n:.16,w:[11,.6],v:.55},{g:.02,d:.35,f:[70,60],a:[350,300],b:[900,700],n:1.2,w:[20,.8],v:.35}],
+  donkey:[{d:.36,f:[480,640,620],a:[700,900,800],b:[2000,2400,2200],n:.5,v:.5},{g:.05,d:.55,f:[230,215,180],a:[600,750,450],b:[1300,1500,1000],n:.25,w:[24,.35],v:.9}],
+  fox:[0,1,2].map(i=>({g:i?.11:0,d:.13,f:[520,860-i*40,560],a:[800,1200,800],b:[1900,2600,1900],n:.2,v:.5-i*.06})),
+  rabbit:[0,1,2].map(i=>({g:i?.09:0,d:.08,f:[900,1150,950],a:[1500,1900,1500],b:[3200,3600,3200],n:1.4,v:.16}))};
+// measured so every animal is about as loud as the next, and all softer than the game sounds
+const VLEV={cat:7.1,dog:3.5,cow:3.4,sheep:4.5,goat:4.6,pig:3,duck:4.3,goose:4.6,horse:6.3,donkey:3.2,fox:7.1,rabbit:5.4};
+function voice(k,C,out,at,noise){
+  let t=at;const G=.34*VLEV[k];
+  VOICE[k].forEach(s=>{
+    t+=s.g||0;const sh=1+(Math.random()-.5)*.06,d=s.d,env=C.createGain(),curve=(p,a)=>p.setValueCurveAtTime(new Float32Array(a),t,d);
+    const N_=s.f.length*6,F=[...Array(N_)].map((_,i)=>{const q=i/(N_-1)*(s.f.length-1),j=Math.min(s.f.length-2,q|0);return(s.f[j]+(s.f[j+1]-s.f[j])*(q-j))*sh*(1+(Math.random()-.5)*.018)});
+    const o=C.createOscillator();o.type='sawtooth';curve(o.frequency,F);const og=C.createGain();og.gain.value=.5;o.connect(og);
+    const z=C.createBufferSource();z.buffer=noise;z.loop=true;const zg=C.createGain();zg.gain.value=s.n*.5;z.connect(zg);
+    [[s.a,5,1],[s.b,7,.5],[[s.a[0]*.5,s.a[0]*.5],1,.28]].forEach(([fr,q,g])=>{const b=C.createBiquadFilter();b.type='bandpass';b.Q.value=q;curve(b.frequency,fr);const bg=C.createGain();bg.gain.value=g;og.connect(b);zg.connect(b);b.connect(bg);bg.connect(env)});
+    const rise=Math.min(.06,d*.25),V=G*s.v,E=[...Array(64)].map((_,i)=>{const x=i/63*d,e=Math.min(1,x/rise)*Math.min(1,(d-x)/(d*.4));return V*Math.max(0,e)*(s.w&&s.w[0]<30?1-s.w[1]*(.5+.5*Math.sin(x*6.283*s.w[0])):1)});curve(env.gain,E);
+    let last=env;if(s.w&&s.w[0]>=30){const am=C.createGain(),l=C.createOscillator(),lg=C.createGain();am.gain.value=1-s.w[1]/2;l.frequency.value=s.w[0];lg.gain.value=s.w[1]/2;l.connect(lg);lg.connect(am.gain);env.connect(am);last=am;l.start(t);l.stop(t+d)}
+    last.connect(out);o.start(t);z.start(t,Math.random()*.8);o.stop(t+d);z.stop(t+d);t+=d});
+  return t-at;
+}
+function animalSound(k){
+  if(k==='hen'){play('hen',.36);return}
+  if(k==='chicks'){[0,.16,.36].forEach((t,i)=>play('hen',.2,2.1+i*.12,t));return}
+  if(!VOICE[k]||!ready())return;
+  try{const a=AC.createGain();a.gain.value=1;route(a,.18);voice(k,AC,a,AC.currentTime+.02,NOISE)}catch(e){}
+}
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
