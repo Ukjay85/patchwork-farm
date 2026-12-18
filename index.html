@@ -565,7 +565,7 @@ img.ui{width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.3em;object
 
 /* animals and scenery beside the map road */
 .md{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}.md.fl{transform:translate(-50%,-50%) scaleX(-1)}
-.md img{display:block;width:100%;height:auto;transform-origin:50% 92%;filter:drop-shadow(0 4px 3px rgba(20,45,0,.4))}
+.md:before{content:"";position:absolute;left:6%;right:6%;bottom:1%;height:22%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,45,0,.5) 0,rgba(15,45,0,.28) 45%,rgba(15,45,0,0) 72%)}.md img{position:relative;display:block;width:100%;height:auto;transform-origin:50% 92%}
 .md.an img{animation:mdb 2.8s ease-in-out infinite}.md.an.nod img{animation:mdn 4.2s ease-in-out infinite}
 @keyframes mdb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.955)}}
 @keyframes mdn{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(7deg)}78%{transform:rotate(-3deg)}86%{transform:rotate(5deg)}}
@@ -790,7 +790,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='e1a6274f26';
+const VERSION='2ef26e8d71';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2783,8 +2783,8 @@ const starRow=(n,of)=>[1,2,3].map(k=>'<s'+(k<=n?' class="on"':'')+'>★</s>').jo
 // players from before the map: old levels count as won with one star, since their real score was not kept
 if(!J.best){J.best={};for(let n=1;n<lvlNo+(J.won===lvlNo?1:0);n++)J.best[n]=1}
 // ---- animals and scenery beside the road: each stretch has things that belong to its place ----
-const MD={hen:'img/755c2c3a8902.webp',rooster:'img/d1c363d0a082.webp',chicks:'img/86b650f95620.webp',cow:'img/91d86fb6740f.webp',sheep:'img/a85bd3bb5f1c.webp',pig:'img/8699526286b0.webp',duck:'img/a0a677e55a16.webp',horse:'img/5eb4f12120e5.webp',goat:'img/903da384e075.webp',cat:'img/cc06588aef91.webp',dog:'img/7318c56155e3.webp',rabbit:'img/c97359556dfb.webp',goose:'img/201f49a3d738.webp',donkey:'img/493351006aba.webp',fox:'img/3464f7085743.webp',
-  tractor:'img/24e9ab12daca.webp',tires:'img/146658069444.webp',mill:'img/3396e1b3de5d.webp',wheat:'img/03fbfc8031f9.webp',scare:'img/b67d12e2c6ab.webp',barrow:'img/6c3c866c8602.webp',pond:'img/d97c6781371f.webp',bridge:'img/e385abfea1ac.webp',pumpkins:'img/add310cd5da9.webp',tree:'img/c867b4c42b2e.webp',basket:'img/7cb603dd3cba.webp',sunflowers:'img/70585885a595.webp',well:'img/7c02b81470de.webp',bunting:'img/7eabe88378d8.webp',hive:'img/b894e03f9329.webp'};
+const MD={hen:'img/d6a28facc000.webp',rooster:'img/18f52439b345.webp',chicks:'img/fc22021df225.webp',cow:'img/24a1fbeda979.webp',sheep:'img/6665d682e503.webp',pig:'img/251bf44e6682.webp',duck:'img/a4ea3fe035dc.webp',horse:'img/b3d26535bb2e.webp',goat:'img/4b7fcefc48bc.webp',cat:'img/31dcd64234e0.webp',dog:'img/cb900b97e8ea.webp',rabbit:'img/bd30e73ac77e.webp',goose:'img/4ec9febcd018.webp',donkey:'img/328144c594ce.webp',fox:'img/0cd736922b72.webp',
+  tractor:'img/3fd6358e6f4d.webp',tires:'img/cd9cc4d8f445.webp',mill:'img/1ed107cb2107.webp',wheat:'img/396d119e1707.webp',scare:'img/dc437f7b1a7c.webp',barrow:'img/dba3158c609c.webp',pond:'img/0ebc9e6b3117.webp',bridge:'img/1b8a606b0b54.webp',pumpkins:'img/e4577e3904a0.webp',tree:'img/7f0274488139.webp',basket:'img/5c02119f2965.webp',sunflowers:'img/0fb0d9f9412c.webp',well:'img/c8fdff723c47.webp',bunting:'img/0e18642dd11c.webp',hive:'img/7f4f9dbab9c0.webp'};
 const MDAN='hen,chicks,cow,sheep,pig,duck,horse,goat,cat,dog,rabbit,goose,donkey,fox';
 const MDSZ={tree:86,mill:86,tractor:80,pond:80,well:76,bunting:80,scare:72,bridge:72,sunflowers:70,pumpkins:66,cow:64,horse:64,donkey:62,barrow:64,tires:58,hive:58,wheat:60,basket:54,chicks:50,rabbit:48,hen:50,duck:50,cat:50,fox:50};
 const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers']];
