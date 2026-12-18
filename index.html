@@ -569,10 +569,13 @@ img.ui{width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.3em;object
 .md.an img{animation:mdb 2.8s ease-in-out infinite}.md.an.nod img{animation:mdn 4.2s ease-in-out infinite}
 @keyframes mdb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.955)}}
 @keyframes mdn{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(7deg)}78%{transform:rotate(-3deg)}86%{transform:rotate(5deg)}}
-.wn .wme{position:absolute;right:-30px;bottom:-12px;width:48px;height:48px;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmh 1.5s ease-in-out infinite}
-.wn .wme.lf{right:auto;left:-30px;animation-name:wmhl}
-@keyframes wmh{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(-5deg)}}
-@keyframes wmhl{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-7px) rotate(-5deg)}}
+.wn .wme{position:absolute;right:-30px;bottom:-12px;width:48px;height:48px;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmpr 7s linear infinite,wmwad .42s ease-in-out infinite}
+.wn .wme.lf{right:auto;left:-30px;animation-name:wmpl,wmwad}
+@keyframes wmpr{0%{translate:0 0;scale:-1 1}40%{translate:12px 0;scale:-1 1}50%{translate:12px 0;scale:1 1}90%{translate:0 0;scale:1 1}100%{translate:0 0;scale:-1 1}}
+@keyframes wmpl{0%{translate:0 0;scale:1 1}40%{translate:-12px 0;scale:1 1}50%{translate:-12px 0;scale:-1 1}90%{translate:0 0;scale:-1 1}100%{translate:0 0;scale:1 1}}
+@keyframes wmwad{0%,100%{rotate:-5deg}50%{rotate:5deg}}
+.wmwalk{position:absolute;width:48px;height:48px;translate:-50% -50%;pointer-events:none;z-index:2;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmwad .3s ease-in-out infinite}
+#wmroad.walking .wme{visibility:hidden}
 @media (prefers-reduced-motion:reduce){.md img,.wn .wme{animation:none}}
 
 </style>
@@ -787,7 +790,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='51e61da2b7';
+const VERSION='e1a6274f26';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2791,7 +2794,7 @@ function mapDeco(Wd,px){
   for(let i=0;i<MAPN;i++){
     const x=mapX(i);if(Math.abs(x-50)<12)continue;
     const b=i/10|0,set=MDSET[b];let k=set[(used[b]=(used[b]||0)+1)%set.length];if(i>=MAPN-3)k='bunting';if(k===last)continue;
-    const sz=MDSZ[k]||56,cx=Math.max(sz/2+3,Math.min(Wd-sz/2-3,(x>50?10+mapRnd(i)*9:81+mapRnd(i)*9)*Wd/100)),cy=mapY(i)+(mapRnd(i+200)-.5)*34;
+    const sz=MDSZ[k]||56,cx=Math.max(sz/2+9,Math.min(Wd-sz/2-9,(x>50?10+mapRnd(i)*9:81+mapRnd(i)*9)*Wd/100)),cy=mapY(i)+(mapRnd(i+200)-.5)*34;
     // never on a level button, the road, or a place banner
     let ok=cy-sz/2>MPT-50;
     for(let j=Math.max(0,i-2);ok&&j<=Math.min(MAPN-1,i+2);j++){
@@ -2804,7 +2807,7 @@ function mapDeco(Wd,px){
   return h;
 }
 function drawMap(){
-  const R=$h('wmroad'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100;let h='',d='',tot=0;
+  const R=$h('wmroad');R.style.height=mapH+'px';const Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100;let h='',d='',tot=0;
   for(let i=0;i<MAPN;i++){const x=px(i),y=mapY(i);if(!i)d='M'+x+' '+(y+MPB)+'L'+x+' '+y;else{const a=px(i-1),b=mapY(i-1),m=(b+y)/2;d+='C'+a+' '+m+' '+x+' '+m+' '+x+' '+y}}
   d+='L'+px(MAPN-1)+' '+(MPT-70);
   h+='<svg width="'+Wd+'" height="'+mapH+'"><path class="rd1" d="'+d+'"/><path class="rd2" d="'+d+'"/><path class="rd3" d="'+d+'"/></svg>'+mapDeco(Wd,px);
@@ -2818,8 +2821,24 @@ function drawMap(){
 function openMap(n){
   $h('wmcard').classList.remove('show');$h('wmap').classList.add('show');drawMap();
   const S=$h('wmscroll'),i=Math.max(0,Math.min(MAPN,n||lvlNo)-1);S.scrollTop=lvlNo>MAPN&&!n?0:mapY(i)-S.clientHeight*.55;
+  // the rooster walks up the road the first time the map is opened after a win
+  if(!n&&!RP){const from=J.mapAt;if(from!==lvlNo){J.mapAt=lvlNo;saveJ()}if(from&&from<lvlNo&&lvlNo<=MAPN&&lvlNo-from<=3)mapWalk(from)}
 }
-function closeMap(){$h('wmap').classList.remove('show')}
+let mapWalkEnd=null;
+function mapWalk(from){
+  const R=$h('wmroad'),S=$h('wmscroll'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100,a=from-1,b=lvlNo-1,dur=Math.min(2600,1100*(b-a));
+  const w=document.createElement('img');w.className='wmwalk';w.src=MD.rooster;w.alt='';R.appendChild(w);R.classList.add('walking');
+  const s0=mapY(a)-S.clientHeight*.55,s1=mapY(b)-S.clientHeight*.55,side=mapX(b)>55?-1:1,t0=performance.now();let done=false,lx=px(a);
+  const end=()=>{if(done)return;done=true;mapWalkEnd=null;w.remove();R.classList.remove('walking');S.scrollTop=s1;const c=R.querySelector('.wn.cur');try{if(c)c.animate([{scale:1},{scale:1.2},{scale:1}],{duration:380})}catch(_){}};
+  const step=now=>{if(done)return;const f=Math.max(0,Math.min(1,(now-t0)/dur)),p=a+(b-a)*f,j=Math.min(b-1,p|0),t=p-j,u=1-t,w0=u*u*u+3*u*u*t,k=f>.8?(f-.8)/.2:0;
+    // along the curve of the road, then a last step off it to stand beside the button
+    const x=px(j)*w0+px(j+1)*(1-w0)+side*41*k,y=mapY(j)*u*u*u+(mapY(j)+mapY(j+1))/2*3*u*t+mapY(j+1)*t*t*t-14+37*k;
+    w.style.left=x+'px';w.style.top=y+'px';if(Math.abs(x-lx)>.3)w.style.scale=(x>lx?-1:1)+' 1';lx=x;S.scrollTop=s0+(s1-s0)*f;
+    if(f<1)requestAnimationFrame(step);else end()};
+  mapWalkEnd=end;S.scrollTop=s0;step(t0);requestAnimationFrame(step);
+}
+$h('wmap').addEventListener('pointerdown',()=>{if(mapWalkEnd)mapWalkEnd()},true);
+function closeMap(){if(mapWalkEnd)mapWalkEnd();$h('wmap').classList.remove('show')}
 let mapPick=0;
 function mapTap(e){
   const b=e.target.closest('.wn');if(!b)return;initAudio();const n=+b.dataset.n;
