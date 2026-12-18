@@ -603,6 +603,10 @@ img.ui{width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.3em;object
 
 /* painted emojis inside text */
 img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:contain;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.35))}
+/* board is 9 wide by 10 tall: on a short screen it narrows a little so everything still fits without scrolling */
+#board{align-self:center;width:min(calc(100% + 20px),calc((100dvh - 410px)*.9));margin-left:0;margin-right:0}
+@media (max-height:720px){#board{width:min(calc(100% + 20px),calc((100dvh - 260px)*.9))}}
+@media (max-height:640px){#board{width:min(calc(100% + 20px),calc((100dvh - 226px)*.9))}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -664,7 +668,7 @@ img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:
 <div id="cele"><div id="cpan"><div id="clv"></div><div id="cti">Complete!</div><div id="cst"></div><div id="cinfo"></div><div id="cgo" class="bpbtn">Continue</div></div></div>
 <div id="ghost"></div><canvas id="fx"></canvas>
 <script>
-const W=9,H=9,N=W*H,MAX=5;
+const W=9,H=10,N=W*H,MAX=5;
 // 1-5 repair chain, 6/7 hay bale (row/column), 8 toolbox, 9 magnet, 10 hen, 11+ supplies (match to collect, shown only on some levels)
 const ART={1:"img/67420812b845.webp",
 2:"img/89174606c691.webp",
@@ -817,7 +821,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='ae94cfda5e';
+const VERSION='a6efd70e4b';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -838,6 +842,8 @@ function loadLvl(s){
 }
 let lvlNo=J.lvlNo||1;
 const lvlIdx=n=>n<=LEVELS.length?n-1:40+(n-LEVELS.length-1)%40;
+// the board grew to 9x10 (17 Dec 2026), which made levels easier: these lose one move to stay near their old win rate
+[2,4,7,10,13,16,21,23,32,34,36,47,49,53,62,63,64,65,71,72,75,10,13,32,34,53,71,72].forEach(n=>LEVELS[n-1].m--); // the last seven lose two
 const CH=[
 {name:'Fix the Tractor',acts:[[2,'hunt',0],[4,'hunt',1]],icon:'🚜',photo:1,story:'The old farm has been quiet for years. Fix the tractor and bring it back to life!',done:'🚜 She runs! The farm is waking up.',bg:`<image href='img/ea88f224f4a2.jpg' width='320' height='220' preserveAspectRatio='xMidYMid slice'/>`,fg:`<g class='fin'><image href='img/2695c7ca57d4.jpg' width='320' height='220' preserveAspectRatio='xMidYMid slice'/><defs><radialGradient id='hl'><stop stop-color='#fffbe6'/><stop offset='.3' stop-color='#fff1b0' stop-opacity='.75'/><stop offset='1' stop-color='#ffe9a0' stop-opacity='0'/></radialGradient></defs><circle cx='85' cy='93' r='14' fill='url(#hl)'/><circle cx='102.8' cy='92.5' r='14' fill='url(#hl)'/><circle class='sm2' cx='122' cy='33' r='5' style='animation-delay:-0s'/><circle class='sm2' cx='122' cy='33' r='5' style='animation-delay:-1s'/><circle class='sm2' cx='122' cy='33' r='5' style='animation-delay:-2s'/></g>`,parts:[
 {n:'Frame',c:2,x:72,y:128,s:`<image href='img/221f98d6250e.webp' x='53.82' y='34.65' width='192.66' height='132.57' preserveAspectRatio='none'/>`},
@@ -2092,7 +2098,7 @@ function layout(L,loose){
   // every open square under the scenery must still be reachable by falling pieces
   const fed=Array(N).fill(false);for(let n=0;n<N;n++){if(K[n])continue;const u=n-W,x=n%W;fed[n]=u<0||K[u]===1||fed[u]||(K[u]===2&&((x>0&&fed[u-1])||(x<W-1&&fed[u+1])));if(!fed[n])return null}
   if(L.mud){const fl=Math.random()<.5;L.mud[R(L.mud.length)].forEach(h=>{for(let x=0;x<W;x++)if(h[x])for(let y=h[x];y<=Math.max(h[x],h[x-1]||0,h[x+1]||0);y++){ // steps are doubled up, or pieces would slip past the corner
-    const k=y*W+(fl?W-1-x:x);if(K[k]===0){K[k]=6;KV[k]='mud'+(1+R(4))}}})}
+    const k=(y+H-9)*W+(fl?W-1-x:x);/* mud rows were drawn for a board 9 tall: keep them the same distance from the bottom */if(K[k]===0){K[k]=6;KV[k]='mud'+(1+R(4))}}})}
   const cr=put(L.c||0,k=>(k/W|0)>0&&side(k).filter(q=>K[q]===3).length<2&&!side(k).some(q=>K[q]===2),k=>{K[k]=3});
   const hy=put(L.h||0,k=>(k/W|0)>0&&side(k).filter(q=>K[q]>1).length<2&&!side(k).some(q=>K[q]===5),k=>{K[k]=5;KV[k]='hay3'});if(hy<(L.h||0))return null;
   const vn=put(L.v||0,k=>(k/W|0)>1&&side(k).filter(q=>K[q]>1).length<2,k=>{K[k]=7;KV[k]='vine'});if(vn<(L.v||0))return null;
@@ -2996,7 +3002,7 @@ $h('insgo').onclick=async()=>{FX.pick();const a=installAsk;installAsk=null;close
 // once only, at a quiet moment on the main menu, and never on top of the daily gift
 {const oh=openHome;openHome=function(){oh();
   if(J.inst||isInstalled()||lvlNo<4||!J.story)return;
-  setTimeout(()=>{if(J.inst||!$h('home').classList.contains('show')||document.querySelector('#set.show,#story.show,#games.show,#wmap.show,#help.show,#quilt.show,#daily.show'))return;J.inst=1;saveJ();FX.hint();openInstall()},1500)}}
+  setTimeout(()=>{if(J.inst||lvlNo<4||!$h('home').classList.contains('show')||document.querySelector('#set.show,#story.show,#games.show,#wmap.show,#help.show,#quilt.show,#daily.show'))return;J.inst=1;saveJ();FX.hint();openInstall()},1500)}}
 
 // ---- painted emojis: wherever one of these emojis appears in text on screen, its painted picture is shown instead ----
 // Text drawn inside the side games' canvases is not touched, and neither are emojis that are not in this list.
