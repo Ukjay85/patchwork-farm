@@ -563,6 +563,18 @@ img.ui{width:1.45em;height:1.45em;vertical-align:-.38em;margin-right:.3em;object
 #wmroad{background:url(img/68c8dcb726c7.webp) center top/100% auto repeat-y #6ea33c}
 .grow>span{width:34px}.grow>span img{display:block;width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}#hstars img.ui{width:1.3em;height:1.3em;vertical-align:-.3em}
 
+/* animals and scenery beside the map road */
+.md{position:absolute;pointer-events:none;transform:translate(-50%,-50%)}.md.fl{transform:translate(-50%,-50%) scaleX(-1)}
+.md img{display:block;width:100%;height:auto;transform-origin:50% 92%;filter:drop-shadow(0 4px 3px rgba(20,45,0,.4))}
+.md.an img{animation:mdb 2.8s ease-in-out infinite}.md.an.nod img{animation:mdn 4.2s ease-in-out infinite}
+@keyframes mdb{0%,100%{transform:scale(1,1)}50%{transform:scale(1.035,.955)}}
+@keyframes mdn{0%,62%,100%{transform:rotate(0)}70%{transform:rotate(7deg)}78%{transform:rotate(-3deg)}86%{transform:rotate(5deg)}}
+.wn .wme{position:absolute;right:-30px;bottom:-12px;width:48px;height:48px;pointer-events:none;transform-origin:50% 95%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.45));animation:wmh 1.5s ease-in-out infinite}
+.wn .wme.lf{right:auto;left:-30px;animation-name:wmhl}
+@keyframes wmh{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px) rotate(-5deg)}}
+@keyframes wmhl{0%,100%{transform:scaleX(-1) translateY(0)}50%{transform:scaleX(-1) translateY(-7px) rotate(-5deg)}}
+@media (prefers-reduced-motion:reduce){.md img,.wn .wme{animation:none}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -775,7 +787,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='baf4a180ee';
+const VERSION='51e61da2b7';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2767,16 +2779,40 @@ const bestOf=n=>(J.best&&J.best[n])||0;
 const starRow=(n,of)=>[1,2,3].map(k=>'<s'+(k<=n?' class="on"':'')+'>★</s>').join('');
 // players from before the map: old levels count as won with one star, since their real score was not kept
 if(!J.best){J.best={};for(let n=1;n<lvlNo+(J.won===lvlNo?1:0);n++)J.best[n]=1}
+// ---- animals and scenery beside the road: each stretch has things that belong to its place ----
+const MD={hen:'img/755c2c3a8902.webp',rooster:'img/d1c363d0a082.webp',chicks:'img/86b650f95620.webp',cow:'img/91d86fb6740f.webp',sheep:'img/a85bd3bb5f1c.webp',pig:'img/8699526286b0.webp',duck:'img/a0a677e55a16.webp',horse:'img/5eb4f12120e5.webp',goat:'img/903da384e075.webp',cat:'img/cc06588aef91.webp',dog:'img/7318c56155e3.webp',rabbit:'img/c97359556dfb.webp',goose:'img/201f49a3d738.webp',donkey:'img/493351006aba.webp',fox:'img/3464f7085743.webp',
+  tractor:'img/24e9ab12daca.webp',tires:'img/146658069444.webp',mill:'img/3396e1b3de5d.webp',wheat:'img/03fbfc8031f9.webp',scare:'img/b67d12e2c6ab.webp',barrow:'img/6c3c866c8602.webp',pond:'img/d97c6781371f.webp',bridge:'img/e385abfea1ac.webp',pumpkins:'img/add310cd5da9.webp',tree:'img/c867b4c42b2e.webp',basket:'img/7cb603dd3cba.webp',sunflowers:'img/70585885a595.webp',well:'img/7c02b81470de.webp',bunting:'img/7eabe88378d8.webp',hive:'img/b894e03f9329.webp'};
+const MDAN='hen,chicks,cow,sheep,pig,duck,horse,goat,cat,dog,rabbit,goose,donkey,fox';
+const MDSZ={tree:86,mill:86,tractor:80,pond:80,well:76,bunting:80,scare:72,bridge:72,sunflowers:70,pumpkins:66,cow:64,horse:64,donkey:62,barrow:64,tires:58,hive:58,wheat:60,basket:54,chicks:50,rabbit:48,hen:50,duck:50,cat:50,fox:50};
+const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers']];
+const mapRnd=k=>{const s=Math.sin(k*127.1+3.7)*43758.5;return s-Math.floor(s)};
+function mapDeco(Wd,px){
+  let h='',last='';const used={};
+  for(let i=0;i<MAPN;i++){
+    const x=mapX(i);if(Math.abs(x-50)<12)continue;
+    const b=i/10|0,set=MDSET[b];let k=set[(used[b]=(used[b]||0)+1)%set.length];if(i>=MAPN-3)k='bunting';if(k===last)continue;
+    const sz=MDSZ[k]||56,cx=Math.max(sz/2+3,Math.min(Wd-sz/2-3,(x>50?10+mapRnd(i)*9:81+mapRnd(i)*9)*Wd/100)),cy=mapY(i)+(mapRnd(i+200)-.5)*34;
+    // never on a level button, the road, or a place banner
+    let ok=cy-sz/2>MPT-50;
+    for(let j=Math.max(0,i-2);ok&&j<=Math.min(MAPN-1,i+2);j++){
+      if(Math.abs(cx-px(j))<sz/2+34&&Math.abs(cy-mapY(j)-6)<sz/2+40)ok=false;
+      if(j<MAPN-1)for(const t of[.25,.5,.75]){const u=1-t,w0=u*u*u+3*u*u*t,rx=px(j)*w0+px(j+1)*(1-w0),ym=(mapY(j)+mapY(j+1))/2,ry=mapY(j)*u*u*u+ym*3*u*t+mapY(j+1)*t*t*t;if(Math.abs(cx-rx)<sz/2+18&&Math.abs(cy-ry)<sz/2+18)ok=false}}
+    for(let q=0;ok&&q<8;q++)if(Math.abs(cy-(mapH-MPB-((10*q-.5)*MSTEP+(q+.5)*MBAN)))<sz/2+56)ok=false;
+    if(!ok){used[b]--;continue}
+    const an=MDAN.indexOf(k)>=0;last=k;
+    h+='<div class="md'+(an?' an'+(i%2?' nod':''):'')+(an&&mapRnd(i+50)<.5?' fl':'')+'" style="left:'+cx+'px;top:'+cy+'px;width:'+sz+'px"><img src="'+MD[k]+'" alt="" style="animation-delay:-'+(mapRnd(i+9)*3).toFixed(2)+'s"></div>'}
+  return h;
+}
 function drawMap(){
   const R=$h('wmroad'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100;let h='',d='',tot=0;
   for(let i=0;i<MAPN;i++){const x=px(i),y=mapY(i);if(!i)d='M'+x+' '+(y+MPB)+'L'+x+' '+y;else{const a=px(i-1),b=mapY(i-1),m=(b+y)/2;d+='C'+a+' '+m+' '+x+' '+m+' '+x+' '+y}}
   d+='L'+px(MAPN-1)+' '+(MPT-70);
-  h+='<svg width="'+Wd+'" height="'+mapH+'"><path class="rd1" d="'+d+'"/><path class="rd2" d="'+d+'"/><path class="rd3" d="'+d+'"/></svg>';
+  h+='<svg width="'+Wd+'" height="'+mapH+'"><path class="rd1" d="'+d+'"/><path class="rd2" d="'+d+'"/><path class="rd3" d="'+d+'"/></svg>'+mapDeco(Wd,px);
   for(let b=0;b<8;b++){const y=mapH-MPB-((10*b-.5)*MSTEP+(b+.5)*MBAN),open=lvlNo>b*10;let st=0;for(let n=b*10+1;n<=b*10+10;n++)st+=bestOf(n);
     h+='<div class="wmb'+(open?'':' shut')+'" style="top:'+(y-52)+'px;background-image:url('+mapPic(CH[b])+')"><div><b>'+MPLACE[b]+'</b><small>Levels '+(b*10+1)+' to '+(b*10+10)+(open?' · <s class="on">★</s> '+st+'/30':' · locked')+'</small></div></div>'}
   h+='<div class="wmb wfin" style="top:'+(MPT-178)+'px;background-image:url('+mapPic(CH[8])+')"><div><b>The Harvest Festival</b><small>'+(lvlNo>MAPN?'You made it! Level '+lvlNo+' is next.':'The road ends here... for now')+'</small></div></div>';
   for(let i=0;i<MAPN;i++){const n=i+1,k=n<lvlNo?'done':n===lvlNo?'cur':'lock';tot+=bestOf(n);
-    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em>':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
+    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><img class="wme'+(mapX(i)>55?' lf':'')+'" src="'+MD.rooster+'" alt="">':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
   R.style.height=mapH+'px';R.innerHTML=h;$h('wmstars').innerHTML='<s class="on">★</s> '+tot+'/'+MAPN*3;
 }
 function openMap(n){
