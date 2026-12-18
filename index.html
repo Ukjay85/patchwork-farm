@@ -37,12 +37,13 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 .cell{aspect-ratio:1;background:rgba(46,40,110,.62);border-radius:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.1),0 2px 6px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6.6vw,31px);position:relative}
 .cell.ice{background:linear-gradient(145deg,#f4fbff,#8cc6f2);box-shadow:0 0 0 2px #fff,0 0 12px 3px rgba(160,220,255,.95)}
 .cell.ice .p{filter:saturate(.55) brightness(1.06)}
-.cell.ice::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:calc((100% + 4px)*65/60);pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 63L14 52L19 60L23 52H36L40 64L44 52L49 58L53 50Z' fill='%23dff5ff' stroke='%237cc3f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='1.5' y='1.5' width='57' height='54' rx='12' fill='url(%23a)' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='49.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 17Q5 4 19 3H31Q24 10 15 12Q8 15 3 25ZM57 38Q56 53 42 54H28Q37 49 45 47Q53 44 57 32Z' fill='%23fff' opacity='.93'/%3E%3Cpath d='M12 34L26 18M18 41L39 17' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' opacity='.75'/%3E%3Cg transform='translate(48.5 11.5)'%3E%3Ccircle r='9.5' fill='%231f7fd1' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3M-2 -5L0 -3L2 -5M-2 5L0 3L2 5' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
-.cell.ice1::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='57' height='57' rx='12' fill='%23d5f0ff' fill-opacity='.36' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='52.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 14Q5 4 15 3H22Q15 8 10 10Q6 13 3 19ZM57 45Q55 56 45 57H37Q44 53 49 51Q54 48 57 41Z' fill='%23fff' opacity='.9'/%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath id='c' d='M3 27L15 31L23 25L31 35L29 46L36 57M31 35L42 31L47 22L57 20M23 25L25 13L31 3M42 31L50 37' stroke='%232b79b8' stroke-width='3.6'/%3E%3Cpath d='M3 27L15 31L23 25L31 35L29 46L36 57M31 35L42 31L47 22L57 20M23 25L25 13L31 3M42 31L50 37' stroke='%23fff' stroke-width='1.8'/%3E%3C/g%3E%3Cg transform='translate(48.5 11.5)'%3E%3Ccircle r='9.5' fill='%231f7fd1' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3M-2 -5L0 -3L2 -5M-2 5L0 3L2 5' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E")}
+.cell.ice::after{content:"";position:absolute;left:-2px;right:-2px;top:-2px;height:calc((100% + 4px)*65/60);pointer-events:none;z-index:3;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 63L14 52L19 60L23 52H36L40 64L44 52L49 58L53 50Z' fill='%23dff5ff' stroke='%237cc3f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='1.5' y='1.5' width='57' height='54' rx='12' fill='url(%23a)' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='49.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 17Q5 4 19 3H31Q24 10 15 12Q8 15 3 25ZM57 38Q56 53 42 54H28Q37 49 45 47Q53 44 57 32Z' fill='%23fff' opacity='.93'/%3E%3Cpath d='M12 34L26 18M18 41L39 17' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.cell.ice1::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='57' height='57' rx='12' fill='%23d5f0ff' fill-opacity='.36' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='52.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 14Q5 4 15 3H22Q15 8 10 10Q6 13 3 19ZM57 45Q55 56 45 57H37Q44 53 49 51Q54 48 57 41Z' fill='%23fff' opacity='.9'/%3E%3Cg fill='none' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath id='c' d='M3 27L15 31L23 25L31 35L29 46L36 57M31 35L42 31L47 22L57 20M23 25L25 13L31 3M42 31L50 37' stroke='%232b79b8' stroke-width='3.6'/%3E%3Cpath d='M3 27L15 31L23 25L31 35L29 46L36 57M31 35L42 31L47 22L57 20M23 25L25 13L31 3M42 31L50 37' stroke='%23fff' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E")}
 .cell.ice::before{content:"";position:absolute;inset:1px;border-radius:12px;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 220% 0/260% 100% no-repeat;animation:glint 3.6s ease-in-out infinite}
 @keyframes glint{0%,55%{background-position:220% 0}85%,100%{background-position:-120% 0}}
 .cell.ice3{background:linear-gradient(145deg,#8db4f5,#2b57b8);box-shadow:0 0 0 2px #1d3f92,0 0 12px 3px rgba(70,120,235,.9)}
-.cell.ice3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.35' stop-color='%234f86dc' stop-opacity='.60'/%3E%3Cstop offset='.7' stop-color='%232a55b4' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='2'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.85'/%3E%3Cpath d='M13 35L27 19M20 42L41 18' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3Cg transform='translate(47.500 12)'%3E%3Ccircle r='10.500' fill='%23152f74' stroke='%23fff' stroke-width='2.200'/%3E%3Cpath d='M0 -6.500V6.500M-5.600 -3.200L5.600 3.200M-5.600 3.200L5.600 -3.200' stroke='%23fff' stroke-width='2.600' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E")}
+.cell.ice3 .p{filter:saturate(.85) brightness(1.12) drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 1px 2px #0d2460)}
+.cell.ice3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.35' stop-color='%234f86dc' stop-opacity='.40'/%3E%3Cstop offset='.7' stop-color='%232a55b4' stop-opacity='.42'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='2'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.85'/%3E%3Cpath d='M13 35L27 19M20 42L41 18' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E")}
 .cell.ice3.held{animation:nudge .35s ease}
 .deepchip{display:block;width:32px;height:34px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.35' stop-color='%234f86dc' stop-opacity='.60'/%3E%3Cstop offset='.7' stop-color='%232a55b4' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='2'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.85'/%3E%3Cpath d='M13 35L27 19M20 42L41 18' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3Cg transform='translate(47.500 12)'%3E%3Ccircle r='10.500' fill='%23152f74' stroke='%23fff' stroke-width='2.200'/%3E%3Cpath d='M0 -6.500V6.500M-5.600 -3.200L5.600 3.200M-5.600 3.200L5.600 -3.200' stroke='%23fff' stroke-width='2.600' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .icechip{display:block;width:32px;height:34px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 63L14 52L19 60L23 52H36L40 64L44 52L49 58L53 50Z' fill='%23dff5ff' stroke='%237cc3f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='1.5' y='1.5' width='57' height='54' rx='12' fill='url(%23a)' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='49.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 17Q5 4 19 3H31Q24 10 15 12Q8 15 3 25ZM57 38Q56 53 42 54H28Q37 49 45 47Q53 44 57 32Z' fill='%23fff' opacity='.93'/%3E%3Cpath d='M12 34L26 18M18 41L39 17' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' opacity='.75'/%3E%3Cg transform='translate(48.5 11.5)'%3E%3Ccircle r='9.5' fill='%231f7fd1' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3M-2 -5L0 -3L2 -5M-2 5L0 3L2 5' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat,linear-gradient(145deg,#8cc0ff,#2f6fd6) center 1px/28px 28px no-repeat;border-radius:9px}
@@ -783,7 +784,7 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:20,x:[24,21],f:[22],k:5,a:'',s:2,o:[{k:'lock',n:5},{k:'collect',t:21,n:20}]},
  {m:31,x:[21,22],f:[11],a:'qqt',s:4,o:[{k:'collect',t:21,n:22},{k:'collect',t:22,n:22}]},
  {m:20,x:[22],f:[21],h:4,v:5,vg:1,a:'',s:0,o:[{k:'hay',n:4},{k:'vine',n:5},{k:'collect',t:22,n:18}]},
- {m:26,x:[24],f:[21,22],k:4,hi:4,a:'t',s:1,o:[{k:'basket',n:3},{k:'lock',n:4},{k:'ice',n:4}]},
+ {m:28,x:[24],f:[21,22],k:4,hi:4,a:'t',s:1,o:[{k:'basket',n:3},{k:'lock',n:4},{k:'ice',n:4}]},
  {m:20,x:[21],f:[22],mud:MS[4],hi:4,a:'',s:0,o:[{k:'mud',n:14},{k:'ice',n:4},{k:'collect',t:21,n:22}]},
  {m:35,x:[21,22],f:[19],v:4,vg:1,a:'q',s:2,o:[{k:'basket',n:3},{k:'collect',t:21,n:20},{k:'collect',t:22,n:20}]}
 ].forEach(L=>LEVELS.push(Object.assign({st:.55,x:[],f:[],c:0,ic:0,hi:0,a:''},L)));
@@ -816,7 +817,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='597878782e';
+const VERSION='ae94cfda5e';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1925,7 +1926,7 @@ function writeSong(){
     let pk=0;for(let i=0;i<N_;i++){buf[i]-=sum/N_;pk=Math.max(pk,Math.abs(buf[i]))}for(let i=0;i<N_;i++)buf[i]/=pk||1;
     const loss=Math.pow(.001,1/(f*len*1.15)),gl=vol*(1-pan),gr=vol*(1+pan);let p=0,prev=0,ax=0,ay=0;
     for(let i=0;i<m;i++){const x=buf[p],avg=(x+prev)*.5*loss;prev=x;const y=c*avg+ax-c*ay;ax=avg;ay=y;buf[p]=y;if(++p>=N_)p=0;
-      const e=Math.min(1,i/40)*Math.min(1,(m-i)/900),k=(at+i)%n;L[k]+=x*e*gl;Rt[k]+=x*e*gr}
+      const e=Math.min(1,i/130)*Math.min(1,(m-i)/900),k=(at+i)%n;L[k]+=x*e*gl;Rt[k]+=x*e*gr}
   };
   // bass, fifth, then three upper strings of each chord
   const C={G:[43,50,55,59,62],C:[48,43,55,60,64],D:[50,45,57,62,66],E:[40,47,55,59,64],A:[45,52,57,60,64]};
@@ -1938,10 +1939,12 @@ function writeSong(){
   let b=0;
   (function bar(){ // a bar at a time, so the game never stutters while the song is being made
     const c=C[CH_[b]],o=b*4;
-    pluck(o,c[0],.30,-.15,2.6,.35);pluck(o+2,c[1],.22,-.15,2,.35);
-    [[.5,2],[1,3],[1.5,4],[2.5,3],[3,4],[3.5,2]].forEach(([t,k])=>pluck(o+t+.012*Math.random(),c[k],.12+.03*Math.random(),-.25,1.5,.5));
-    M[b].forEach(([t,m,h])=>pluck(o+t,m,.25,.2,Math.min(2.4,h*q+.7),.55));
+    pluck(o,c[0],.30,-.15,2.6,.22);pluck(o+2,c[1],.22,-.15,2,.22);
+    [[.5,2],[1,3],[1.5,4],[2.5,3],[3,4],[3.5,2]].forEach(([t,k])=>pluck(o+t+.012*Math.random(),c[k],.12+.03*Math.random(),-.25,1.5,.26));
+    M[b].forEach(([t,m,h])=>pluck(o+t,m,.25,.2,Math.min(2.6,h*q+.9),.3));
     if(++b<bars){setTimeout(bar,16);return}
+    // round the tone off: a gentle low-pass takes the twang out, like nylon strings played with fingertips
+    [L,Rt].forEach(d=>{let a=0,b2=0;for(let r=0;r<2;r++)for(let i=0;i<n;i++){a+=(d[i]-a)*.42;b2=a*.8+d[i]*.2;d[i]=b2}});
     let pk=0;const eL=L.slice(),eR=Rt.slice(),dl=Math.round(q*.75*R);
     for(let i=0;i<n;i++){const k=(i-dl+n)%n;L[i]+=eR[k]*.16;Rt[i]+=eL[k]*.16;pk=Math.max(pk,Math.abs(L[i]),Math.abs(Rt[i]))}
     for(let i=0;i<n;i++){L[i]*=.8/pk;Rt[i]*=.8/pk}
@@ -2400,6 +2403,9 @@ function nextLevel(){
     setTimeout(()=>{board.classList.remove('in');busy=false;resetHint();afterMove();firstCard()},550);
   },450);
 }
+// a slide only counts when it lines up 3 of a kind (or uses a power-up); otherwise the piece goes back and no move is spent
+function makes(a,b){if(isPU(g[a])||isPU(g[b]))return true;[g[a],g[b]]=[g[b],g[a]];const ok=(can(g[a])&&group(a).size>=3)||(can(g[b])&&group(b).size>=3);[g[a],g[b]]=[g[b],g[a]];return ok}
+function tellNoMatch(){msg.textContent='No match there. A slide has to line up 3 of a kind.';FX.back();buzz(20)}
 function drop(a,b){
   if(a===b||over||busy||falling||moves<=0||g[a]<=0||g[b]<0)return;if(g[b]===0){tellDry();return}if(!adj(a,b)){msg.textContent='Parts move one square at a time.';buzz(30);FX.back();render();return}
   if(ICE[a]>0||ICE[b]>0){msg.textContent='❄️ Frozen pieces cannot move. Bring 2 more like it next to it.';buzz(30);FX.stuck();render();return}
@@ -2407,6 +2413,7 @@ function drop(a,b){
   if(pa&&pb){moves--;combo=0;msg.textContent='Double power!';fire([a,b]);return}
   if((g[a]===9&&can(g[b]))||(g[b]===9&&can(g[a]))){const m=g[a]===9?a:b;moves--;combo=0;fire([m],g[m===a?b:a]);return}
   if(pa||pb){[g[a],g[b]]=[g[b],g[a]];moves--;combo=0;const at=pa?b:a,o=pa?a:b;if(g[o]>0)tryMerge(o);render();fire([at]);return}
+  if(!makes(a,b)){tellNoMatch();render();return}
   [g[a],g[b]]=[g[b],g[a]];
   moves--;combo=0;
   const m1=tryMerge(b),m2=g[a]?tryMerge(a):false;if(!m1&&!m2)deliver();
@@ -2694,6 +2701,7 @@ function settleBack(d){cells.forEach(c=>c.classList.remove('lift'));ease(d.i,d.d
 function swapTo(a,b,dx,dy){
   if(over||busy||falling||sliding||moves<=0){render();return}
   if(!canGo(a,b)){cells.forEach(c=>c.classList.remove('lift'));drop(a,b);return}
+  if(adj(a,b)&&!makes(a,b)){tellNoMatch();settleBack({i:a,to:b,dx:dx||0,dy:dy||0});return}
   const u=STEP(),x=(b%W-a%W)*u,y=((b/W|0)-(a/W|0))*u,q=Math.max(40,130*(1-Math.max(Math.abs(dx||0),Math.abs(dy||0))/u));sliding=true;FX.slide();
   cells.forEach(c=>c.classList.remove('lift'));cells[a].classList.add('go');ease(a,dx||0,dy||0,x,y,q,1.07);ease(b,-(dx||0),-(dy||0),-x,-y,q);
   setTimeout(()=>{sliding=false;drop(a,b)},q+10);
@@ -2780,7 +2788,8 @@ let updReady=false;
 function applyUpdate(){try{if(sessionStorage.getItem('mw-upd')===updReady)return;sessionStorage.setItem('mw-upd',updReady);if(!$h('home').classList.contains('show')){saveLvl();sessionStorage.setItem('mw-resume','1')}}catch(e){}location.reload()}
 function offerUpdate(v){
   updReady=v;const quiet=$h('home').classList.contains('show')&&!document.querySelector('#set.show,#story.show,#games.show,#help.show,#quilt.show');
-  if(quiet)applyUpdate();else $h('upd').classList.add('show');
+  // never during play: the update waits for the main menu
+  if(quiet)applyUpdate();else $h('upd').classList.toggle('show',$h('home').classList.contains('show'));
 }
 $h('upd').onclick=applyUpdate;
 function watchUpdates(reg){
