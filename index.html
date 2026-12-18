@@ -823,7 +823,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='7f53db8c3c';
+const VERSION='69771e0fb3';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2160,7 +2160,7 @@ function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
   cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=' mud';else if(dryNow.has(i))c.className+=' dry';
-    if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}});
+    if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;if(winds&&trail[i])followTrail(e,i,U);else{e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}}});
   document.getElementById('lvlname').textContent='Level '+lvlNo;document.getElementById('jst').textContent=J.stars;
   document.getElementById('goal').innerHTML=LEVELS[lvl].o.map((o,k)=>chip(o,prog[k]||0,LEVELS[lvl].o.length)).join('');document.getElementById('goal').className='g'+LEVELS[lvl].o.length;
   document.getElementById('moves').textContent=moves;document.getElementById('moves').classList.toggle('low',moves<=5&&moves>0);
@@ -2227,10 +2227,21 @@ function stepFall(){
 }
 const FT=d=>.2*Math.sqrt(d);
 let offx=Array(N).fill(0),off=Array(N).fill(0),spawned=new Set(),fallMs=300;
+/* when a piece has to go around something, every piece follows its real route square by square. trail[k] = [step,x,y] stops, winds = somebody turned */
+let trail=[],winds=false;
+const stepAt=s=>s<=6?FT(s):FT(6)+(s-6)*.045;
+function followTrail(e,k,U){
+  const T=trail[k],x=k%W,y=k/W|0,end=stepAt(T[T.length-1][0]),born=spawned.has(k),from=T[0][0];if(!end)return;
+  const at=(p,o)=>({transform:'translate('+(p[1]-x)*U+'px,'+(p[2]-y)*U+'px)'+(T.length<2?' scale(.3)':''),opacity:o,offset:Math.min(1,stepAt(p[0])/end)});
+  const F=[];if(T.length<2){F.push(at([0,x,y],0),at([Math.max(0,from-1),x,y],0),{transform:'none',opacity:1,offset:1})}
+  else{if(from>0)F.push(at([0,T[0][1],T[0][2]],born?0:1));T.forEach((p,n)=>F.push(at(p,born&&!n?0:1)))}
+  e._a=e.animate(F,{duration:end*1000,fill:'backwards'});e.animate([{transform:'none'},{transform:'scale(1.05,.93)'},{transform:'none'}],{duration:120,delay:end*1000});
+}
 function settleAll(){
-  spawned=new Set();off=Array(N).fill(0);offx=Array(N).fill(0);let any=false,step=0;const dry=dryCells();
-  const move=(a,b,dx)=>{g[b]=g[a];off[b]=off[a]+1;offx[b]=offx[a]+dx;g[a]=0;off[a]=0;offx[a]=0;if(spawned.has(a)){spawned.delete(a);spawned.add(b)}};
-  const drop1=(k,d)=>{const B=BQ>0&&k<W*3&&g.filter(v=>v===BK).length<2&&colFree(k%W);if(B)BQ--;g[k]=B?BK:newTier(k);off[k]=d;offx[k]=0;spawned.add(k)};
+  spawned=new Set();off=Array(N).fill(0);offx=Array(N).fill(0);let any=false,step=0,last=0;const dry=dryCells();trail=Array(N).fill(null);winds=false;
+  const stop=(a,b)=>{const T=trail[a]||[[0,a%W,a/W|0]],p=T[T.length-1];if(p[0]<step-1)T.push([step-1,p[1],p[2]]);T.push([step,b%W,b/W|0]);trail[a]=null;trail[b]=T;last=step};
+  const move=(a,b,dx)=>{stop(a,b);if(dx)winds=true;g[b]=g[a];off[b]=off[a]+1;offx[b]=offx[a]+dx;g[a]=0;off[a]=0;offx[a]=0;if(spawned.has(a)){spawned.delete(a);spawned.add(b)}};
+  const drop1=(k,d)=>{const B=BQ>0&&k<W*3&&g.filter(v=>v===BK).length<2&&colFree(k%W);if(B)BQ--;g[k]=B?BK:newTier(k);off[k]=d;offx[k]=0;spawned.add(k);trail[k]=[[step-1,k%W,(k/W|0)-1],[step,k%W,k/W|0]];last=step};
   while(step<160){
     step++;let moved=false;
     for(let y=H-1;y>=0;y--)for(let x=0;x<W;x++){
@@ -2245,11 +2256,11 @@ function settleAll(){
     }
     if(!moved){ // boxed in on every side: one slips out from behind
       const k=g.findIndex((v,q)=>v===0&&K[q]===0&&!dry.has(q));if(k<0)break;
-      let q=k;while(q>=W&&K[q-W]===0&&g[q-W]===0)q-=W;drop1(q,1);
+      let q=k;while(q>=W&&K[q-W]===0&&g[q-W]===0)q-=W;drop1(q,1);if(q>=W&&K[q-W]!==1){trail[q]=[[step,q%W,q/W|0]];winds=true} /* it pops up in place, never through what is above */
     }
     any=true;
   }
-  fallMs=FT(Math.max(0,...off))*1000+130;
+  fallMs=(winds?stepAt(last):FT(Math.max(0,...off)))*1000+130;
   return any;
 }
 const LUCK=.1; // how often a new piece is allowed to finish a match by itself
