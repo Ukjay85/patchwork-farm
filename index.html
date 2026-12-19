@@ -651,6 +651,15 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 #bsvg.run .mlfoam circle{animation:mlfoam 1.1s ease-in-out infinite alternate}@keyframes mlfoam{from{transform:scale(.75)}to{transform:scale(1.15) translateY(-1px)}}
 @media (prefers-reduced-motion:reduce){#bsvg.run .mlflow path,#bsvg.run .mlfoam circle{animation:none}}
 
+/* the flour sack puzzle */
+#mg.g-mill .bbox{background:linear-gradient(180deg,#4b5f7a,#22304a);border-color:#cfe0f5}
+#sks{position:relative;width:100%;touch-action:none}.sk{position:absolute;top:0;cursor:grab;transition:transform .22s ease-out;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}.sk>div{width:100%;height:100%;transition:transform .32s}.sk svg{width:100%;height:100%;display:block;pointer-events:none}.sk.hold{z-index:2;filter:drop-shadow(0 0 6px #ffe08a)}.sk.lit{filter:drop-shadow(0 0 9px #ffd75e)}
+.skw{position:absolute;right:0;width:38px;height:38px;padding:0;margin:0;z-index:3;border-radius:50%;border:2px solid #fff3cf;background:linear-gradient(#ffd75e,#e8930c);color:#4a1a10;font:900 20px/1 system-ui,sans-serif;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+#skd{position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:none;transition:opacity .5s}#skd.gone{opacity:0;pointer-events:none}
+#sktry{cursor:pointer;background:linear-gradient(#a6e05a,#3f8a1d);box-shadow:0 4px 0 #27590f;padding:10px!important}
+#sks.won .skw{display:none}#sks.won .sk{animation:skwon 1.6s ease-in-out infinite alternate}@keyframes skwon{from{filter:drop-shadow(0 0 2px #ffe08a)}to{filter:drop-shadow(0 0 10px #ffe08a)}}
+#sks.dusty .skw,#sks.dusty #skout{visibility:hidden}#skout{position:absolute;left:0;right:0;text-align:center;font:700 13px/18px system-ui,sans-serif;color:#cfe0f5}#sks.won .sk[data-p="3"]{opacity:.35;animation:none}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -864,7 +873,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='be5c270b6c';
+const VERSION='f4ec9a9a9d';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1615,7 +1624,7 @@ function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e
 function goLevel(n){RP=null;lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;J.won=null;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.won=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
-  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -3274,11 +3283,70 @@ function playTrial(n){const L=TRIALS[n],ice=L.boards&&L.boards[0].ice.length;
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
+// ---- Book Two, chapter 1 mystery: one old stamp was printed across three flour sacks, and a fourth sack does not belong.
+// Dust them off, stack the right three, read the initial ----
+// p = which strip of the stamp a sack carries (0 top, 1 middle, 2 bottom, 3 the odd one out, from another stamp), r = 1 when it is upside down, x = how far it was slid (-3 to 3)
+const SKH=90;
+const skStamp=`<g fill='none' stroke='#34508f' stroke-width='5'><circle cx='160' cy='135' r='124'/><circle cx='160' cy='135' r='112' stroke-width='2.500' stroke-dasharray='9 5'/></g><g fill='#34508f'>${[0,1,2,3,4,5].map(i=>`<ellipse cx='160' cy='38' rx='7.500' ry='12' transform='rotate(${i*60} 160 49)'/>`).join('')}<circle cx='160' cy='49' r='6.500' fill='#f2e6c8'/><path d='M157.800 66h4.400v13h-4.400zM160 78q-13 1 -17 -11q13 -1 17 11zM160 78q13 1 17 -11q-13 -1 -17 11z'/><path d='M84 88h44l32 62 32-62h44v15h-13v78h13v15h-50v-15h13v-57l-33 66h-12l-33-66v57h13v15h-50v-15h13v-78h-13z'/>${[[92,216,-34],[112,229,-22],[134,237,-10],[186,237,10],[208,229,22],[228,216,34]].map(([x,y,a])=>`<ellipse cx='${x}' cy='${y}' rx='10' ry='4.500' transform='rotate(${a+(x<160?62:-62)} ${x} ${y})'/>`).join('')}<circle cx='160' cy='240' r='4'/></g>`;
+// the odd one out: the same M, but its inner ring is a plain line instead of dashes
+const skOdd=skStamp.replace(/ stroke-dasharray='[^']*'/,'');
+const skArt=(p,S)=>`<svg viewBox='0 0 320 ${SKH}' preserveAspectRatio='none'><defs><clipPath id='skc${p}'><path d='M20 1H300Q307 45 300 89H20Q13 45 20 1Z'/></clipPath><linearGradient id='skg${p}' x2='0' y2='1'><stop stop-color='#fff7e2'/><stop offset='.18' stop-color='#f5e9cb'/><stop offset='.8' stop-color='#ecdcb8'/><stop offset='1' stop-color='#cdb489'/></linearGradient></defs>
+<path d='M22 2Q8 -1 2 9Q8 16 12 24V66Q8 74 2 81Q8 91 22 88M298 2Q312 -1 318 9Q312 16 308 24V66Q312 74 318 81Q312 91 298 88' fill='#e2cfa5' stroke='#8a6a3e' stroke-width='2'/><path d='M20 1H300Q307 45 300 89H20Q13 45 20 1Z' fill='url(#skg${p})' stroke='#8a6a3e' stroke-width='2'/>
+<g clip-path='url(#skc${p})'><g transform='translate(0 ${-SKH*(p>2?1:p)})' opacity='.86'>${p>2?skOdd:skStamp}</g>${S.map(([x,y,r,o])=>`<circle cx='${x}' cy='${y}' r='${r}' fill='#f3e7c9' opacity='${o}'/>`).join('')}<path d='M30 4V86M290 4V86' stroke='#a98a58' stroke-width='2' stroke-dasharray='5 4'/></g></svg>`;
+function openSacks(k,test,bonus){
+  const s=mgOpen({t:'📜 The Flour Sack Stamp',tip:'Four old sacks, covered in flour. Rub them clean!',test,bonus,cls:'g-mill',hint:BULB+'Hint',hintf:skHint,again:()=>openSacks(k,test,bonus)}),b={tries:4,hint:0,dust:true};M.b=b;
+  // mixed up so that no sack starts in its place the right way up, no two line up, and the odd one is in the stack
+  do b.S=mix([0,1,2,3]).map(p=>({p,r:Math.random()<.5?1:0}));while(b.S[3].p===3||b.S.some((q,i)=>q.p===i&&!q.r)||b.S.every(q=>q.r)||!b.S.some(q=>q.r));
+  mix([-3,-2,-1,1,2,3]).slice(0,4).forEach((x,i)=>b.S[i].x=x);
+  const W=b.W=gw(),w=b.w=W*.8,h=b.h=Math.min(w*SKH/320*1.12,(gh()-92)/4),H=b.H=h*4+28;b.step=W*.032;
+  s.innerHTML='<div id="sks" style="height:'+H+'px"><div id="skout" style="top:'+(h*3+5)+'px">Leave one out</div>'+[0,1,2,3].map(p=>'<div class="sk" data-p="'+p+'" style="width:'+w+'px;height:'+h+'px;left:'+(W-w)/2+'px"><div>'+skArt(p,Array.from({length:22},()=>[rnd(30,290),rnd(3,87),rnd(1.5,5),rnd(.45,.9).toFixed(2)]))+'</div></div>').join('')+[0,1,2].map(i=>'<button class="skw" data-w="'+i+'" style="top:'+(h*(i+1)-19+(i===2?14:0))+'px" aria-label="Swap these two sacks">⇅</button>').join('')+'<canvas id="skd"></canvas></div><div id="sktry" class="bpbtn">Read the stamp</div>';
+  $h('gl').style.visibility=$h('sktry').style.visibility='hidden';
+  const box=$h('sks');box.classList.add('dusty');let d=null;
+  box.onpointerdown=e=>{if(M.done||M.out||b.dust)return;initAudio();const wb=e.target.closest('.skw');if(wb){skSwap(+wb.dataset.w);return}const c=e.target.closest('.sk');if(!c)return;e.preventDefault();const q=b.S.find(q=>q.p===+c.dataset.p);d={q,c,x:e.clientX,y:e.clientY,x0:q.x,mv:0};try{box.setPointerCapture(e.pointerId)}catch(_){}c.classList.add('hold')};
+  box.onpointermove=e=>{if(!d)return;const dx=e.clientX-d.x;if(Math.abs(dx)>7||Math.abs(e.clientY-d.y)>12)d.mv=1;if(!d.mv)return;const n=Math.max(-3,Math.min(3,Math.round(d.x0+dx/b.step)));if(n!==d.q.x){d.q.x=n;FX.pipe();buzz(6);skDraw()}};
+  box.onpointerup=box.onpointercancel=e=>{if(!d)return;const t=d;d=null;t.c.classList.remove('hold');if(e.type==='pointercancel'||M.done)return;
+    const dy=e.clientY-t.y,i=b.S.indexOf(t.q);if(Math.abs(dy)>h*.55&&Math.abs(dy)>Math.abs(e.clientX-t.x)){t.q.x=t.x0;const j=i+(dy>0?0:-1);if(j>=0&&j<3){skSwap(j);return}skDraw();return}
+    if(!t.mv){t.q.r^=1;FX.slide();skDraw()}};
+  $h('sktry').onclick=skTry;skDraw();skDust();
+}
+// the flour: rub most of it away and the rest blows off
+function skDust(){
+  const b=M.b,c=$h('skd'),W=b.W,H=b.H,q=Math.min(2,devicePixelRatio||1),x=c.getContext('2d'),me=M;c.width=W*q;c.height=H*q;x.scale(q,q);const L=(W-b.w)/2;
+  x.fillStyle='#f8f1e0';// each sack gets its own coat, so you can see how they lie
+  const coat=new Path2D();b.S.forEach((q,i)=>{const X=L+q.x*b.step,Y=i*b.h+(i===3?28:0),w=b.w,h=b.h;coat.moveTo(X+10,Y);coat.lineTo(X+w-10,Y);coat.quadraticCurveTo(X+w+3,Y+h/2,X+w-10,Y+h);coat.lineTo(X+10,Y+h);coat.quadraticCurveTo(X-3,Y+h/2,X+10,Y)});x.save();x.clip(coat);x.fillRect(0,0,W,H);
+
+  for(let i=0;i<260;i++){x.fillStyle=['#fffdf6','#efe4cb','#fff8e8','#e9dcbf'][i%4];x.globalAlpha=rnd(.25,.7);x.beginPath();x.arc(rnd(0,W),rnd(4,H-4),rnd(3,13),0,7);x.fill()}x.globalAlpha=1;x.restore();x.strokeStyle='rgba(150,118,70,.55)';x.lineWidth=2;x.stroke(coat);x.globalCompositeOperation='destination-out';x.lineCap='round';x.lineWidth=Math.max(40,b.h*.62);
+  const nx=10,ny=12,hit=new Set();let p=null,snd=0;b.rub=(X,Y)=>{if(M!==me||!b.dust)return;x.beginPath();x.moveTo(p?p[0]:X-.1,p?p[1]:Y);x.lineTo(X,Y);x.stroke();
+    const n=p?Math.max(1,Math.ceil(Math.hypot(X-p[0],Y-p[1])/12)):1,f=p||[X,Y];for(let t=0;t<=n;t++){const gx=Math.floor((f[0]+(X-f[0])*t/n-L)/b.w*nx),gy=Math.floor((f[1]+(Y-f[1])*t/n)/H*ny);for(let a=-1;a<2;a++)for(const o of[0])if(gx+a>=0&&gx+a<nx&&gy>=0&&gy<ny)hit.add((gy+o)*nx+gx+a)}
+    p=[X,Y];const now=Date.now();if(now-snd>170){snd=now;FX.grass()}if(hit.size>=nx*ny*.72){b.dust=false;c.classList.add('gone');$h('sks').classList.remove('dusty');FX.find();setTimeout(()=>c.remove(),600);$h('gl').style.visibility=$h('sktry').style.visibility='';$h('gtip').innerHTML='One stamp, three sacks, and one that does not belong! <b>Slide</b> them, <b>tap</b> to turn one over, <b>⇅</b> to swap. Hal\'s rule: the flower always grows up.';skDraw()}};
+  const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*W/r.width,(e.clientY-r.top)*H/r.height]};
+  c.onpointerdown=e=>{e.preventDefault();initAudio();p=null;try{c.setPointerCapture(e.pointerId)}catch(_){}b.rub(...at(e))};c.onpointermove=e=>{if(p&&(e.buttons||e.pointerType==='touch'))b.rub(...at(e))};c.onpointerup=c.onpointercancel=()=>{p=null};
+}
+const skStars=b=>Math.max(1,Math.min(b.hint?2:3,b.tries-1));
+function skDraw(){const b=M.b;b.S.forEach((q,i)=>{const e=document.querySelector('.sk[data-p="'+q.p+'"]');e.style.transform='translate('+q.x*b.step+'px,'+(i*b.h+(i===3?28:0))+'px)';e.firstChild.style.transform='rotate('+(q.r?180:0)+'deg)'});if(!M.done&&!M.out)$h('ginfo').innerHTML=b.dust?'&nbsp;':mgLeftTxt(b.tries,'try','tries',skStars(b))}
+function skSwap(i){const b=M.b;[b.S[i],b.S[i+1]]=[b.S[i+1],b.S[i]];FX.slide();buzz(10);skDraw()}
+function skTry(){
+  const b=M.b;if(M.done||M.out||b.dust)return;initAudio();const S=b.S.slice(0,3),line=S.every(q=>q.x===S[0].x),n=S.filter((q,i)=>q.p===i&&!q.r).length;
+  if(n===3&&line){const s=skStars(b);$h('sktry').style.display='none';$h('sks').classList.add('won');b.S.forEach(q=>q.x=0);mgWin(s,'The stamp says M!');skDraw();$h('gtip').textContent='An M and a flower. “That\'s a very old sack,” says Hal, and looks away.';return}
+  // a whole stamp read upside down is an honest mistake, so it costs nothing
+  if(line&&S.every((q,i)=>q.p===2-i&&q.r)){FX.hint();$h('gtip').textContent='A W? Look again. The flower is growing down!';return}
+  b.tries--;FX.miss();buzz([30,30,30]);skDraw();const odd=S.some(q=>q.p===3);if(b.tries<1){mgLose('The sacks tumble over. Stack them again!');return}
+  $h('gtip').textContent=n===3?'So close! Slide the sacks until every line meets.':n?n+' of the 3 sacks '+(n===1?'is':'are')+' in the right place, right way up.':odd?'Not yet. One sack in the stack has a different ring. Look closely!':'Not yet. Find the sack with the flower. It goes on top.';
+}
+// puts one sack where it belongs; sliding them into line is left to the player
+function skHint(){
+  const b=M.b;if(b.dust)return;const i=b.S.slice(0,3).findIndex((q,i)=>q.p!==i||q.r);b.hint++;FX.hint();
+  if(i<0){const t=b.S[0].x,q=b.S.slice(0,3).find(q=>q.x!==t);if(q)q.x=t;$h('gtip').textContent=q?'That one lines up now.':'It all lines up. Read the stamp!'}
+  else{const j=b.S.findIndex(q=>q.p===i);[b.S[i],b.S[j]]=[b.S[j],b.S[i]];b.S[i].r=0;$h('gtip').textContent=['The flower goes at the top.','This one belongs in the middle.','And this one goes at the bottom.'][i];const e=document.querySelector('.sk[data-p="'+i+'"]');e.classList.add('lit');setTimeout(()=>e.classList.remove('lit'),1600)}
+  skDraw();
+}
+GI.sacks=ART[25];SG.sacks={t:'📜 The Flour Sack Stamp',f:(k,t,b)=>openSacks(k,t,b)};
+
 // ---- which mini games do people like? Counted on this phone only. Nothing is sent unless the player taps "Send" ----
 // per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v last answer (1 liked / -1 not / 0 not sure), y, n and u how many thumbs up, thumbs down and not sure
 // FUNTEST: while the game is being tested, ask after every mini game. Set to false before release to ask only once per game
 const FUNTEST=true;
-const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]));
+const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Flour sack stamp']]));
 let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
 const funAdd=(k,f,n)=>{if(!FUNN[k])return;const o=FUN[k]=FUN[k]||{};o[f]=(o[f]||0)+(n||1);funSave()},funSave=()=>{try{localStorage.setItem(FUNK,JSON.stringify(FUN))}catch(e){}};
 // every game starts through SG. Plays from the tester menu are not counted, but can still get a thumb
