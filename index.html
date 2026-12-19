@@ -634,6 +634,11 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .cell.wall{z-index:1}.cell.wall .thing{background:none;box-shadow:none;overflow:visible}.cell.wall .thing img{position:absolute;left:-2px;top:-12%;width:calc(100% + 4px);height:137%;max-width:none;filter:none}
 .cell.snl .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0,100% 100%)}.cell.snr .thing img{clip-path:polygon(100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%,0 100%,0 0)}.cell.snl.snr .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%)}
 .chal{display:block;width:max-content;margin-top:2px;padding:3px 8px;border-radius:20px;vertical-align:2px;font-size:11px;line-height:1.2;color:#fff;background:linear-gradient(#ff8a3c,#d8321f);box-shadow:0 0 0 1.5px #ffd98a,0 2px 5px rgba(0,0,0,.4);text-shadow:0 1px 1px rgba(90,10,0,.6)}
+/* mini game thumbs, and the results box */
+#sfun{grid-column:1/-1}.funb{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(30,6,14,.6);padding:16px}.funb .bbox{width:min(90vw,350px);animation:bpop .3s cubic-bezier(.2,1.4,.4,1);text-align:center}
+.fug{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;font-size:18px}.fug img{width:44px;height:44px;object-fit:contain}
+.fuv{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fuv button{border:0;border-radius:18px;padding:12px 6px;font-size:42px;line-height:1.15;background:linear-gradient(#8fd35a,#4c9a2a);box-shadow:0 4px 0 #2f6d17;cursor:pointer}.fuv button+button{background:linear-gradient(#ffb06a,#e0701f);box-shadow:0 4px 0 #a34a0c}.fuv small{display:block;font:800 15px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.funo{margin-top:14px;padding:10px 22px;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}.fup{margin:4px 0 10px;font-size:14px}.funb textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 12px;background:#fff6e2;color:#3a2016;font:15px/1.4 system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -656,7 +661,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 <div class="srow" id="rowvib"><span class="sn">📳 Vibration</span><button class="tog" role="switch" data-s="vib" aria-label="Vibration"></button></div>
 <div class="srow"><span class="sn"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hints<small>Pulse a match when you pause</small></span><button class="tog" role="switch" data-s="hints" aria-label="Hints"></button></div>
 <div class="srow"><span class="sn">💥 Screen shake</span><button class="tog" role="switch" data-s="shake" aria-label="Screen shake"></button></div>
-<div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
+<div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
 <div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
 <div id="help"><div class="bbox"><div class="pt">How to Play</div><div id="hlist"></div><div id="hok" class="bpbtn">Got it</div></div></div>
@@ -848,7 +853,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='f762a023f6';
+const VERSION='fcb203f5c6';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -988,7 +993,7 @@ const turn=(m,k)=>{for(k=((k%4)+4)%4;k>0;k--)m=((m<<1)|(m>>3))&15;return m};
 let Z=null;
 const pzDone=()=>(J.pz||{})[J.ch]||0;
 function pzReady(){const a=CH[J.ch].acts;return !!a&&pzDone()<a.length&&((J.wins||{})[J.ch]||0)>=a[pzDone()][0]&&!CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k])}
-const SG={hunt:{t:'🔍 Parts hunt',f:(k,t)=>openHunt(k,t)},hunt3:{t:'🌾 Tall grass hunt'},pipe:{t:'💧 Pipe puzzle',f:(k,t)=>openPipes(k,t)},pipe3:{t:'💧 Leaky pipes'},sort:{t:'🌽 Sort the harvest',f:(k,t,b)=>openSort(k,t,b)},hunt4:{t:'🔦 Dark loft hunt'},hammer:{t:'🔨 Hammer time',f:(k,t,b)=>openHammer(k,t,b)},hammer3:{t:'🔨 Roadside fence'},pipe4:{t:'💧 Garden pipes'},hunt5:{t:'🔦 Up in the attic'},bridge:{t:'🪵 Bridge the creek',f:(k,t,b)=>openBridge(k,t,b)},bridge2:{t:'🪵 Mend the orchard fence'},plant:{t:'🌱 Planting rows',f:(k,t,b)=>openPlant(k,t,b)},plant2:{t:'🌷 Plant the flower beds'},code:{t:'🗝️ The scarecrow\'s secret',f:(k,t,b)=>openCode(k,t,b)},map:{t:'🗺️ A torn old map',f:(k,t,b)=>openMap(k,t,b)},catch:{t:'🍎 Apple catch',f:(k,t,b)=>openCatch(k,t,b)},lock:{t:'🔒 The box under the tree',f:(k,t,b)=>openLock(k,t,b)},chest:{t:'🧰 The attic chest',f:(k,t,b)=>openChest(k,t,b)},orders:{t:'🏮 Festival orders',f:(k,t,b)=>openOrders(k,t,b)},booth:{t:'🎪 Run a festival booth',f:(k,t,b)=>openBooth(k,t,b)},slide:{t:'🖼️ Grandpa\'s old photo',f:(k,t)=>openSlide(k,t)}};
+const SG={hunt:{t:'🔍 Parts hunt',f:(k,t)=>openHunt(k,t)},hunt3:{t:'🌾 Tall grass hunt'},pipe:{t:'💧 Pipe puzzle',f:(k,t)=>openPipes(k,t)},pipe3:{t:'💧 Leaky pipes'},sort:{t:'🌽 Sort the harvest',f:(k,t,b)=>openSort(k,t,b)},hunt4:{t:'🔦 Dark loft hunt'},hammer:{t:'🔨 Hammer time',f:(k,t,b)=>openHammer(k,t,b)},hammer3:{t:'🔨 Roadside fence'},pipe4:{t:'💧 Garden pipes'},hunt5:{t:'🔦 Up in the attic'},bridge:{t:'🪵 Bridge the creek',f:(k,t,b)=>openBridge(k,t,b)},bridge2:{t:'🪵 Mend the orchard fence'},plant:{t:'🌱 Planting rows',f:(k,t,b)=>openPlant(k,t,b)},plant2:{t:'🌷 Plant the flower beds'},code:{t:'🗝️ The scarecrow\'s secret',f:(k,t,b)=>openCode(k,t,b)},map:{t:'🗺️ A torn old map',f:(k,t,b)=>openTorn(k,t,b)},catch:{t:'🍎 Apple catch',f:(k,t,b)=>openCatch(k,t,b)},lock:{t:'🔒 The box under the tree',f:(k,t,b)=>openLock(k,t,b)},chest:{t:'🧰 The attic chest',f:(k,t,b)=>openChest(k,t,b)},orders:{t:'🏮 Festival orders',f:(k,t,b)=>openOrders(k,t,b)},booth:{t:'🎪 Run a festival booth',f:(k,t,b)=>openBooth(k,t,b)},slide:{t:'🖼️ Grandpa\'s old photo',f:(k,t)=>openSlide(k,t)}};
 // bonus sorting: every third level once the harvester is running, taking turns between the two hardest rounds
 const bonusReady=()=>J.ch>=3&&lvlNo%3===0&&J.bonus!==lvlNo;
 const BONUS=()=>[['sort',3],J.ch>3?['hammer',2]:['sort',4],...(J.ch>5?[['plant',1]]:[]),...(J.ch>6?[['catch',1]]:[]),['sort',4],...(J.ch>3?[['hammer',3]]:[])];
@@ -1425,9 +1430,9 @@ function cdTry(){
 function cdHint(){const b=M.b;b.hint++;FX.hint();document.querySelectorAll('#cnote>div').forEach((e,i)=>e.className=b.C[i][0](b.row)?'yes':'nope');cdDraw()}
 
 // ---- the torn map: turn and swap the pieces until the map is whole ----
-function openMap(k,test,bonus,again){
+function openTorn(k,test,bonus,again){
   let b=again;if(!b){b={};do{b.a0=mix([...Array(8).keys()]);b.r0=b.a0.map(()=>Math.random()*4|0);const seen=new Set();let cyc=0;b.a0.forEach((_,i)=>{if(!seen.has(i)){cyc++;for(let j=i;!seen.has(j);j=b.a0[j])seen.add(j)}});b.best=8-cyc+b.r0.reduce((t,r)=>t+(4-r)%4,0)}while(b.best<13||b.best>19)}
-  const s=mgOpen({t:'🗺️ The Torn Map',tip:'Tap a piece to turn it. Drag a piece to swap it.',test,bonus,cls:'g-map',hint:BULB+'Hint (-3)',hintf:mpHint,again:()=>openMap(k,test,bonus,b)}),u=b.u=Math.floor(Math.min(gw()/2-4,(gh()-4)/4)),m=M;
+  const s=mgOpen({t:'🗺️ The Torn Map',tip:'Tap a piece to turn it. Drag a piece to swap it.',test,bonus,cls:'g-map',hint:BULB+'Hint (-3)',hintf:mpHint,again:()=>openTorn(k,test,bonus,b)}),u=b.u=Math.floor(Math.min(gw()/2-4,(gh()-4)/4)),m=M;
   b.at=[...b.a0];b.rot=[...b.r0];b.n=0;b.lim=Math.ceil(b.best*1.7)+6;m.b=b;s.style.height=u*4+'px';s.style.width=u*2+'px';
   const J2=()=>(Math.random()*4.6).toFixed(1);s.innerHTML=b.a0.map((_,p)=>'<div class="mp" data-p="'+p+'" style="width:'+u+'px;height:'+u+'px"><div style="background-image:url('+GA.map+');background-position:'+p%2/3*100+'% '+(p>>1)/3*100+'%;clip-path:polygon('+[...[0,18,37,55,79,100].map(x=>x+'% '+J2()+'%'),...[22,45,70].map(y=>(100-J2())+'% '+y+'%'),...[100,81,60,33,14,0].map(x=>x+'% '+(100-J2())+'%'),...[74,48,21].map(y=>J2()+'% '+y+'%')].join(',')+')"></div></div>').join('');
   b.E=[...s.children];mpDraw();let d=null;
@@ -2827,7 +2832,7 @@ $h('gear').onclick=$h('hgear').onclick=openSet;$h('sdone').onclick=closeSet;
 $h('set').onclick=e=>{if(e.target.id==='set')closeSet()};
 $h('shome').onclick=()=>{closeSet();openHome()};
 $h('sredo').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to restart';return}closeSet();if(!over&&!busy&&!falling)$h('restart').onclick()};
-$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
+$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem('mw-fun');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
 // phones only allow sound after a tap, and it should stop when the game is put away
 document.addEventListener('click',initAudio,true);
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume()}catch(e){}});
@@ -3222,6 +3227,42 @@ function playTrial(n){const L=TRIALS[n],ice=L.map.some(r=>r.includes('='));
   startReplay(n,{trial:1,after:()=>openTester(),msg:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
+
+// ---- which mini games do people like? Counted on this phone only. Nothing is sent unless the player taps "Send" ----
+// per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v 1 liked / -1 not / 0 not sure
+const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]));
+let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
+const funAdd=(k,f,n)=>{if(!FUNN[k])return;const o=FUN[k]=FUN[k]||{};o[f]=(o[f]||0)+(n||1);funSave()},funSave=()=>{try{localStorage.setItem(FUNK,JSON.stringify(FUN))}catch(e){}};
+// every game starts through SG. Test plays from the tester menu are left out
+Object.keys(SG).forEach(k=>{const f=SG[k].f;if(!f)return;SG[k].f=function(n,test,bonus){FG=null;if(FUNN[k]&&(!test||ARC)){FG={k,at:Date.now(),f:0};funAdd(k,test?'r':'p')}return f.call(this,n,test,bonus)}});
+{const l=sLose;sLose=function(){if(FG){FG.f++;funAdd(FG.k,'f')}return l.apply(this,arguments)}}
+const funWon=k=>{const s=({pipe:()=>Z,hammer:()=>T_,slide:()=>P,hunt:()=>Q,sort:()=>S}[k]||(()=>M))();return !!(s&&s.done&&!s.jam)};
+document.addEventListener('click',e=>{
+  const b=e.target.closest&&e.target.closest('#pgo,#hgo,#mgo,#lgo,#sback,#gr');if(!b||!FG)return;
+  const g=FG,won=funWon(g.k);setTimeout(()=>{if(FG!==g||b.getClientRects().length)return;FG=null;funAdd(g.k,won?'w':'q');funAdd(g.k,'t',Math.min(900,Math.max(1,Math.round((Date.now()-g.at)/1000))));
+    // asked once for each game, after winning it or after giving up on it
+    if(FUN[g.k].v===undefined&&(won||g.f))funAsk(g.k)},30)},true);
+{const ol=offerLater,b=$h('blat');b.onclick=()=>{const a=actNow();if(a&&J.later!==offerKey())funAdd(a[0],'s');ol()}}
+
+function funBox(h){const o=document.createElement('div');o.className='funb';o.innerHTML='<div class="bbox">'+h+'</div>';document.body.appendChild(o);return o}
+function funAsk(k){
+  const o=funBox('<div class="pt">Did you like it?</div><div class="fug">'+gico(k)+'<b>'+FUNN[k]+'</b></div><div class="fuv"><button data-v="1" aria-label="I liked it">👍<small>Yes</small></button><button data-v="-1" aria-label="I did not like it">👎<small>Not really</small></button></div><button class="funo" data-v="0">Not sure</button>');
+  o.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;FUN[k].v=+b.dataset.v;funSave();FX.pick();o.remove()};
+}
+function funText(){
+  const R=Object.keys(FUNN).filter(k=>FUN[k]).map(k=>({k,...FUN[k]})).sort((a,b)=>(b.r||0)-(a.r||0)||(b.v||0)-(a.v||0)),V={1:'👍','-1':'👎',0:'not sure'};
+  return'Patchwork Farm results\nStory level '+lvlNo0()+'\n\n'+(R.length?R.map(o=>FUNN[o.k]+(o.v===undefined?'':' '+V[o.v])+'\n  '+[['played',o.p],['replayed for fun',o.r],['won',o.w],['failed tries',o.f],['quit',o.q],['skipped',o.s]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ')+(o.t?', '+Math.max(1,Math.round(o.t/60))+' min':'')).join('\n'):'No mini games played yet.');
+}
+const lvlNo0=()=>RP?RP.home:lvlNo;
+function funSend(){
+  const t=funText(),o=funBox('<div class="pt">My results</div><p class="fup">This is everything that gets sent. It has no name or personal details in it.</p><textarea readonly rows="10" aria-label="My results"></textarea><div class="prow"><div class="bpbtn half" data-a="x">Cancel</div><div class="bpbtn half" data-a="s">Send</div></div>'),a=o.querySelector('textarea'),s=o.querySelector('[data-a=s]');a.value=t;
+  o.onclick=async e=>{const b=e.target.closest('[data-a]');if(!b&&e.target!==o)return;if(!b||b.dataset.a==='x'){o.remove();return}FX.pick();
+    // the phone's own share sheet; if there is none, copy it
+    if(navigator.share){try{await navigator.share({title:'Patchwork Farm results',text:t});o.remove();return}catch(x){if(x&&x.name==='AbortError')return}}
+    let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(x){a.focus();a.select();try{ok=document.execCommand('copy')}catch(y){}}
+    s.textContent=ok?'Copied!':'Copy it above';o.querySelector('.fup').textContent=ok?'Copied. Now paste it into a text message.':'Press and hold the text to copy it, then paste it into a message.'};
+}
+$h('sfun').onclick=()=>{FX.pick();closeSet();funSend()};
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
