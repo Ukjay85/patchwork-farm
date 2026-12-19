@@ -441,7 +441,7 @@ button:disabled{opacity:.45}
 #scene.s3,#scene.s4,#scene.s5,#scene.s6,#scene.s7{background-image:linear-gradient(180deg,rgba(14,34,50,.78) 0,rgba(18,40,54,.45) 18%,rgba(20,40,40,.08) 34%,rgba(20,20,10,0) 62%,rgba(26,24,12,.42) 80%,rgba(18,16,8,.76) 100%),var(--pic)}
 #scene.s3{--pic:var(--creek)}#scene.s4{--pic:var(--sprout)}#scene.s5{--pic:var(--orch)}#scene.s6{--pic:var(--yard)}#scene.s7{--pic:var(--night)}
 .t17{background:linear-gradient(145deg,#ffe2a6,#d99a3c)}.t18{background:linear-gradient(145deg,#8fe0d4,#1f8f86)}.t19{background:linear-gradient(145deg,#d6f0a0,#6fa52e)}.t20{background:linear-gradient(145deg,#e9f7ff,#7fb6e0)}
-.t21{background:linear-gradient(145deg,#b9a0f0,#5f3fb0)}.t22{background:linear-gradient(145deg,#6f86b8,#232f5c)}.t23{background:linear-gradient(145deg,#ffd9a0,#e0862f)}.t24{background:linear-gradient(145deg,#9a7fd0,#43297f)}
+.t21{background:linear-gradient(145deg,#b9a0f0,#5f3fb0)}.t22{background:linear-gradient(145deg,#6f86b8,#232f5c)}.t23{background:linear-gradient(145deg,#ffd9a0,#e0862f)}.t24{background:linear-gradient(145deg,#9a7fd0,#43297f)}.t25{background:linear-gradient(145deg,#f7a8bb,#bf4a6e)}
 .t40{background:linear-gradient(145deg,#fff6d8,#f2c44c);box-shadow:0 0 0 2px #fff3cf,0 0 9px rgba(255,220,120,.8)}
 .cell.exit::after{content:"";position:absolute;left:4%;right:4%;bottom:-2px;height:5px;border-radius:3px;background:#ffe27a;box-shadow:0 0 9px 2px #ffc94a;animation:glowo2 1.6s ease-in-out infinite;pointer-events:none;z-index:6}@keyframes glowo2{50%{opacity:.45}}
 .cell.vine .thing,.cell.box .thing{background:none;box-shadow:none}.cell.vine{background:radial-gradient(circle,#dff0a8,#8fbf4a)!important;box-shadow:inset 0 0 0 2px #5f8a2a!important}.cell.box{background:radial-gradient(circle,#ffe9a8,#d99a3c)!important;box-shadow:inset 0 0 0 2px #8a5a1c!important}
@@ -728,7 +728,7 @@ const ART={1:"img/67420812b845.webp",
 12:"img/0dc37b50f2ae.webp",
 13:"img/2041ba2443ca.webp"};
 ART[15]='img/1933ccbe012b.webp';ART[16]='img/86775e3e7d30.webp';
-Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
+Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "25": "img/51aa43d42296.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
 const ITEMS=[];Object.keys(ART).forEach(k=>ITEMS[k]='<img class="ic" alt="" draggable="false" decoding="sync" src="'+ART[k]+'">');
 const isPU=v=>v>=MAX&&v<=10,can=v=>(v>0&&v<MAX)||(v>10&&v<BK),tierOf=v=>v>10?2:v;
 // things that sit in the gaps of the board
@@ -736,7 +736,7 @@ const THING={weeds:"img/9f074bc08feb.webp",barrel:"img/5afc47f693ba.webp",hay3:"
 const SCENE={"rock": "img/435764269236.webp", "lav": "img/921ebc48185c.webp", "moss": "img/6bda547b9711.webp", "ledge": "img/a06e54335e85.webp", "lavw": "img/2ae34b826f9a.webp", "log": "img/ac5d39cc5034.webp"};
 Object.assign(THING,{vine:"img/6d1c05585e66.webp",lock:"img/07bc76e2e30a.webp"});
 let KV=[],AR=[],drawnAR=null;
-const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a'};
+const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a',25:'#f3e4c4'};
 // x: supplies that appear on that level
 const LEVELS=[
  {m:16,st:0,x:[],f:[11],c:0,ic:0,hi:0,o:[{k:'make',t:2,n:12}]},
@@ -864,7 +864,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='59d0d729d1';
+const VERSION='be5c270b6c';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1615,7 +1615,7 @@ function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e
 function goLevel(n){RP=null;lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;J.won=null;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.won=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
-  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>['🧊 Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -2042,7 +2042,7 @@ function play(k,v,r,at){
   if(!ready())return;const b=BUF[k];if(!b)return;const t=now0(at);if(LAST[k]&&Math.abs(t-LAST[k])<.045)return;LAST[k]=t;
   try{const n=AC.createBufferSource(),a=AC.createGain();n.buffer=b.d;n.playbackRate.value=(r||1)*rnd(.975,1.025);a.gain.value=v===undefined?1:v;n.connect(a);route(a,.1);n.start(t,b.o)}catch(e){}
 }
-const MSND={15:'crate',16:'m1',17:'barrel',18:'weeds',19:'toss',20:'m11',21:'m12',22:'m13',23:'grass',24:'m1'};
+const MSND={15:'crate',16:'m1',17:'barrel',18:'weeds',19:'toss',20:'m11',21:'m12',22:'m13',23:'grass',24:'m1',25:'toss'};
 const FX={
   mud:()=>{play('toss',.9,.62);play('water',.45,.8,.04)},
   // each part sounds like itself, a little higher with every link of a chain
@@ -2738,7 +2738,7 @@ function addSeed(D){
   }
   g[best[0]]=best[1];
 }
-const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys']};
+const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
   const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
@@ -3222,13 +3222,20 @@ function bigShuffle(why,small){
   setTimeout(()=>{const ok=same();e.remove();if(RSG===e)RSG=null;if(!ok)return;busy=false;resetHint();saveLvl()},1750);
 }
 
-// ---- Book Two trial levels: big boulders and ice bridges. Only reachable from the tester menu for now ----
+// ---- Book Two, chapter 1 (levels 81 to 90). Only reachable from the tester menu for now ----
+// levels without a boards list use the normal board maker, so their obstacles land in new places every time
 // Every level has a list of boards. A play picks one, never the same twice in a row, and half the time it is mirrored.
 // a board: b = boulders [side 0 left 1 right, row, squares wide] or ['tall', row]; ice = bridges [row, first column, last column]
 // Every ledge gets one square shorter per row going down, or falling pieces could not get in under it
 Object.assign(THING,{wall2a:'img/1166520ff243.webp',wall2b:'img/b2e13cff1d27.webp',wall2c:'img/cb18c89a1fbe.webp',wall2d:'img/d7c0e9ed7f07.webp',wall2e:'img/d2043658f783.webp',wall1a:'img/099813157739.webp',wall1b:'img/9cac4ba24df3.webp',wall1c:'img/0fa666400940.webp',wall1d:'img/769b1024047d.webp',wall1e:'img/c86e03376a5a.webp'});
 const bridge=(y,a,c)=>({b:[[0,y,a],[1,y,c]],ice:[[y,a,8-c]]}),join=(p,q)=>({b:p.b.concat(q.b),ice:p.ice.concat(q.ice)}),mix2=(A,B,f)=>A.flatMap(a=>B.map(b=>f(a,b)));
+const MUD1=[].concat(MS[1],MS[2],MS[3]);
 const TRIALS={
+ 81:{name:'Welcome to the Valley',tip:'Match flour sacks to collect them.',m:17,x:[25],f:[11],a:'',o:[{k:'collect',t:25,n:27}]},
+ 82:{name:'Muddy Millrace',tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[25],f:[13],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:25,n:25}]},
+ 84:{name:'Grain Store',tip:'📦 Match beside crates and hay to clear them. Hay takes 3 matches.',m:20,x:[25],f:[20],c:4,h:4,a:'',o:[{k:'hay',n:4},{k:'crates',n:4},{k:'collect',t:25,n:20}]},
+ 86:{name:'Ivy on the Wheel',tip:'🌿 Cut the vines before they spread, and make some wheels!',m:12,f:[25,11],v:6,vg:1,a:'t',o:[{k:'vine',n:6},{k:'make',t:3,n:7}]},
+ 88:{name:"The Miller's Cupboard",tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:16,x:[24,25],f:[11],k:4,a:'',o:[{k:'lock',n:4},{k:'collect',t:25,n:16}]},
  83:{name:'The Narrows',m:16,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
   boards:mix2([3,4,5],[[3,3],[2,4],[4,2],[4,3]],(y,[a,c])=>bridge(y,a,c))},
  85:{name:'The Long Ledge',m:27,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
@@ -3241,7 +3248,7 @@ const TRIALS={
   // other mixes were tried and left out: the computer player won under 58% of them
   boards:[[2,3,3,7,0],[2,3,3,7,1],[2,3,3,6,0],[2,3,3,6,1],[3,3,3,7,0],[3,3,3,7,1],[3,2,4,7,1],[3,4,2,7,0],[2,4,2,7,0],[2,4,2,7,1],[2,4,2,6,0],[2,4,2,6,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))}};
 // kept under names ('b83'), so the story's level count does not change. Never minus numbers: browsers can lose those in a list
-Object.entries(TRIALS).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,c:0,ic:0,hi:0},L));
+Object.entries(TRIALS).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:[],c:0,ic:0,hi:0},L));
 let lastBoard={};
 function mapBoard(L,use){
   const K=Array(N).fill(0),KV=Array(N).fill(''),fl=Math.random()<.5,ar=[],n_=L.boards.length;
@@ -3262,8 +3269,8 @@ function hitWall(q,all){
   if(cr){KV[q]='wall1'+KV[q][5];score+=15;floatTxt(q,'Crack!');return}
   fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:'#bfe6ff',d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';bump('wall',1);
 }
-function playTrial(n){const L=TRIALS[n],ice=L.boards[0].ice.length;
-  startReplay(n,{trial:1,after:()=>openTester(),msg:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
+function playTrial(n){const L=TRIALS[n],ice=L.boards&&L.boards[0].ice.length;
+  startReplay(n,{trial:1,after:()=>openTester(),msg:L.tip?L.name+'. '+L.tip:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
@@ -3365,7 +3372,7 @@ function openMill(){
 function closeMill(){mlRun++;BT=null;$h('build').classList.remove('show');$h('bsvg').classList.remove('run');$h('bnext').textContent='Next level ▶'}
 
 </script>
-<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
+<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
 <script async src="img/aeb39ecbd074.js"></script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
