@@ -639,6 +639,8 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .fug{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;font-size:18px}.fug img{width:44px;height:44px;object-fit:contain}
 .fuv{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fuv button{border:0;border-radius:18px;padding:12px 6px;font-size:42px;line-height:1.15;background:linear-gradient(#8fd35a,#4c9a2a);box-shadow:0 4px 0 #2f6d17;cursor:pointer}.fuv button+button{background:linear-gradient(#ffb06a,#e0701f);box-shadow:0 4px 0 #a34a0c}.fuv small{display:block;font:800 15px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 .funo{margin-top:14px;padding:10px 22px;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}.fup{margin:4px 0 10px;font-size:14px}.funb textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 12px;background:#fff6e2;color:#3a2016;font:15px/1.4 system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
+/* your dog can be petted */
+.wn .wme,.wmwalk{display:block;pointer-events:auto;cursor:pointer}.wme>img,.wmwalk>img,.wme .mhead img,.wmwalk .mhead img{display:block;width:100%;height:100%}.wn .wme:after{content:"";position:absolute;inset:-6px -10px -6px 4px}.wmwalk.stay{animation-play-state:paused}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -853,7 +855,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='fcb203f5c6';
+const VERSION='331fd5e9af';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2927,7 +2929,7 @@ function drawMap(){
     h+='<div class="wmb'+(open?'':' shut')+'" style="top:'+(y-52)+'px;background-image:url('+mapPic(CH[b])+')"><div><b>'+MPLACE[b]+'</b><small>Levels '+(b*10+1)+' to '+(b*10+10)+(open?' · <s class="on">★</s> '+st+'/30':' · locked')+'</small></div></div>'}
   h+='<div class="wmb wfin" style="top:'+(MPT-178)+'px;background-image:url('+mapPic(CH[8])+')"><div><b>The Harvest Festival</b><small>'+(lvlNo>MAPN?'You made it! Level '+lvlNo+' is next.':'The road ends here... for now')+'</small></div></div>';
   for(let i=0;i<MAPN;i++){const n=i+1,k=n<lvlNo?'done':n===lvlNo?'cur':'lock';tot+=bestOf(n);
-    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><img class="wme'+(mapX(i)>55?' lf':'')+'" src="'+MD.dog+'" alt="">':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
+    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><span class="wme'+(mapX(i)>55?' lf':'')+'"><img src="'+MD.dog+'" data-k="dog" alt=""></span>':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
   R.style.height=mapH+'px';R.innerHTML=h;$h('wmstars').innerHTML='<s class="on">★</s> '+tot+'/'+MAPN*3;
 }
 function openMap(n){
@@ -2936,20 +2938,30 @@ function openMap(n){
   // the dog walks up the road the first time the map is opened after a win
   if(!n&&!RP){const from=J.mapAt;if(from!==lvlNo){J.mapAt=lvlNo;saveJ()}if(from&&from<lvlNo&&lvlNo<=MAPN&&lvlNo-from<=3)mapWalk(from)}
 }
-let mapWalkEnd=null;
+let mapWalkEnd=null,mapWalkHold=0;
 function mapWalk(from){
   const R=$h('wmroad'),S=$h('wmscroll'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100,a=from-1,b=lvlNo-1,dur=Math.min(2600,1100*(b-a));
-  const w=document.createElement('img');w.className='wmwalk';w.src=MD.dog;w.alt='';R.appendChild(w);R.classList.add('walking');
-  const s0=mapY(a)-S.clientHeight*.55,s1=mapY(b)-S.clientHeight*.55,side=mapX(b)>55?-1:1,t0=performance.now();let done=false,lx=px(a);
+  const w=document.createElement('span');w.className='wmwalk';w.innerHTML='<img src="'+MD.dog+'" data-k="dog" alt="">';mapWalkHold=0;R.appendChild(w);R.classList.add('walking');
+  const s0=mapY(a)-S.clientHeight*.55,s1=mapY(b)-S.clientHeight*.55,side=mapX(b)>55?-1:1;let t0=performance.now(),was=t0,done=false,lx=px(a);
   const end=()=>{if(done)return;done=true;mapWalkEnd=null;w.remove();R.classList.remove('walking');S.scrollTop=s1;const c=R.querySelector('.wn.cur');try{if(c)c.animate([{scale:1},{scale:1.2},{scale:1}],{duration:380})}catch(_){}};
-  const step=now=>{if(done)return;const f=Math.max(0,Math.min(1,(now-t0)/dur)),p=a+(b-a)*f,j=Math.min(b-1,p|0),t=p-j,u=1-t,w0=u*u*u+3*u*u*t,k=f>.8?(f-.8)/.2:0;
+  const step=now=>{if(done)return;/* petted: he stops for a moment, then walks on */if(now<mapWalkHold)t0+=Math.max(0,now-was);was=now;w.classList.toggle('stay',now<mapWalkHold);const f=Math.max(0,Math.min(1,(now-t0)/dur)),p=a+(b-a)*f,j=Math.min(b-1,p|0),t=p-j,u=1-t,w0=u*u*u+3*u*u*t,k=f>.8?(f-.8)/.2:0;
     // along the curve of the road, then a last step off it to stand beside the button
     const x=px(j)*w0+px(j+1)*(1-w0)+side*41*k,y=mapY(j)*u*u*u+(mapY(j)+mapY(j+1))/2*3*u*t+mapY(j+1)*t*t*t-14+37*k;
     w.style.left=x+'px';w.style.top=y+'px';if(Math.abs(x-lx)>.3)w.style.scale=(x>lx?1:-1)+' 1';lx=x;S.scrollTop=s0+(s1-s0)*f;
     if(f<1)requestAnimationFrame(step);else end()};
   mapWalkEnd=end;S.scrollTop=s0;step(t0);requestAnimationFrame(step);
 }
-$h('wmap').addEventListener('pointerdown',()=>{if(mapWalkEnd)mapWalkEnd()},true);
+$h('wmap').addEventListener('pointerdown',e=>{if(!mapWalkEnd)return;
+  // a tap on the walking dog (or right beside him) pets him; a tap anywhere else skips the walk
+  const w=document.querySelector('.wmwalk'),r=w.getBoundingClientRect();if(Math.hypot(e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2)<44)petDog(w);else mapWalkEnd()},true);
+// your dog answers a tap: a hop, a tilt of the head and a bark
+let petAt=0;
+function petDog(d){
+  petAt=Date.now();if(d.dataset.busy)return;d.dataset.busy=1;initAudio();buzz(12);animalSound('dog');
+  const ms=moveHead(d,'dog')||900;if(d.className==='wmwalk')mapWalkHold=performance.now()+ms;
+  try{d.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)'},{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:520,easing:'ease-out'})}catch(_){}
+  setTimeout(()=>{delete d.dataset.busy},ms);
+}
 function closeMap(){if(mapWalkEnd)mapWalkEnd();$h('wmap').classList.remove('show','after')}
 // after every win: the dog walks to the next level, and a big button starts it
 function mapAfterWin(){if(lvlNo>MAPN)return;J.mapAt=lvlNo-1;$h('wmgo').textContent='Play level '+lvlNo;$h('wmap').classList.add('after');openMap()}
@@ -3052,6 +3064,8 @@ if($h('home').classList.contains('show'))openHome();
 $h('wmap').insertAdjacentHTML('beforeend','<div id="wmsky"><u class="cl c1"></u><u class="cl c2"></u><span class="bd b1"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span><span class="bd b2"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span><span class="bd b3"><svg viewBox="0 0 24 10"><path d="M1 8Q6 0 12 7Q18 0 23 8"/></svg></span></div>');
 // tap an animal and it moves its head and calls; scenery gives a little wobble
 {const mt=mapTap;mapTap=function(e){
+  // the tap that petted the walking dog must not also press the level button under him
+  if(Date.now()-petAt<600)return;const me=e.target.closest&&e.target.closest('.wme');if(me){petDog(me);return}
   const d=e.target.closest&&e.target.closest('.md');if(!d)return mt(e);
   if(d.dataset.busy)return;d.dataset.busy=1;initAudio();buzz(12);let dur=420;
   if(d.classList.contains('an')){const k=kindOf(d);animalSound(k);dur=moveHead(d,k)||dur}
