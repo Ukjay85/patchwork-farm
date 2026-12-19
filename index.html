@@ -641,6 +641,8 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .fuv button:last-child{background:linear-gradient(#8cc7ea,#3f86b8);box-shadow:0 4px 0 #28608a}.fup{margin:4px 0 10px;font-size:14px}.funb textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 12px;background:#fff6e2;color:#3a2016;font:15px/1.4 system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
 /* your dog can be petted */
 .wn .wme,.wmwalk{display:block;pointer-events:auto;cursor:pointer}.wme>img,.wmwalk>img,.wme .mhead img,.wmwalk .mhead img{display:block;width:100%;height:100%}.wn .wme:after{content:"";position:absolute;inset:-6px -10px -6px 4px}.wmwalk.stay{animation-play-state:paused}
+/* the back arrow beside the level number */
+.lvw{display:flex;align-items:center;gap:8px;min-width:0;justify-self:start}#lback{flex:none;display:flex;align-items:center;justify-content:center;position:relative}#lback:after{content:"";position:absolute;inset:-8px -6px -8px -10px}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -681,7 +683,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 <g><circle class="em" cx="40" cy="700" r="2.5"/><circle class="em" cx="95" cy="720" r="2" style="animation-delay:-1.5s;animation-duration:8s"/><circle class="em" cx="150" cy="690" r="3" style="animation-delay:-3s"/><circle class="em" cx="210" cy="730" r="2" style="animation-delay:-4.5s;animation-duration:9s"/><circle class="em" cx="260" cy="700" r="2.5" style="animation-delay:-2s"/><circle class="em" cx="320" cy="720" r="3" style="animation-delay:-5.5s;animation-duration:6s"/><circle class="em" cx="370" cy="690" r="2" style="animation-delay:-.8s;animation-duration:8s"/><circle class="em" cx="120" cy="750" r="2.5" style="animation-delay:-6s"/><circle class="em" cx="290" cy="760" r="2" style="animation-delay:-3.8s;animation-duration:9s"/></g>
 </svg></div>
 <div class="wrap">
-<div class="top"><div class="lv" id="lvlname">Level 1</div><div class="wal">⭐ <span id="jst">0</span></div><button id="gear" class="mute" aria-label="Settings"><img class="ui" alt="" draggable="false" src="img/a8ba78f73818.webp"></button></div>
+<div class="top"><div class="lvw"><button id="lback" class="mute" aria-label="Back"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#ffe3a0" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></button><div class="lv" id="lvlname">Level 1</div></div><div class="wal">⭐ <span id="jst">0</span></div><button id="gear" class="mute" aria-label="Settings"><img class="ui" alt="" draggable="false" src="img/a8ba78f73818.webp"></button></div>
 <div class="hud">
 <div class="mv"><b id="moves"></b><small>moves</small></div>
 <div id="goal"></div>
@@ -855,7 +857,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='0649986b71';
+const VERSION='82e1d65601';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3280,6 +3282,31 @@ function funSend(){
     s.textContent=ok?'Copied!':'Copy it above';o.querySelector('.fup').textContent=ok?'Copied. Now paste it into a text message.':'Press and hold the text to copy it, then paste it into a message.'};
 }
 $h('sfun').onclick=()=>{FX.pick();closeSet();funSend()};
+
+// ---- going back: the arrow beside the level number, and the phone's own back button or swipe ----
+// leaving a level is always safe: it is saved after every move. A level opened from the map goes back to the map
+function leaveLevel(){FX.back();if(RP)endReplay(true);else openHome()}
+$h('lback').onclick=()=>{initAudio();leaveLevel()};
+{const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');if(!RP){b.style.display='block';b.textContent='Main menu'}}}
+$h('lmap').onclick=()=>{if(RP){FX.back();endReplay(true)}else leaveLevel()};
+// windows from front to back, and the button that closes each one
+const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
+  ['hunt','hgo'],['pipe','pgo'],['sort','sback'],['ham','mgo'],['slide','lgo'],['mg','gr'],['first','fok'],['games','gback']];
+const seen=i=>{const e=$h(i);return e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'};
+// goes back one screen; false when there is nowhere left to go (the main menu)
+function goBack(){
+  const f=document.querySelector('.funb');if(f){f.remove();return true}
+  for(const[i,how]of BACKS)if(seen(i)){if(typeof how==='function')how();else if(how)$h(how).click();return true}
+  if($h('home').classList.contains('show'))return false;
+  // the repair screen opens again from PLAY
+  if(seen('build')&&J.won===lvlNo){$h('build').classList.remove('show');busy=false}
+  leaveLevel();return true;
+}
+// one spare step in the browser's history catches the back button. On the main menu it is not put back, so a second press leaves the game
+let backOn=false;
+const armBack=()=>{if(!backOn)try{history.pushState({farm:1},'');backOn=true}catch(e){}};
+document.addEventListener('click',armBack,true);
+addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
