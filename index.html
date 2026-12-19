@@ -629,6 +629,11 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 #rsh .rss{font-size:19px;fill:#fff3cf;stroke-width:5px;animation:rsf .3s .25s both}
 .rsw{transform-box:fill-box;transform-origin:center;animation:rsr 1s linear infinite}.rsw path{fill:none;stroke:#fff3cf;stroke-width:9;stroke-linecap:round}.rsw .hd{fill:#fff3cf;stroke-width:3;stroke-linejoin:round}@keyframes rsr{to{transform:rotate(360deg)}}
 
+/* Book Two trials: boulders that jut out from the sides, and the ice bridge between them */
+.area.bould::before{display:none}.area.bould img{filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}.area.bould.cut{clip-path:inset(-20% -20% -1px -20%)}
+.cell.wall{z-index:1}.cell.wall .thing{background:none;box-shadow:none;overflow:visible}.cell.wall .thing img{position:absolute;left:-2px;top:-12%;width:calc(100% + 4px);height:137%;max-width:none;filter:none}
+.cell.snl .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0,100% 100%)}.cell.snr .thing img{clip-path:polygon(100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%,0 100%,0 0)}.cell.snl.snr .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%)}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -842,7 +847,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='7932587fcd';
+const VERSION='0bc805c9bd';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1587,7 +1592,7 @@ function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e
 function goLevel(n){RP=null;lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;J.won=null;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.won=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
-  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>['🧊 Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -2130,6 +2135,7 @@ function fedBy(K,past){
 // squares cut off by mud: they stay empty until a gap is opened
 function dryCells(){const D=new Set();if(!K.includes(6))return D;const a=fedBy(K),b=fedBy(K,1);for(let k=0;k<N;k++)if(K[k]===0&&!a[k]&&b[k])D.add(k);return D}
 function layout(L,loose){
+  if(L.map)return mapBoard(L);
   const K=Array(N).fill(0),KV=Array(N).fill(''),R=n=>Math.random()*n|0,mir=!loose&&Math.random()<.6,M=k=>(k/W|0)*W+W-1-k%W;
   // outline: the top steps in at the corners, nothing more
   const a=R(3),b=mir?a:R(3),a2=a>1?R(2):0,b2=mir?a2:b>1?R(2):0;for(let x=0;x<W;x++){if(x<a||x>=W-b)K[x]=1;if(x<a2||x>=W-b2)K[W+x]=1}
@@ -2167,7 +2173,7 @@ function loadBoard(){
   DECO=Array.from({length:N},()=>DE[Math.random()*DE.length|0]);
   const room=k=>nbrs([k]).filter(q=>q!==k&&K[q]===0).length,open=[...Array(N).keys()].filter(k=>K[k]===0&&room(k)>2).sort(()=>Math.random()-.5);
   let ic=0;for(const k of open){if(ic>=(L.ic||0)+(L.hi||0))break;ICE[k]=ic<(L.hi||0)?3:2;ic++}
-  L.o.forEach(o=>{if(o.k==='crates')o.n=cr;if(o.k==='ice')o.n=ic;if(o.k==='mud')o.n=K.filter(v=>v===6).length;if(o.k==='vine')o.n=K.filter(v=>v===7).length;if(o.k==='lock')o.n=K.filter(v=>v===8).length});
+  L.o.forEach(o=>{if(o.k==='crates')o.n=cr;if(o.k==='ice')o.n=ic;if(o.k==='mud'||o.k==='wall')o.n=K.filter(v=>v===6).length;if(o.k==='vine')o.n=K.filter(v=>v===7).length;if(o.k==='lock')o.n=K.filter(v=>v===8).length});
   TARGET=K.filter(v=>v===0).length;
   sel=null;
 }
@@ -2195,15 +2201,15 @@ function openHelp(){
   document.getElementById('hlist').innerHTML=
     '<h3>Match 3 to make the next part</h3><div class="hch">'+[1,2,3,4,5].map(tile).join('<i>▸</i>')+'</div>'+
     '<h3>Bigger matches earn power-ups</h3>'+row(tile(6),'4 in a row:','hay bale clears a whole row or column')+row(tile(10),'Square:','hen helps with 3 things your goal needs')+row(tile(8),'L or T shape:','toolbox upgrades the parts around it')+row(tile(9),'5 in a row:','magnet pulls in 6 of the same piece')+
-    '<h3>In the way</h3>'+row('<span class="cratechip">'+CRATE+'</span>','Crates:','match beside them to break them')+row(thing('hay3')+thing('hay1'),'Hay stacks:','match beside them 3 times')+row(thing('mud1'),'Mud:','pieces cannot fall past it. Match beside it to wash it away')+row(thing('vine'),'Vines:','match beside them to cut them. They spread if you leave them alone')+row(thing('lock'),'Locked boxes:','match 3 keys anywhere to open the nearest one')+row(tile(BK),'Apple baskets:','clear the pieces below to bring them down to the bottom row')+row('<img alt="" src="'+SCENE.rock+'"><img alt="" src="'+SCENE.lav+'">','Big rocks and plants:','part of the farm. Nothing breaks them, so play around them')+row('<span class="icechip"></span>','Ice:','match the frozen piece to break it. A match beside it only cracks it')+row('<span class="deepchip"></span>','Dark ice:','only a match with the piece inside, a power-up or the hammer breaks it')+
+    '<h3>In the way</h3>'+row('<span class="cratechip">'+CRATE+'</span>','Crates:','match beside them to break them')+row(thing('hay3')+thing('hay1'),'Hay stacks:','match beside them 3 times')+row(thing('mud1'),'Mud:','pieces cannot fall past it. Match beside it to wash it away')+row(thing('wall2c'),'Ice bridge:','pieces cannot fall past it. Match beside it once to crack it, again to break it')+row(thing('vine'),'Vines:','match beside them to cut them. They spread if you leave them alone')+row(thing('lock'),'Locked boxes:','match 3 keys anywhere to open the nearest one')+row(tile(BK),'Apple baskets:','clear the pieces below to bring them down to the bottom row')+row('<img alt="" src="'+SCENE.rock+'"><img alt="" src="'+SCENE.lav+'">','Big rocks and plants:','part of the farm. Nothing breaks them, so play around them')+row('<span class="icechip"></span>','Ice:','match the frozen piece to break it. A match beside it only cracks it')+row('<span class="deepchip"></span>','Dark ice:','only a match with the piece inside, a power-up or the hammer breaks it')+
     '<h3>Tools</h3>'+row(tico('hammer'),'Hammer:','smash one thing')+row(tico('glove'),'Glove:','swap any two pieces')+row(tico('broom'),'Broom:','sweep a whole row')+row(tico('lunch'),'Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
   document.getElementById('help').classList.add('show');J.helped=1;saveJ();document.getElementById('ask').classList.remove('new');
 }
-function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k;e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+SCENE[a.k]+'">';a.e=e;board.appendChild(e)})}
+function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k+(BOULDER[a.k]?' bould':'');e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+(BOULDER[a.k]||SCENE[a.k])+'">';if(BOULDER[a.k]){const m=a.k==='tall'?[.125,.25/7]:[.25/a.k[1],.25/a.k[1]],t=a.full/a.h,i=e.firstChild.style;i.left=-m[0]*100+'%';i.width=(1+2*m[0])*100+'%';i.top=-m[1]*t*100+'%';i.height=(1+2*m[1])*t*100+'%';if(a.f)i.transform='scaleX(-1)';if(a.full>a.h)e.classList.add('cut')}a.e=e;board.appendChild(e)})}
 function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
-  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=' mud';else if(dryNow.has(i))c.className+=' dry';
+  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
     if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;if(winds&&trail[i])followTrail(e,i,U);else{e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}}});
   document.getElementById('lvlname').textContent='Level '+lvlNo;document.getElementById('jst').textContent=J.stars;
   document.getElementById('goal').innerHTML=LEVELS[lvl].o.map((o,k)=>chip(o,prog[k]||0,LEVELS[lvl].o.length)).join('');document.getElementById('goal').className='g'+LEVELS[lvl].o.length;
@@ -2335,7 +2341,8 @@ function hitHay(q,all){
   const n=all?0:+KV[q][3]-1,m=mid(q);spray(m.x,m.y,n?14:26,{k:'straw',cols:['#f2c94c','#ffe08a','#c98f1e'],v:[90,n?300:420],up:130,s:[6,13],d:[.5,1],g:620});FX[n?'grass':'weeds']();buzz(n?15:30);
   if(n){KV[q]='hay'+n;floatTxt(q,n+' more');score+=15}else{K[q]=0;g[q]=0;KV[q]='';floatTxt(q,'+50');score+=50;LEVELS[lvl].o.forEach((o,k)=>{if(o.k==='hay')prog[k]=(prog[k]||0)+1})}
 }
-function clearMud(q){
+function clearMud(q,all){
+  if(isWall(q)){hitWall(q,all);return}
   const m=mid(q);spray(m.x,m.y,22,{k:'chip',cols:['#5b371d','#7a4c29','#3d2412','#9a6a3e'],v:[90,400],up:150,s:[4,10],d:[.5,.95],g:1100});fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:8,c:'#9a6a3e',d:.4});FX.mud();buzz(25);floatTxt(q,'+40');score+=40;
   K[q]=0;g[q]=0;KV[q]='';LEVELS[lvl].o.forEach((o,k)=>{if(o.k==='mud')prog[k]=(prog[k]||0)+1});
 }
@@ -2387,7 +2394,7 @@ function noteMerge(t,nb,ni){
     if(o.k==='ice')prog[k]+=ni||0;
   });
   if(L.o.every((o,k)=>prog[k]>=o.n)){if(!RP)J.gift=null;
-    const bonus=(lvl+1)*100+moves*20;score+=bonus;
+    const bonus=(Math.abs(lvl)+1)*100+moves*20;score+=bonus;
     const earn=starsFor(starMoves(),L.m);if(RP){replayWon(bonus,earn);return}
     J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);J.stars+=earn;J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
     celebrate(lvlNo,bonus,earn);
@@ -2483,7 +2490,7 @@ function drop(a,b){
   afterMove();
   render(m1?b:m2?a:undefined);
 }
-function tellThing(i){const v=KV[i];msg.textContent=K[i]===7?'Match beside the vines to cut them. They spread if you wait!':K[i]===8?'🗝️ Locked! Match 3 keys anywhere to open a box.':K[i]===3?'📦 Match beside the crate to break it.':K[i]===6?'Match right beside the mud to wash it away.':K[i]===5?'Match beside the hay stack '+(+v[3]>1?v[3]+' more times':'once more')+' to clear it.':K[i]===4?(v==='weeds'?'Match beside the weeds to clear them.':'Match beside the barrel to break it.'):(v[0]==='l'&&v[1]==='a'?'The purple grass is part of the farm. Play around it!':v==='log'?'The old log is part of the farm. Play around it!':'The rocks are part of the farm. Play around them!');const A=AR.find(a=>{const x=i%W,y=i/W|0;return x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h}),c=K[i]===2&&A?A.e:cells[i];c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');K[i]===2?FX.rumble():FX.poor();buzz(20)}
+function tellThing(i){const v=KV[i];msg.textContent=K[i]===7?'Match beside the vines to cut them. They spread if you wait!':K[i]===8?'🗝️ Locked! Match 3 keys anywhere to open a box.':K[i]===3?'📦 Match beside the crate to break it.':K[i]===6&&isWall(i)?(v[4]==='2'?'🧊 Match right beside the ice to crack it.':'🧊 Cracked! One more match beside it breaks it.'):K[i]===6?'Match right beside the mud to wash it away.':K[i]===5?'Match beside the hay stack '+(+v[3]>1?v[3]+' more times':'once more')+' to clear it.':K[i]===4?(v==='weeds'?'Match beside the weeds to clear them.':'Match beside the barrel to break it.'):(v[0]==='l'&&v[1]==='a'?'The purple grass is part of the farm. Play around it!':v==='log'?'The old log is part of the farm. Play around it!':'The rocks are part of the farm. Play around them!');const A=AR.find(a=>{const x=i%W,y=i/W|0;return x>=a.x&&x<a.x+a.w&&y>=a.y&&y<a.y+a.h}),c=K[i]===2&&A?A.e:cells[i];c.classList.remove('nudge');void c.offsetWidth;c.classList.add('nudge');K[i]===2?FX.rumble():FX.poor();buzz(20)}
 // ---- tools you keep: the broom and the lunch break. Win them in side games or buy them with stars ----
 const TIC={"hammer": "img/12dee847eb11.webp", "glove": "img/a62b95c02fef.webp", "broom": "img/f24b2ae9b37c.webp", "lunch": "img/dcf97ac2dfa1.webp"},tico=k=>'<img class="tico" alt="" draggable="false" src="'+TIC[k]+'">';
 const TL={broom:{n:'Broom',d:'Sweeps a whole row clean.'},lunch:{n:'Lunch break',d:'Gives you 5 more moves.'}},PRICE=3;
@@ -2526,7 +2533,7 @@ function useBoost(i){
   if(boost==='broom'){sweep(i);return}
   if(boost==='hammer'&&K[i]===3){burst(i,['#c98b4b','#8a5a2b','#e0b27a','#6b4220'],12);K[i]=0;g[i]=0;score+=50;sThud();buzz(30);bst.hammer--;setBoost(null);noteMerge(0,1,0);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]===5){hitHay(i,1);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
-  if(boost==='hammer'&&K[i]===6){clearMud(i);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
+  if(boost==='hammer'&&K[i]===6){clearMud(i,1);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]>6){K[i]===7?clearVine(i):clearLock(i);sThud();bst.hammer--;setBoost(null);noteMerge(0,0,0);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]===4){clearThing(i);sThud();buzz(30);bst.hammer--;setBoost(null);render();resetHint();startFall();return}
   if(boost==='hammer'&&K[i]===2){tellThing(i);return}
@@ -2561,7 +2568,7 @@ function usual(skip){const c={};g.forEach(v=>{if(can(v)&&!skip.includes(v))c[v]=
 function henJobs(taken){
   const jobs=[],L=LEVELS[lvl].o.map((o,k)=>[o,k]).filter(([o,k])=>(prog[k]||0)<o.n).map(x=>x[0]),all=[...Array(N).keys()].sort(()=>Math.random()-.5);
   const get=f=>{const k=all.find(q=>!taken.has(q)&&f(q));if(k===undefined)return false;taken.add(k);jobs.push(k);return true};
-  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
+  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'||o.k==='wall'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
   for(let n=0;n<9&&jobs.length<3;n++)if(L.length)want(L[n%L.length]);
   while(jobs.length<3&&get(q=>g[q]===1));
   return jobs;
@@ -2642,10 +2649,10 @@ function afterMove(){setTimeout(()=>{
   if(over||busy||falling)return;if(deliver())return;
   if(moves<=0){over=true;dropLvl();sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
   if(K.includes(7)){if(moves<vLast){if(vCut)quiet=0;else if(++quiet>=(LEVELS[lvl].vg||1)){quiet=0;growVine()}vLast=moves}vCut=false}
-  if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the mud!','So you can reach the mud');
+  if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the '+blockName()+'!','So you can reach the '+blockName());
   saveLvl();
 },700)}
-const tellDry=()=>{msg.textContent='Clear the mud above and pieces will fall in here.'};
+const tellDry=()=>{msg.textContent=(blockName()==='ice'?'Break the ice':'Clear the mud')+' above and pieces will fall in here.'};
 function mudMove(){
   if(!K.includes(6)||g.some(v=>isPU(v)))return true;const by=k=>side(k).some(q=>K[q]===6);
   for(let i=0;i<N;i++)for(const j of[i%W<W-1?i+1:-1,i+W<N?i+W:-1]){if(j<0||g[i]<1||g[j]<1||g[i]===g[j]||ICE[i]||ICE[j])continue;
@@ -2707,8 +2714,8 @@ function addSeed(D){
 const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
-  const ic=o.t?ITEMS[o.t]:o.k==='mud'||o.k==='vine'||o.k==='lock'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
-  const lb=o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':'Merge '+o.n+' times';
+  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
+  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':'Merge '+o.n+' times';
   const verb=lb.split(' ')[0],txt=few>2?verb:few===2&&lb.length>14?verb:lb;
   return '<div class="chip'+(ok?' ok':'')+'"><span class="ci">'+ic+'</span><div><small>'+txt+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}
 const need=(n,m)=>Math.ceil(m*(n===3?2:1)/10),starsFor=(mv,m)=>mv>=need(3,m)?3:mv>=need(2,m)?2:1;
@@ -2832,13 +2839,14 @@ const FIRST={
   dark:['<span class="deepchip"></span>','Dark ice','Only a match that uses the piece inside will break it. A power-up or the hammer works too.'],
   hay:[()=>'<img alt="" src="'+THING.hay3+'">','Hay stacks','Make a match right beside a hay stack. It takes 3 matches to clear.'],
   mud:[()=>'<img alt="" src="'+THING.mud1+'">','Mud','Pieces cannot fall past mud. Make a match right beside it to wash it away.'],
+  wall:[()=>'<img alt="" src="'+THING.wall2c+'">','Ice bridge','Pieces cannot fall past the ice. Match right beside it once to crack it, and again to break it.'],
   vine:[()=>'<img alt="" src="'+THING.vine+'">','Vines','Make a match right beside a vine to cut it. Leave them alone and they spread!'],
   basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
   lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.']
 };
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
-  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6),vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8)};
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8)};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
@@ -2956,13 +2964,14 @@ addEventListener('resize',()=>{if($h('wmap').classList.contains('show'))drawMap(
 // ---- playing an old level again: the story level is put aside and comes back afterwards ----
 function startReplay(n,why){
   if(!over&&!busy&&!falling)saveLvl();
-  RP=Object.assign({home:lvlNo},why||{});lvlNo=n;lvl=lvlIdx(n);
+  RP=Object.assign({home:lvlNo},why||{});lvlNo=n;lvl=RP.trial?-n:lvlIdx(n);
   closeMap();$h('home').classList.remove('show');$h('lose').classList.remove('show');$h('restart').style.display='none';
   falling=false;over=false;busy=false;sel=null;g=Array(N).fill(0);score=0;startLevel();refill();
   const s=bestOf(n);msg.textContent=RP.msg||('Playing level '+n+' again.'+(s<3?' Your best is '+s+' star'+(s===1?'':'s')+'.':''));
   render();mood();resetHint();
 }
 function replayWon(bonus,earn){
+  if(RP.trial){celebrate(lvlNo,bonus,earn,0,'Trial level: just for testing, no stars paid');return}
   const n=lvlNo,old=bestOf(n),got=Math.max(0,earn-old);J.best=J.best||{};J.best[n]=Math.max(old,earn);J.stars+=got;saveJ();
   const first=RP.daily&&dailyWon();
   celebrate(n,bonus,earn,got,first?'Daily puzzle done!'+(got?' +'+got+' ⭐':''):got?'New best! +'+got+' ⭐':earn<old?'Your best is still '+old+' stars':'You matched your best!');
@@ -2978,7 +2987,7 @@ function endReplay(toMap){
 }
 // leaving for the main menu ends a replay; losing one offers the way back to the map
 {const oh=openHome;openHome=function(){if(RP)endReplay(null);oh()}}
-{const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');b.style.display=RP?'block':'none';b.textContent=RP&&RP.daily?'Back to the main menu':'Back to the map';document.querySelector('#lose .bbox').appendChild(b)}}
+{const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');b.style.display=RP?'block':'none';b.textContent=RP&&RP.trial?'Back to the test list':RP&&RP.daily?'Back to the main menu':'Back to the map';document.querySelector('#lose .bbox').appendChild(b)}}
 $h('lmap').onclick=()=>{FX.back();endReplay(true)};
 
 // ---- every day: a small gift, and one puzzle that pays a tool ----
@@ -3173,6 +3182,45 @@ function bigShuffle(why,small){
   setTimeout(()=>e.classList.add('bye'),1480);
   setTimeout(()=>{const ok=same();e.remove();if(RSG===e)RSG=null;if(!ok)return;busy=false;resetHint();saveLvl()},1750);
 }
+
+// ---- Book Two trial levels: big boulders and ice bridges. Only reachable from the tester menu for now ----
+// map: one row of letters per board row. '.' open, '#' boulder, '=' ice bridge (two matches: crack, then break)
+// b: which boulder picture goes where [picture, x, y, squares wide, squares tall, flipped, rows showing]
+// Every ledge gets one square shorter per row going down, or falling pieces could not get in under it
+Object.assign(THING,{wall2a:'img/1166520ff243.webp',wall2b:'img/b2e13cff1d27.webp',wall2c:'img/cb18c89a1fbe.webp',wall2d:'img/d7c0e9ed7f07.webp',wall2e:'img/d2043658f783.webp',wall1a:'img/099813157739.webp',wall1b:'img/9cac4ba24df3.webp',wall1c:'img/0fa666400940.webp',wall1d:'img/769b1024047d.webp',wall1e:'img/c86e03376a5a.webp'});
+const BOULDER={tall:'img/9374f75e8bd1.webp',b5:'img/69e6388274c0.webp',b4:'img/2e12bcf99136.webp',b3:'img/042e51cd7758.webp'};
+const TRIALS={
+ 83:{name:'The Narrows',m:15,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
+  map:['.........','.........','.........','.........','###===###','##.....##','#.......#','.........','.........','.........'],b:[['b3',0,4,3,3,0],['b3',6,4,3,3,1]]},
+ 85:{name:'The Long Ledge',m:25,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
+  map:['.........','.........','.........','.........','.........','#####....','####.....','###......','##.......','#........'],b:[['b5',0,5,5,5,0]]},
+ 87:{name:'Frozen Pond',m:17,x:[13],f:[14],o:[{k:'wall',n:0},{k:'collect',t:13,n:27}],
+  map:['.........','.........','.........','.......##','.......##','##=====##','#......##','.......##','.......##','.......##'],b:[['b3',0,5,2,2,0],['tall',7,3,2,7,1]]},
+ 89:{name:'The Switchback',m:17,x:[14],f:[13],o:[{k:'wall',n:0},{k:'collect',t:14,n:26}],
+  map:['.........','.........','####.....','###......','##.......','#........','.====####','......###','.......##','........#'],b:[['b4',0,2,4,4,0],['b4',5,6,4,4,1]]},
+ 90:{name:'Double Ice',m:20,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}],
+  map:['.........','.........','.........','###===###','##.....##','#.......#','.........','=====####','......###','.......##'],b:[['b3',0,3,3,3,0],['b3',6,3,3,3,1],['b4',5,7,4,4,1,3]]}};
+// kept under minus numbers, so the story's level count does not change
+Object.entries(TRIALS).forEach(([n,L])=>LEVELS[-n]=Object.assign({st:.5,c:0,ic:0,hi:0},L));
+// a drawn board instead of a scattered one. Half the time it is mirrored
+function mapBoard(L){
+  const K=Array(N).fill(0),KV=Array(N).fill(''),fl=Math.random()<.5;
+  L.map.forEach((r,y)=>{const s=fl?[...r].reverse().join(''):r;for(let x=0;x<W;x++){const k=y*W+x;if(s[x]==='#'){K[k]=2;KV[k]='rock'}if(s[x]==='='){
+    let a=x,b=x;while(a&&s[a-1]==='=')a--;while(b<W-1&&s[b+1]==='=')b++;const n=b-a+1; // the slab is drawn in five slices; a rounded end shows wherever no rock hides it
+    const from=n>4||a===0||s[a-1]==='.'?0:b===W-1||s[b+1]==='.'?5-n:(5-n)>>1;K[k]=6;KV[k]='wall2'+'abcde'[Math.min(4,from+x-a)]}}});
+  return{K,KV,cr:0,ar:L.b.map(([k,x,y,w,h,f,v])=>({k,x:fl?W-w-x:x,y,w,h:v||h,full:h,f:fl?!f:!!f}))};
+}
+const isWall=q=>K[q]===6&&KV[q][0]==='w',blockName=()=>KV.some(v=>v&&v.startsWith('wall'))?'ice':'mud';
+// one match cracks the ice, the next one breaks it. The hammer goes straight through
+function hitWall(q,all){
+  const m=mid(q),cr=KV[q][4]==='2'&&!all;spray(m.x,m.y,cr?9:24,{k:'chip',cols:['#e9fbff','#bfe6ff','#8cc8ff','#fff'],v:[90,cr?240:420],up:140,s:[4,cr?8:12],d:[.5,.95],g:1000});FX.ice();buzz(cr?15:30);
+  if(cr){KV[q]='wall1'+KV[q][5];score+=15;floatTxt(q,'Crack!');return}
+  fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:'#bfe6ff',d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';bump('wall',1);
+}
+function playTrial(n){const L=TRIALS[n],ice=L.map.some(r=>r.includes('='));
+  startReplay(n,{trial:1,after:()=>openTester(),msg:ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
+// where the square next to it has been knocked out, the slab shows a jagged snapped edge
+function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
