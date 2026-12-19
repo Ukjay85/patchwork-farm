@@ -633,6 +633,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .area.bould::before{display:none}.area.bould img{filter:drop-shadow(0 4px 4px rgba(0,0,0,.5))}.area.bould.cut{clip-path:inset(-20% -20% -1px -20%)}
 .cell.wall{z-index:1}.cell.wall .thing{background:none;box-shadow:none;overflow:visible}.cell.wall .thing img{position:absolute;left:-2px;top:-12%;width:calc(100% + 4px);height:137%;max-width:none;filter:none}
 .cell.snl .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0,100% 100%)}.cell.snr .thing img{clip-path:polygon(100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%,0 100%,0 0)}.cell.snl.snr .thing img{clip-path:polygon(3% 100%,11% 88%,5% 76%,15% 62%,4% 50%,13% 36%,2% 22%,9% 10%,0% 0%,100% 0%,91% 10%,98% 22%,87% 36%,96% 50%,85% 62%,95% 76%,89% 88%,97% 100%)}
+.chal{display:block;width:max-content;margin-top:2px;padding:3px 8px;border-radius:20px;vertical-align:2px;font-size:11px;line-height:1.2;color:#fff;background:linear-gradient(#ff8a3c,#d8321f);box-shadow:0 0 0 1.5px #ffd98a,0 2px 5px rgba(0,0,0,.4);text-shadow:0 1px 1px rgba(90,10,0,.6)}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -847,7 +848,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='0bc805c9bd';
+const VERSION='f762a023f6';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2211,7 +2212,7 @@ function render(pop){
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
   cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
     if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;if(winds&&trail[i])followTrail(e,i,U);else{e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}}});
-  document.getElementById('lvlname').textContent='Level '+lvlNo;document.getElementById('jst').textContent=J.stars;
+  document.getElementById('lvlname').innerHTML='Level '+lvlNo+(LEVELS[lvl].hard?'<span class="chal">Challenge</span>':'');document.getElementById('jst').textContent=J.stars;
   document.getElementById('goal').innerHTML=LEVELS[lvl].o.map((o,k)=>chip(o,prog[k]||0,LEVELS[lvl].o.length)).join('');document.getElementById('goal').className='g'+LEVELS[lvl].o.length;
   document.getElementById('moves').textContent=moves;document.getElementById('moves').classList.toggle('low',moves<=5&&moves>0);
   hud();
@@ -2394,7 +2395,7 @@ function noteMerge(t,nb,ni){
     if(o.k==='ice')prog[k]+=ni||0;
   });
   if(L.o.every((o,k)=>prog[k]>=o.n)){if(!RP)J.gift=null;
-    const bonus=(Math.abs(lvl)+1)*100+moves*20;score+=bonus;
+    const bonus=lvlNo*100+moves*20;score+=bonus;
     const earn=starsFor(starMoves(),L.m);if(RP){replayWon(bonus,earn);return}
     J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);J.stars+=earn;J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
     celebrate(lvlNo,bonus,earn);
@@ -2964,7 +2965,7 @@ addEventListener('resize',()=>{if($h('wmap').classList.contains('show'))drawMap(
 // ---- playing an old level again: the story level is put aside and comes back afterwards ----
 function startReplay(n,why){
   if(!over&&!busy&&!falling)saveLvl();
-  RP=Object.assign({home:lvlNo},why||{});lvlNo=n;lvl=RP.trial?-n:lvlIdx(n);
+  RP=Object.assign({home:lvlNo},why||{});lvlNo=n;lvl=RP.trial?'b'+n:lvlIdx(n);
   closeMap();$h('home').classList.remove('show');$h('lose').classList.remove('show');$h('restart').style.display='none';
   falling=false;over=false;busy=false;sel=null;g=Array(N).fill(0);score=0;startLevel();refill();
   const s=bestOf(n);msg.textContent=RP.msg||('Playing level '+n+' again.'+(s<3?' Your best is '+s+' star'+(s===1?'':'s')+'.':''));
@@ -3190,18 +3191,18 @@ function bigShuffle(why,small){
 Object.assign(THING,{wall2a:'img/1166520ff243.webp',wall2b:'img/b2e13cff1d27.webp',wall2c:'img/cb18c89a1fbe.webp',wall2d:'img/d7c0e9ed7f07.webp',wall2e:'img/d2043658f783.webp',wall1a:'img/099813157739.webp',wall1b:'img/9cac4ba24df3.webp',wall1c:'img/0fa666400940.webp',wall1d:'img/769b1024047d.webp',wall1e:'img/c86e03376a5a.webp'});
 const BOULDER={tall:'img/9374f75e8bd1.webp',b5:'img/69e6388274c0.webp',b4:'img/2e12bcf99136.webp',b3:'img/042e51cd7758.webp'};
 const TRIALS={
- 83:{name:'The Narrows',m:15,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
+ 83:{name:'The Narrows',m:16,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
   map:['.........','.........','.........','.........','###===###','##.....##','#.......#','.........','.........','.........'],b:[['b3',0,4,3,3,0],['b3',6,4,3,3,1]]},
- 85:{name:'The Long Ledge',m:25,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
+ 85:{name:'The Long Ledge',m:27,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
   map:['.........','.........','.........','.........','.........','#####....','####.....','###......','##.......','#........'],b:[['b5',0,5,5,5,0]]},
- 87:{name:'Frozen Pond',m:17,x:[13],f:[14],o:[{k:'wall',n:0},{k:'collect',t:13,n:27}],
+ 87:{name:'Frozen Pond',m:19,x:[13],f:[14],o:[{k:'wall',n:0},{k:'collect',t:13,n:27}],
   map:['.........','.........','.........','.......##','.......##','##=====##','#......##','.......##','.......##','.......##'],b:[['b3',0,5,2,2,0],['tall',7,3,2,7,1]]},
- 89:{name:'The Switchback',m:17,x:[14],f:[13],o:[{k:'wall',n:0},{k:'collect',t:14,n:26}],
+ 89:{name:'The Switchback',m:19,x:[14],f:[13],o:[{k:'wall',n:0},{k:'collect',t:14,n:26}],
   map:['.........','.........','####.....','###......','##.......','#........','.====####','......###','.......##','........#'],b:[['b4',0,2,4,4,0],['b4',5,6,4,4,1]]},
- 90:{name:'Double Ice',m:20,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}],
+ 90:{name:'Double Ice',hard:1,m:20,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}],
   map:['.........','.........','.........','###===###','##.....##','#.......#','.........','=====####','......###','.......##'],b:[['b3',0,3,3,3,0],['b3',6,3,3,3,1],['b4',5,7,4,4,1,3]]}};
-// kept under minus numbers, so the story's level count does not change
-Object.entries(TRIALS).forEach(([n,L])=>LEVELS[-n]=Object.assign({st:.5,c:0,ic:0,hi:0},L));
+// kept under names ('b83'), so the story's level count does not change. Never minus numbers: browsers can lose those in a list
+Object.entries(TRIALS).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,c:0,ic:0,hi:0},L));
 // a drawn board instead of a scattered one. Half the time it is mirrored
 function mapBoard(L){
   const K=Array(N).fill(0),KV=Array(N).fill(''),fl=Math.random()<.5;
@@ -3218,7 +3219,7 @@ function hitWall(q,all){
   fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:'#bfe6ff',d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';bump('wall',1);
 }
 function playTrial(n){const L=TRIALS[n],ice=L.map.some(r=>r.includes('='));
-  startReplay(n,{trial:1,after:()=>openTester(),msg:ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
+  startReplay(n,{trial:1,after:()=>openTester(),msg:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
