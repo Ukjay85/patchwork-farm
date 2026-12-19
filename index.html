@@ -614,6 +614,22 @@ img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:
 /* after a win the map has one big button to carry on */
 #wmgo{display:none;position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:2;min-width:210px;text-align:center;white-space:nowrap}#wmap.after #wmgo{display:block}
 
+/* bridge game: each plank length has a number and a color, the same on the stumps and in the tray */
+.bgl{stroke:#fff;stroke-opacity:.4;stroke-width:3;stroke-dasharray:1 8;stroke-linecap:round;pointer-events:none}.bgl.l1{stroke:#b6ff7a;stroke-opacity:1;stroke-width:5}.bgl.l2{stroke:#7fe3ff;stroke-opacity:1;stroke-width:5}.bgl.l3{stroke:#ffc2ea;stroke-opacity:1;stroke-width:5}
+g.bgt circle{fill:#6d6d6d;stroke:#fff;stroke-width:2}g.bgt text{font:900 14px system-ui,sans-serif;fill:#fff;text-anchor:middle}g.bgt path{stroke:#ff8a7a;stroke-width:2;stroke-opacity:.85;stroke-linecap:round}
+g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#b5379a}
+#gtip em,#bgt em{display:inline-block;width:20px;height:20px;border-radius:50%;border:2px solid #fff;box-sizing:border-box;font:900 13px/16px system-ui,sans-serif;text-align:center;color:#fff;vertical-align:-3px}em.l1{background:#2f9e3f}em.l2{background:#1c78c8}em.l3{background:#b5379a}
+.bgp{fill:#ffe14d;stroke:#7a3d00;stroke-width:2.5;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 100%;animation:bgp .8s ease-in-out infinite}@keyframes bgp{50%{translate:0 -8px}}
+#bgq{position:absolute;right:9px;bottom:54px;width:38px;height:38px;border-radius:50%;border:2px solid #fff;background:linear-gradient(#7fd0f2,#2a86b8);color:#fff;font:900 20px/1 system-ui,sans-serif;box-shadow:0 3px 0 #15506f;padding:0}
+
+/* the reshuffle sign over the middle of the board */
+#rsh{position:fixed;z-index:12;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:opacity .25s,scale .25s}#rsh.bye{opacity:0;scale:1.12}
+#rsh:before{content:"";position:absolute;inset:4% -4%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(50,12,26,.9) 0,rgba(50,12,26,.72) 48%,rgba(50,12,26,0) 72%);animation:rsf .25s both}@keyframes rsf{from{opacity:0}}
+#rsh svg{position:relative;width:106%;flex:none;margin:0 -3%;overflow:visible}#rsh text{font-family:var(--f);font-weight:900;text-anchor:middle;paint-order:stroke;stroke:#5a1426;stroke-width:9px;stroke-linejoin:round}
+.rsl{transform-box:fill-box;transform-origin:50% 80%;animation:rsp .42s cubic-bezier(.2,1.7,.4,1) both,rsb .5s ease-in-out 2}@keyframes rsp{from{transform:translateY(40px) scale(0) rotate(-50deg)}}@keyframes rsb{50%{transform:translateY(-9px) rotate(5deg)}}
+#rsh .rss{font-size:19px;fill:#fff3cf;stroke-width:5px;animation:rsf .3s .25s both}
+.rsw{transform-box:fill-box;transform-origin:center;animation:rsr 1s linear infinite}.rsw path{fill:none;stroke:#fff3cf;stroke-width:9;stroke-linecap:round}.rsw .hd{fill:#fff3cf;stroke-width:3;stroke-linejoin:round}@keyframes rsr{to{transform:rotate(360deg)}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -827,7 +843,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='492c5d360e';
+const VERSION='3dfd98025c';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1227,7 +1243,7 @@ function mgClose(){const t=!M||M.test;M=null;$h('mg').className='';$h('gst').inn
 
 // ---- bridge: lay planks from stump to stump until you reach the far side ----
 // n = planks in the answer, more = extra stumps that lead you astray, cap = spare nails
-const BZ=[{w:5,h:4,n:[4,5],more:3,cap:6,tip:'Tap a stump to lay a plank. Each plank only fits its own length!'},{w:5,h:4,n:[6,8],more:5,cap:6,tip:'Use your planks wisely. Tap an earlier stump to walk back.'},{w:6,h:5,n:[8,10],more:8,cap:6,fence:1,tip:'Join post to post with the rails you have, wall to wall.'}];
+const BZ=[{w:5,h:4,n:[4,5],more:3,cap:6,tip:'Match the number on a stump to a plank you have. Reach the far side!'},{w:5,h:4,n:[6,8],more:5,cap:6,tip:'Save the planks you will need later. Tap an earlier stump to walk back.'},{w:6,h:5,n:[8,10],more:8,cap:6,fence:1,tip:'Match the number on a post to a rail you have. Go wall to wall.'}];
 // every stump that can be reached in a straight line from where the path stands now
 function bgMoves(b){
   const{w,h}=b.z,o=[],[x,y]=b.path[b.path.length-1]||[-1,h+1],go=(x,y,dx,dy)=>{for(let L=1,c=[];L<=3;L++){const a=x+dx*L,e=y+dy*L;if(a<0||a>=w||e<0||e>h)return;const k=e*w+a;
@@ -1260,33 +1276,61 @@ function makeBridge(z){
   }
   best.b.n=best.n;return best.b;
 }
-function openBridge(k,test,bonus,again){
-  const z=BZ[k],b=again||makeBridge(z),s=mgOpen({t:z.fence?'🪵 Mend the Orchard Fence':'🌉 Bridge the Creek',tip:z.tip,test,bonus,cls:z.fence?'g-orch':'g-creek',hint:BULB+'Hint (-2)',hintf:bgHint,again:()=>{while(b.path.length)bgBack(b);openBridge(k,test,bonus,b)}});
-  b.nails=0;b.lim=b.n+z.cap;b.ux=z.w>5?48:56;b.x0=150-(z.w-1)/2*b.ux;b.uy=284/(z.h+1);M.b=b;
-  s.innerHTML='<svg id="bgs" viewBox="0 0 300 400" style="height:'+Math.min(gw()*4/3,gh()-52)+'px"></svg><div id="bgt"></div>';
+// ---- how to play: a tiny creek you build yourself, one pointed tap at a time. No nails are lost and nothing can go wrong ----
+const bgSteps=f=>{const p=f?'rail':'plank',st=f?'post':'stump';return[
+  {k:10,t:'The <em class="l1">1</em> means this '+st+' is 1 space away, so it takes a short '+p+'. Tap it!'},
+  {k:11,t:'Now you stand on it. Two ways to go! Try the '+st+' on the right.'},
+  {k:10,t:'Stuck! The next '+st+' needs a <em class="l1">1</em>, and they are all used up. Tap the '+st+' you came from to step back.'},
+  {k:4,t:'You got your '+p+' back! This '+st+' is 2 spaces away. Use your <em class="l2">2</em>.'},
+  {k:1,t:'One <em class="l1">1</em> left, and the far side is 1 space away. Finish it!'}]};
+function bridgeHow(f,go){
+  J.brHow=1;saveJ();const z={w:3,h:3,fence:f,n:[3,3]},b={z,S:new Set([10,11,8,4]),inv:[0,2,1,0],path:[],used:new Set(),nails:0,lim:99,n:3,how:0,ux:70,x0:80,uy:284/4},s=mgOpen({t:f?'🪵 How to Mend a Fence':'🌉 How to Build a Bridge',tip:'',test:1,cls:f?'g-orch':'g-creek',hint:'Skip',hintf:go});
+  M.b=b;bgStage(s);bgHow();
+}
+function bgHow(){const b=M.b,q=bgSteps(b.z.fence)[b.how];$h('ginfo').textContent='';
+  if(q){$h('gtip').innerHTML=q.t;return}
+  $h('gtip').innerHTML='You did it! Match the numbers and plan ahead. Each '+(b.z.fence?'rail':'plank')+' you lay uses a nail, even if you step back later.';const l=$h('gl');l.textContent="Let's build!";l.classList.add('stuck');FX.earn()}
+function bgStage(s){
+  s.innerHTML='<svg id="bgs" viewBox="0 0 300 400" style="height:'+Math.min(gw()*4/3,gh()-52)+'px"></svg><div id="bgt"></div>'+(M.b.how===undefined?'<button id="bgq" aria-label="How to play">?</button>':'');
   $h('bgs').onpointerdown=e=>{const t=e.target.closest('[data-s]');if(t){e.preventDefault();initAudio();bgTap(+t.dataset.s)}};bgDraw();
+}
+function openBridge(k,test,bonus,again){
+  if(!J.brHow&&!again)return bridgeHow(BZ[k].fence,()=>openBridge(k,test,bonus));
+  const z=BZ[k],b=again||makeBridge(z),s=mgOpen({t:z.fence?'🪵 Mend the Orchard Fence':'🌉 Bridge the Creek',tip:z.tip,test,bonus,cls:z.fence?'g-orch':'g-creek',hint:BULB+'Hint (-2)',hintf:bgHint,again:()=>{while(b.path.length)bgBack(b);openBridge(k,test,bonus,b)}});
+  if(!b.keep)b.nails=0;b.keep=0;b.lim=b.n+z.cap;b.ux=z.w>5?48:56;b.x0=150-(z.w-1)/2*b.ux;b.uy=284/(z.h+1);M.b=b;
+  bgStage(s);$h('bgq').onclick=()=>{if(M.done||M.out)return;initAudio();FX.page();b.keep=1;bridgeHow(z.fence,()=>openBridge(k,test,bonus,b))};
+  if(b.path.length)bgStuck();
 }
 const bgStars=b=>b.nails<=b.n+1?3:b.nails<=b.n+3?2:1;
 function bgDraw(say){
-  const b=M.b,{w,h,fence}=b.z,X=x=>b.x0+x*b.ux,Y=y=>y===0?50:y>h?348:56+y*b.uy,P=b.path,sz=b.uy*.94,opt=M.done?[]:bgMoves(b);let o='';
+  const b=M.b,{w,h,fence}=b.z,X=x=>b.x0+x*b.ux,Y=y=>y===0?50:y>h?348:56+y*b.uy,P=b.path,sz=b.uy*.94,opt=M.done||b.fin?[]:bgMoves(b);let o='';
   o+=fence?'<defs><linearGradient id="bgg" y2="1" x2="0"><stop stop-color="#8fc455"/><stop offset="1" stop-color="#5c9433"/></linearGradient></defs><rect width="300" height="400" fill="url(#bgg)"/>'+[0,342].map(y=>'<rect y="'+y+'" width="300" height="58" fill="#6c6257"/>'+[...Array(18).keys()].map(i=>'<rect x="'+(i%6*52-(i/6&1?24:0)+2)+'" y="'+(y+3+(i/6|0)*18)+'" width="48" height="15" rx="6" fill="'+['#a89c8d','#958a7c','#b4a898'][i*7%3]+'"/>').join('')).join(''):'<image href="'+GA.creek_top+'" width="300" height="400" preserveAspectRatio="none"/>';
+  /* a dotted line to every place you could go next, in the color of the plank it takes */
+  const me0=P[P.length-1];opt.forEach(m=>{const can=b.inv[m.L]>0;o+='<line class="bgl'+(can?' l'+m.L:'')+'" x1="'+(me0?X(me0[0]):X(m.x))+'" y1="'+(me0?Y(me0[1]):348)+'" x2="'+X(m.x)+'" y2="'+Y(m.y)+'"/>'});
   P.forEach((p,i)=>{const q=i?P[i-1]:[p[0],h+1],x1=X(q[0]),y1=Y(q[1]),x2=X(p[0]),y2=Y(p[1]),L=Math.hypot(x2-x1,y2-y1)+10;o+='<g transform="translate('+(x1+x2)/2+' '+(y1+y2)/2+') rotate('+Math.atan2(y2-y1,x2-x1)*57.3+')"><image class="'+(i===P.length-1&&say==='lay'?'bgn':'')+'" href="'+GA.plank+'" x="'+-L/2+'" y="-9" width="'+L+'" height="18" preserveAspectRatio="none" style="filter:drop-shadow(0 3px 2px rgba(0,20,30,.5))"/></g>'});
   b.S.forEach(k=>{const x=X(k%w),y=Y(k/w|0);o+='<g data-s="'+k+'"><circle cx="'+x+'" cy="'+y+'" r="'+b.uy*.5+'" fill="transparent"/><image href="'+GA.stump+'" x="'+(x-sz*.42)+'" y="'+(y-sz*.42)+'" width="'+sz*.84+'" height="'+sz*.84+'"/></g>'});
-  opt.forEach(m=>{const can=b.inv[m.L]>0,x=X(m.x),y=Y(m.y);o+='<g data-s="'+(m.y*w+m.x)+'"><circle class="'+(can?'bgo':'bgx')+'" cx="'+x+'" cy="'+y+'" r="'+(m.y?sz*.44:13)+'"/>'+(m.y?'':'<path d="M'+(x-5)+' '+(y+3)+'l5 -7l5 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" pointer-events="none"/>')+'</g>'});
+  opt.forEach(m=>{const can=b.inv[m.L]>0,x=X(m.x),y=Y(m.y);o+='<g data-s="'+(m.y*w+m.x)+'"><circle class="'+(can?'bgo':'bgx')+'" cx="'+x+'" cy="'+y+'" r="'+(m.y?sz*.44:13)+'"/>'+(m.y?'':'<path d="M'+(x-5)+' '+(y+3)+'l5 -7l5 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" pointer-events="none"/>')+bgTag(x+(m.y?sz*.36:20),y-(m.y?sz*.36:0),m.L,can)+'</g>'});
   const me=P[P.length-1],mx=me?X(me[0]):150,my=me?Y(me[1]):372;o+='<g data-s="-1"><circle cx="'+mx+'" cy="'+my+'" r="17" fill="#fff3cf"/><image href="'+GA.face+'" x="'+(mx-15)+'" y="'+(my-15)+'" width="30" height="30" style="clip-path:circle(50%)"/></g>';
-  $h('bgs').innerHTML=o;$h('bgt').innerHTML=[1,2,3].filter(L=>b.inv[L]||P.some(p=>p[2]===L)).map(L=>'<div class="'+(b.inv[L]?'':'no')+'"><i style="width:'+L*22+'px"></i><b>×'+b.inv[L]+'</b></div>').join('');
-  if(!M.done&&!M.out)$h('ginfo').innerHTML=mgLeftTxt(b.lim-b.nails,'nail','nails',bgStars(b));
+  if(b.how!==undefined&&bgSteps(fence)[b.how]){const t=bgSteps(fence)[b.how].k,x=X(t%w),y=Y(t/w|0)-(t<w?16:sz*.46);o+='<g class="bgp" pointer-events="none"><path d="M'+x+' '+y+'l-13 -15h7v-15h12v15h7z"/></g>'}
+  $h('bgs').innerHTML=o;$h('bgt').innerHTML=[1,2,3].filter(L=>b.inv[L]||P.some(p=>p[2]===L)).map(L=>'<div class="'+(b.inv[L]?'':'no')+'"><em class="l'+L+'">'+L+'</em><i style="width:'+L*15+'px"></i><b>×'+b.inv[L]+'</b></div>').join('');
+  if(!M.done&&!M.out&&b.how===undefined)$h('ginfo').innerHTML=mgLeftTxt(b.lim-b.nails,'nail','nails',bgStars(b));
 }
+// the number on a stump: which plank it takes, with a line through it when you have none
+const bgTag=(x,y,L,can)=>'<g class="bgt'+(can?' l'+L:'')+'" pointer-events="none"><circle cx="'+x+'" cy="'+y+'" r="10"/><text x="'+x+'" y="'+(y+5)+'">'+L+'</text>'+(can?'':'<path d="M'+(x-7)+' '+(y+7)+'l14 -14"/>')+'</g>';
+// nowhere left to go: say so, and say what to do
+function bgStuck(){const b=M.b;if(M.done||M.out||b.how!==undefined||!b.path.length||bgMoves(b).some(m=>b.inv[m.L]>0))return;$h('gtip').textContent='No '+(b.z.fence?'rail':'plank')+' fits from here. Tap any earlier '+(b.z.fence?'post':'stump')+' to walk back and try another way.'}
 function bgLay(m){
-  const b=M.b;bgStep(b,m);b.nails++;FX.build();buzz(20);if(m.y===0){bgDraw('lay');mgWin(bgStars(b),b.z.fence?'The fence is mended!':'You made it across!');bgDraw();return}
-  bgDraw('lay');if(b.nails>=b.lim)mgLose('Out of nails! Try it once more.');
+  const b=M.b;bgStep(b,m);if(b.how!==undefined){b.how++;FX.build();buzz(20);if(m.y===0)M.b.fin=1;bgDraw('lay');bgHow();return}b.nails++;FX.build();buzz(20);if(m.y===0){bgDraw('lay');mgWin(bgStars(b),b.z.fence?'The fence is mended!':'You made it across!');bgDraw();return}
+  bgDraw('lay');if(b.nails>=b.lim)mgLose('Out of nails! Try it once more.');else{$h('gtip').textContent=b.z.tip;bgStuck()}
 }
 function bgTap(k){
   const b=M&&M.b;if(!b||M.done||M.out)return;const w=b.z.w,i=b.path.findIndex(p=>p[1]*w+p[0]===k);
+  if(b.how!==undefined){const q=bgSteps(b.z.fence)[b.how];if(!q)return;if(q.k!==k){FX.poor();const a=document.querySelector('.bgp');try{a.animate([{scale:1},{scale:1.5},{scale:1}],{duration:350})}catch(_){}return}if(i>=0){while(b.path.length>i+1)bgBack(b);b.how++;FX.back();bgDraw();bgHow();return}}
+  else $h('gtip').textContent=b.z.tip;
   if(k===-1||i===b.path.length-1&&i>=0){if(b.path.length){bgBack(b);FX.back();bgDraw()}return}
   if(i>=0){while(b.path.length>i+1)bgBack(b);FX.back();bgDraw();return}
   const m=bgMoves(b).find(m=>m.y*w+m.x===k);if(!m){FX.poor();$h('ginfo').textContent='Only straight lines, up to 3 spaces long.';return}
-  if(!b.inv[m.L]){FX.poor();buzz(25);$h('ginfo').textContent='No '+(b.z.fence?'rail':'plank')+' of that length left.';return}
+  if(!b.inv[m.L]){FX.poor();buzz(25);$h('ginfo').textContent='That one needs a '+m.L+', and you have none left.';return}
   bgLay(m);
 }
 function bgHint(){
@@ -2602,7 +2646,7 @@ function afterMove(){setTimeout(()=>{
   if(over||busy||falling)return;if(deliver())return;
   if(moves<=0){over=true;dropLvl();sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
   if(K.includes(7)){if(moves<vLast){if(vCut)quiet=0;else if(++quiet>=(LEVELS[lvl].vg||1)){quiet=0;growVine()}vLast=moves}vCut=false}
-  if(!canMove())shuffle();else if(!mudMove())shuffle('Shuffled so you can reach the mud!');
+  if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the mud!','So you can reach the mud');
   saveLvl();
 },700)}
 const tellDry=()=>{msg.textContent='Clear the mud above and pieces will fall in here.'};
@@ -3118,6 +3162,29 @@ function animalSound(k){
   if(k==='chicks'){[0,.16,.36].forEach((t,i)=>play('hen',.2,2.1+i*.12,t));return}
   if(!VOICE[k]||!ready())return;
   try{const a=AC.createGain();a.gain.value=1;route(a,.18);voice(k,AC,a,AC.currentTime+.02,NOISE)}catch(e){}
+}
+
+// ---- reshuffle: the pieces whirl into the middle, a big bouncy sign says so, and they fly back out to new places ----
+const RSW='Reshuffling!',RSC=['#ffd84d','#ff9f5a','#ff8fb0','#b6f06a','#7fe0ff'];let RSG=null;
+function rsSign(why){
+  const R=board.getBoundingClientRect(),e=document.createElement('div'),F='"Chalkboard SE","Comic Sans MS","Baloo 2",casual,"Arial Rounded MT Bold",ui-rounded,system-ui,sans-serif';
+  // letters sit on an arch, each as wide as it really is in the phone's own font
+  const c=document.createElement('canvas').getContext('2d');c.font='900 50px '+F;const ws=[...RSW].map(l=>c.measureText(l).width+3),tot=ws.reduce((a,b)=>a+b,0),rad=215,arc=1.45,fs=50*arc*rad/tot;let at=-arc/2,h='';
+  [...RSW].forEach((l,i)=>{const w=ws[i]/tot*arc,a=at+w/2;at+=w;h+='<g transform="translate('+(180+Math.sin(a)*rad).toFixed(1)+' '+(262-Math.cos(a)*rad+(i%2?3:-3)).toFixed(1)+') rotate('+(a*57.3+(i%2?4:-4)).toFixed(1)+')"><g class="rsl" style="animation-delay:'+(i*35)+'ms,'+(500+i*60)+'ms"><text y="14" style="font-size:'+Math.min(62,fs).toFixed(1)+'px;fill:'+RSC[i%RSC.length]+'">'+l+'</text></g></g>'});
+  e.id='rsh';e.style.cssText='left:'+R.left+'px;top:'+R.top+'px;width:'+R.width+'px;height:'+R.height+'px';
+  e.innerHTML='<svg viewBox="0 0 360 200" style="--f:'+F.replace(/"/g,"'")+'">'+h+'<g class="rsw"><path d="M180 92a30 30 0 1 1-29 22" /><path class="hd" d="M140 120l10-18 12 17z"/></g><text class="rss" x="180" y="182">'+why+'</text></svg>';
+  document.body.appendChild(e);return e;
+}
+function bigShuffle(why,small){
+  if(RSG)return;const G=g,e=rsSign(small||'No moves were left'),R=board.getBoundingClientRect(),cx=R.left+R.width/2,cy=R.top+R.height/2,A=[];RSG=e;busy=true;sel=null;resetHint();play('roll',.55,1.15);buzz([20,40,20]);
+  const mv=[...g.keys()].filter(k=>K[k]===0&&g[k]>0&&g[k]!==BK&&!ICE[k]),go=(k,out)=>{const n=cells[k].firstElementChild,q=cells[k].getBoundingClientRect();if(!n)return;const x=cx-q.left-q.width/2,y=cy-q.top-q.height/2,d=Math.hypot(x,y)/R.width;
+    const far={transform:'translate('+x+'px,'+y+'px) rotate('+(out?-200:260)+'deg) scale(.25)',opacity:0},mid={transform:'translate('+(x*.45-y*.3)+'px,'+(y*.45+x*.3)+'px) rotate('+(out?-70:120)+'deg) scale(.8)',opacity:1,offset:.5},home={transform:'none',opacity:1};
+    try{const a=n.animate(out?[far,mid,home]:[home,mid,far],{duration:430,delay:d*170,easing:out?'ease-out':'ease-in',fill:out?'backwards':'both'});A.push(a)}catch(_){}};
+  mv.forEach(k=>go(k,0));
+  const same=()=>g===G&&RSG===e;
+  setTimeout(()=>{A.forEach(a=>a.cancel());A.length=0;if(!same())return;shuffle(why);FX.toss(3);mv.forEach(k=>go(k,1))},900);
+  setTimeout(()=>e.classList.add('bye'),1480);
+  setTimeout(()=>{const ok=same();e.remove();if(RSG===e)RSG=null;if(!ok)return;busy=false;resetHint();saveLvl()},1750);
 }
 
 </script>
