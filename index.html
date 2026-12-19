@@ -857,7 +857,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='82e1d65601';
+const VERSION='31881e4f3d';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2145,7 +2145,7 @@ function fedBy(K,past){
 // squares cut off by mud: they stay empty until a gap is opened
 function dryCells(){const D=new Set();if(!K.includes(6))return D;const a=fedBy(K),b=fedBy(K,1);for(let k=0;k<N;k++)if(K[k]===0&&!a[k]&&b[k])D.add(k);return D}
 function layout(L,loose){
-  if(L.map)return mapBoard(L);
+  if(L.boards)return mapBoard(L);
   const K=Array(N).fill(0),KV=Array(N).fill(''),R=n=>Math.random()*n|0,mir=!loose&&Math.random()<.6,M=k=>(k/W|0)*W+W-1-k%W;
   // outline: the top steps in at the corners, nothing more
   const a=R(3),b=mir?a:R(3),a2=a>1?R(2):0,b2=mir?a2:b>1?R(2):0;for(let x=0;x<W;x++){if(x<a||x>=W-b)K[x]=1;if(x<a2||x>=W-b2)K[W+x]=1}
@@ -3209,30 +3209,38 @@ function bigShuffle(why,small){
 }
 
 // ---- Book Two trial levels: big boulders and ice bridges. Only reachable from the tester menu for now ----
-// map: one row of letters per board row. '.' open, '#' boulder, '=' ice bridge (two matches: crack, then break)
-// b: which boulder picture goes where [picture, x, y, squares wide, squares tall, flipped, rows showing]
+// Every level has a list of boards. A play picks one, never the same twice in a row, and half the time it is mirrored.
+// a board: b = boulders [side 0 left 1 right, row, squares wide] or ['tall', row]; ice = bridges [row, first column, last column]
 // Every ledge gets one square shorter per row going down, or falling pieces could not get in under it
 Object.assign(THING,{wall2a:'img/1166520ff243.webp',wall2b:'img/b2e13cff1d27.webp',wall2c:'img/cb18c89a1fbe.webp',wall2d:'img/d7c0e9ed7f07.webp',wall2e:'img/d2043658f783.webp',wall1a:'img/099813157739.webp',wall1b:'img/9cac4ba24df3.webp',wall1c:'img/0fa666400940.webp',wall1d:'img/769b1024047d.webp',wall1e:'img/c86e03376a5a.webp'});
+const bridge=(y,a,c)=>({b:[[0,y,a],[1,y,c]],ice:[[y,a,8-c]]}),join=(p,q)=>({b:p.b.concat(q.b),ice:p.ice.concat(q.ice)}),mix2=(A,B,f)=>A.flatMap(a=>B.map(b=>f(a,b)));
 const TRIALS={
  83:{name:'The Narrows',m:16,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
-  map:['.........','.........','.........','.........','###===###','##.....##','#.......#','.........','.........','.........'],b:[['b3',0,4,3,3,0],['b3',6,4,3,3,1]]},
+  boards:mix2([3,4,5],[[3,3],[2,4],[4,2],[4,3]],(y,[a,c])=>bridge(y,a,c))},
  85:{name:'The Long Ledge',m:27,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
-  map:['.........','.........','.........','.........','.........','#####....','####.....','###......','##.......','#........'],b:[['b5',0,5,5,5,0]]},
+  boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>({b:[[0,y,w]],ice:[]}))},
  87:{name:'Frozen Pond',m:19,x:[13],f:[14],o:[{k:'wall',n:0},{k:'collect',t:13,n:27}],
-  map:['.........','.........','.........','.......##','.......##','##=====##','#......##','.......##','.......##','.......##'],b:[['b3',0,5,2,2,0],['tall',7,3,2,7,1]]},
+  boards:[[4,2],[5,2],[6,2],[4,3],[5,3],[6,3]].map(([y,w])=>({b:[[0,y,w],['tall',3]],ice:[[y,w,6]]}))},
  89:{name:'The Switchback',m:19,x:[14],f:[13],o:[{k:'wall',n:0},{k:'collect',t:14,n:26}],
-  map:['.........','.........','####.....','###......','##.......','#........','.====####','......###','.......##','........#'],b:[['b4',0,2,4,4,0],['b4',5,6,4,4,1]]},
+  boards:mix2([[1,4],[2,4],[2,3],[3,3]],[[5,4],[6,4],[6,3]],([y,w],[y2,w2])=>({b:[[0,y,w],[1,y2,w2]],ice:[[y2,5-w2,8-w2]]})).slice(0,-4).concat([[5,4],[6,4]].map(([y2,w2])=>({b:[[0,3,3],[1,y2,w2]],ice:[[y2,5-w2,8-w2]]})))},
  90:{name:'Double Ice',hard:1,m:20,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}],
-  map:['.........','.........','.........','###===###','##.....##','#.......#','.........','=====####','......###','.......##'],b:[['b3',0,3,3,3,0],['b3',6,3,3,3,1],['b4',5,7,4,4,1,3]]}};
+  // other mixes were tried and left out: the computer player won under 58% of them
+  boards:[[2,3,3,7,0],[2,3,3,7,1],[2,3,3,6,0],[2,3,3,6,1],[3,3,3,7,0],[3,3,3,7,1],[3,2,4,7,1],[3,4,2,7,0],[2,4,2,7,0],[2,4,2,7,1],[2,4,2,6,0],[2,4,2,6,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))}};
 // kept under names ('b83'), so the story's level count does not change. Never minus numbers: browsers can lose those in a list
 Object.entries(TRIALS).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,c:0,ic:0,hi:0},L));
-// a drawn board instead of a scattered one. Half the time it is mirrored
-function mapBoard(L){
-  const K=Array(N).fill(0),KV=Array(N).fill(''),fl=Math.random()<.5;
-  L.map.forEach((r,y)=>{const s=fl?[...r].reverse().join(''):r;for(let x=0;x<W;x++){const k=y*W+x;if(s[x]==='#'){K[k]=2;KV[k]='rock'}if(s[x]==='='){
-    let a=x,b=x;while(a&&s[a-1]==='=')a--;while(b<W-1&&s[b+1]==='=')b++;const n=b-a+1; // the slab is drawn in five slices; a rounded end shows wherever no rock hides it
-    const from=n>4||a===0||s[a-1]==='.'?0:b===W-1||s[b+1]==='.'?5-n:(5-n)>>1;K[k]=6;KV[k]='wall2'+'abcde'[Math.min(4,from+x-a)]}}});
-  return{K,KV,cr:0,ar:L.b.map(([k,x,y,w,h,f,v])=>({k,x:fl?W-w-x:x,y,w,h:v||h,full:h,f:fl?!f:!!f}))};
+let lastBoard={};
+function mapBoard(L,use){
+  const K=Array(N).fill(0),KV=Array(N).fill(''),fl=Math.random()<.5,ar=[],n_=L.boards.length;
+  let i=use;if(i===undefined)do i=Math.random()*n_|0;while(n_>1&&i===lastBoard[L.name]);lastBoard[L.name]=i;
+  const B=L.boards[i],at=(x,y)=>y*W+(fl?W-1-x:x),rock=(x,y)=>{K[at(x,y)]=2;KV[at(x,y)]='rock'};
+  B.b.forEach(([r,y,w])=>{
+    if(r==='tall'){for(let d=0;d<7;d++){rock(7,y+d);rock(8,y+d)}ar.push({k:'tall',x:fl?0:7,y,w:2,h:7,full:7,f:!fl});return}
+    const h=Math.min(w,H-y);for(let d=0;d<h;d++)for(let q=0;q<w-d;q++)rock(r?W-1-q:q,y+d);
+    const right=fl?!r:!!r;ar.push({k:'b'+Math.max(3,w),x:right?W-w:0,y,w,h,full:w,f:right})});
+  // the slab is drawn in five slices; a rounded end shows wherever no rock hides it
+  B.ice.forEach(([y,x0,x1])=>{const[a,b]=fl?[W-1-x1,W-1-x0]:[x0,x1],n=b-a+1,open=x=>x>=0&&x<W&&K[y*W+x]!==2,from=n>4||a===0||open(a-1)?0:b===W-1||open(b+1)?5-n:(5-n)>>1;
+    for(let x=a;x<=b;x++){K[y*W+x]=6;KV[y*W+x]='wall2'+'abcde'[Math.min(4,from+x-a)]}});
+  return{K,KV,cr:0,ar};
 }
 // one match cracks the ice, the next one breaks it. The hammer goes straight through
 function hitWall(q,all){
@@ -3240,7 +3248,7 @@ function hitWall(q,all){
   if(cr){KV[q]='wall1'+KV[q][5];score+=15;floatTxt(q,'Crack!');return}
   fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:'#bfe6ff',d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';bump('wall',1);
 }
-function playTrial(n){const L=TRIALS[n],ice=L.map.some(r=>r.includes('='));
+function playTrial(n){const L=TRIALS[n],ice=L.boards[0].ice.length;
   startReplay(n,{trial:1,after:()=>openTester(),msg:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
