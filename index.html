@@ -637,8 +637,8 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 /* mini game thumbs, and the results box */
 #sfun{grid-column:1/-1}.funb{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(30,6,14,.6);padding:16px}.funb .bbox{width:min(90vw,350px);animation:bpop .3s cubic-bezier(.2,1.4,.4,1);text-align:center}
 .fug{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 0 14px;font-size:18px}.fug img{width:44px;height:44px;object-fit:contain}
-.fuv{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fuv button{border:0;border-radius:18px;padding:12px 6px;font-size:42px;line-height:1.15;background:linear-gradient(#8fd35a,#4c9a2a);box-shadow:0 4px 0 #2f6d17;cursor:pointer}.fuv button+button{background:linear-gradient(#ffb06a,#e0701f);box-shadow:0 4px 0 #a34a0c}.fuv small{display:block;font:800 15px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.funo{margin-top:14px;padding:10px 22px;border:0;background:none;color:inherit;font:700 15px system-ui,sans-serif;text-decoration:underline;cursor:pointer}.fup{margin:4px 0 10px;font-size:14px}.funb textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 12px;background:#fff6e2;color:#3a2016;font:15px/1.4 system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
+.fuv{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.fuv button{border:0;border-radius:18px;padding:12px 6px;font-size:42px;line-height:1.15;background:linear-gradient(#8fd35a,#4c9a2a);box-shadow:0 4px 0 #2f6d17;cursor:pointer}.fuv button+button{background:linear-gradient(#ffb06a,#e0701f);box-shadow:0 4px 0 #a34a0c}.fuv small{display:block;font:800 15px system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fuv button:last-child{background:linear-gradient(#8cc7ea,#3f86b8);box-shadow:0 4px 0 #28608a}.fup{margin:4px 0 10px;font-size:14px}.funb textarea{width:100%;box-sizing:border-box;border:0;border-radius:12px;padding:10px 12px;background:#fff6e2;color:#3a2016;font:15px/1.4 system-ui,sans-serif;resize:none;user-select:text;-webkit-user-select:text}
 /* your dog can be petted */
 .wn .wme,.wmwalk{display:block;pointer-events:auto;cursor:pointer}.wme>img,.wmwalk>img,.wme .mhead img,.wmwalk .mhead img{display:block;width:100%;height:100%}.wn .wme:after{content:"";position:absolute;inset:-6px -10px -6px 4px}.wmwalk.stay{animation-play-state:paused}
 
@@ -855,7 +855,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='331fd5e9af';
+const VERSION='0649986b71';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2213,6 +2213,9 @@ function openHelp(){
     '<h3>Tools</h3>'+row(tico('hammer'),'Hammer:','smash one thing')+row(tico('glove'),'Glove:','swap any two pieces')+row(tico('broom'),'Broom:','sweep a whole row')+row(tico('lunch'),'Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
   document.getElementById('help').classList.add('show');J.helped=1;saveJ();document.getElementById('ask').classList.remove('new');
 }
+// used by the very first drawing of the board, so these must load before it (file 24 starts the game)
+const BOULDER={tall:'img/9374f75e8bd1.webp',b5:'img/69e6388274c0.webp',b4:'img/2e12bcf99136.webp',b3:'img/042e51cd7758.webp'};
+const isWall=q=>K[q]===6&&KV[q][0]==='w',blockName=()=>KV.some(v=>v&&v.startsWith('wall'))?'ice':'mud';
 function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k+(BOULDER[a.k]?' bould':'');e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+(BOULDER[a.k]||SCENE[a.k])+'">';if(BOULDER[a.k]){const m=a.k==='tall'?[.125,.25/7]:[.25/a.k[1],.25/a.k[1]],t=a.full/a.h,i=e.firstChild.style;i.left=-m[0]*100+'%';i.width=(1+2*m[0])*100+'%';i.top=-m[1]*t*100+'%';i.height=(1+2*m[1])*t*100+'%';if(a.f)i.transform='scaleX(-1)';if(a.full>a.h)e.classList.add('cut')}a.e=e;board.appendChild(e)})}
 function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
@@ -3208,7 +3211,6 @@ function bigShuffle(why,small){
 // b: which boulder picture goes where [picture, x, y, squares wide, squares tall, flipped, rows showing]
 // Every ledge gets one square shorter per row going down, or falling pieces could not get in under it
 Object.assign(THING,{wall2a:'img/1166520ff243.webp',wall2b:'img/b2e13cff1d27.webp',wall2c:'img/cb18c89a1fbe.webp',wall2d:'img/d7c0e9ed7f07.webp',wall2e:'img/d2043658f783.webp',wall1a:'img/099813157739.webp',wall1b:'img/9cac4ba24df3.webp',wall1c:'img/0fa666400940.webp',wall1d:'img/769b1024047d.webp',wall1e:'img/c86e03376a5a.webp'});
-const BOULDER={tall:'img/9374f75e8bd1.webp',b5:'img/69e6388274c0.webp',b4:'img/2e12bcf99136.webp',b3:'img/042e51cd7758.webp'};
 const TRIALS={
  83:{name:'The Narrows',m:16,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
   map:['.........','.........','.........','.........','###===###','##.....##','#.......#','.........','.........','.........'],b:[['b3',0,4,3,3,0],['b3',6,4,3,3,1]]},
@@ -3230,7 +3232,6 @@ function mapBoard(L){
     const from=n>4||a===0||s[a-1]==='.'?0:b===W-1||s[b+1]==='.'?5-n:(5-n)>>1;K[k]=6;KV[k]='wall2'+'abcde'[Math.min(4,from+x-a)]}}});
   return{K,KV,cr:0,ar:L.b.map(([k,x,y,w,h,f,v])=>({k,x:fl?W-w-x:x,y,w,h:v||h,full:h,f:fl?!f:!!f}))};
 }
-const isWall=q=>K[q]===6&&KV[q][0]==='w',blockName=()=>KV.some(v=>v&&v.startsWith('wall'))?'ice':'mud';
 // one match cracks the ice, the next one breaks it. The hammer goes straight through
 function hitWall(q,all){
   const m=mid(q),cr=KV[q][4]==='2'&&!all;spray(m.x,m.y,cr?9:24,{k:'chip',cols:['#e9fbff','#bfe6ff','#8cc8ff','#fff'],v:[90,cr?240:420],up:140,s:[4,cr?8:12],d:[.5,.95],g:1000});FX.ice();buzz(cr?15:30);
@@ -3243,29 +3244,31 @@ function playTrial(n){const L=TRIALS[n],ice=L.map.some(r=>r.includes('='));
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
 // ---- which mini games do people like? Counted on this phone only. Nothing is sent unless the player taps "Send" ----
-// per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v 1 liked / -1 not / 0 not sure
+// per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v last answer (1 liked / -1 not / 0 not sure), y, n and u how many thumbs up, thumbs down and not sure
+// FUNTEST: while the game is being tested, ask after every mini game. Set to false before release to ask only once per game
+const FUNTEST=true;
 const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]));
 let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
 const funAdd=(k,f,n)=>{if(!FUNN[k])return;const o=FUN[k]=FUN[k]||{};o[f]=(o[f]||0)+(n||1);funSave()},funSave=()=>{try{localStorage.setItem(FUNK,JSON.stringify(FUN))}catch(e){}};
-// every game starts through SG. Test plays from the tester menu are left out
-Object.keys(SG).forEach(k=>{const f=SG[k].f;if(!f)return;SG[k].f=function(n,test,bonus){FG=null;if(FUNN[k]&&(!test||ARC)){FG={k,at:Date.now(),f:0};funAdd(k,test?'r':'p')}return f.call(this,n,test,bonus)}});
-{const l=sLose;sLose=function(){if(FG){FG.f++;funAdd(FG.k,'f')}return l.apply(this,arguments)}}
+// every game starts through SG. Plays from the tester menu are not counted, but can still get a thumb
+Object.keys(SG).forEach(k=>{const f=SG[k].f;if(!f)return;SG[k].f=function(n,test,bonus){FG=null;const own=!test||ARC;if(FUNN[k]&&(own||FUNTEST)){FG={k,at:Date.now(),f:0,own};if(own)funAdd(k,test?'r':'p')}return f.call(this,n,test,bonus)}});
+{const l=sLose;sLose=function(){if(FG){FG.f++;if(FG.own)funAdd(FG.k,'f')}return l.apply(this,arguments)}}
 const funWon=k=>{const s=({pipe:()=>Z,hammer:()=>T_,slide:()=>P,hunt:()=>Q,sort:()=>S}[k]||(()=>M))();return !!(s&&s.done&&!s.jam)};
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('#pgo,#hgo,#mgo,#lgo,#sback,#gr');if(!b||!FG)return;
-  const g=FG,won=funWon(g.k);setTimeout(()=>{if(FG!==g||b.getClientRects().length)return;FG=null;funAdd(g.k,won?'w':'q');funAdd(g.k,'t',Math.min(900,Math.max(1,Math.round((Date.now()-g.at)/1000))));
-    // asked once for each game, after winning it or after giving up on it
-    if(FUN[g.k].v===undefined&&(won||g.f))funAsk(g.k)},30)},true);
+  const g=FG,won=funWon(g.k);setTimeout(()=>{if(FG!==g||b.getClientRects().length)return;FG=null;const sec=Math.min(900,Math.max(1,Math.round((Date.now()-g.at)/1000)));if(g.own){funAdd(g.k,won?'w':'q');funAdd(g.k,'t',sec)}
+    // asked after winning or giving up; opening a game and leaving straight away is never asked about
+    if(FUNTEST?won||g.f||sec>=5:(FUN[g.k]||{}).v===undefined&&(won||g.f))funAsk(g.k)},30)},true);
 {const ol=offerLater,b=$h('blat');b.onclick=()=>{const a=actNow();if(a&&J.later!==offerKey())funAdd(a[0],'s');ol()}}
 
 function funBox(h){const o=document.createElement('div');o.className='funb';o.innerHTML='<div class="bbox">'+h+'</div>';document.body.appendChild(o);return o}
 function funAsk(k){
-  const o=funBox('<div class="pt">Did you like it?</div><div class="fug">'+gico(k)+'<b>'+FUNN[k]+'</b></div><div class="fuv"><button data-v="1" aria-label="I liked it">👍<small>Yes</small></button><button data-v="-1" aria-label="I did not like it">👎<small>Not really</small></button></div><button class="funo" data-v="0">Not sure</button>');
-  o.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;FUN[k].v=+b.dataset.v;funSave();FX.pick();o.remove()};
+  const o=funBox('<div class="pt">Did you like it?</div><div class="fug">'+gico(k)+'<b>'+FUNN[k]+'</b></div><div class="fuv"><button data-v="1" aria-label="I liked it">👍<small>Yes</small></button><button data-v="-1" aria-label="I did not like it">👎<small>No</small></button><button data-v="0" aria-label="Not sure">🤔<small>Not sure</small></button></div>');
+  o.onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=+b.dataset.v;(FUN[k]=FUN[k]||{}).v=v;funAdd(k,v>0?'y':v<0?'n':'u');FX.pick();o.remove()};
 }
 function funText(){
-  const R=Object.keys(FUNN).filter(k=>FUN[k]).map(k=>({k,...FUN[k]})).sort((a,b)=>(b.r||0)-(a.r||0)||(b.v||0)-(a.v||0)),V={1:'👍','-1':'👎',0:'not sure'};
-  return'Patchwork Farm results\nStory level '+lvlNo0()+'\n\n'+(R.length?R.map(o=>FUNN[o.k]+(o.v===undefined?'':' '+V[o.v])+'\n  '+[['played',o.p],['replayed for fun',o.r],['won',o.w],['failed tries',o.f],['quit',o.q],['skipped',o.s]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]).join(', ')+(o.t?', '+Math.max(1,Math.round(o.t/60))+' min':'')).join('\n'):'No mini games played yet.');
+  const th=o=>{const y=o.y||(o.v>0?1:0),n=o.n||(o.v<0?1:0);u=o.u||(o.v===0?1:0);return[['👍',y],['👎',n],['🤔',u]].filter(x=>x[1]).map(x=>' '+x[0]+(x[1]>1?x[1]:'')).join('')},R=Object.keys(FUNN).filter(k=>FUN[k]).map(k=>({k,...FUN[k]})).sort((a,b)=>(b.r||0)-(a.r||0)||(b.v||0)-(a.v||0));
+  return'Patchwork Farm results\nStory level '+lvlNo0()+'\n\n'+(R.length?R.map(o=>FUNN[o.k]+th(o)+'\n  '+[['played',o.p],['replayed for fun',o.r],['won',o.w],['failed tries',o.f],['quit',o.q],['skipped',o.s]].filter(x=>x[1]).map(x=>x[0]+' '+x[1]).concat(o.t?[Math.max(1,Math.round(o.t/60))+' min']:[]).join(', ')).join('\n'):'No mini games played yet.');
 }
 const lvlNo0=()=>RP?RP.home:lvlNo;
 function funSend(){
