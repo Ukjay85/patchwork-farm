@@ -843,7 +843,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='3dfd98025c';
+const VERSION='250d7873d0';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3127,23 +3127,14 @@ function moveHead(d,k){
     const A=HEADMV[h[3]],f=i===1?-1:1;try{e.animate(A.map(a=>({transform:'rotate('+a*f+'deg)'})),{duration:ms-120,delay:i*60,easing:'ease-in-out'})}catch(_){}});
   setTimeout(()=>{lay.forEach(w=>w.remove());im.style.clipPath='';im.style.animationPlayState=''},ms);return ms;
 }
-// ---- animal voices: a buzzing throat and some breath, shaped by a mouth that opens and closes ----
+// ---- animal voices: short real calls, trimmed, rounded off and evened out so they sound like this game (a_ sounds in sounds.js) ----
+const CALL={cat:.5,dog:.55,cow:.6,sheep:.5,goat:.48,pig:.5,horse:.48,goose:.5,donkey:.52,chicks:.42,fox:.4};
+// the duck and the rabbit are made up: a buzzing throat and some breath, shaped by a mouth that opens and closes
 // each call: d length, f pitch over time, a and b the two mouth tones over time, n breath, w [wobble per second, depth], v loudness, g wait before it
 const VOICE={
-  cat:[{d:.75,f:[430,620,690,600,400],a:[500,900,1050,900,480],b:[1700,2300,2100,1700,1100],n:.04,v:.75}],
-  dog:[{d:.17,f:[210,330,260,140],a:[500,850,700,400],b:[1100,1500,1300,900],n:.35,v:1},{g:.16,d:.19,f:[200,310,240,125],a:[500,820,680,380],b:[1100,1450,1250,850],n:.35,v:.85}],
-  cow:[{d:1.45,f:[105,128,140,136,112,95],a:[240,320,560,600,480,300],b:[700,800,1000,1050,900,700],n:.05,v:1.1}],
-  sheep:[{d:.95,f:[300,335,330,320,285],a:[600,850,900,850,650],b:[1500,1800,1850,1750,1500],n:.08,w:[7.5,.5],v:.8}],
-  goat:[{d:.8,f:[380,450,440,425,360],a:[650,950,1000,900,700],b:[1700,2100,2100,2000,1700],n:.08,w:[10.5,.6],v:.75}],
-  pig:[{d:.17,f:[95,150,120],a:[400,700,450],b:[1000,1700,1200],n:.7,w:[32,.6],v:1},{g:.12,d:.24,f:[105,190,110],a:[420,850,450],b:[1100,1900,1100],n:.7,w:[32,.6],v:.95}],
-  duck:[.2,.2,.16].map((d,i)=>({g:i?.07:0,d,f:[290-i*12,265-i*12,205],a:[1000,1150,850],b:[2300,2500,2100],n:.18,w:[45,.35],v:.6-i*.1})),
-  goose:[{d:.24,f:[330,470,400],a:[800,1100,900],b:[1800,2200,1900],n:.15,v:.65},{g:.1,d:.3,f:[310,450,340],a:[800,1100,800],b:[1800,2200,1700],n:.15,v:.6}],
-  horse:[{d:1.25,f:[620,900,960,820,640,430,330],a:[900,1300,1300,1100,900,700,600],b:[2200,2700,2600,2300,2000,1600,1400],n:.16,w:[11,.6],v:.55},{g:.02,d:.35,f:[70,60],a:[350,300],b:[900,700],n:1.2,w:[20,.8],v:.35}],
-  donkey:[{d:.36,f:[480,640,620],a:[700,900,800],b:[2000,2400,2200],n:.5,v:.5},{g:.05,d:.55,f:[230,215,180],a:[600,750,450],b:[1300,1500,1000],n:.25,w:[24,.35],v:.9}],
-  fox:[0,1,2].map(i=>({g:i?.11:0,d:.13,f:[520,860-i*40,560],a:[800,1200,800],b:[1900,2600,1900],n:.2,v:.5-i*.06})),
-  rabbit:[0,1,2].map(i=>({g:i?.09:0,d:.08,f:[900,1150,950],a:[1500,1900,1500],b:[3200,3600,3200],n:1.4,v:.16}))};
-// measured so every animal is about as loud as the next, and all softer than the game sounds
-const VLEV={cat:7.1,dog:3.5,cow:3.4,sheep:4.5,goat:4.6,pig:3,duck:4.3,goose:4.6,horse:6.3,donkey:3.2,fox:7.1,rabbit:5.4};
+  duck:[.2,.17,.15].map((d,i)=>({g:i?.06:0,d,f:[270-i*14,285-i*14,235-i*12,170],a:[900,1350,1250,800],b:[2200,2800,2600,1900],n:.12,w:[52,.45],v:.6-i*.1})),
+  rabbit:[0,1,2].map(i=>({g:i?.09:0,d:.08,f:[900,1150,950],a:[1500,1900,1500],b:[3200,3600,3200],n:.7,v:.16}))};
+const VLEV={duck:8,rabbit:18};
 function voice(k,C,out,at,noise){
   let t=at;const G=.34*VLEV[k];
   VOICE[k].forEach(s=>{
@@ -3158,8 +3149,8 @@ function voice(k,C,out,at,noise){
   return t-at;
 }
 function animalSound(k){
-  if(k==='hen'){play('hen',.36);return}
-  if(k==='chicks'){[0,.16,.36].forEach((t,i)=>play('hen',.2,2.1+i*.12,t));return}
+  if(k==='hen'){play('hen',.45);return}
+  if(CALL[k]){play('a_'+k,CALL[k]);return}
   if(!VOICE[k]||!ready())return;
   try{const a=AC.createGain();a.gain.value=1;route(a,.18);voice(k,AC,a,AC.currentTime+.02,NOISE)}catch(e){}
 }
@@ -3189,7 +3180,7 @@ function bigShuffle(why,small){
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
-<script async src="img/c4bb48b535a3.js"></script>
+<script async src="img/aeb39ecbd074.js"></script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
 // keep the phone from zooming on a pinch (the game's touch-action rules already stop double-tap zoom)
