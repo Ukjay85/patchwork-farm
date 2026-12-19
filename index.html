@@ -644,6 +644,13 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 /* the back arrow beside the level number */
 .lvw{display:flex;align-items:center;gap:8px;min-width:0;justify-self:start}#lback{flex:none;display:flex;align-items:center;justify-content:center;position:relative}#lback:after{content:"";position:absolute;inset:-8px -6px -8px -10px}
 
+/* the old mill: running water and foam, once every repair is done */
+.mlflow path{fill:none;stroke:#fff;stroke-opacity:.75;stroke-linecap:round;stroke-dasharray:5 13 2 9}
+.mlfoam circle{fill:#fff;opacity:.6;transform-box:fill-box;transform-origin:center}
+#bsvg.run .mlflow path{animation:mlflow .9s linear infinite}@keyframes mlflow{to{stroke-dashoffset:-29}}
+#bsvg.run .mlfoam circle{animation:mlfoam 1.1s ease-in-out infinite alternate}@keyframes mlfoam{from{transform:scale(.75)}to{transform:scale(1.15) translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){#bsvg.run .mlflow path,#bsvg.run .mlfoam circle{animation:none}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -857,7 +864,7 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='31881e4f3d';
+const VERSION='59d0d729d1';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -974,21 +981,26 @@ const CH=[
 function setScene(){document.getElementById('scene').className='s'+(CH[J.ch].scene||0)}
 const bmsg=t=>{document.getElementById('bmsg').textContent=t};
 function fixCh(){while(J.ch<CH.length-1&&CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k]))J.ch++}
+// the repair screen normally shows the story's chapter. BT = a chapter being tried out from the tester menu, with its own stars
+let BT=null;
+const bChap=()=>BT?BT.C:CH[J.ch],bGot=k=>BT?BT.got[k]:J.built[J.ch+'-'+k],bStars=()=>BT?BT.stars:J.stars;
 function renderBuild(pi){
   showAct();
-  const C=CH[J.ch],done=C.parts.filter((_,k)=>J.built[J.ch+'-'+k]).length,todo=C.parts.map((_,k)=>k).filter(k=>!J.built[J.ch+'-'+k]);
+  const C=bChap(),done=C.parts.filter((_,k)=>bGot(k)).length,todo=C.parts.map((_,k)=>k).filter(k=>!bGot(k));
   // next repair: the first one you can afford, or else the cheapest one to save up for
-  const nx=todo.find(k=>C.parts[k].c<=J.stars)??todo.slice().sort((a,b)=>C.parts[a].c-C.parts[b].c)[0];
+  const nx=todo.find(k=>C.parts[k].c<=bStars())??todo.slice().sort((a,b)=>C.parts[a].c-C.parts[b].c)[0];
   document.getElementById('bsvg').classList.toggle('photo',!!C.photo);document.getElementById('bsvg').classList.toggle('still',!!C.still);
   document.getElementById('bsvg').classList.toggle('lit',!C.photo&&done===C.parts.length);
   document.getElementById('bt').textContent=C.icon+' '+C.name;
-  document.getElementById('bs').textContent='⭐ '+J.stars;
+  document.getElementById('bs').textContent='⭐ '+bStars();
   document.getElementById('bprog').textContent=done+' of '+C.parts.length+' fixed';
-  document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!J.built[J.ch+'-'+C.lean.till]?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!J.built[J.ch+'-'+C.lean.till]?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=J.built[J.ch+'-'+k];return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}${!on&&k===nx?' soon':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>J.built[J.ch+'-'+k]?'':`<g class='slot pin${k===nx?' next':''}' data-i='${k}' transform='translate(${p.x} ${p.y})'><circle r='15' fill='transparent'/>${k===nx?"<circle class='ring' r='6'/><g class='mk' transform='rotate("+(p.y>56?0:p.x>270?-90:90)+")'><path class='dot' d='M0 0L-7.800 -11.800A10 10 0 1 1 7.800 -11.800Z'/><g transform='translate(0 -18) rotate("+(p.y>56?0:p.x>270?90:-90)+")'><path d='M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0' fill='none' stroke='#5a1a2a' stroke-width='2.600' stroke-linecap='round'/></g></g>":"<circle class='dot' r='4'/>"}</g>`).join('');
+  document.getElementById('bsvg').innerHTML=C.bg+'<g class="rig"><g class="lean'+(!C.lean?'':!bGot(C.lean.till)?' down':pi===C.lean.till?' rise':'')+'">'+(C.under||'')+(C.old||'')+(C.lean&&!bGot(C.lean.till)?C.lean.flat:'')+C.parts.map((p,k)=>[p,k]).sort((a,b)=>(a[0].z??a[1])-(b[0].z??b[1])).map(([p,k])=>{const on=bGot(k);return `<g class='slot${on?' on':''}${on&&k===pi?' new':''}${!on&&k===nx?' soon':''}' data-i='${k}'><g class='art'>${p.s}</g></g>`}).join('')+'</g></g>'+(C.fg||'')+C.parts.map((p,k)=>bGot(k)?'':`<g class='slot pin${k===nx?' next':''}' data-i='${k}' transform='translate(${p.x} ${p.y})'><circle r='15' fill='transparent'/>${k===nx?"<circle class='ring' r='6'/><g class='mk' transform='rotate("+(p.y>56?0:p.x>270?-90:90)+")'><path class='dot' d='M0 0L-7.800 -11.800A10 10 0 1 1 7.800 -11.800Z'/><g transform='translate(0 -18) rotate("+(p.y>56?0:p.x>270?90:-90)+")'><path d='M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0' fill='none' stroke='#5a1a2a' stroke-width='2.600' stroke-linecap='round'/></g></g>":"<circle class='dot' r='4'/>"}</g>`).join('');
   // the same repairs as a list: finished, ready to buy, or still saving up
   document.getElementById('blist').style.display=done===C.parts.length?'none':'';
-  document.getElementById('blist').innerHTML=C.parts.map((p,k)=>{const on=J.built[J.ch+'-'+k];return '<button class="br'+(on?' done':J.stars>=p.c?' can':'')+(k===nx?' next':'')+'" data-i="'+k+'"'+(on?' disabled':'')+'>'+(k===nx?'<svg class="bw" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0"/></svg>':'')+'<span>'+p.n.replace(' and ',' & ')+'</span><b>'+(on?'✓':p.c+' <i>★</i>')+'</b></button>'}).join('');
+  document.getElementById('blist').innerHTML=C.parts.map((p,k)=>{const on=bGot(k);return '<button class="br'+(on?' done':bStars()>=p.c?' can':'')+(k===nx?' next':'')+'" data-i="'+k+'"'+(on?' disabled':'')+'>'+(k===nx?'<svg class="bw" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0"/></svg>':'')+'<span>'+p.n.replace(' and ',' & ')+'</span><b>'+(on?'✓':p.c+' <i>★</i>')+'</b></button>'}).join('');
+  if(BT)BT.paint();
 }
+
 // ---- pipe puzzle: turn the pipes so water runs from the pump to every dry crop ----
 const PIPE={"ok5": "img/a18b82b85340.webp", "ok3": "img/2464b897fe6d.webp", "ok7": "img/fe88ad5a0e68.webp", "ok15": "img/3b75d965799d.webp", "bad5": "img/cd442d8bb874.webp", "bad3": "img/b829970df453.webp", "bad7": "img/631c6e57f7a7.webp", "bad15": "img/a1e8c7621735.webp", "pump": "img/cbedea09547c.webp"};
 // cap = turns allowed: cap[0] x the fewest turns possible, plus cap[1]
@@ -1004,6 +1016,7 @@ const BONUS=()=>[['sort',3],J.ch>3?['hammer',2]:['sort',4],...(J.ch>5?[['plant',
 const actNow=()=>{if(pzReady())return CH[J.ch].acts[pzDone()].slice(1);if(!bonusReady())return null;const B=BONUS();return[...B[(J.bn||0)%B.length],1]};
 function offerKey(){return pzReady()?J.ch+'-'+pzDone():'bonus-'+lvlNo}
 function showAct(){
+  if(BT){document.getElementById('bofr').className='';const b=document.getElementById('bnext');b.style.display='';b.textContent='Back to the tester menu';return}
   const a=actNow(),small=!!a&&J.later===offerKey(),o=document.getElementById('bofr');
   o.className=a?(small?'on small':'on'):'';document.getElementById('bnext').style.display=a&&!small?'none':'';
   if(a)o.querySelector('.ot').textContent=a[2]?({hammer:'🌟 Bonus hammer job!',plant:'🌟 Bonus planting!',catch:'🌟 Bonus apples!'}[a[0]]||'🌟 Bonus harvest!'):(SG[a[0]+a[1]]||SG[a[0]]).t;
@@ -1602,7 +1615,7 @@ function pickGame(e){const t=e.target.closest('button[data-t]');if(!t){const l=e
 function goLevel(n){RP=null;lvlNo=n;lvl=lvlIdx(n);J.lvlNo=n;J.won=null;saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();msg.textContent=levelTip();render();resetHint()}
 function jumpTo(c){for(let a=0;a<CH.length;a++)CH[a].parts.forEach((_,k)=>{if(a<c)J.built[a+'-'+k]=1;else delete J.built[a+'-'+k]});J.ch=c;J.due=null;J.won=null;J.wins=Object.assign(J.wins||{},{[c]:0});J.pz=Object.assign(J.pz||{},{[c]:0});saveJ();document.getElementById('build').classList.remove('show');over=false;busy=false;document.getElementById('restart').style.display='none';startLevel();refill();render();resetHint()}
 function openTester(){
-  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>['🧊 Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>['🧊 Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -1916,9 +1929,10 @@ function huntHint(){
 function closeHunt(){growGrass(0);const t=Q&&Q.test;Q=null;$h('hunt').className='';if(!t){renderBuild();$h('jst').textContent=J.stars;bmsg('Spend your stars on the next repair!')}}
 function openBuild(){fixCh();renderBuild();bmsg(CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k])?CH[J.ch].done:CH[J.ch].story);document.getElementById('build').classList.add('show');showEnd()}
 function buyPart(i){
-  const C=CH[J.ch],p=C.parts[i],key=J.ch+'-'+i;
-  if(J.built[key])return;
-  if(J.stars<p.c){bmsg('Need '+(p.c-J.stars)+' more ⭐. Win levels to earn them!');FX.poor();buzz(30);document.querySelectorAll('.pin[data-i="'+i+'"],.br[data-i="'+i+'"]').forEach(e=>{e.classList.remove('want');e.getBoundingClientRect();e.classList.add('want')});return}
+  const C=bChap(),p=C.parts[i],key=J.ch+'-'+i;
+  if(bGot(i))return;
+  if(bStars()<p.c){bmsg('Need '+(p.c-bStars())+' more ⭐. Win levels to earn them!');FX.poor();buzz(30);document.querySelectorAll('.pin[data-i="'+i+'"],.br[data-i="'+i+'"]').forEach(e=>{e.classList.remove('want');e.getBoundingClientRect();e.classList.add('want')});return}
+  if(BT){BT.stars-=p.c;BT.got[i]=1;FX.build();buzz(30);renderBuild(i);if(C.parts.every((_,k)=>bGot(k))){$h('bsvg').classList.add('run');sWin();bmsg(C.done);BT.end()}else bmsg(p.n+' fixed!');return}
   J.stars-=p.c;J.built[key]=1;saveJ();FX.build();buzz(30);renderBuild(i);
   if(C.parts.every((_,k)=>J.built[J.ch+'-'+k])){
     const svg=document.getElementById('bsvg');svg.classList.add(C.photo?'run':'lit');sWin();buzz([60,40,60,40,140]);const was=J.due=J.ch;saveJ();
@@ -2805,7 +2819,7 @@ if(loadLvl(LV0)){msg.textContent='Welcome back! You have '+moves+' move'+(moves=
 refill();
 render();
 resetHint();
-document.getElementById('bnext').onclick=nextLevel;
+document.getElementById('bnext').onclick=()=>{if(BT){FX.back();closeMill();openTester()}else nextLevel()};
 document.getElementById('ask').onclick=openHelp;if(!J.helped)document.getElementById('ask').classList.add('new');
 document.getElementById('hok').onclick=()=>document.getElementById('help').classList.remove('show');
 $h('hgames').onclick=()=>{initAudio();FX.pick();openGames()};$h('gback').onclick=()=>{FX.page();closeGames()};$h('glist').onclick=pickGame;
@@ -3306,6 +3320,7 @@ function goBack(){
   const f=document.querySelector('.funb');if(f){f.remove();return true}
   for(const[i,how]of BACKS)if(seen(i)){if(typeof how==='function')how();else if(how)$h(how).click();return true}
   if($h('home').classList.contains('show'))return false;
+  if(BT){closeMill();openTester();return true}
   // the repair screen opens again from PLAY
   if(seen('build')&&J.won===lvlNo){$h('build').classList.remove('show');busy=false}
   leaveLevel();return true;
@@ -3315,6 +3330,39 @@ let backOn=false;
 const armBack=()=>{if(!backOn)try{history.pushState({farm:1},'');backOn=true}catch(e){}};
 document.addEventListener('click',armBack,true);
 addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
+
+// ---- Book Two, chapter 1: the old mill. Only reachable from the tester menu for now, and it never touches the story's stars ----
+// pictures are cut by tools/art/cut_mill.py; every box below is printed by that script
+const MIMG=(n,x,y,w,h)=>`<image href='${n}' x='${x}' y='${y}' width='${w}' height='${h}' preserveAspectRatio='none'/>`;
+const MILL={name:'Wake Up the Old Mill',icon:'🌊',photo:1,still:1,story:'The pond is frozen and the big wheel has not turned in years. Get the old mill grinding again!',done:'🌊 She turns! Fresh flour for the whole valley.',
+bg:MIMG('img/0a6fdc283104.webp',-5,0,330,220),
+fg:`<g class='fin mlwater'>${MIMG('img/2e06ded0f27d.webp',201.67,55.7,123.33,131.89)}<g class='mlflow'>${[['M322 61.500L224 81Q214 83 212 91',.8],['M322 64L230 83',.7],['M226 94Q239 98 243 119T246 172',1.1],['M229 94.500Q242 101 246.500 122T249 172',.8],['M223 94Q236 99 240 121T242.500 172',.8],['M231 96Q245 104 250 128T251.500 170',.6]].map(([d,w],i)=>`<path d='${d}' stroke-width='${w}' style='animation-delay:-${i*.37}s'/>`).join('')}</g><g class='mlfoam'>${[[226,175,3.2],[233,171.5,3.6],[241,174,4],[249,171.5,3.8],[257,173,3.4],[264,176,2.8]].map(([x,y,r],i)=>`<circle cx='${x}' cy='${y}' r='${r}' style='animation-delay:-${i*.31}s'/>`).join('')}</g></g>`,
+parts:[
+{n:'Snow and ice',c:2,x:120,y:185,s:MIMG('img/244aadc5536b.webp',-5,0,330,220)},
+{n:'Roof',c:5,x:135,y:62,s:MIMG('img/4d456c27a87e.webp',34.01,8.84,203.86,83.9)},
+{n:'Door and walls',c:4,x:100,y:128,s:MIMG('img/afd4196da4dd.webp',41.58,19.5,192.36,146.76)},
+{n:'Millstone',c:3,x:60,y:143,s:MIMG('img/2bfc8e05d3c6.webp',27.27,125.57,121.08,46.02)},
+{n:'Water channel',c:5,x:284,y:72,s:MIMG('img/4f88020a5a60.webp',195.92,39.57,129.08,123.75)},
+{n:'Big wheel',c:6,x:219,y:134,s:MIMG('img/d689f948d352.webp',169.54,91.9,79.55,87.55)+`<g class='mlpad'></g><g transform='translate(218.930 134.130) scale(.706 1)'><g class='mlring'><image href='img/b9632a565d4c.webp' x='-41.530' y='-41.530' width='83.060' height='83.060'/></g></g>`+MIMG('img/75c2cd0ad545.webp',212.47,126.84,15.02,15.01)}
+]};
+// the paddles on the outside of the wheel run from its far ring to its near ring. a = how far the wheel has turned, in degrees
+function millPaddles(a){
+  const on=(f,d,k)=>{const r=d*Math.PI/180;return f?(218.93+29.32*k*Math.cos(r)).toFixed(2)+' '+(134.13+41.53*k*Math.sin(r)).toFixed(2):(198.72+28.48*k*Math.cos(r)).toFixed(2)+' '+(131.05+37.88*k*Math.sin(r)).toFixed(2)};
+  let h='';for(let q=0;q<24;q++){const d=((q*15+a)%360+360)%360;if(d<98||d>262)continue;const band=(u,v,c)=>`<path d='M${on(0,d+u,.9)}L${on(1,d+u,.98)}L${on(1,d+v,.98)}L${on(0,d+v,.9)}Z' fill='${c}'/>`;h+=band(-4.5,0,'#2c170b')+band(-2.2,1.4,'#7b4a24')+band(1.2,4.6,'#a9692f')}
+  return h;
+}
+let mlRun=0;
+function millTurn(a){const s=$h('bsvg'),r=s.querySelector('.mlring'),p=s.querySelector('.mlpad');if(!r)return false;r.setAttribute('transform','rotate('+a.toFixed(2)+')');p.innerHTML=millPaddles(a);return true}
+// starts slowly when the water arrives, then keeps an easy pace for as long as the screen is open
+function millSpin(){
+  const me=++mlRun;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t0=0,last=0,a=0;
+  const step=t=>{if(me!==mlRun||!BT||BT.C!==MILL)return;t0=t0||t;const dt=Math.min(.05,(t-(last||t))/1000);last=t;a+=dt*34*Math.min(1,Math.max(0,(t-t0-900)/3500));if(millTurn(a))requestAnimationFrame(step)};requestAnimationFrame(step);
+}
+function openMill(){
+  mlRun++;BT={C:MILL,got:{},stars:MILL.parts.reduce((n,p)=>n+p.c,0),end:()=>{FX.water(3);millSpin()},paint:()=>millTurn(0)};
+  $h('bsvg').classList.remove('run');renderBuild();bmsg(MILL.story);$h('build').classList.add('show');
+}
+function closeMill(){mlRun++;BT=null;$h('build').classList.remove('show');$h('bsvg').classList.remove('run');$h('bnext').textContent='Next level ▶'}
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
