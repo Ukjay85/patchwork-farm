@@ -438,8 +438,8 @@ button:disabled{opacity:.45}
 #board{margin-top:auto}.boosts{margin-top:auto;padding-top:10px;gap:26px}.boosts .bb,.boosts #ask{width:62px;height:62px}.boosts .bb{font-size:34px}.boosts #ask{line-height:56px}
 @media (max-height:720px){.wrap{padding:6px 14px 8px}.top{margin-bottom:4px}.hud{margin-bottom:9px}#starmsg{margin-bottom:4px}#msg{margin-top:4px}.boosts{padding-top:5px}.boosts .bb,.boosts #ask{width:50px;height:50px}.boosts .bb{font-size:27px}.boosts #ask{line-height:44px}.tiers{display:none}}
 @media (max-height:600px){.mv b{font-size:24px}#goal{padding:3px 6px}#starmsg{display:none}.stars{margin-bottom:9px}}
-#scene.s8,#scene.s3,#scene.s4,#scene.s5,#scene.s6,#scene.s7{background-image:linear-gradient(180deg,rgba(14,34,50,.78) 0,rgba(18,40,54,.45) 18%,rgba(20,40,40,.08) 34%,rgba(20,20,10,0) 62%,rgba(26,24,12,.42) 80%,rgba(18,16,8,.76) 100%),var(--pic)}
-#scene.s3{--pic:var(--creek)}#scene.s4{--pic:var(--sprout)}#scene.s5{--pic:var(--orch)}#scene.s6{--pic:var(--yard)}#scene.s7{--pic:var(--night)}#scene.s8{--pic:url(img/36a0832196b4.jpg)}
+#scene.s9,#scene.s8,#scene.s3,#scene.s4,#scene.s5,#scene.s6,#scene.s7{background-image:linear-gradient(180deg,rgba(14,34,50,.78) 0,rgba(18,40,54,.45) 18%,rgba(20,40,40,.08) 34%,rgba(20,20,10,0) 62%,rgba(26,24,12,.42) 80%,rgba(18,16,8,.76) 100%),var(--pic)}
+#scene.s3{--pic:var(--creek)}#scene.s4{--pic:var(--sprout)}#scene.s5{--pic:var(--orch)}#scene.s6{--pic:var(--yard)}#scene.s7{--pic:var(--night)}#scene.s8{--pic:url(img/36a0832196b4.jpg)}#scene.s9{--pic:url(img/78f9d11e2a77.jpg)}
 .t17{background:linear-gradient(145deg,#ffe2a6,#d99a3c)}.t18{background:linear-gradient(145deg,#8fe0d4,#1f8f86)}.t19{background:linear-gradient(145deg,#d6f0a0,#6fa52e)}.t20{background:linear-gradient(145deg,#e9f7ff,#7fb6e0)}
 .t21{background:linear-gradient(145deg,#b9a0f0,#5f3fb0)}.t22{background:linear-gradient(145deg,#6f86b8,#232f5c)}.t23{background:linear-gradient(145deg,#ffd9a0,#e0862f)}.t24{background:linear-gradient(145deg,#9a7fd0,#43297f)}.t25{background:linear-gradient(145deg,#f7a8bb,#bf4a6e)}
 .t40{background:linear-gradient(145deg,#fff6d8,#f2c44c);box-shadow:0 0 0 2px #fff3cf,0 0 9px rgba(255,220,120,.8)}
@@ -660,6 +660,33 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 #sks.won .skw{display:none}#sks.won .sk{animation:skwon 1.6s ease-in-out infinite alternate}@keyframes skwon{from{filter:drop-shadow(0 0 2px #ffe08a)}to{filter:drop-shadow(0 0 10px #ffe08a)}}
 #sks.dusty .skw,#sks.dusty #skout{visibility:hidden}#skout{position:absolute;left:0;right:0;text-align:center;font:700 13px/18px system-ui,sans-serif;color:#cfe0f5}#sks.won .sk[data-p="3"]{opacity:.35;animation:none}
 
+/* the bakery: fire, steam and the first loaves, once every repair is done */
+.bkfl{transform-box:fill-box;transform-origin:50% 100%;opacity:.8}#bsvg.run .bkfl{animation:bkfl .62s ease-in-out infinite alternate}@keyframes bkfl{0%{transform:scale(1,.78) skewX(-5deg)}45%{transform:scale(.9,1.08) skewX(4deg)}100%{transform:scale(1.05,.92) skewX(-2deg)}}
+#bsvg.run .bkgl{animation:bkgl 1.3s ease-in-out infinite alternate}@keyframes bkgl{from{opacity:.65}60%{opacity:1}to{opacity:.8}}
+.bkst{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;opacity:0}#bsvg.run .bkst{animation:bkst 2.8s ease-in infinite}@keyframes bkst{0%{opacity:0;transform:translateY(5px)}35%{opacity:.5}100%{opacity:0;transform:translateY(-13px)}}
+#bsvg.run .bkout{animation-delay:1.7s}#bsvg.run .bkloaf{animation:bkout .7s cubic-bezier(.3,1.4,.6,1) 1.7s both}@keyframes bkout{from{transform:translate(35px,-8px)}}#bsvg.run .bkloaf.r{animation-name:bkoutr}@keyframes bkoutr{from{transform:translate(-35px,-8px)}}
+@media (prefers-reduced-motion:reduce){#bsvg.run .bkfl,#bsvg.run .bkgl,#bsvg.run .bkloaf{animation:none}#bsvg.run .bkst{animation:none;opacity:.35}}
+
+/* the bakery's side games */
+#mg.g-bake .bbox{background:linear-gradient(180deg,#8a4a24,#4a2212);border-color:#ffe0a8}#mg.g-bake #gtip{min-height:2.5em;display:grid;align-content:center}
+#mg.g-bake #osp{background:linear-gradient(rgba(60,25,5,.1),rgba(60,25,5,.25)),url(img/78f9d11e2a77.jpg) center 62%/cover}
+#ovn{position:relative;margin:0 auto;border-radius:14px;overflow:hidden;background:url(img/597a0bd7e8b9.webp) center/100% 100%;touch-action:none}
+.ovf{position:absolute;left:14%;right:14%;top:26%;height:30%;background:radial-gradient(closest-side,rgba(255,170,50,.5),rgba(255,120,20,0));animation:ovf 1s ease-in-out infinite alternate;pointer-events:none}@keyframes ovf{0%{opacity:.45}40%{opacity:.9}70%{opacity:.6}100%{opacity:1}}
+.ovs{position:absolute;display:grid;place-items:center;cursor:pointer}.ovs>div{position:relative;aspect-ratio:1}.ovs img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.ovs img+img{opacity:0}.ovs .ovh{position:absolute;left:12%;right:12%;bottom:8%;height:22%;border-radius:50%;background:rgba(40,12,0,.5);filter:blur(3px)}
+.ovs.in>div{animation:ovin .35s ease-out}@keyframes ovin{from{transform:translateY(60%) scale(1.15);opacity:0}}
+.ovs.s1.glow::before{content:"";position:absolute;inset:-6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,150,.95) 55%,rgba(255,210,80,0));animation:ovf .5s ease-in-out infinite alternate}.ovs.s1>div{animation:ovpop .3s ease-out}@keyframes ovpop{50%{transform:scale(1.1)}}
+.ovs.s2>div{animation:ovsh .16s linear infinite}@keyframes ovsh{25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}.ovs.wig>div{animation:ovsh .12s linear 3}
+.ovs.out>div{animation:ovout .5s ease-in forwards}@keyframes ovout{to{transform:translateY(90%) scale(1.25);opacity:0}}.ovs.bad>div{animation:ovbad .6s ease-in forwards}@keyframes ovbad{to{transform:scale(.7);opacity:0}}
+.ovs span{position:absolute;top:2%;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:16px;color:#ffe98a;text-shadow:0 2px 3px #000,0 0 5px #000;pointer-events:none;z-index:2}.ovs.bad span{color:#ffb0a0}
+#rcn{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:9px}#rcn>div{background:#fff3b0;color:#4a2c10;font:700 14px/1.22 system-ui,sans-serif;padding:8px 8px 7px;border-radius:3px;box-shadow:0 3px 5px rgba(0,0,0,.35);cursor:pointer;display:grid;align-content:center}#rcn>div:nth-child(2){background:#ffd9d0}#rcn>div:nth-child(3){background:#d6f0c8}#rcn>div:nth-child(4){background:#d2e8fa}#rcn>div:nth-child(5){grid-column:1/3;background:#f0dcf8}#rcn>div.off{opacity:.5}#rcn>div.off::after{content:"✓";position:absolute;right:6px;top:2px;font-weight:900;color:#2c7a12}#rcn>div{position:relative}
+#rcc{background:linear-gradient(#fffaf0,#f4e5c4);color:#4a2c10;border-radius:8px;padding:6px 10px 4px;box-shadow:0 3px 8px rgba(0,0,0,.4)}#rcc h4{position:relative;margin:0 auto 2px;width:max-content;padding:2px 14px;font:italic 700 20px/1.3 Georgia,serif;color:#7a3b12}#rcc h4 i{position:absolute;inset:1px -4px -1px;border-radius:18px 26px 14px 28px/16px 12px 18px 14px;background:radial-gradient(ellipse at 30% 40%,#8d7a66,#a08d78 60%,#b5a48f);transition:clip-path 1.4s ease-in-out .5s;clip-path:inset(-10% -10% -10% -10%)}#rcc.won h4 i{clip-path:inset(-10% -10% -10% 110%)}
+.rcr{display:flex;align-items:center;gap:7px;border-top:1px dashed #c9ab78;padding:3px 0}.rci{width:28px;height:28px;font-size:23px;line-height:28px;text-align:center}.rci img{width:28px;height:28px;display:block}.rcl{flex:1;text-align:left;font-weight:800;font-size:16px}.rcl small{font-weight:600;font-size:13px;color:#7d5c38}
+.rcr button{width:42px;height:38px;padding:0;margin:0;border:0;border-radius:10px;background:linear-gradient(#ffb347,#e8590c);color:#fff;font:900 24px/1 system-ui,sans-serif;box-shadow:0 2px 0 #9a3a05;touch-action:manipulation}.rcr b{width:32px;text-align:center;font-size:23px}.rcr b.rcs{color:#f1e6d4;background:radial-gradient(closest-side,#8d7a66 70%,rgba(141,122,102,0));border-radius:50%}.rcr.lk b{color:#2c7a12}.rcr.lk button{visibility:hidden}.won .rcr button{visibility:hidden}
+#rctry{cursor:pointer;background:linear-gradient(#a6e05a,#3f8a1d);box-shadow:0 4px 0 #27590f;padding:9px!important}
+@media (max-height:660px){#rcn>div{font-size:12.5px;padding:5px 7px}#rcn{gap:4px;margin-bottom:6px}.rcr{padding:1px 0}.rcr button{height:32px}#rcc h4{font-size:17px}}
+.qp.vbake{background:url(img/21ced4991b58.webp) center/72% no-repeat,repeating-linear-gradient(45deg,#f6d9a0 0 9px,#f0c987 9px 18px);outline:2px dashed rgba(120,70,20,.55);outline-offset:-6px}
+@media (prefers-reduced-motion:reduce){.ovf,.ovs.s2>div{animation:none}}
+
 /* the water wheel game */
 #whc{display:block;border-radius:12px;touch-action:none}#whg{display:flex;gap:8px;margin-top:8px}#whg button{flex:1;height:88px;margin:0;padding:5px 4px;border-radius:13px;border:2px solid #cfe0f5;background:linear-gradient(#3b4f6c,#26354e);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;overflow:hidden;touch-action:none;box-shadow:0 3px 0 #141d2e}
 #whg .whd{position:relative;width:54px;height:46px;border:4px solid #8a5a2c;border-bottom:0;border-radius:6px 6px 0 0;background:#16324a;overflow:hidden}#whg .whd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(#8fdcff,#3fa9e6);opacity:0;transition:opacity .2s}#whg .whd i{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,#c58a4a 0 13px,#8a5a2c 13px 15px);transition:transform .22s ease-out}#whg .up .whd i{transform:translateY(-66%)}#whg .up .whd::after{opacity:1}#whg .up{border-color:#7fd0f2;background:linear-gradient(#2f7fa8,#1d4f70)}
@@ -696,7 +723,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 <div class="srow"><span class="sn">💥 Screen shake</span><button class="tog" role="switch" data-s="shake" aria-label="Screen shake"></button></div>
 <div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
-<div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/3fff87ecb971.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a83446cdb9db.webp" style="object-position:50% 60%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
+<div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/3fff87ecb971.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a83446cdb9db.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/68a4d3b1362d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/a7165f66655d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
 <div id="help"><div class="bbox"><div class="pt">How to Play</div><div id="hlist"></div><div id="hok" class="bpbtn">Got it</div></div></div>
 <div id="hunt"><div class="bbox"><div class="pt" id="htitle"></div><div id="htip"></div><div id="hwrap"><div id="hpic"><img loading="lazy" alt="" draggable="false" src="img/1cef485ae2f4.webp"><canvas id="hgrass"></canvas><div id="hdark"></div><div id="hmarks"></div></div></div><div id="hlst"></div><div id="hinfo"></div><div class="prow"><div id="hhint" class="bpbtn half"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hint</div><div id="hgo" class="bpbtn half"></div></div></div></div>
 <div id="ham"><div class="bbox"><div class="pt">🔨 Hammer Time</div><div id="mtip"></div><div id="mstage"><canvas id="mcv"></canvas></div><div id="minfo"></div><div class="prow"><div id="mtry" class="bpbtn half">Try again</div><div id="mgo" class="bpbtn half"></div></div></div></div>
@@ -750,7 +777,7 @@ const ART={1:"img/67420812b845.webp",
 12:"img/0dc37b50f2ae.webp",
 13:"img/2041ba2443ca.webp"};
 ART[15]='img/1933ccbe012b.webp';ART[16]='img/86775e3e7d30.webp';
-Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "25": "img/51aa43d42296.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
+Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "25": "img/51aa43d42296.webp", "26": "img/21ced4991b58.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
 const ITEMS=[];Object.keys(ART).forEach(k=>ITEMS[k]='<img class="ic" alt="" draggable="false" decoding="sync" src="'+ART[k]+'">');
 const isPU=v=>v>=MAX&&v<=10,can=v=>(v>0&&v<MAX)||(v>10&&v<BK),tierOf=v=>v>10?2:v;
 // things that sit in the gaps of the board
@@ -758,7 +785,7 @@ const THING={weeds:"img/9f074bc08feb.webp",barrel:"img/5afc47f693ba.webp",hay3:"
 const SCENE={"rock": "img/435764269236.webp", "lav": "img/921ebc48185c.webp", "moss": "img/6bda547b9711.webp", "ledge": "img/a06e54335e85.webp", "lavw": "img/2ae34b826f9a.webp", "log": "img/ac5d39cc5034.webp"};
 Object.assign(THING,{vine:"img/6d1c05585e66.webp",lock:"img/07bc76e2e30a.webp"});
 let KV=[],AR=[],drawnAR=null;
-const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a',25:'#f3e4c4'};
+const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a',25:'#f3e4c4',26:'#f0a040'};
 // x: supplies that appear on that level
 const LEVELS=[
  {m:16,st:0,x:[],f:[11],c:0,ic:0,hi:0,o:[{k:'make',t:2,n:12}]},
@@ -892,10 +919,12 @@ try{const s=JSON.parse(localStorage.getItem('mw-journey')||'null');if(s){J=Objec
 J.v=5;J.inv=J.inv||{broom:1,lunch:1};
 // before Book Two, levels past 80 were old ones coming round again: a player who was there starts at 81, with clean stars for the new levels
 let b2New=false;if(B2&&!J.b2){J.b2=1;if(J.lvlNo>80){J.lvlNo=81;J.won=null;J.mapAt=81;b2New=true}Object.keys(J.best||{}).forEach(n=>{if(n>80)delete J.best[n]})}
+// the same when the bakery chapter was added: anyone testing past level 91 goes back to 91
+if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=true}Object.keys(J.best||{}).forEach(n=>{if(n>90)delete J.best[n]})}
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='c2c5dff965';
+const VERSION='73b54bc860';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -917,7 +946,7 @@ function loadLvl(s){
 }
 let lvlNo=J.lvlNo||1;
 // after the last story level, levels 41 and up come round again
-const lvlIdx=n=>{if(n<=80)return n-1;if(!B2)return 40+(n-81)%40;if(n<=90)return'b'+n;const m=(n-91)%50;return m<40?40+m:'b'+(m+41)};
+const lvlIdx=n=>{if(n<=80)return n-1;if(!B2)return 40+(n-81)%40;if(n<=100)return'b'+n;const m=(n-101)%60;return m<40?40+m:'b'+(m+41)};
 // the board grew to 9x10 (17 Dec 2026), which made levels easier: these lose one move to stay near their old win rate
 [2,4,7,10,13,16,21,23,32,34,36,47,49,53,62,63,64,65,71,72,75,10,13,32,34,53,71,72].forEach(n=>LEVELS[n-1].m--); // the last seven lose two
 const CH=[
@@ -1017,6 +1046,8 @@ function fixCh(){while(J.ch<CH.length-1&&CH[J.ch].parts.every((_,k)=>J.built[J.c
 // the repair screen normally shows the story's chapter. BT = a chapter being tried out from the tester menu, with its own stars
 let BT=null;
 const bChap=()=>BT?BT.C:CH[J.ch],bGot=k=>BT?BT.got[k]:J.built[J.ch+'-'+k],bStars=()=>BT?BT.stars:J.stars;
+// a painted piece of a repair picture
+const MIMG=(n,x,y,w,h)=>`<image href='${n}' x='${x}' y='${y}' width='${w}' height='${h}' preserveAspectRatio='none'/>`;
 function renderBuild(pi){
   showAct();
   const C=bChap(),done=C.parts.filter((_,k)=>bGot(k)).length,todo=C.parts.map((_,k)=>k).filter(k=>!bGot(k));
@@ -1042,17 +1073,17 @@ const turn=(m,k)=>{for(k=((k%4)+4)%4;k>0;k--)m=((m<<1)|(m>>3))&15;return m};
 let Z=null;
 const pzDone=()=>(J.pz||{})[J.ch]||0;
 function pzReady(){const a=CH[J.ch].acts;return !!a&&pzDone()<a.length&&((J.wins||{})[J.ch]||0)>=a[pzDone()][0]&&!CH[J.ch].parts.every((_,k)=>J.built[J.ch+'-'+k])}
-const SG={hunt:{t:'🔍 Parts hunt',f:(k,t)=>openHunt(k,t)},hunt3:{t:'🌾 Tall grass hunt'},pipe:{t:'💧 Pipe puzzle',f:(k,t)=>openPipes(k,t)},pipe3:{t:'💧 Leaky pipes'},sort:{t:'🌽 Sort the harvest',f:(k,t,b)=>openSort(k,t,b)},hunt4:{t:'🔦 Dark loft hunt'},hammer:{t:'🔨 Hammer time',f:(k,t,b)=>openHammer(k,t,b)},hammer3:{t:'🔨 Roadside fence'},pipe4:{t:'💧 Garden pipes'},pipe5:{t:'💧 The mill race'},hunt5:{t:'🔦 Up in the attic'},bridge:{t:'🪵 Bridge the creek',f:(k,t,b)=>openBridge(k,t,b)},bridge2:{t:'🪵 Mend the orchard fence'},plant:{t:'🌱 Planting rows',f:(k,t,b)=>openPlant(k,t,b)},plant2:{t:'🌷 Plant the flower beds'},code:{t:'🗝️ The scarecrow\'s secret',f:(k,t,b)=>openCode(k,t,b)},map:{t:'🗺️ A torn old map',f:(k,t,b)=>openTorn(k,t,b)},catch:{t:'🍎 Apple catch',f:(k,t,b)=>openCatch(k,t,b)},lock:{t:'🔒 The box under the tree',f:(k,t,b)=>openLock(k,t,b)},chest:{t:'🧰 The attic chest',f:(k,t,b)=>openChest(k,t,b)},orders:{t:'🏮 Festival orders',f:(k,t,b)=>openOrders(k,t,b)},booth:{t:'🎪 Run a festival booth',f:(k,t,b)=>openBooth(k,t,b)},slide:{t:'🖼️ Grandpa\'s old photo',f:(k,t)=>openSlide(k,t)}};
+const SG={hunt:{t:'🔍 Parts hunt',f:(k,t)=>openHunt(k,t)},hunt3:{t:'🌾 Tall grass hunt'},pipe:{t:'💧 Pipe puzzle',f:(k,t)=>openPipes(k,t)},pipe3:{t:'💧 Leaky pipes'},sort:{t:'🌽 Sort the harvest',f:(k,t,b)=>openSort(k,t,b)},hunt4:{t:'🔦 Dark loft hunt'},hammer:{t:'🔨 Hammer time',f:(k,t,b)=>openHammer(k,t,b)},hammer3:{t:'🔨 Roadside fence'},pipe4:{t:'💧 Garden pipes'},pipe5:{t:'💧 The mill race'},hunt5:{t:'🔦 Up in the attic'},bridge:{t:'🪵 Bridge the creek',f:(k,t,b)=>openBridge(k,t,b)},bridge2:{t:'🪵 Mend the orchard fence'},plant:{t:'🌱 Planting rows',f:(k,t,b)=>openPlant(k,t,b)},plant2:{t:'🌷 Plant the flower beds'},code:{t:'🗝️ The scarecrow\'s secret',f:(k,t,b)=>openCode(k,t,b)},map:{t:'🗺️ A torn old map',f:(k,t,b)=>openTorn(k,t,b)},catch:{t:'🍎 Apple catch',f:(k,t,b)=>openCatch(k,t,b)},lock:{t:'🔒 The box under the tree',f:(k,t,b)=>openLock(k,t,b)},chest:{t:'🧰 The attic chest',f:(k,t,b)=>openChest(k,t,b)},orders:{t:'🏮 Festival orders',f:(k,t,b)=>openOrders(k,t,b)},orders2:{t:'🥨 The bakery counter'},booth:{t:'🎪 Run a festival booth',f:(k,t,b)=>openBooth(k,t,b)},slide:{t:'🖼️ Grandpa\'s old photo',f:(k,t)=>openSlide(k,t)}};
 // bonus sorting: every third level once the harvester is running, taking turns between the two hardest rounds
 const bonusReady=()=>J.ch>=3&&lvlNo%3===0&&J.bonus!==lvlNo;
-const BONUS=()=>[['sort',3],J.ch>3?['hammer',2]:['sort',4],...(J.ch>5?[['plant',1]]:[]),...(J.ch>6?[['catch',1]]:[]),['sort',4],...(J.ch>3?[['hammer',3]]:[]),...(J.ch>8&&pzDone()>2?[['wheel',0]]:[])];
+const BONUS=()=>[['sort',3],J.ch>3?['hammer',2]:['sort',4],...(J.ch>5?[['plant',1]]:[]),...(J.ch>6?[['catch',1]]:[]),['sort',4],...(J.ch>3?[['hammer',3]]:[]),...(J.ch>9||J.ch>8&&pzDone()>2?[['wheel',0]]:[]),...(J.ch>9&&pzDone()>1?[['oven',0]]:[])];
 const actNow=()=>{if(pzReady())return CH[J.ch].acts[pzDone()].slice(1);if(!bonusReady())return null;const B=BONUS();return[...B[(J.bn||0)%B.length],1]};
 function offerKey(){return pzReady()?J.ch+'-'+pzDone():'bonus-'+lvlNo}
 function showAct(){
   if(BT){document.getElementById('bofr').className='';const b=document.getElementById('bnext');b.style.display='';b.textContent='Back to the tester menu';return}
   const a=actNow(),small=!!a&&J.later===offerKey(),o=document.getElementById('bofr');
   o.className=a?(small?'on small':'on'):'';document.getElementById('bnext').style.display=a&&!small?'none':'';
-  if(a)o.querySelector('.ot').textContent=a[2]?({hammer:'🌟 Bonus hammer job!',plant:'🌟 Bonus planting!',catch:'🌟 Bonus apples!',wheel:'🌟 Bonus milling!'}[a[0]]||'🌟 Bonus harvest!'):(SG[a[0]+a[1]]||SG[a[0]]).t;
+  if(a)o.querySelector('.ot').textContent=a[2]?({hammer:'🌟 Bonus hammer job!',plant:'🌟 Bonus planting!',catch:'🌟 Bonus apples!',wheel:'🌟 Bonus milling!',oven:'🌟 Bonus baking!'}[a[0]]||'🌟 Bonus harvest!'):(SG[a[0]+a[1]]||SG[a[0]]).t;
 }
 function offerLater(){J.later=offerKey();saveJ();showAct();bmsg(pzReady()?'No problem! It stays here until this repair is done.':'No problem! Another bonus comes round soon.')}
 function makePipes(n){
@@ -1574,18 +1605,18 @@ function chDraw(){const b=M.b;$h('chrow').innerHTML=[...Array(7).keys()].map(i=>
 function chHint(){const b=M.b;b.hint++;FX.hint();const e=document.querySelector('#chgrid [data-q="'+b.n+'"]');e.classList.add('tip');setTimeout(()=>e.classList.remove('tip'),1600);chInfo()}
 
 // ---- festival orders: hand each neighbor what they ask for, then pick your thank-you ----
-const OI=[[21,'pie'],[22,'lantern'],[19,'pumpkin'],[20,'apple'],['jug','cider'],[23,'blanket']],OZ=[{n:14,spots:2,size:[1,3],pat:[15,9.5],lim:5,tip:'Give each neighbor what they ask for before they get tired of waiting!'},{n:10,spots:1,size:[2,4],pat:[14,10],peek:2.6,lim:5,tip:'It is getting busy. Remember the order before it fades!'}];
-const oiPic=i=>typeof OI[i][0]==='number'?ART[OI[i][0]]:GA[OI[i][0]];
+const OI=[[21,'pie'],[22,'lantern'],[19,'pumpkin'],[20,'apple'],['jug','cider'],[23,'blanket']],OIB=[['bread_loaf','bread'],['bread_roll','roll'],['bread_pretzel','pretzel'],['bread_bun','bun'],['bread_cake','cake'],['bread_cookies','cookies']],OIP={bread_loaf:'img/21ced4991b58.webp',bread_roll:'img/0e87eba1bd5c.webp',bread_pretzel:'img/0ae4d9eb451f.webp',bread_bun:'img/f5b188c52f57.webp',bread_cake:'img/e70a0e6e338b.webp',bread_cookies:'img/c8a238c22dab.webp'},OZ=[{n:14,spots:2,size:[1,3],pat:[15,9.5],lim:5,tip:'Give each neighbor what they ask for before they get tired of waiting!'},{n:10,spots:1,size:[2,4],pat:[14,10],peek:2.6,lim:5,tip:'It is getting busy. Remember the order before it fades!'},{n:14,spots:2,size:[1,4],pat:[14,8.5],lim:5,shop:1,tip:'Rosa is selling from a small table until the oven works. Serve the line!'}];
+const oiPic=i=>M.b.z.shop?OIP[OIB[i][0]]:typeof OI[i][0]==='number'?ART[OI[i][0]]:GA[OI[i][0]];
 function openOrders(k,test,bonus){
-  const z=OZ[k],s=mgOpen({t:'🏮 Festival Orders',tip:z.tip,test,bonus,cls:'g-night',again:()=>openOrders(k,test,bonus)}),m=M,b=m.b={z,i:0,served:0,miss:0,sp:Array(z.spots).fill(null),gap:Array(z.spots).fill(.2),who:[],run:false};
-  const H=Math.max(200,gh()-150);s.innerHTML='<div id="osp" style="height:'+H+'px">'+b.sp.map((_,i)=>'<div class="os" data-o="'+i+'"></div>').join('')+'</div><div id="otab">'+OI.map((o,i)=>'<div data-g="'+i+'">'+gimg(oiPic(i))+'<small>'+o[1]+'</small></div>').join('')+'</div>';
+  const z=OZ[k],s=mgOpen({t:z.shop?'🥨 The Bakery Counter':'🏮 Festival Orders',tip:z.tip,test,bonus,cls:z.shop?'g-bake':'g-night',again:()=>openOrders(k,test,bonus)}),m=M,b=m.b={z,i:0,served:0,miss:0,sp:Array(z.spots).fill(null),gap:Array(z.spots).fill(.2),who:[],run:false};
+  const H=Math.max(200,gh()-150);s.innerHTML='<div id="osp" style="height:'+H+'px">'+b.sp.map((_,i)=>'<div class="os" data-o="'+i+'"></div>').join('')+'</div><div id="otab">'+(z.shop?OIB:OI).map((o,i)=>'<div data-g="'+i+'">'+gimg(oiPic(i))+'<small>'+o[1]+'</small></div>').join('')+'</div>';
   $h('otab').onpointerdown=e=>{const t=e.target.closest('[data-g]');if(!t||m.done||m.out||m.pick)return;e.preventDefault();initAudio();orGive(+t.dataset.g,t)};
   orInfo();let last=0;const tick=now=>{if(M!==m)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(!m.done&&!m.out&&!m.pick)orStep(dt);if(M===m)requestAnimationFrame(tick)};requestAnimationFrame(tick);
 }
 const orStars=b=>b.miss<=1?3:b.miss<=3?2:1;
 function orInfo(){const b=M.b,l=b.z.lim-b.miss;$h('ginfo').innerHTML='Served '+b.served+' of '+b.z.n+' · '+(l===1?'<b class="low">Last chance!</b>':l+' misses left')+' · '+'⭐'.repeat(orStars(b))}
 function orNew(j){
-  const b=M.b,z=b.z,f=b.i/z.n,n=Math.min(z.size[1],z.size[0]+(Math.random()*(1+f*2)|0)+(f>.55&&Math.random()<.5?1:0));if(!b.who.length)b.who=mix([0,1,2,3,4,5].filter(w=>!b.sp.some(s=>s&&s.w===w)));
+  const b=M.b,z=b.z,f=b.i/z.n,n=Math.min(z.size[1],z.size[0]+(Math.random()*(1+f*2)|0)+(f>.55&&Math.random()<.5?1:0));if(!b.who.length)b.who=mix([0,1,2,3,4,5].filter(w=>!(z.shop&&!w)&&!b.sp.some(s=>s&&s.w===w)));
   const p=z.pat[0]+(z.pat[1]-z.pat[0])*f;b.sp[j]={w:b.who.pop(),want:mix([0,1,2,3,4,5]).slice(0,n).map(i=>({i,got:0})),t:p,p,peek:z.peek||0};b.i++;orDraw(j,1);FX.pick();
 }
 function orDraw(j,fresh){
@@ -1607,9 +1638,9 @@ function orGive(i,t){
   const o=b.sp[j];o.want.find(w=>w.i===i&&!w.got).got=1;FX.pick();buzz(12);orDraw(j);if(o.want.every(w=>w.got)){b.served++;FX.earn();orGone(j,true);orInfo()}
 }
 function orDone(){
-  const m=M,n=orStars(m.b);if(ARC){mgWin(n,'What a night!');return}m.pick=true;FX.earn();$h('gtip').textContent='The neighbors want to thank you. Pick your reward!';$h('ginfo').textContent='Everyone is happy!';
+  const m=M,n=orStars(m.b);if(ARC){mgWin(n,m.b.z.shop?'Sold out!':'What a night!');return}m.pick=true;FX.earn();$h('gtip').textContent=m.b.z.shop?'“I could not have done it without you!” says Rosa. Pick your reward!':'The neighbors want to thank you. Pick your reward!';$h('ginfo').textContent='Everyone is happy!';
   $h('gst').innerHTML='<div class="opick" data-r="0"><b>'+'⭐'.repeat(n)+'</b><span>Keep all '+(n===1?'your star':n+' stars')+'</span></div><div class="opick" data-r="1"><b>⭐ '+tico('hammer')+tico('glove')+'</b><span>One star, plus 2 extra hammers and gloves for your next level</span></div>';
-  $h('gst').onclick=e=>{const t=e.target.closest('[data-r]');if(!t||m.done)return;t.classList.add('on');if(t.dataset.r==='1'){if(!m.test)J.gift=2;mgWin(1,'Extra tools packed!')}else mgWin(n,'What a night!')};
+  $h('gst').onclick=e=>{const t=e.target.closest('[data-r]');if(!t||m.done)return;t.classList.add('on');if(t.dataset.r==='1'){if(!m.test)J.gift=2;mgWin(1,'Extra tools packed!')}else mgWin(n,m.b.z.shop?'Sold out!':'What a night!')};
 }
 
 // ---- festival booths: pick one of the older games ----
@@ -1624,9 +1655,9 @@ function openBooth(k,test,bonus){
 let qValley=false;
 // Book Two sews a second quilt. Its middle square stays plain cloth: once the flour sacks are read, it shows the M
 function valleyQuilt(n){
-  const got=chDone(9),m=((J.pz||{})[9]||0)>0;
-  $h('qgrid').innerHTML=[...Array(9).keys()].map(i=>i===0&&got?'<div class="qp vmill'+(n===9?' new':'')+'"></div>':i===4&&m?'<div class="qp plain"><b>M</b></div>':'<div class="qp no"></div>').join('');
-  $h('qmsg').textContent=n===9?'The first square of the valley quilt! 1 of 9':got?'1 of 9 squares sewn. Every neighbor you help adds one.':'Help the neighbors to sew the valley quilt.';
+  const got=chDone(9),loaf=chDone(10),c=+got+ +loaf,m=((J.pz||{})[9]||0)>0;
+  $h('qgrid').innerHTML=[...Array(9).keys()].map(i=>i===0&&got?'<div class="qp vmill'+(n===9?' new':'')+'"></div>':i===1&&loaf?'<div class="qp vbake'+(n===10?' new':'')+'"></div>':i===4&&m?'<div class="qp plain"><b>M</b></div>':'<div class="qp no"></div>').join('');
+  $h('qmsg').textContent=n===9?'The first square of the valley quilt! 1 of 9':n===10?'A loaf of bread, from Baker Rosa! '+c+' of 9':c?c+' of 9 squares sewn. Every neighbor you help adds one.':'Help the neighbors to sew the valley quilt.';
 }
 function openQuilt(n){
   qValley=n>=9;$h('qtitle').textContent=qValley?'The Valley Quilt':'The Family Quilt';const b=$h('qother');b.style.display=B2&&n==null&&chDone(8)?'':'none';b.textContent='See the valley quilt';
@@ -1670,8 +1701,9 @@ function bookTwo(on){
   saveJ();saveLvl();try{localStorage.setItem('mw-swap',on?'2':'1')}catch(e){return}location.reload();
 }
 function skipToMill(){CH.slice(0,9).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));J.due=null;J.hal=0;goLevel(80);J.won=80;saveJ();busy=true;openBuild()}
+function skipToBakery(){CH.slice(0,10).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));BAKERY.parts.forEach((_,k)=>delete J.built['10-'+k]);J.due=null;J.hal=1;J.rosa=0;[J.wins,J.pz]=[J.wins||{},J.pz||{}];J.wins[10]=J.pz[10]=0;J.pz[9]=4;J.ch=9;goLevel(90);J.won=90;saveJ();busy=true;openBuild()}
 function openTester(){
-  const L=[...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -1682,25 +1714,28 @@ const TALE=[`Every summer, Rusty couldn't wait to get to Grandpa's farm.`,`But t
   `She runs!<br>Grandpa would have grinned from ear to ear.`,`Water again!<br>The fields are waking up.`,`First harvest in years.<br>Now, where to keep it dry?`,`"Look where the rooster points."<br>What did you mean, Grandpa?`,`The road to town is open!<br>And half a map was waiting across the creek.`,`Pumpkins as far as you can see.<br>But what does the scarecrow's key open?`,`Sweet cider, and the rest of the map.<br>The X is on our own attic!`,`"You found it," said Grandpa.<br>"Welcome home, Rusty."`,
   `The whole valley came. Grandpa sewed on the last square,<br>and the quilt hung over the party.`,`And on the back, a map of every farm in the valley.<q>You fixed ours. Want to see the rest?<i>Grandpa</i></q>`,
   // Book Two: The Valley
-  `First stop on the map: the old mill.<q>Wheel's frozen solid, and the whole valley is out of flour. Know anyone who fixes things?<i>Miller Hal</i></q>`,`She turns! Flour for the whole valley.<br>But one old sack is stamped with an M. Whose was it? Hal won't say.`];
+  `First stop on the map: the old mill.<q>Wheel's frozen solid, and the whole valley is out of flour. Know anyone who fixes things?<i>Miller Hal</i></q>`,`She turns! Flour for the whole valley.<br>But one old sack is stamped with an M. Whose was it? Hal won't say.`,
+  `Next door, Baker Rosa has flour again, but no fire.<q>This oven has been cold for years. Could you bring it back, dear?<i>Baker Rosa</i></q>`,`Warm bread for the whole valley!<q>I could smell it from the farm. Save me a slice!<i>Grandpa</i></q>Rusty had asked who Mae was. Grandpa forgot to answer.`,`Every square on the quilt is one more neighbor.<br>Rosa needs more honey. "Old Bea will know," she says. "But mind the bees!"`];
+// the pages where a neighbor asks for help, and the button that takes you there
+const ASKS={14:'To the mill!',16:'To the bakery!'};
 let page=0,book=[0,1,2,3],chEnd=false;
 const chDone=c=>CH[c].parts.every((_,k)=>J.built[c+'-'+k]);
-function openStory(){chEnd=false;book=TALE.map((_,i)=>i).filter(i=>i<4||(i<14?chDone(Math.min(8,i-4)):B2&&chDone(i===14?8:9)));showPage(0)}
+function openStory(){chEnd=false;book=TALE.map((_,i)=>i).filter(i=>i<4||(i<14?chDone(Math.min(8,i-4)):B2&&chDone({14:8,15:9,16:9}[i]||10)));showPage(0)}
 // J.due remembers a finished chapter until its page has been seen, even if the game is closed first
 function showEnd(){
   // someone who finished Book One before Book Two came out meets Miller Hal the next time they come to the repairs
-  if(J.due==null){if(B2&&J.ch===9&&!J.hal){J.hal=1;saveJ();chEnd=false;book=[14];FX.page();showPage(0)}return}
-  chEnd=true;book=J.due===9?[15]:J.due===8?(B2?[12,13,14]:[12,13]):[4+J.due];if(book.includes(14))J.hal=1;FX.page();showPage(0)}
+  if(J.due==null){const ask=!B2?0:J.ch===9&&!J.hal?14:J.ch===10&&!J.rosa&&!chDone(10)?16:0;if(ask){J[ask===14?'hal':'rosa']=1;saveJ();chEnd=false;book=[ask];FX.page();showPage(0)}return}
+  chEnd=true;book=J.due===10?[17,18]:J.due===9?[15,16]:J.due===8?(B2?[12,13,14]:[12,13]):[4+J.due];if(book.includes(14))J.hal=1;if(book.includes(16))J.rosa=1;FX.page();showPage(0)}
 
 function showPage(n){
   page=n;document.querySelectorAll('#spics img').forEach((e,k)=>e.classList.toggle('on',k===book[n]));
   document.getElementById('swords').innerHTML='<div>'+TALE[book[n]]+'</div>';document.getElementById('sskip').style.display=chEnd?'none':'';document.getElementById('sdots').style.visibility=chEnd?'hidden':'';
   document.getElementById('sdots').innerHTML=book.map((_,k)=>'<span'+(k===n?' class="on"':'')+'></span>').join('');
-  document.getElementById('snext').textContent=book[n]===14&&(chEnd||book.length===1)?'To the mill!':chEnd&&n<book.length-1?(n?'Next':'Turn it over'):chEnd?(J.due<CH.length-1?'On to the next repair':'Back to the farm'):n<book.length-1?'Next':lvlNo>1?'Back to the farm':"Let's fix it!";
+  document.getElementById('snext').textContent=ASKS[book[n]]&&(chEnd||book.length===1)?ASKS[book[n]]:chEnd&&n<book.length-1?(n||J.due!==8?'Next':'Turn it over'):chEnd?(J.due<CH.length-1?'On to the next repair':'Back to the farm'):n<book.length-1?'Next':lvlNo>1?'Back to the farm':"Let's fix it!";
   document.getElementById('story').classList.add('show');
 }
 function turnPage(){if(page<book.length-1){FX.page();showPage(page+1)}else endStory()}
-function endStory(){if(chEnd){const c=J.due;chEnd=false;J.due=null;saveJ();document.getElementById('story').classList.remove('show');FX.page();openQuilt(c);return}if(book.length===1&&book[0]===14){document.getElementById('story').classList.remove('show');FX.page();return}J.story=1;saveJ();document.getElementById('story').classList.remove('show');openHome()}
+function endStory(){if(chEnd){const c=J.due;chEnd=false;J.due=null;saveJ();document.getElementById('story').classList.remove('show');FX.page();openQuilt(c);return}if(book.length===1&&ASKS[book[0]]){document.getElementById('story').classList.remove('show');FX.page();return}J.story=1;saveJ();document.getElementById('story').classList.remove('show');openHome()}
 function startPlay(){document.getElementById('home').classList.remove('show');mood();resetHint();
   // closed the game right after a win: carry on from the repair screen
   if(J.won===lvlNo&&!busy&&!over){busy=true;openBuild()}else firstCard()}
@@ -2107,7 +2142,7 @@ function play(k,v,r,at){
   if(!ready())return;const b=BUF[k];if(!b)return;const t=now0(at);if(LAST[k]&&Math.abs(t-LAST[k])<.045)return;LAST[k]=t;
   try{const n=AC.createBufferSource(),a=AC.createGain();n.buffer=b.d;n.playbackRate.value=(r||1)*rnd(.975,1.025);a.gain.value=v===undefined?1:v;n.connect(a);route(a,.1);n.start(t,b.o)}catch(e){}
 }
-const MSND={15:'crate',16:'m1',17:'barrel',18:'weeds',19:'toss',20:'m11',21:'m12',22:'m13',23:'grass',24:'m1',25:'toss'};
+const MSND={15:'crate',16:'m1',17:'barrel',18:'weeds',19:'toss',20:'m11',21:'m12',22:'m13',23:'grass',24:'m1',25:'toss',26:'toss'};
 const FX={
   mud:()=>{play('toss',.9,.62);play('water',.45,.8,.04)},
   // each part sounds like itself, a little higher with every link of a chain
@@ -2492,7 +2527,25 @@ function noteMerge(t,nb,ni){
     celebrate(lvlNo,bonus,earn);
   }
 }
-// ---- Book Two, chapter 1 (levels 81 to 90). Part of the story when B2 is on; always in the tester menu ----
+// ---- Book Two, chapter 2: the bakery. Part of the story when B2 is on (23_book_two_mill.js adds it); the tester menu can also open it with stars of its own ----
+// pictures are cut by tools/art/cut_bakery.py; every box below is printed by that script
+const bkFlame=(x,y,w,h,c,d)=>`<path class='bkfl' style='animation-delay:-${d}s' d='M${x-w/2} ${y}C${x-w*.62} ${y-h*.45} ${x-w*.08} ${y-h*.55} ${x} ${y-h}C${x+w*.1} ${y-h*.6} ${x+w*.62} ${y-h*.42} ${x+w/2} ${y}Z' fill='${c}'/>`;
+const bkSteam=(x,y,d)=>`<path class='bkst' style='animation-delay:-${d}s' d='M${x} ${y}q-4 -5 0 -10t0 -10t0 -9'/>`;
+const BAKERY={name:'Warm Up the Bakery',scene:9,pic:'img/a7165f66655d.webp',pic0:'img/68a4d3b1362d.webp',acts:[[1,'orders',2],[3,'oven',0],[5,'recipe',0],[7,'oven',1]],icon:'🥖',photo:1,still:1,alive:()=>{play('toss',.9,.55);[.5,.9,1.4].forEach((t,i)=>play('weeds',.22,.7+i*.1,t));play('find',.8,1,1.9)},
+story:'Baker Rosa’s oven has been cold for years. Help Rosa get it baking again!',done:'🔥 The oven is lit! Fresh bread for the whole valley.',
+bg:MIMG('img/d3662642ffaa.webp',-5,0,330,220),
+fg:`<defs><radialGradient id='bkgl'><stop offset='0' stop-color='#ffb03a' stop-opacity='.38'/><stop offset='1' stop-color='#ff8a1e' stop-opacity='0'/></radialGradient></defs><g class='fin'>${MIMG('img/d5c98d346ae7.webp',134.32,91.9,59.35,42.79)}${[[151,121,8,15,'#ff8a1e',.1],[177,121,8,14,'#ff8a1e',.5],[157.5,121,9,21,'#ff9a24',.3],[170.5,121,9,20,'#ff9a24',.7],[164,121,11,25,'#ffb52e',0],[160.5,121,6,13,'#ffe27a',.4],[167.5,121,6,14,'#ffe27a',.2]].map(f=>bkFlame(...f)).join('')}${MIMG('img/434e0ceea1e4.webp',143.16,118.28,43.5,10.66)}<ellipse class='bkgl' cx='164' cy='126' rx='62' ry='50' fill='url(#bkgl)'/></g><g class='fin bkout'>${[[113,0],[192.5,1]].map(([x,r])=>`<g class='bkloaf${r?' r':''}'><ellipse cx='${x+11.2}' cy='138.400' rx='11.500' ry='1.600' fill='#3a1c0c' opacity='.35'/>${MIMG('img/98886bf0a5a9.webp',x,125.4,22.5,13.2)}</g>`).join('')}${[[121,122,0],[128,123,1.3],[200,122,.7],[207,123,1.9],[155,82,.4],[173,82,1.6]].map(s=>bkSteam(...s)).join('')}</g>`,
+// z: the floor comes after the walls, because the flour sacks stand in front of them
+parts:[
+{n:'Floor',c:2,x:130,y:203,z:4,s:MIMG('img/332695cb1e79.webp',-5,0,330,220)+MIMG('img/caf24f97d3bf.webp',-5,143.11,85.17,58.93)},
+{n:'Window',c:3,x:49,y:103,z:1,s:MIMG('img/13c3fa96044d.webp',5.66,40.27,87.98,125.85)},
+{n:'Walls',c:4,x:118,y:62,z:2,s:MIMG('img/ea73780fd2e1.webp',-5,13.47,330,162.33)},
+{n:'Shelves',c:4,x:268,y:100,z:3,s:MIMG('img/f5f1b836108e.webp',228.75,40.27,79.69,125.85)},
+{n:'Counter',c:5,x:268,y:182,z:5,s:MIMG('img/ba8987b45e04.webp',16.19,0,308.81,220)},
+{n:'Brick oven',c:7,x:164,y:125,z:6,s:MIMG('img/7465ef097f8a.webp',104.44,5.05,119.26,181.42)}
+]};
+
+// ---- Book Two, chapters 1 and 2 (levels 81 to 100). Part of the story when B2 is on; always in the tester menu ----
 // levels without a boards list use the normal board maker, so their obstacles land in new places every time
 // Every level has a list of boards. A play picks one, never the same twice in a row, and half the time it is mirrored.
 // a board: b = boulders [side 0 left 1 right, row, squares wide] or ['tall', row]; ice = bridges [row, first column, last column]
@@ -2506,6 +2559,17 @@ const TRIALS={
  84:{name:'Grain Store',tip:'📦 Match beside crates and hay to clear them. Hay takes 3 matches.',m:20,x:[25],f:[20],c:4,h:4,a:'',o:[{k:'hay',n:4},{k:'crates',n:4},{k:'collect',t:25,n:20}]},
  86:{name:'Ivy on the Wheel',tip:'🌿 Cut the vines before they spread, and make some wheels!',m:12,f:[25,11],v:6,vg:1,a:'t',o:[{k:'vine',n:6},{k:'make',t:3,n:7}]},
  88:{name:"The Miller's Cupboard",tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:16,x:[24,25],f:[11],k:4,a:'',o:[{k:'lock',n:4},{k:'collect',t:25,n:16}]},
+ // chapter 2: the bakery. No new tiles, only bread to collect
+ 91:{name:'Fresh Flour',tip:'🍞 Match loaves to collect them.',m:16,x:[26],f:[25],a:'',o:[{k:'collect',t:26,n:27}]},
+ 92:{name:'Pantry Crates',tip:'📦 Match beside crates to open them.',m:14,x:[26],f:[25],c:6,a:'q',o:[{k:'crates',n:6},{k:'collect',t:26,n:22}]},
+ 93:{name:'Frosted Cakes',tip:'❄️ Match a frozen piece to break its ice.',m:16,x:[26],f:[23],ic:10,a:'t',o:[{k:'ice',n:10},{k:'collect',t:26,n:22}]},
+ 94:{name:"Baker's Baskets",tip:'🧺 Bring the baskets down to the glowing bottom row.',m:22,f:[26,20],a:'',o:[{k:'basket',n:3},{k:'make',t:3,n:5}]},
+ 95:{name:'Two Dozen',tip:'Bread and flour, two dozen of each!',m:28,x:[26,25],f:[11],a:'t',o:[{k:'collect',t:26,n:24},{k:'collect',t:25,n:24}]},
+ 96:{name:'Straw Delivery',tip:'🌾 Hay takes 3 matches. Make some wheels for the cart too!',m:18,f:[26,14],c:5,h:4,a:'',o:[{k:'hay',n:4},{k:'crates',n:5},{k:'make',t:3,n:5}]},
+ 97:{name:'The Back Step',tip:'🟤 Someone left mud on the step. Match beside it to wash it away.',m:16,x:[26],f:[25],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:26,n:24}]},
+ 98:{name:"Rosa's Recipe Box",tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:15,x:[24],f:[26,25],k:4,ic:8,a:'',o:[{k:'lock',n:4},{k:'ice',n:8}]},
+ 99:{name:'Morning Rush',hard:1,m:20,x:[26],f:[25],c:5,a:'q',o:[{k:'basket',n:3},{k:'crates',n:5},{k:'collect',t:26,n:20}]},
+ 100:{name:'Level 100!',tip:'🎉 One hundred levels! Build 2 tractors to celebrate.',m:28,f:[26,25],a:'',o:[{k:'make',t:5,n:2}]},
  83:{name:'The Narrows',m:16,x:[14],f:[12],o:[{k:'wall',n:0},{k:'collect',t:14,n:24}],
   boards:mix2([3,4,5],[[3,3],[2,4],[4,2],[4,3]],(y,[a,c])=>bridge(y,a,c))},
  85:{name:'The Long Ledge',m:27,x:[14,12],f:[11],o:[{k:'collect',t:14,n:22},{k:'collect',t:12,n:22}],
@@ -2539,15 +2603,14 @@ function hitWall(q,all){
   if(cr){KV[q]='wall1'+KV[q][5];score+=15;floatTxt(q,'Crack!');return}
   fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:'#bfe6ff',d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';bump('wall',1);
 }
-const b2Tip=n=>{const L=TRIALS[n],ice=L.boards&&L.boards[0].ice.length;return L.tip?L.name+'. '+L.tip:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'};
+const b2Tip=n=>{const L=TRIALS[n],ice=L.boards&&L.boards[0].ice.length;return L.tip?L.name+(/!$/.test(L.name)?' ':'. ')+L.tip:L.hard?'🔥 Challenge level! '+L.name+' is extra tough. Retries are free.':ice?'🧊 '+L.name+': match beside the ice to crack it, then break it!':'🪨 '+L.name+': work around the big boulder!'};
 function playTrial(n){startReplay(n,{trial:1,after:()=>openTester(),msg:b2Tip(n)})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
 
 // ---- Book Two, chapter 1: the old mill. Part of the story when B2 is on; the tester menu can also open it with stars of its own ----
 // pictures are cut by tools/art/cut_mill.py; every box below is printed by that script
-const MIMG=(n,x,y,w,h)=>`<image href='${n}' x='${x}' y='${y}' width='${w}' height='${h}' preserveAspectRatio='none'/>`;
-const MILL={name:'Wake Up the Old Mill',scene:8,pic:'img/a83446cdb9db.webp',acts:[[1,'sacks',0],[3,'pipe',5],[5,'wheel',0],[7,'wheel',1]],paint:()=>millTurn(0),alive:()=>{FX.water(3);millSpin()},icon:'🌊',photo:1,still:1,story:'The pond is frozen and the big wheel has not turned in years. Get the old mill grinding again!',done:'🌊 She turns! Fresh flour for the whole valley.',
+const MILL={name:'Wake Up the Old Mill',scene:8,pic:'img/a83446cdb9db.webp',pic0:'img/3fff87ecb971.webp',acts:[[1,'sacks',0],[3,'pipe',5],[5,'wheel',0],[7,'wheel',1]],paint:()=>millTurn(0),alive:()=>{FX.water(3);millSpin()},icon:'🌊',photo:1,still:1,story:'The pond is frozen and the big wheel has not turned in years. Get the old mill grinding again!',done:'🌊 She turns! Fresh flour for the whole valley.',
 bg:MIMG('img/0a6fdc283104.webp',-5,0,330,220),
 fg:`<g class='fin mlwater'>${MIMG('img/2e06ded0f27d.webp',201.67,55.7,123.33,131.89)}<g class='mlflow'>${[['M322 61.500L224 81Q214 83 212 91',.8],['M322 64L230 83',.7],['M226 94Q239 98 243 119T246 172',1.1],['M229 94.500Q242 101 246.500 122T249 172',.8],['M223 94Q236 99 240 121T242.500 172',.8],['M231 96Q245 104 250 128T251.500 170',.6]].map(([d,w],i)=>`<path d='${d}' stroke-width='${w}' style='animation-delay:-${i*.37}s'/>`).join('')}</g><g class='mlfoam'>${[[226,175,3.2],[233,171.5,3.6],[241,174,4],[249,171.5,3.8],[257,173,3.4],[264,176,2.8]].map(([x,y,r],i)=>`<circle cx='${x}' cy='${y}' r='${r}' style='animation-delay:-${i*.31}s'/>`).join('')}</g></g>`,
 parts:[
@@ -2571,12 +2634,13 @@ function millSpin(){
   const me=++mlRun;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;let t0=0,last=0,a=0;
   const step=t=>{if(me!==mlRun||bChap()!==MILL||!$h('build').classList.contains('show'))return;t0=t0||t;const dt=Math.min(.05,(t-(last||t))/1000);last=t;a+=dt*34*Math.min(1,Math.max(0,(t-t0-900)/3500));if(millTurn(a))requestAnimationFrame(step)};requestAnimationFrame(step);
 }
-function openMill(){
-  mlRun++;BT={C:MILL,got:{},stars:MILL.parts.reduce((n,p)=>n+p.c,0)};
-  $h('bsvg').classList.remove('run');renderBuild();bmsg(MILL.story);$h('build').classList.add('show');
+function openTry(C){
+  mlRun++;BT={C,got:{},stars:C.parts.reduce((n,p)=>n+p.c,0)};
+  $h('bsvg').classList.remove('run');renderBuild();bmsg(C.story);$h('build').classList.add('show');
 }
+const openMill=()=>openTry(MILL);
 function closeMill(){mlRun++;BT=null;$h('build').classList.remove('show');$h('bsvg').classList.remove('run');$h('bnext').textContent='Next level ▶'}
-if(B2){CH.push(MILL);ARCADE.push(['wheel','🌊','Water wheel'],['sacks','📜','Flour sack stamp']);MYST.push('sacks')}
+if(B2){CH.push(MILL,BAKERY);ARCADE.push(['wheel','🌊','Water wheel'],['sacks','📜','Flour sack stamp'],['oven','🥖','Rosa\'s oven'],['recipe','📜','Smudged recipe']);MYST.push('sacks','recipe')}
 
 // ---- level complete: the board itself celebrates ----
 let CEL=null;
@@ -2599,7 +2663,7 @@ function celebrate(n,bonus,earn,got,note){
     for(let k=0;k<earn;k++)later(()=>{const e=$h('cst').children[k];e.className='in';later(()=>{const q=e.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2;play('barrel',.5,.8+k*.12);play('earn',.5+k*.12,[1,1.19,1.41][k]);buzz(35);spray(x,y+q.height*.3,20,{k:'spark',cols:['#ffe14d','#fff3b8','#ff9a3c'],v:[120,430],up:60,s:[2,3.4],d:[.35,.7],g:500,drag:.12,glow:1});try{p.animate([{transform:'none'},{transform:'translateY(5px)'},{transform:'none'}],{duration:160})}catch(_){}},170)},S+k*G);
     const E=S+earn*G+120;later(()=>{$h('cinfo').classList.add('in');},E);
     // the show: a volley when the stars are in, then one after another until you tap
-    const V=top?6:earn+1;for(let k=0;k<V;k++)later(()=>firework(R,later,top?(k===V-1?2:1):0,k===V-1?.9:.65),E+150+k*(top?210:280));
+    const V=n===100?14:top?6:earn+1;for(let k=0;k<V;k++)later(()=>firework(R,later,n===100&&k%2?2:top?(k===V-1?2:1):0,k===V-1?.9:.65),E+150+k*(top?210:280));
     for(let k=0;k<30;k++)later(()=>firework(R,later,top&&k%3===2?2:0,k<8?.42:.28),E+900+V*250+k*(top?780:1150));
     for(let k=0;k<gain;k++)later(()=>{const A=$h('cst').children[earn-gain+k].getBoundingClientRect(),B=$h('jst').getBoundingClientRect(),f=document.createElement('div');f.className='cfly';f.textContent='★';f.style.cssText='left:'+A.left+'px;top:'+A.top+'px;width:'+A.width+'px;height:'+A.height+'px;font-size:'+A.height*.95+'px;line-height:'+A.height+'px';document.body.appendChild(f);
       const dx=B.left+B.width/2-A.left-A.width/2,dy=B.top+B.height/2-A.top-A.height/2;try{f.animate([{transform:'none'},{transform:'translate('+dx*.35+'px,'+(dy*.45-30)+'px) scale(1.15) rotate(90deg)',offset:.45},{transform:'translate('+dx+'px,'+dy+'px) scale(.28) rotate(260deg)'}],{duration:520,easing:'ease-in',fill:'forwards'})}catch(_){}
@@ -2889,7 +2953,7 @@ function addSeed(D){
   }
   g[best[0]]=best[1];
 }
-const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks']};
+const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks'],26:['loaf','loaves']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
   const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
@@ -3056,9 +3120,9 @@ function watchUpdates(reg){
 {const oh=openHome;openHome=function(){oh();if(updReady)setTimeout(()=>offerUpdate(updReady),400)}}
 
 // ---- the farm map: every level on one winding road, with your best stars ----
-const MAPN=B2?90:80,MAPB=MAPN/10,MSTEP=78,MBAN=150,MPT=200,MPB=92;
-const MPLACE=['The Tractor Shed','The Windmill','The Wheat Field','The Barn','The Old Bridge','The Pumpkin Patch','The Orchard','The Farmhouse','Book Two: The Old Mill'];
-const mapPic=c=>{if(c.pic)return chDone(9)?c.pic:'img/3fff87ecb971.webp';const m=((c.fg||'')+' '+(c.bg||'')).match(/img\/\w+\.\w+/);return m?m[0]:''};
+const MAPN=B2?100:80,MAPB=MAPN/10,MSTEP=78,MBAN=150,MPT=200,MPB=92;
+const MPLACE=['The Tractor Shed','The Windmill','The Wheat Field','The Barn','The Old Bridge','The Pumpkin Patch','The Orchard','The Farmhouse','Book Two: The Old Mill','The Bakery'];
+const mapPic=c=>{if(c.pic)return chDone(CH.indexOf(c))?c.pic:c.pic0;const m=((c.fg||'')+' '+(c.bg||'')).match(/img\/\w+\.\w+/);return m?m[0]:''};
 const mapH=MPT+(MAPN-1)*MSTEP+MAPB*MBAN+MPB;
 const mapY=i=>mapH-MPB-i*MSTEP-((i/10|0)+1)*MBAN;
 const mapX=i=>50+Math.sin(i*.9+.6)*29;
@@ -3071,7 +3135,7 @@ const MD={hen:'img/d6a28facc000.webp',rooster:'img/18f52439b345.webp',chicks:'im
   tractor:'img/3fd6358e6f4d.webp',tires:'img/cd9cc4d8f445.webp',mill:'img/1ed107cb2107.webp',wheat:'img/396d119e1707.webp',scare:'img/dc437f7b1a7c.webp',barrow:'img/dba3158c609c.webp',pond:'img/0ebc9e6b3117.webp',bridge:'img/1b8a606b0b54.webp',pumpkins:'img/e4577e3904a0.webp',tree:'img/7f0274488139.webp',basket:'img/5c02119f2965.webp',sunflowers:'img/0fb0d9f9412c.webp',well:'img/c8fdff723c47.webp',bunting:'img/0e18642dd11c.webp',hive:'img/7f4f9dbab9c0.webp'};
 const MDAN='hen,chicks,cow,sheep,pig,duck,horse,goat,cat,dog,rabbit,goose,donkey,fox';
 const MDSZ={tree:86,mill:86,tractor:80,pond:80,well:76,bunting:80,scare:72,bridge:72,sunflowers:70,pumpkins:66,cow:64,horse:64,donkey:62,barrow:64,tires:58,hive:58,wheat:60,basket:54,chicks:50,rabbit:48,hen:50,duck:50,cat:50,fox:50};
-const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey']];
+const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey'],['basket','cat','wheat','well','hen','barrow','dog','sunflowers']];
 const mapRnd=k=>{const s=Math.sin(k*127.1+3.7)*43758.5;return s-Math.floor(s)};
 function mapDeco(Wd,px){
   let h='',last='';const used={};
@@ -3432,6 +3496,117 @@ function skHint(){
 }
 GI.sacks=ART[25];SG.sacks={t:'📜 The Flour Sack Stamp',f:(k,t,b)=>openSacks(k,t,b)};
 
+// ---- Book Two, chapter 2 side game: Rosa's oven. Bread goes from pale to golden to burnt; tap each one while it is golden ----
+// spot: oven places in rows from the back [x, y, size] in parts of the picture's width and height
+// n: breads to bake, honey: how many Mae's honey loaves come last, bake: seconds until golden (first bread, last bread), gold: seconds it stays golden, dark: seconds more before it burns
+// back: how much faster the back row bakes, lim: breads that may go wrong, glow: golden bread is ringed with light
+const OVZ=[{spot:[[.33,.63,.2],[.67,.63,.2],[.28,.84,.25],[.72,.84,.25]],n:14,honey:0,bake:[6,4.2],gold:2.3,dark:1.2,back:1,lim:4,kinds:['loaf'],glow:1},
+  {spot:[[.25,.62,.19],[.5,.62,.19],[.75,.62,.19],[.2,.84,.24],[.5,.84,.24],[.8,.84,.24]],n:18,honey:6,bake:[6.4,4.6],gold:1.7,dark:1,back:1.3,lim:5,kinds:['loaf','roll','pretzel']}];
+const OVB={loaf:['img/1afb847928ca.webp','img/21ced4991b58.webp','img/492d95c7c38d.webp',1],roll:['img/efb099876aa8.webp','img/0e87eba1bd5c.webp','img/becb757aef3e.webp',.78],pretzel:['img/8900696c13bf.webp','img/0ae4d9eb451f.webp','img/18d42325d511.webp',.9],honey:['img/1c7753f7eeb4.webp','img/d4f5cb56ccec.webp','img/d8283a72f6e6.webp',1.12]};
+// every lost round makes the next one a little kinder: the bread stays golden longer. Back to normal after a win
+const ovKind=[0,0];
+function openOven(k,test,bonus){
+  const Z0=OVZ[k]||OVZ[0],e0=Math.min(3,ovKind[k]||0),z=Object.assign({},Z0,{gold:Z0.gold*(1+.3*e0),bake:Z0.bake.map(v=>v*(1+.1*e0))}),s=mgOpen({t:k?'🥖 The Big Oven':'🥖 Rosa\'s Little Oven',tip:k?'Rolls bake fast, and the back row is hotter. Keep your eyes open!':'Tap each loaf when it turns golden and glows. Not too early, not too late!',test,bonus,cls:'g-bake',again:()=>openOven(k,test,bonus)});
+  const b=M.b={k,z,q:[],sp:z.spot.map(()=>null),gap:z.spot.map((_,i)=>.5+i*(k?.75:1.1)),out:0,good:0,miss:0,last:false,t:0};
+  for(let i=0;i<z.n;i++)b.q.push(z.kinds[i<2?0:Math.random()*z.kinds.length|0]);b.all=z.n+z.honey;
+  const wd=Math.min(gw(),(gh()-4)/1.0375);
+  s.innerHTML='<div id="ovn" style="width:'+wd+'px;height:'+wd*1.0375+'px"><i class="ovf"></i>'+z.spot.map(([x,y,w],i)=>'<div class="ovs" data-o="'+i+'" style="left:'+(x-w*.6)*100+'%;top:'+(y-w*.55)*100+'%;width:'+w*120+'%;height:'+w*115+'%"></div>').join('')+'</div>';
+  $h('ovn').onpointerdown=e=>{const t=e.target.closest('.ovs');if(!t)return;e.preventDefault();initAudio();ovTap(+t.dataset.o)};
+  ovInfo();const m=M;let last=0;const tick=now=>{if(M!==m)return;const dt=last?Math.min(.1,(now-last)/1000):0;last=now;if(!m.done&&!m.out)ovStep(b,dt);if(M===m)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+}
+const ovStars=b=>b.miss<=1?3:b.miss<=3?2:1;
+function ovInfo(){const b=M.b,l=b.z.lim-b.miss;if(!M.done&&!M.out)$h('ginfo').innerHTML='Baked '+b.good+' of '+b.all+' · '+(l<=1?'<b class="low">Last chance!</b>':l+' spare')+' · '+'⭐'.repeat(ovStars(b))}
+const ovEl=i=>document.querySelector('.ovs[data-o="'+i+'"]');
+function ovNew(b,i){
+  const z=b.z,kind=b.q.shift(),f=b.out/b.all,row=z.spot[i][1]<.7?z.back:1,k=kind==='roll'?1.3:kind==='honey'?.95:1;b.out++;
+  b.sp[i]={kind,t:0,g:(z.bake[0]+(z.bake[1]-z.bake[0])*f)*rnd(.85,1.15)/row/k,st:0};
+  const e=ovEl(i),P=OVB[kind],w=100*P[3]/1.2;e.className='ovs in';e.innerHTML='<b class="ovh"></b><div style="width:'+w+'%">'+[0,1,2].map(q=>gimg(P[q])).join('')+'</div>';FX.slide();
+}
+// one moment of baking. The test player calls this too
+function ovStep(b,dt){
+  const z=b.z;b.t+=dt;
+  b.sp.forEach((o,i)=>{
+    if(!o){if(b.q.length&&(b.gap[i]-=dt)<=0)ovNew(b,i);return}
+    o.t+=dt;const st=o.t<o.g?0:o.t<o.g+z.gold?1:o.t<o.g+z.gold+z.dark?2:3,e=ovEl(i),I=e.querySelectorAll('img');
+    // slowly turns tan, then jumps to gold; browner and browner once the golden time is over
+    if(I.length===3){I[1].style.opacity=st?1:Math.max(0,(o.t/o.g-.4)/.6)*.45;I[2].style.opacity=o.t<o.g+z.gold*.8?0:Math.min(1,(o.t-o.g-z.gold*.8)/(z.gold*.2+z.dark))*.9}
+    if(st!==o.st){o.st=st;e.className='ovs s'+st+(z.glow?' glow':'');if(st===1&&b.z.glow)FX.tap&&FX.tap()}
+    if(st===3)ovGone(b,i,'burnt')});
+  if(M.out)return;
+  // the last batch is all honey loaves, once everything else is out
+  if(!b.q.length&&b.sp.every(o=>!o)){
+    if(z.honey&&!b.last){b.last=true;for(let i=0;i<z.honey;i++)b.q.push('honey');b.gap=z.spot.map((_,i)=>1.2+i*.7);$h('gtip').textContent='Last batch! Six of Mae\'s honey loaves.';FX.find();return}
+    if(b.good+b.miss>=b.all){ovKind[b.k]=0;mgWin(ovStars(b),b.miss?'Fresh bread!':'A perfect bake!');$h('gtip').textContent=b.k?'“Just like Mae used to make,” says Rosa, and dabs her eyes.':'“You have a baker\'s eye, Rusty!” says Rosa.'}
+  }
+}
+function ovTap(i){
+  const b=M.b,o=b.sp[i];if(M.done||M.out||!o)return;
+  // a moment too soon costs nothing; pulling out raw dough does
+  if(o.st===0&&o.t>o.g*.82){const e=ovEl(i);e.classList.remove('wig');void e.offsetWidth;e.classList.add('wig');FX.tap&&FX.tap();return}
+  ovGone(b,i,o.st===0?'raw':o.st===1?'gold':'brown');
+}
+function ovGone(b,i,how){
+  const e=ovEl(i),o=b.sp[i],ok=how==='gold'||how==='brown';b.sp[i]=null;b.gap[i]=rnd(.7,1.5);
+  e.className='ovs '+(ok?'out':'bad');e.insertAdjacentHTML('beforeend','<span>'+{gold:'Golden!',brown:'Crispy!',raw:'Still dough!',burnt:'Burnt!'}[how]+'</span>');
+  setTimeout(()=>{if(M&&M.b===b&&!b.sp[i])e.innerHTML=''},650);
+  if(ok){b.good++;FX.pick();buzz(12);ovInfo();return}
+  b.miss++;FX.miss();buzz([30,30,30]);if(b.miss>=b.z.lim){ovKind[b.k]++;mgLose('Too many went wrong. The next batch will go a little slower.')}else ovInfo();
+}
+GI.oven='img/21ced4991b58.webp';SG.oven={t:'🥖 Rosa\'s little oven',f:(k,t,b)=>openOven(k,t,b)};SG.oven1={t:'🥖 The big oven'};
+
+// ---- Book Two, chapter 2 mystery: the smudged recipe card. Work out five amounts from the notes pinned round the kitchen ----
+const RCN={flour:['cup of flour','cups of flour','Flour','cups'],honey:['spoon of honey','spoons of honey','Honey','spoons'],eggs:['egg','eggs','Eggs',''],butter:['spoon of butter','spoons of butter','Butter','spoons'],milk:['cup of milk','cups of milk','Milk','cups']},RCK=Object.keys(RCN),RCW=['','One','Two','Three','Four'];
+// a clue: [text, test]. Numbers are 1 to 9
+const rcClue={
+  sum:(a,b,v)=>[cap1(RCN[a][1])+' and '+RCN[b][1]+' add up to '+(v[a]+v[b])+'.',w=>w[a]+w[b]===v[a]+v[b]],
+  dbl:(a,b)=>['Twice as many '+RCN[a][1]+' as '+RCN[b][1]+'.',w=>w[a]===2*w[b]],
+  more:(a,b,v)=>{const d=v[a]-v[b];return[RCW[d]+' more '+RCN[a][d>1?1:0]+' than '+RCN[b][1]+'.',w=>w[a]-w[b]===d]},
+  less:(a,b,v)=>{const d=v[b]-v[a];return[RCW[d]+' fewer '+RCN[a][d>1?1:0]+' than '+RCN[b][1]+'.',w=>w[b]-w[a]===d]},
+  same:(a,b)=>['The same number of '+RCN[a][1]+' as '+RCN[b][1]+'.',w=>w[a]===w[b]],
+  both:(a,b,v,c)=>['Count the '+RCN[b][1]+' and '+RCN[c][1]+' together. That is how many '+RCN[a][1]+'.',w=>w[a]===w[b]+w[c]]};
+function cap1(s){return s[0].toUpperCase()+s.slice(1)}
+// every set of amounts that fits all the clues; a fair card has exactly one
+function rcFits(C){const r=[];for(let n=0;n<59049;n++){const w={};let q=n;for(const k of RCK){w[k]=q%9+1;q=q/9|0}if(C.every(c=>c[1](w)))r.push(w)}return r}
+// two clues that need each other start the chain, and every other amount hangs from ones already known
+function rcMake(){
+  for(;;){
+    const o=mix(RCK.slice()),v={},C=[],[a,b]=o,two=Math.random()<.5;
+    if(two){v[b]=2+(Math.random()*3|0);v[a]=2*v[b];C.push(rcClue.dbl(a,b,v))}else{v[b]=1+(Math.random()*5|0);v[a]=v[b]+1+(Math.random()*3|0);C.push(rcClue.more(a,b,v))}
+    C.push(rcClue.sum(a,b,v));const used=new Set([two?'dbl':'more']);let ok=true,pair=false;
+    for(let i=2;i<5&&ok;i++){
+      const x=o[i],kn=o.slice(0,i),opts=[];
+      for(const y of kn){for(const d of[1,2,3]){if(v[y]+d<10)opts.push(['more',y,v[y]+d]);if(v[y]-d>0)opts.push(['less',y,v[y]-d])}if(v[y]*2<10)opts.push(['dbl',y,v[y]*2]);opts.push(['same',y,v[y]]);if(i>2)for(const y2 of kn)if(y<y2&&v[y]+v[y2]<10)opts.push(['both',y,v[y]+v[y2],y2])}
+      // the last one always joins two others, so the chain cannot be read off one note at a time
+      const good=opts.filter(q=>i===4&&!pair?q[0]==='both':!used.has(q[0]));if(!good.length){ok=false;break}
+      const q=good[Math.random()*good.length|0];v[x]=q[2];used.add(q[0]);if(q[0]==='both')pair=true;C.push(rcClue[q[0]](x,q[1],v,q[3]));
+    }
+    if(!ok||new Set(Object.values(v)).size<3)continue;const F=rcFits(C);if(F.length===1)return{v,C:mix(C)};
+  }
+}
+const RCI={flour:gimg('img/51aa43d42296.webp'),honey:'🍯',eggs:'🥚',butter:'🧈',milk:'🥛'};
+function openRecipe(k,test,bonus){
+  const s=mgOpen({t:'📜 The Smudged Recipe',tip:'Five amounts are smudged! Rosa\'s notes hold the clues. Tap a note to tick it off.',test,bonus,cls:'g-bake',hint:BULB+'Hint',hintf:rcHint,again:()=>openRecipe(k,test,bonus)});
+  const b=M.b={tries:4,hint:0,at:{},lock:{},...rcMake()};RCK.forEach(q=>b.at[q]=0);
+  s.innerHTML='<div id="rcn">'+b.C.map(c=>'<div>'+c[0]+'</div>').join('')+'</div><div id="rcc"><h4><span>Mae\'s Honey Loaf</span><i></i></h4>'+RCK.map(q=>'<div class="rcr" data-q="'+q+'"><span class="rci">'+RCI[q]+'</span><span class="rcl">'+RCN[q][2]+(RCN[q][3]?' <small>('+RCN[q][3]+')</small>':'')+'</span><button data-d="-1" aria-label="One less, '+RCN[q][2]+'">−</button><b></b><button data-d="1" aria-label="One more, '+RCN[q][2]+'">+</button></div>').join('')+'</div><div id="rctry" class="bpbtn">Check the card</div>';
+  $h('rcn').onclick=e=>{const n=e.target.closest('#rcn>div');if(n){initAudio();n.classList.toggle('off');FX.tap&&FX.tap()}};
+  $h('rcc').onclick=e=>{const t=e.target.closest('[data-d]');if(!t||M.done||M.out)return;initAudio();const q=t.closest('.rcr').dataset.q;if(b.lock[q])return;b.at[q]=(b.at[q]+ +t.dataset.d+10)%10||(t.dataset.d>0?1:9);FX.pipe();buzz(6);rcDraw()};
+  $h('rctry').onclick=rcTry;rcDraw();
+}
+const rcStars=b=>Math.max(1,Math.min(3-b.hint,b.tries-1));
+function rcDraw(){const b=M.b;document.querySelectorAll('.rcr').forEach(e=>{const q=e.dataset.q,n=e.querySelector('b');n.textContent=b.at[q]||'?';n.className=b.at[q]?'':'rcs';e.classList.toggle('lk',!!b.lock[q])});if(!M.done&&!M.out)$h('ginfo').innerHTML=mgLeftTxt(b.tries,'try','tries',rcStars(b))}
+function rcTry(){
+  const b=M.b;if(M.done||M.out)return;initAudio();if(RCK.some(q=>!b.at[q])){$h('gtip').textContent='Fill in every amount first.';FX.poor();return}
+  const n=RCK.filter(q=>b.at[q]===b.v[q]).length;
+  if(n===5){const s=rcStars(b);$h('rctry').style.display='none';$h('rcc').classList.add('won');mgWin(s,'The last smudge wipes away!');rcDraw();$h('gtip').textContent='Mae\'s Honey Loaf! “Mae baked the best bread in this valley,” says Rosa, and changes the subject.';return}
+  b.tries--;FX.miss();buzz([30,30,30]);rcDraw();if(b.tries<1){mgLose('The dough went flat. Try a fresh card!');return}
+  const bad=b.C.filter(c=>!c[1](b.at)).length;$h('gtip').textContent=(n?n+' of 5 amounts '+(n===1?'is':'are')+' right. ':'Not yet. ')+(bad===1?'One note does':bad+' notes do')+' not fit.';
+}
+// a hint writes in one amount for good, and costs one star of the prize
+function rcHint(){
+  const b=M.b,q=RCK.find(q=>!b.lock[q]&&b.at[q]!==b.v[q])||RCK.find(q=>!b.lock[q]);if(!q)return;b.hint++;b.lock[q]=1;b.at[q]=b.v[q];FX.hint();$h('gtip').textContent='Rosa remembers: '+b.v[q]+' '+RCN[q][b.v[q]>1?1:0]+'.';rcDraw();
+}
+GI.recipe='img/d4f5cb56ccec.webp';SG.recipe={t:'📜 The smudged recipe',f:(k,t,b)=>openRecipe(k,t,b)};
+
 // ---- Book Two, chapter 1 side game: the water wheel. Open and close three gates to keep the wheel turning at the right speed ----
 // the gates let in 1, 2 and 4 parts of water, so together they make anything from 0 to 7. speed = open parts x how strong the stream is
 // need: seconds in the green to fill each sack, turns: how often the stream changes during each sack, ice: changes that also freeze a gate, w: half the green zone
@@ -3516,7 +3691,7 @@ GI.wheel='img/b9632a565d4c.webp';SG.wheel={t:'🌊 The water wheel',f:(k,t,b)=>o
 // per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v last answer (1 liked / -1 not / 0 not sure), y, n and u how many thumbs up, thumbs down and not sure
 // FUNTEST: while the game is being tested, ask after every mini game. Set to false before release to ask only once per game
 const FUNTEST=true;
-const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Flour sack stamp'],['wheel','Water wheel']]));
+const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Flour sack stamp'],['wheel','Water wheel'],['oven','Rosa\'s oven'],['recipe','Smudged recipe']]));
 let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
 const funAdd=(k,f,n)=>{if(!FUNN[k])return;const o=FUN[k]=FUN[k]||{};o[f]=(o[f]||0)+(n||1);funSave()},funSave=()=>{try{localStorage.setItem(FUNK,JSON.stringify(FUN))}catch(e){}};
 // every game starts through SG. Plays from the tester menu are not counted, but can still get a thumb
@@ -3577,7 +3752,7 @@ document.addEventListener('click',armBack,true);
 addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
 
 </script>
-<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
+<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
 <script async src="img/aeb39ecbd074.js"></script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
