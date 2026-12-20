@@ -689,9 +689,9 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 
 /* the water wheel game */
 #whc{display:block;border-radius:12px;touch-action:none}#whg{display:flex;gap:8px;margin-top:8px}#whg button{flex:1;height:88px;margin:0;padding:5px 4px;border-radius:13px;border:2px solid #cfe0f5;background:linear-gradient(#3b4f6c,#26354e);display:flex;flex-direction:column;align-items:center;justify-content:space-between;position:relative;overflow:hidden;touch-action:none;box-shadow:0 3px 0 #141d2e}
-#whg .whd{position:relative;width:54px;height:46px;border:4px solid #8a5a2c;border-bottom:0;border-radius:6px 6px 0 0;background:#16324a;overflow:hidden}#whg .whd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:linear-gradient(#8fdcff,#3fa9e6);opacity:0;transition:opacity .2s}#whg .whd i{position:absolute;inset:0;z-index:1;background:repeating-linear-gradient(90deg,#c58a4a 0 13px,#8a5a2c 13px 15px);transition:transform .22s ease-out}#whg .up .whd i{transform:translateY(-66%)}#whg .up .whd::after{opacity:1}#whg .up{border-color:#7fd0f2;background:linear-gradient(#2f7fa8,#1d4f70)}
+#whg .whd{position:relative;width:54px;height:46px;border:4px solid #8a5a2c;border-bottom:0;border-radius:6px 6px 0 0;background:#16324a;overflow:hidden}#whg .whd::after{content:"";position:absolute;left:0;right:0;bottom:0;height:60%;background:repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 2px,transparent 2px 9px),linear-gradient(#a5e8ff,#2d9fe0);opacity:0;transition:opacity .2s}#whg .whd i{position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(255,226,170,.22),rgba(60,25,5,.25)),repeating-linear-gradient(90deg,transparent 0 13px,#4a2409 13px 15px),url(img/d7dd720bbc68.webp) center/200px 100%;transition:transform .22s ease-out}#whg .up .whd i{transform:translateY(-66%)}#whg .up .whd::after{opacity:1}#whg .up{border-color:#7fd0f2;background:linear-gradient(#2f7fa8,#1d4f70)}
 #whg b{display:flex;gap:4px;height:17px;align-items:center}#whg u{width:11px;height:11px;background:#8fdcff;border-radius:0 50% 50% 50%;transform:rotate(45deg);box-shadow:inset -2px -2px 0 rgba(0,60,110,.25)}
-#whg [class*=ice]::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(235,250,255,.92),rgba(150,212,245,.8) 45%,rgba(240,252,255,.9));border-radius:10px}#whg [class*=ice]::before{content:"Tap!";position:absolute;z-index:2;inset:0;display:grid;place-items:center;font:900 17px system-ui,sans-serif;color:#1b4f7a}#whg .ice2::after{opacity:.8}#whg .ice1::after{opacity:.55}
+#whg [class*=ice]::after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(135deg,rgba(235,250,255,.92),rgba(150,212,245,.8) 45%,rgba(240,252,255,.9));border-radius:10px}#whg [class*=ice]::before{content:"Tap!";position:absolute;z-index:3;text-shadow:0 0 4px #fff,0 0 4px #fff,0 0 8px #fff;inset:0;display:grid;place-items:center;font:900 17px system-ui,sans-serif;color:#1b4f7a}#whg .ice2::after{opacity:.8}#whg .ice1::after{opacity:.55}
 #whg .yes{box-shadow:0 0 0 4px #7be05a}#whg .no{box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 @media (max-height:620px){#whg button{height:70px}#whg .whd{height:32px}}
 #mg.g-mill #gtip{min-height:2.5em;display:grid;align-content:center}
@@ -924,7 +924,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='f3b1764fdf';
+const VERSION='004946796b';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3643,13 +3643,17 @@ GI.sacks=ART[25];SG.sacks={t:'📦 Sack Stack',f:(k,t,b)=>openStack(k,t,b)};
 // ---- Book Two, chapter 1 side game: the water wheel. Open and close three gates to keep the wheel turning at the right speed ----
 // the gates let in 1, 2 and 4 parts of water, so together they make anything from 0 to 7. speed = open parts x how strong the stream is
 // need: seconds in the green to fill each sack, turns: how often the stream changes during each sack, ice: changes that also freeze a gate, w: half the green zone
-const WHZ=[{need:[8,10,12],turns:[1,2,2],ice:[0,1,1],w:.62,hot:3.4,cold:5.5,calm:2},{need:[10,12,14],turns:[2,3,4],ice:[1,1,2],w:.48,hot:2.6,cold:4.2,calm:1.5}],WHG=[1,2,4],WHMAX=10;
+// fl: seconds between floating things, ride: seconds they take to reach the wheel, mix: share of logs and of flour sacks (the rest are ducks)
+// holding the green builds a streak that fills up to twice as fast (after WHRUN seconds). The last sack ends with a big rush, from WHRUSH of the way
+const WHRUN=9,WHRUSH=.5,WHZ=[{need:[10,13,17],turns:[1,2,1],ice:[0,1,0],w:.56,hot:3,cold:4.8,calm:2.4,fl:[2.6,3.8],ride:4.6,mix:[.38,.36]},{need:[13,17,23],turns:[2,3,2],ice:[1,1,1],w:.42,hot:2.1,cold:3.4,calm:1.6,fl:[1.2,2],ride:3.1,mix:[.5,.25]}],WHG=[1,2,4],WHMAX=10;
+const whKind=[0,0]; // how many times in a row each wheel was lost: every loss makes the next try a little easier
 function openWheel(k,test,bonus){
-  const s=mgOpen({t:k?'🌊 The Water Wheel':'🌊 Hal\'s Practice Wheel',tip:'Open the gates until the needle sits in the green. Then the mill grinds flour!',test,bonus,cls:'g-mill',hint:'Hint',hintf:whHint,again:()=>openWheel(k,test,bonus)});
-  const b={k,z:WHZ[k]||WHZ[0],open:[0,0,0],ice:[0,0,0],v:0,s:1,s1:1,a:0,n:0,fill:0,left:3,hint:0,hot:0,cold:0,rest:0,begun:false,at:[],warn:0,t:0,say:'',fl:[],dr:[]};M.b=b;whSack(b);
-  const W=b.W=gw(),H=b.H=Math.min(290,gh()-112);
+  const e0=Math.min(4,whKind[k]||0),Z0=WHZ[k]||WHZ[0],z=Object.assign({},Z0,{w:Z0.w*(1+.08*e0),hot:Z0.hot*(1+.15*e0),cold:Z0.cold*(1+.15*e0),calm:Z0.calm*(1+.15*e0),fl:Z0.fl.map(v=>v*(1+.15*e0)),ride:Z0.ride*(1+.1*e0)});
+  const s=mgOpen({t:k?'🌊 The Water Wheel':'🌊 Hal\'s Practice Wheel',tip:'Open the gates until the needle sits in the green. Knock away any logs!',test,bonus,cls:'g-mill',hint:'Hint',hintf:whHint,again:()=>openWheel(k,test,bonus)});
+  const b={k,z,run:0,jam:0,rush:0,it:[],pop:[],next:1.2,seen:{},open:[0,0,0],ice:[0,0,0],v:0,s:1,s1:1,a:0,n:0,fill:0,left:3,hint:0,hot:0,cold:0,rest:0,begun:false,at:[],warn:0,t:0,say:'',fl:[],dr:[]};M.b=b;whSack(b);
+  const W=b.W=gw(),H=b.H=Math.min(290,gh()-112);b.cx=W*.4;
   s.innerHTML='<canvas id="whc" style="width:'+W+'px;height:'+H+'px"></canvas><div id="whg">'+WHG.map((n,i)=>'<button data-g="'+i+'" aria-label="Gate '+(i+1)+'"><span class="whd"><i></i></span><b>'+'<u></u>'.repeat(n)+'</b></button>').join('')+'</div>';
-  const q=Math.min(2,devicePixelRatio||1),c=$h('whc');c.width=W*q;c.height=H*q;b.x=c.getContext('2d');b.x.scale(q,q);b.ring=new Image();b.ring.src='img/b9632a565d4c.webp';b.sack=new Image();b.sack.src=ART[25];
+  const q=Math.min(2,devicePixelRatio||1),c=$h('whc');c.width=W*q;c.height=H*q;b.x=c.getContext('2d');b.x.scale(q,q);b.ring=new Image();b.ring.src='img/b9632a565d4c.webp';b.sack=new Image();b.sack.src=ART[25];b.duck=new Image();b.duck.src='img/a4ea3fe035dc.webp';b.art={bg:'img/f9db8cb89c9d.jpg',wall:'img/8fb102daf8ce.webp',plank:'img/d7dd720bbc68.webp',post:'img/edfc4fa5021e.webp',foam:'img/05d352223f10.webp'};for(const a in b.art){const i=new Image();i.src=b.art[a];b.art[a]=i}b.hub=new Image();b.hub.src='img/75c2cd0ad545.webp';c.onpointerdown=e=>{e.preventDefault();initAudio();const q=c.getBoundingClientRect();whPoke(b,e.clientX-q.left,e.clientY-q.top)};
   $h('whg').onpointerdown=e=>{const g=e.target.closest('[data-g]');if(!g)return;e.preventDefault();initAudio();whTap(+g.dataset.g)};
   whGates();whInfo();const me=M;let last=0;const loop=t=>{if(M!==me)return;const dt=Math.min(.05,(t-(last||t))/1000);last=t;if(!me.done&&!me.out)whStep(b,dt);else whEase(b,dt);if(M===me){whDraw(b,dt);requestAnimationFrame(loop)}};requestAnimationFrame(loop);
 }
@@ -3657,8 +3661,41 @@ const whFlow=b=>b.open.reduce((n,o,i)=>n+(o?WHG[i]:0),0),whZone=b=>b.v<b.T-b.z.w
 // a new sack: a new right speed, and the moments when the stream will change (as parts of the sack filled)
 function whSack(b){
   const now=whFlow(b);let f;do f=2+(Math.random()*4|0);while(f===now||f===b.f);b.f=f;b.T=f*b.s1;if(b.T>7.6||b.T<1.9){b.s1=Math.max(.8,Math.min(1.35,4.5/f));b.T=f*b.s1}b.sT=b.s1;
-  const n=b.z.turns[b.n],c=b.z.ice[b.n];b.at=Array.from({length:n},(_,i)=>({p:(i+1)/(n+1)+rnd(-.05,.05),ice:i>=n-c}));b.hot=b.cold=0;b.rest=2.5;
+  const n=b.z.turns[b.n],c=b.z.ice[b.n];const m=b.n===2?WHRUSH:1;b.at=Array.from({length:n},(_,i)=>({p:m*((i+1)/(n+1)+rnd(-.05,.05)),ice:i>=n-c}));b.hot=b.cold=0;b.rest=2.5;
 }
+// the big rush: the stream swells, the right speed jumps up, and flour pours in twice as fast
+function whRush(b){
+  const L=[4,5,6].filter(f=>f!==whFlow(b)),f=L[Math.random()*L.length|0];b.rush=1;b.at=[];b.ice=[0,0,0];b.f=f;b.T=7.7;b.s1=7.7/f;b.sT=1.3;b.rest=3.2;b.hot=b.cold=0;b.next=.5;
+  b.it.forEach(o=>{if(o.k==='log'&&!o.st)whFling(o)});b.jam=0;b.shake=.5;FX.rumble();FX.water(4);buzz([30,40,60]);whGates();whSay(b,'“Here she comes!” Get her up to speed for double flour!');
+}
+// things that float down to the wheel. Logs must be knocked away, flour sacks can be caught, ducks just ride along
+function whFloat(b){
+  const due=b.at.length&&b.fill/b.z.need[b.n]>=b.at[0].p,first=['sack','log','duck'].find(k=>!b.seen[k]),q=Math.random(),[l,s]=b.z.mix;let k=b.rush?'sack':first||(q<l?'log':q<l+s?'sack':'duck');
+  if(k==='log'&&(due||b.ice.some(v=>v)||b.rest>0||b.it.some(o=>o.k==='log'&&!o.st)))k=b.seen.sack?'duck':'sack';
+  b.it.push({k,x:b.W+22,y:0,vx:0,vy:0,r:0,st:0,ph:Math.random()*6});b.next=b.rush?1.1:rnd(b.z.fl[0],b.z.fl[1]);
+  if(!b.seen[k]&&!b.rush){b.seen[k]=1;whSay(b,k==='log'?'🪵 A log! Tap it before it jams the wheel.':k==='sack'?'A runaway flour sack! Tap it for extra flour.':'🦆 Just a duck. Let it ride!')}
+}
+const whPop=(b,x,y,t)=>b.pop.push({x,y,t,a:1.1});
+function whFling(o){o.st=1;o.vy=-190;o.vx=60+Math.random()*60;o.vr=6}
+// a tap on the picture: a jammed wheel first, then whatever floats nearest. A duck never steals a tap meant for something else
+function whPoke(b,x,y){
+  if(M.b!==b||M.done||M.out)return;
+  if(b.jam>0&&Math.hypot(x-b.cx,y-92)<58){b.jam=0;b.it.push({k:'log',x:b.cx,y:88,vx:-70,vy:-170,vr:-6,r:.5,st:1,ph:0});FX.crack();buzz(20);whSay(b,'The wheel is free!');return}
+  if(y>98||y<14)return;const near=o=>!o.st&&Math.abs(o.x-x)<34,L=b.it.filter(near).sort((p,q)=>(p.k==='duck')-(q.k==='duck')||Math.abs(p.x-x)-Math.abs(q.x-x));if(L[0])whTake(b,L[0]);
+}
+function whTake(b,o){
+  if(o.k==='log'){whFling(o);FX.barrel();buzz(18);whPop(b,o.x,40,'Knock!');return}
+  if(o.k==='sack'){o.st=2;b.fill=Math.min(b.z.need[b.n]-.01,b.fill+b.z.need[b.n]*.05);FX.find(3);buzz(12);whPop(b,o.x,40,'+ flour');return}
+  o.st=3;o.vy=-120;o.vx=90;animalSound('duck');whPop(b,o.x,40,'Quack!');
+}
+function whFloats(b,dt){
+  if(b.jam>0){b.jam-=dt;if(b.jam<=0){b.jam=0;FX.crack();whSay(b,'The log broke up. Off she goes!')}}
+  const v=(b.W+22-b.cx)/(b.rush?Math.min(3.2,b.z.ride):b.z.ride);
+  for(const o of b.it)if(!o.st){o.x-=v*dt;if(o.x<=b.cx+4){if(o.k==='log'){o.st=9;b.jam=4;b.shake=.3;FX.stuck();buzz([30,30,30]);whSay(b,'🪵 The wheel is jammed! Tap the log to free it.')}else{o.st=4;o.vx=-46;o.vy=-40}}}
+  if(b.begun&&(b.next-=dt)<=0&&b.jam<=0)whFloat(b);
+}
+// how fast flour comes in: the longer the green is held the faster, and double in the rush
+const whRate=b=>(1+Math.min(1,b.run/WHRUN))*(b.rush?2:1);
 // the stream grows or shrinks, always to a strength where some mix of gates still hits the green
 function whTurn(b,o){
   const fit=(lo,hi)=>[1,2,3,4,5,6,7].map(f=>[f,b.T/f]).filter(([f,s])=>f!==b.f&&s>lo&&s<hi&&Math.abs(b.f*s-b.T)>b.z.w*b.sT*1.15);let L=fit(.68,1.6);if(!L.length)L=fit(.5,2);if(!L.length)return;
@@ -3674,47 +3711,75 @@ function whTap(i){
 function whGates(){const b=M.b;document.querySelectorAll('#whg button').forEach((e,i)=>e.className=(b.open[i]?'up':'')+(b.ice[i]?' ice'+b.ice[i]:'')+(b.show>0?((b.f&WHG[i])?' yes':' no'):''))}
 const whStars=b=>Math.max(1,Math.min(b.hint?2:3,b.left));
 function whInfo(){const b=M.b;if(!M.done&&!M.out)$h('ginfo').innerHTML='Sack '+(b.n+1)+' of 3 · '+'❤️'.repeat(b.left)+' · '+'⭐'.repeat(whStars(b))}
-function whEase(b,dt){const go=M&&M.out?0:whFlow(b)*b.s;b.v+=(go-b.v)*Math.min(1,dt/.75);b.a+=b.v*26*dt;b.t+=dt}
+function whEase(b,dt){const go=M&&M.out?0:whFlow(b)*b.s*(b.jam>0?.4:1);b.v+=(go-b.v)*Math.min(1,dt/.75);b.a+=b.v*26*dt;b.t+=dt}
 // one moment of play. The test player calls this too
 function whStep(b,dt){
   b.s+=(b.s1-b.s)*Math.min(1,dt/.5);whEase(b,dt);if(b.show>0){b.show-=dt;if(b.show<=0)whGates()}
-  const z=whZone(b);if(b.rest>0)b.rest-=dt;
-  if(!z){if(!b.begun){b.begun=true;whSay(b,'Just right! Keep it there while the sack fills.')}b.fill+=dt;b.hot=Math.max(0,b.hot-dt*2);b.cold=Math.max(0,b.cold-dt*2)}
-  else if(b.begun&&b.rest<=0){if(z>0)b.hot+=dt;else b.cold+=dt}
-  const need=b.z.need[b.n];if(b.at.length&&b.fill/need>=b.at[0].p)whTurn(b,b.at.shift());
-  if(b.hot>=b.z.hot||b.cold>=b.z.cold){const h=b.hot>=b.z.hot;b.left--;b.hot=b.cold=0;b.rest=3;b.shake=.5;FX.stuck();buzz([40,40,40]);whInfo();if(b.left<1){mgLose(h?'The stone got too hot! Let it cool and try again.':'The wheel stopped too long. Give it another go!');return}whSay(b,h?'Too fast! The millstone is smoking. Close a gate.':'Too slow! The stone is stuck. Open a gate.')}
-  if(b.fill>=need){b.n++;if(b.n===3){b.n=2;b.fill=need;mgWin(whStars(b),'Three sacks of fresh flour!');$h('gtip').textContent=b.k?'“Listen to her hum!” says Miller Hal. “The bakery will want every bit of this.”':'“You have the touch,” says Miller Hal. “The big wheel will be in good hands.”';return}b.fill=0;whSack(b);FX.find();whSay(b,'Sack '+b.n+' is full! The next one needs a '+(b.T>b.v?'faster':'slower')+' wheel.');whInfo()}
+  whFloats(b,dt);const z=whZone(b);if(b.rest>0)b.rest-=dt;
+  if(!z){if(!b.begun){b.begun=true;whSay(b,'Just right! Keep it there while the sack fills.')}const r0=b.run;b.fill+=dt*whRate(b);b.run+=dt;if(r0<WHRUN/2&&b.run>=WHRUN/2)FX.find(3);if(r0<WHRUN&&b.run>=WHRUN){FX.find(8);whPop(b,b.cx,120,'Humming!')}b.hot=Math.max(0,b.hot-dt*2);b.cold=Math.max(0,b.cold-dt*2)}
+  else if(b.begun&&b.rest<=0){b.run=0;if(z>0)b.hot+=dt;else b.cold+=dt}
+  const need=b.z.need[b.n];if(b.n===2&&!b.rush&&b.fill/need>=WHRUSH&&b.fill<need)whRush(b);else if(b.at.length&&b.fill/need>=b.at[0].p&&b.jam<=0&&!b.it.some(o=>o.k==='log'&&!o.st))whTurn(b,b.at.shift());
+  if(b.hot>=b.z.hot||b.cold>=b.z.cold){const h=b.hot>=b.z.hot;b.left--;b.hot=b.cold=0;b.rest=3;b.run=0;b.shake=.5;FX.stuck();buzz([40,40,40]);whInfo();if(b.left<1){whKind[b.k]=(whKind[b.k]||0)+1;mgLose(h?'The stone got too hot! Next time the stream will be a little calmer.':'The wheel stopped too long. Next time the stream will be a little calmer.');return}whSay(b,h?'Too fast! The millstone is smoking. Close a gate.':'Too slow! The stone is stuck. Open a gate.')}
+  if(b.fill>=need){b.n++;if(b.n===3){b.n=2;b.fill=need;whKind[b.k]=0;mgWin(whStars(b),'Three sacks of fresh flour!');$h('gtip').textContent=b.k?'“Listen to her hum!” says Miller Hal. “The bakery will want every bit of this.”':'“You have the touch,” says Miller Hal. “The big wheel will be in good hands.”';return}b.fill=0;whSack(b);FX.find();whSay(b,'Sack '+b.n+' is full! The next one needs a '+(b.T>b.v?'faster':'slower')+' wheel.');whInfo()}
 }
 function whHint(){const b=M.b;b.hint++;b.show=3.5;b.rest=Math.max(b.rest,3);hintSpent();whSay(b,'Green gates should be open, the others shut.');whGates();whInfo()}
 function whDraw(b,dt){
-  const x=b.x,W=b.W,H=b.H,Z=whZone(b),won=M.done,t=b.t,top=72,cy=H-18-(H-top-42)/2,R=Math.min((H-top-46)/2,W*.31),cx=W*.4,pond=H-20;b.shake=Math.max(0,(b.shake||0)-dt);
+  const x=b.x,W=b.W,H=b.H,Z=whZone(b),won=M.done,t=b.t,top=72,cy=H-18-(H-top-42)/2,R=Math.min((H-top-46)/2,W*.31),cx=b.cx,pond=H-20;b.shake=Math.max(0,(b.shake||0)-dt);
   x.save();if(b.shake&&SET.shake!==false)x.translate(Math.sin(t*70)*3,0);
-  let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#7cc3ee');g.addColorStop(.65,'#d8effa');x.fillStyle=g;x.fillRect(-5,0,W+10,H);
-  x.fillStyle='#a5d36c';x.beginPath();x.ellipse(W*.85,H*1.02,W*.62,H*.5,0,0,7);x.fill();x.fillStyle='#86bf4d';x.beginPath();x.ellipse(W*.1,H*1.08,W*.6,H*.42,0,0,7);x.fill();
-  // the mill's stone wall behind the wheel
-  x.fillStyle='#e9d7a8';x.fillRect(-5,top-8,W*.16,H);x.fillStyle='#8f8d8a';for(let r=0;r<6;r++)for(let c=0;c<3;c++){x.beginPath();x.roundRect(c*W*.062-(r%2)*10,H*.55+r*22,W*.058,19,6);x.fill()}x.fillStyle='#9a6330';x.fillRect(W*.16-9,top-8,10,H);
+  const A=b.art,ok=i=>i.complete&&i.naturalWidth,pic=(i,X,Y,w,h)=>{if(ok(i))x.drawImage(i,X,Y,w,h)};
+  // the valley: the painted bank always meets the pond line
+  x.fillStyle='#4ea4e4';x.fillRect(-5,0,W+10,H);{const w=W+10,h=w*.84,y0=pond+4-h*622/672;pic(A.bg,-5,y0,w,h)}
+  b.dark=(b.dark||0)+((b.rush&&!won?1:0)-(b.dark||0))*Math.min(1,dt*3);if(b.dark>.02){x.globalAlpha=b.dark*.55;x.fillStyle='#3d5674';x.fillRect(-5,0,W+10,H);x.globalAlpha=1}
+  // the corner of the mill
+  {const h=pond+10,w=h*192/745;pic(A.wall,Math.min(0,W*.2-w),0,w,h)}
+  // planks: painted wood, tiled and a little darker where asked
+  const wood=(X,Y,w,h,d)=>{x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();x.fillStyle='#8f5526';x.fillRect(X,Y,w,h);for(let q=0;q<w;q+=150)pic(A.plank,X+q,Y,151,h);if(d){x.fillStyle='rgba(35,14,2,'+d+')';x.fillRect(X,Y,w,h)}x.restore();x.strokeStyle='#4a2409';x.lineWidth=1.4;x.strokeRect(X,Y,w,h)};
   // the channel, with as much water in it as the stream carries
-  const ch=47,wd=4+b.s*7,gx=[cx+R*.14,cx+R*.52,cx+R*.9];x.fillStyle='#5d3a1c';x.fillRect(cx-10,ch-18,W,24);x.fillStyle='#3fb0ec';x.fillRect(cx-6,ch+4-wd,W,wd);x.strokeStyle='rgba(255,255,255,.75)';x.lineWidth=1.6;x.setLineDash([12,16]);x.lineDashOffset=t*60*b.s;x.beginPath();x.moveTo(cx-4,ch+6-wd);x.lineTo(W+5,ch+6-wd);x.stroke();x.setLineDash([]);x.fillStyle='#9a6330';x.fillRect(cx-12,ch+4,W,9);x.fillRect(cx-14,ch-20,8,33);
-  // each open gate pours onto the rim and down its right side
-  const pour=(X,w)=>{const d=(X-cx)/R,y=cy-R*Math.sqrt(Math.max(0,1-d*d))+3,a0=Math.atan2(y-cy,X-cx),path=r=>{x.beginPath();x.moveTo(X,ch+12);x.lineTo(X,y);x.arc(cx,cy,R+r,a0,.5);x.lineTo(cx+R*.9+r,pond+4)};x.lineJoin='round';x.lineCap='round';x.strokeStyle='#45b4ef';x.lineWidth=w;path(w/2-2);x.stroke();x.strokeStyle='rgba(255,255,255,.8)';x.lineWidth=Math.max(1.4,w*.16);x.setLineDash([9,14]);for(const o of w>9?[-.22,.2]:[0]){x.lineDashOffset=-t*150+o*40;path(w/2-2+o*w);x.stroke()}x.setLineDash([])};
-  // the wheel
-  x.fillStyle='#4a2d14';x.beginPath();x.arc(cx,cy,R*.8,0,7);x.globalAlpha=.35;x.fill();x.globalAlpha=1;
-  x.save();x.translate(cx,cy);x.rotate(b.a*Math.PI/180);x.fillStyle='#7b4a24';for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.fillRect(R*.93,-4,R*.13,8)}if(b.ring.complete&&b.ring.naturalWidth)x.drawImage(b.ring,-R,-R,R*2,R*2);x.restore();
-  x.fillStyle='#7b4a24';x.beginPath();x.arc(cx,cy,R*.2,0,7);x.fill();x.fillStyle='#a9692f';x.beginPath();x.arc(cx,cy,R*.15,0,7);x.fill();x.fillStyle='#4a2d14';x.beginPath();x.arc(cx,cy,R*.06,0,7);x.fill();
+  const ch=58,wd=4+b.s*7,gx=[cx+R*.14,cx+R*.52,cx+R*.9];wood(cx-10,ch-19,W,24,.5);{const w=x.createLinearGradient(0,ch+4-wd,0,ch+4);w.addColorStop(0,'#8fe0ff');w.addColorStop(.3,'#35b3ee');w.addColorStop(1,'#1679b8');x.fillStyle=w;x.beginPath();x.moveTo(cx-6,ch+5);for(let q=cx-6;q<=W+8;q+=8)x.lineTo(q,ch+5-wd+Math.sin(q*.09+t*5)*1.3);x.lineTo(W+8,ch+5);x.fill()}
+  x.strokeStyle='rgba(255,255,255,.65)';x.lineCap='round';x.lineWidth=1.5;[[.35,[10,34],70],[.68,[20,26],52]].forEach(([f,d,v])=>{x.setLineDash(d);x.lineDashOffset=t*v*b.s;x.beginPath();x.moveTo(cx-4,ch+5-wd*(1-f));x.lineTo(W+5,ch+5-wd*(1-f));x.stroke()});x.setLineDash([]);
+  // each open gate pours onto the rim and down its right side: deep blue edges, bright middle, white streaks and drops
+  const pour=(X,w)=>{const d=(X-cx)/R,y=cy-R*Math.sqrt(Math.max(0,1-d*d))+3,a0=Math.atan2(y-cy,X-cx),path=r=>{x.beginPath();x.moveTo(X+r*.5,ch+12);x.lineTo(X+r*.5,y-w*.4);x.arc(cx,cy,R+w/2-2+r,a0,.42);x.quadraticCurveTo(cx+R*.93+w*.4+r,cy+R*.62,cx+R*.9+w*.3+r,pond+4)},line=(c,q,r)=>{x.strokeStyle=c;x.lineWidth=q;path(r||0);x.stroke()};
+    x.lineJoin='round';x.lineCap='round';line('#1c86c6',w+1.5);line('#39b2ee',w*.78);line('rgba(150,228,255,.85)',w*.34,-w*.08);
+    const S=w>9?[[-.32,1.6,[16,22],170],[.02,2,[7,30],210],[.3,1.3,[22,18],150]]:[[0,1.3,[8,16],170]];S.forEach(([o,q,ds,v],i)=>{x.setLineDash(ds);x.lineDashOffset=-t*v+i*13;line('rgba(255,255,255,.85)',q,o*w)});x.setLineDash([]);
+    x.fillStyle='#c9f1ff';for(let i=0;i<7;i++){const f=(t*1.3+i*.143)%1,an=-.9+f*1.5;x.globalAlpha=1-f;x.beginPath();x.arc(cx+Math.cos(an)*(R+w+3+f*9),cy+Math.sin(an)*(R+w+3+f*9),1.2+i%3*.6,0,7);x.fill()}x.globalAlpha=1};
+  // a streak in the green makes the wheel glow
+  const hum=Math.min(1,b.run/WHRUN);if(hum>.08&&!M.out){const G2=x.createRadialGradient(cx,cy,R*.8,cx,cy,R*1.28);G2.addColorStop(0,'rgba(255,214,80,.95)');G2.addColorStop(1,'rgba(255,214,80,0)');x.globalAlpha=hum*(.75+.25*Math.sin(t*7));x.fillStyle=G2;x.beginPath();x.arc(cx,cy,R*1.28,0,7);x.fill();x.globalAlpha=1}
+  // the wheel: a dark back rim gives it some depth, then paddles, the painted ring and the hub
+  x.fillStyle='rgba(38,20,8,.42)';x.beginPath();x.arc(cx,cy,R*.82,0,7);x.fill();x.strokeStyle='#3d210d';x.lineWidth=R*.15;x.beginPath();x.arc(cx-R*.055,cy+2,R*.9,0,7);x.stroke();
+  x.save();x.translate(cx,cy);x.rotate(b.a*Math.PI/180);for(let i=0;i<16;i++){x.rotate(Math.PI/8);x.fillStyle='#4a2409';x.fillRect(R*.9,-5.5,R*.17+1.5,11);x.fillStyle='#b06a30';x.fillRect(R*.9,-4,R*.17,8);x.fillStyle='#d89152';x.fillRect(R*.9,-4,R*.17,2.6)}if(ok(b.ring))x.drawImage(b.ring,-R,-R,R*2,R*2);pic(b.hub,-R*.2,-R*.2,R*.4,R*.4);x.restore();
+  // light from above and shade below stay put while it turns
+  {const s=x.createLinearGradient(0,cy-R,0,cy+R);s.addColorStop(0,'rgba(255,236,180,.30)');s.addColorStop(.45,'rgba(255,236,180,0)');s.addColorStop(1,'rgba(20,10,30,.42)');x.strokeStyle=s;x.lineWidth=R*.2;x.beginPath();x.arc(cx,cy,R*.89,0,7);x.stroke()}
   if(!M.out)[0,1,2].forEach(i=>{if(b.open[i])pour(gx[i],(3+WHG[i]*2.6)*Math.sqrt(b.s))});
-  [0,1,2].forEach(i=>{const u=b.open[i]?-15:0;x.fillStyle=b.ice[i]?'#bfe9ff':'#c58a4a';x.strokeStyle='#4a2d14';x.lineWidth=1.5;x.beginPath();x.roundRect(gx[i]-9,ch-9+u,18,21,3);x.fill();x.stroke()});
-  // the pond
-  x.fillStyle='#2b8fb5';x.fillRect(-5,pond,W+10,40);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=1.5;for(let i=0;i<3;i++){x.beginPath();for(let q=0;q<=W;q+=12)x.lineTo(q,pond+4+i*6+Math.sin(q*.06+t*2+i)*1.6);x.stroke()}
-  if(whFlow(b)&&!M.out){x.fillStyle='#fff';for(let i=0;i<7;i++){x.globalAlpha=.85;x.beginPath();x.arc(cx+R*.9+(i-3)*7,pond+2+Math.sin(t*9+i*2)*2,4+i%3*1.6,0,7);x.fill()}x.globalAlpha=1}
+  // the front of the channel, then the sliding gates on their rods
+  wood(cx-12,ch+4,W,11);wood(cx-15,ch-21,9,37);
+  [0,1,2].forEach(i=>{b.gu=b.gu||[0,0,0];b.gu[i]+=((b.open[i]?1:0)-b.gu[i])*Math.min(1,dt*14);const y=ch-5-b.gu[i]*13,X=gx[i];x.fillStyle='#4a2409';x.fillRect(X-1.8,y-11,3.6,14);x.fillRect(X-6,y-13,12,4);wood(X-10,y,20,19);x.strokeStyle='rgba(74,36,9,.7)';x.lineWidth=1.2;x.beginPath();x.moveTo(X-3.3,y+1);x.lineTo(X-3.3,y+18);x.moveTo(X+3.3,y+1);x.lineTo(X+3.3,y+18);x.stroke();if(b.ice[i]){x.fillStyle='rgba(205,240,255,.82)';x.strokeStyle='#fff';x.lineWidth=1.6;x.beginPath();x.roundRect(X-12,y-3,24,24,5);x.fill();x.stroke()}});
+  // the pond: see-through, so the painted bank shows, with moving ripples and the wheel's own shadow
+  {const w=x.createLinearGradient(0,pond,0,H);w.addColorStop(0,'rgba(38,150,178,.55)');w.addColorStop(1,'rgba(12,82,116,.9)');x.fillStyle=w;x.fillRect(-5,pond,W+10,H-pond+2);x.fillStyle='rgba(30,16,8,.28)';x.beginPath();x.ellipse(cx,pond+4,R*.6,5,0,0,7);x.fill()}
+  x.strokeStyle='rgba(225,250,255,.6)';x.lineWidth=1.4;for(let i=0;i<3;i++){x.setLineDash([26+i*9,30-i*5]);x.lineDashOffset=t*(14+i*9);x.beginPath();for(let q=-4;q<=W+4;q+=10)x.lineTo(q,pond+3+i*6+Math.sin(q*.06+t*2+i)*1.4);x.stroke()}x.setLineDash([]);
+  {const fl=M.out?0:whFlow(b)*b.s;b.fo=(b.fo||0)+(fl-(b.fo||0))*Math.min(1,dt*4);if(b.fo>.3){const w=(44+b.fo*6)*(1+Math.sin(t*11)*.03),h=w*.363*(1+Math.sin(t*8+1)*.06);x.globalAlpha=Math.min(1,b.fo);pic(A.foam,cx+R*.96-w/2,pond+8-h,w,h);x.globalAlpha=1}}
   // the sack under the flour spout fills from the bottom up
-  const sw=Math.min(84,W*.24),sx=W-sw-6,sy=pond-sw+2,p=won?1:b.fill/b.z.need[b.n];x.fillStyle='#8a5a2c';x.fillRect(sx+sw*.36,ch+13,sw*.28,sy-32-ch-13);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(sx+sw*.54,ch+13,sw*.1,sy-32-ch-13);x.fillStyle='#7b4a24';x.fillRect(sx-2,pond-3,sw+4,7);x.beginPath();x.moveTo(sx+sw*.2,sy-34);x.lineTo(sx+sw*.8,sy-34);x.lineTo(sx+sw*.6,sy-14);x.lineTo(sx+sw*.4,sy-14);x.fill();
+  const sw=Math.min(84,W*.24),sx=W-sw-6,sy=pond-sw+2,p=won?1:b.fill/b.z.need[b.n];{const cw=sw*.28,cy0=ch+15,cY=sy-32;x.save();x.beginPath();x.rect(sx+sw*.36,cy0,cw,cY-cy0);x.clip();for(let q=cy0;q<cY;q+=200)pic(A.post,sx+sw*.36,q,cw,201);x.restore();x.strokeStyle='#4a2409';x.lineWidth=1.4;x.strokeRect(sx+sw*.36,cy0,cw,cY-cy0);
+    const g=x.createLinearGradient(sx+sw*.2,0,sx+sw*.8,0);g.addColorStop(0,'#c27a3a');g.addColorStop(.55,'#a15f28');g.addColorStop(1,'#6d3a14');x.fillStyle=g;x.beginPath();x.moveTo(sx+sw*.18,sy-35);x.lineTo(sx+sw*.82,sy-35);x.lineTo(sx+sw*.6,sy-13);x.lineTo(sx+sw*.4,sy-13);x.closePath();x.fill();x.stroke();wood(sx+sw*.14,sy-39,sw*.72,7);wood(sx+6,pond+2,7,22,.35);wood(sx+sw-13,pond+2,7,22,.35);wood(sx-3,pond-4,sw+5,9)}
   if(!Z&&!M.out&&!won){x.fillStyle='#fffaf0';for(let i=0;i<9;i++){const f=(t*1.7+i/9)%1;x.beginPath();x.arc(sx+sw*.5+Math.sin(i*5+t*3)*5,sy-12+f*20,2.4,0,7);x.fill()}}
-  if(b.sack.complete&&b.sack.naturalWidth){x.globalAlpha=.32;x.drawImage(b.sack,sx,sy,sw,sw);x.globalAlpha=1;x.save();x.beginPath();x.rect(sx,sy+sw*(1-p),sw,sw*p);x.clip();x.drawImage(b.sack,sx,sy,sw,sw);x.restore()}
+  if(b.sack.complete&&b.sack.naturalWidth){x.globalAlpha=.42;x.drawImage(b.sack,sx,sy,sw,sw);x.globalAlpha=1;x.save();x.beginPath();x.rect(sx,sy+sw*(1-p),sw,sw*p);x.clip();x.drawImage(b.sack,sx,sy,sw,sw);x.restore()}
+  // how much faster the flour is coming
+  const rate=whRate(b);if(rate>=1.5&&!won&&!M.out){const big=b.rush?1.1+.08*Math.sin(t*12):1;x.save();x.translate(sx+sw*.5,sy+sw*.62);x.scale(big,big);x.font='900 22px system-ui,sans-serif';x.textAlign='center';x.lineWidth=5;x.lineJoin='round';x.strokeStyle='#4a2409';x.fillStyle=rate>=2?'#ffd84a':'#fff';const s='×'+(Math.floor(rate*2)/2);x.strokeText(s,0,0);x.fillText(s,0,0);x.restore()}
+  // what floats down the channel, and what was knocked away, caught or let past
+  const top2=ch+6-wd,logo=(X,Y,r)=>{x.save();x.translate(X,Y);x.rotate(r);x.fillStyle='#6b3f1d';x.strokeStyle='#3b210d';x.lineWidth=2;x.beginPath();x.roundRect(4,-15,6,13,2);x.fill();x.stroke();x.beginPath();x.roundRect(-23,-8,46,17,8);x.fill();x.stroke();x.strokeStyle='#8f5a2e';x.lineWidth=2;x.beginPath();x.moveTo(-8,-3);x.lineTo(15,-3);x.moveTo(-4,3);x.lineTo(10,3);x.stroke();x.fillStyle='#e2b47a';x.strokeStyle='#3b210d';x.beginPath();x.ellipse(-18,.5,6,8,0,0,7);x.fill();x.stroke();x.strokeStyle='#a9713a';x.lineWidth=1.4;x.beginPath();x.ellipse(-18,.5,2.6,3.8,0,0,7);x.stroke();x.restore()};
+  for(const o of b.it){
+    if(o.st===9){o.gone=1;continue}if(!o.st||!o.y)o.y=top2+Math.sin(t*4+o.ph)*1.8-(o.k==='log'?1:9);
+    if(o.st===2){o.x+=(sx+sw*.5-o.x)*Math.min(1,dt*9);o.y+=(sy+6-o.y)*Math.min(1,dt*7);if(o.y>sy-8)o.gone=1}else if(o.st){o.x+=o.vx*dt;o.y+=o.vy*dt;o.vy+=(o.st===3?-60:420)*dt;o.r+=(o.vr||0)*dt;if(o.y>pond){o.gone=1}if(o.y<-40||o.x<-40||o.x>W+60)o.gone=1}
+    const S=o.k==='sack'?36:40,im=o.k==='sack'?b.sack:b.duck;if(o.k==='log')logo(o.x,o.y,o.st?o.r:Math.sin(t*3+o.ph)*.06);else if(im.complete&&im.naturalWidth){x.save();x.translate(o.x,o.y);x.rotate(o.st===3?Math.sin(t*26)*.25:Math.sin(t*3+o.ph)*.09);const c=o.k==='duck'&&!o.st?.84:1;x.drawImage(im,0,0,im.naturalWidth,im.naturalHeight*c,-S/2,-S/2,S,S*c);x.restore()}
+  }
+  b.it=b.it.filter(o=>!o.gone);x.fillStyle='rgba(63,176,236,.6)';x.fillRect(cx-6,ch-1,W,5);
+  if(b.jam>0&&!M.out){logo(cx,90,.5+Math.sin(t*22)*.05);x.font='900 14px system-ui,sans-serif';x.textAlign='center';x.fillStyle='#fff8e6';x.strokeStyle='#8a2f12';x.lineWidth=2;x.beginPath();x.roundRect(cx-24,102,48,23,9);x.fill();x.stroke();x.fillStyle='#8a2f12';x.fillText('Tap!',cx,118)}
+  for(const p of b.pop){p.a-=dt;p.y-=22*dt;x.globalAlpha=Math.max(0,Math.min(1,p.a*2));x.font='900 16px system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.lineJoin='round';x.strokeStyle='#4a2409';x.fillStyle='#fff3c4';x.strokeText(p.t,p.x,p.y);x.fillText(p.t,p.x,p.y)}x.globalAlpha=1;b.pop=b.pop.filter(p=>p.a>0);
+  if(b.dark>.1){x.strokeStyle='rgba(215,235,255,'+b.dark*.6+')';x.lineWidth=1.5;x.beginPath();for(let i=0;i<34;i++){const X=(i*67+t*-90)%(W+30),Y=(i*41+t*430)%H;x.moveTo(X<0?X+W+30:X,Y);x.lineTo((X<0?X+W+30:X)-4,Y+13)}x.stroke()}
   // smoke from a hot stone
   if(b.hot>.4){x.fillStyle='#555';for(let i=0;i<6;i++){const f=(t*.8+i/6)%1;x.globalAlpha=(1-f)*Math.min(.6,b.hot/b.z.hot);x.beginPath();x.arc(sx+sw*.5+Math.sin(i*9)*10,sy-38-f*34,5+f*9,0,7);x.fill()}x.globalAlpha=1}
   x.restore();
   // the speed gauge
-  const G=10,GW=W-20,at=v=>G+Math.max(0,Math.min(1,v/WHMAX))*GW,lo=at(b.T-b.z.w*b.sT),hi=at(b.T+b.z.w*b.sT);x.fillStyle='rgba(30,20,12,.88)';x.beginPath();x.roundRect(4,2,W-8,15,7);x.fill();x.fillStyle='#5aa7e0';x.beginPath();x.roundRect(G-3,5,GW+6,9,4);x.fill();x.fillStyle='#e8573f';x.beginPath();x.roundRect(hi,5,G+GW+3-hi,9,4);x.fill();x.fillStyle='#63d04a';x.fillRect(lo,3,hi-lo,13);
+  const G=10,GW=W-20,at=v=>G+Math.max(0,Math.min(1,v/WHMAX))*GW,lo=at(b.T-b.z.w*b.sT),hi=at(b.T+b.z.w*b.sT);x.fillStyle='#4a2409';x.beginPath();x.roundRect(3,1,W-6,18,9);x.fill();x.strokeStyle='#e0a04e';x.lineWidth=1.5;x.stroke();x.fillStyle='#5aa7e0';x.beginPath();x.roundRect(G-3,5,GW+6,9,4);x.fill();x.fillStyle='#e8573f';x.beginPath();x.roundRect(hi,5,G+GW+3-hi,9,4);x.fill();x.fillStyle=Z?'#63d04a':'#86f062';x.fillRect(lo,3,hi-lo,13);x.fillStyle='rgba(255,255,255,.32)';x.beginPath();x.roundRect(G-1,5.5,GW+2,3,2);x.fill();
   const nx=at(b.v);x.fillStyle=Z?'#fff':'#eaffdf';x.strokeStyle='#2a1608';x.lineWidth=2;x.beginPath();x.moveTo(nx,5);x.lineTo(nx-8,-1+25);x.lineTo(nx+8,24);x.closePath();x.fill();x.stroke();
   const bad=Math.max(b.hot/b.z.hot,b.cold/b.z.cold);if(bad>.12&&!won&&!M.out){x.fillStyle='rgba(255,248,230,.94)';x.beginPath();x.roundRect(3,66,76,32,8);x.fill();x.fillStyle=b.hot>b.cold?'#c8321c':'#1f6fae';x.font='800 14px system-ui,sans-serif';x.textAlign='left';x.fillText(b.hot>b.cold?'Too fast!':'Too slow!',8,82);x.fillStyle='rgba(0,0,0,.35)';x.fillRect(8,87,64,6);x.fillStyle=b.hot>b.cold?'#e8573f':'#3c9ae0';x.fillRect(8,87,64*Math.min(1,bad),6)}
 }
