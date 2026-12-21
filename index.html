@@ -926,7 +926,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='7eab3dfce0';
+const VERSION='00394a3b9b';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3809,10 +3809,10 @@ const CHORES={
     draw:(c,b,x)=>{const{W,H}=b;tgbg(x,'img/5b1113c1eaa2.jpg',0,0,W,H*.45,.1);const g=x.createLinearGradient(0,H*.4,0,H);g.addColorStop(0,'#8a5a34');g.addColorStop(1,'#5c3719');x.fillStyle=g;x.fillRect(0,H*.4,W,H*.6);x.strokeStyle='rgba(40,20,5,.35)';x.lineWidth=7;for(let i=0;i<5;i++){x.beginPath();for(let q=-10;q<=W+10;q+=20)x.lineTo(q,H*(.48+i*.12)+Math.sin(q*.05+i)*3);x.stroke()}
       for(const w of c.w){x.fillStyle='rgba(30,14,4,.6)';x.beginPath();x.ellipse(w.x,w.y,28,8,0,0,7);x.fill();if(w.on){const q=w.u/46;tgp(x,'img/9f074bc08feb.webp',w.x+(c.g===w?Math.sin(b.t*40)*2:Math.sin(b.t*2+w.x)*1.5),w.y+6-w.u*.5,72,{up:1,sy:1+q*.25,sx:1-q*.12})}else if(w.fl<.8)tgp(x,'img/9f074bc08feb.webp',w.x+w.vx*w.fl,w.y-40-260*w.fl+420*w.fl*w.fl,72,{r:w.fl*7,a:1-w.fl})}
       const f=c.w.find(w=>w.on);if(f&&b.i<4&&!c.g){const q=(b.t*1.3)%1;tgt(x,'⬆',f.x,f.y-58-q*26,26,'#fff')}}},
-  fox:{w:'Shoo the foxes!',T:6.2,init:(c,b)=>{const k=mix(['fox','fox','fox',tgPick(['hen','rabbit'])]);if(k[0]!=='fox'){k[0]='fox';k[k.lastIndexOf('fox')]=tgPick(['hen','rabbit']);}let l=-1;c.q=k.map((k,i)=>{let n;do n=Math.random()*3|0;while(n===l);l=n;return{k,l:n,at:.03+i*.235,st:0}});c.hits=0},
-    down:(c,b,X,Y)=>{for(const o of c.q){const e=c.up(o);if(e>.35&&!o.st&&Math.abs(X-b.W*(.19+.31*o.l))<b.W*.16&&Y>b.H*.3){o.st=1;if(o.k==='fox'){c.hits++;FX.grass();animalSound('fox');buzz(14);tgPop(b,X,b.H*.4,'Shoo!');if(c.hits>=3)c.win=1}else{c.bad=1;animalSound(o.k);tgPop(b,X,b.H*.4,'Not that one!')}return}}FX.tap()},
-    up0:0,step:(c,b,dt)=>{c.up=o=>{const q=(c.p-o.at)/.225;return q<0||q>1?0:Math.min(1,q*6,(1-q)*6)};for(const o of c.q)if(o.k==='fox'&&!o.st&&c.p>o.at+.225){c.bad=1;tgPop(b,b.W/2,b.H*.35,'One got away!');o.st=2}},
-    draw:(c,b,x)=>{const{W,H}=b;tgbg(x,'img/1368cb76bcf2.jpg',0,0,W,H,.9);for(const o of c.q){const e=c.up?c.up(o):0;if(e>0||o.st===1){const X=W*(.19+.31*o.l);x.save();x.beginPath();x.rect(0,0,W,H*.8);x.clip();if(o.st===1&&o.k==='fox')e>0&&tgp(x,'img/0cd736922b72.webp',X+Math.sin(b.t*60)*4,H*(1.02-.22*e*.7),W*.3,{up:1,r:.3});else tgp(x,{fox:'img/0cd736922b72.webp',hen:'img/bb65c907f676.webp',rabbit:'img/bd30e73ac77e.webp'}[o.k],X,H*(1.02-.22*e),W*.3,{up:1});x.restore()}}
+  kit:{w:'Find the hiding kittens!',T:6.2,init:(c,b)=>{const k=mix(['kit','kit','kit',tgPick(['hen','rabbit'])]);if(k[0]!=='kit'){k[0]='kit';k[k.lastIndexOf('kit')]=tgPick(['hen','rabbit']);}let l=-1;c.q=k.map((k,i)=>{let n;do n=Math.random()*3|0;while(n===l);l=n;return{k,l:n,at:.03+i*.235,st:0}});c.hits=0},
+    down:(c,b,X,Y)=>{for(const o of c.q){const e=c.up(o);if(e>.35&&!o.st&&Math.abs(X-b.W*(.19+.31*o.l))<b.W*.16&&Y>b.H*.3){o.st=1;if(o.k==='kit'){c.hits++;FX.find(c.hits*2);animalSound('cat');buzz(14);tgPop(b,X,b.H*.4,'Found you! ♥','#ffc0d8');if(c.hits>=3)c.win=1}else{c.bad=1;animalSound(o.k);tgPop(b,X,b.H*.4,'Not that one!')}return}}FX.tap()},
+    up0:0,step:(c,b,dt)=>{c.up=o=>{const q=(c.p-o.at)/.225;return q<0||q>1?0:Math.min(1,q*6,(1-q)*6)};for(const o of c.q)if(o.k==='kit'&&!o.st&&c.p>o.at+.225){c.bad=1;tgPop(b,b.W/2,b.H*.35,'One hid again!');o.st=2}},
+    draw:(c,b,x)=>{const{W,H}=b;tgbg(x,'img/1368cb76bcf2.jpg',0,0,W,H,.9);for(const o of c.q){const e=c.up?c.up(o):0;if(e>0||o.st===1){const X=W*(.19+.31*o.l);x.save();x.beginPath();x.rect(0,0,W,H*.8);x.clip();if(o.st===1&&o.k==='kit'){const j=Math.abs(Math.sin(b.t*9));tgp(x,'img/31dcd64234e0.webp',X,H*(.98-.24*Math.max(e,.6))-j*14,W*.3,{up:1});x.restore();tgp(x,'img/ef4e621c1521.webp',X,H*(.6-.05*j),W*.09);continue}else tgp(x,{kit:'img/31dcd64234e0.webp',hen:'img/bb65c907f676.webp',rabbit:'img/bd30e73ac77e.webp'}[o.k],X,H*(1.02-.22*e),W*.3,{up:1});x.restore()}}
       for(let i=0;i<3;i++)tgp(x,'img/0d1a481219a5.webp',W*(.19+.31*i),H*.99,W*.35,{up:1})}},
   trough:{w:'Fill to the line!',T:5,init:(c,b)=>{c.y=rnd(.52,.78);c.v=0},down:c=>{c.on=1},up:(c,b)=>{c.on=0;if(Math.abs(c.v-c.y)<.085){c.win=1;animalSound('horse')}else if(c.v>c.y){c.bad=1;tgPop(b,b.W*.6,b.H*.5,'Too much!')}else tgPop(b,b.W*.6,b.H*.45,'More!')},
     step:(c,b,dt,sp)=>{if(c.on){c.v+=dt*.5*sp;c.w=(c.w||0)-dt;if(c.w<0){FX.water(2);c.w=.5}if(c.v>c.y+.16){c.bad=1;c.on=0;tgPop(b,b.W*.6,b.H*.5,'Too much!')}}},
@@ -3834,7 +3834,7 @@ const CHORES={
 const CHN={pig:'img/251bf44e6682.webp',cow:'img/24a1fbeda979.webp',sheep:'img/6665d682e503.webp',goat:'img/4b7fcefc48bc.webp',horse:'img/b3d26535bb2e.webp',cat:'img/31dcd64234e0.webp',dog:'img/cb900b97e8ea.webp',duck:'img/a4ea3fe035dc.webp',rabbit:'img/bd30e73ac77e.webp',goose:'img/4ec9febcd018.webp'};
 const chT=(b,k)=>CHORES[k].T*(1+.1*b.lost)/chSp(b.i);
 function chNext(b){const k=b.L[b.i];b.k=k;const c=b.c={p:0,T:chT(b,k),w:CHORES[k].w};CHORES[k].init(c,b);CHORES[k].step(c,b,0,1);b.ph='say';b.pt=b.i?1.05:1.5;b.held=false;FX.page();tgInfo()}
-const CHGAME={id:'chores',t:'🐓 Morning Chores',tip:'Quick! Do what it says before the sun bar runs out.',cls:'g-field',pics:Object.values(CHN).concat('img/bb65c907f676.webp','img/aaf40a0204a0.webp','img/90ed6b01d878.webp','img/300ecf3267ae.webp','img/78f9d11e2a77.jpg','img/ae664e5431a5.webp','img/cebb037e7a87.jpg','img/4a40ec0046ec.jpg','img/1368cb76bcf2.jpg','img/5b1113c1eaa2.jpg','img/18f52439b345.webp','img/0cd736922b72.webp','img/dc74b20fb473.webp','img/cbedea09547c.webp'),
+const CHGAME={id:'chores',t:'🐓 Morning Chores',tip:'Quick! Do what it says before the sun bar runs out.',cls:'g-field',pics:Object.values(CHN).concat('img/bb65c907f676.webp','img/aaf40a0204a0.webp','img/90ed6b01d878.webp','img/300ecf3267ae.webp','img/78f9d11e2a77.jpg','img/ae664e5431a5.webp','img/cebb037e7a87.jpg','img/4a40ec0046ec.jpg','img/1368cb76bcf2.jpg','img/5b1113c1eaa2.jpg','img/18f52439b345.webp','img/31dcd64234e0.webp','img/ef4e621c1521.webp','img/dc74b20fb473.webp','img/cbedea09547c.webp'),
   init:b=>{const K=mix(Object.keys(CHORES));b.L=K.concat(mix(K.slice(0,8)).slice(0,CH_N-K.length));b.i=0;b.info=b=>'Chore '+Math.min(CH_N,b.i+1)+' of '+CH_N+' · '+tgHearts(b)+' · '+tgStars(Math.max(1,b.left));M.b=b;chNext(b)},
   down:(b,X,Y)=>{if(b.ph==='go'&&!b.c.win&&!b.c.bad)CHORES[b.k].down(b.c,b,X,Y)},move:(b,X,Y)=>{const f=CHORES[b.k].move;if(f&&b.ph==='go'&&!b.c.win&&!b.c.bad)f(b.c,b,X,Y)},up:(b,X,Y)=>{const f=CHORES[b.k].up;if(f&&b.ph==='go'&&!b.c.win&&!b.c.bad)f(b.c,b,X,Y)},
   step:(b,dt)=>{
@@ -3988,7 +3988,7 @@ function ffStep(b,dt){
   const mv=24+26*b.time;if(b.time>.1&&b.moth.length<(b.time>.45?2:1))b.moth.push({x:Math.random()<.5?-20:b.W+20,y:rnd(80,b.H*.6),a:0,t:0});
   for(const o of b.moth){o.t-=dt;if(o.hit>0)o.hit-=dt;if(o.t<0){o.t=rnd(.5,1.5);o.ta=Math.atan2(rnd(60,b.H-110)-o.y,rnd(30,b.W-30)-o.x)}o.a+=clamp(angTo(o.a,o.ta),-dt*4,dt*4);const v=mv*(o.hit>0?4:1)*dt;o.x=clamp(o.x+Math.cos(o.a)*v,-24,b.W+24);o.y=clamp(o.y+Math.sin(o.a)*v,40,b.H-90)}
   if(b.n>=FF.goal[2]){tgWin(b,3,b.n+' fireflies in the jar!','Bright enough to read by. Rusty lets them all go at bedtime.');return}
-  if(b.time>=1){if(b.n>=FF.goal[0])tgWin(b,b.n>=FF.goal[1]?2:1,b.n+' fireflies in the jar!','A lovely glow. '+FF.goal[2]+' would make it shine!');else tgLose(b,b.n+' fireflies. You need '+FF.goal[0]+'. Bigger loops catch extra!')}
+  if(b.time>=1){if(b.n>=FF.goal[0])tgWin(b,b.n>=FF.goal[1]?2:1,b.n+' fireflies in the jar!','A lovely glow, and Rusty lets them all go at bedtime. '+FF.goal[2]+' would make it shine!');else tgLose(b,b.n+' fireflies. You need '+FF.goal[0]+'. Bigger loops catch extra!')}
 }
 const FFGAME={id:'flies',t:'✨ Firefly Jar',tip:'Draw a loop around the glowing fireflies. More in one loop is better!',cls:'g-night',pics:['img/cff4ea2acf46.jpg'],step:ffStep,
   init:b=>{b.time=0;b.n=0;b.ff=[];for(let i=0;i<15;i++){const f=ffNew(b);f.al=1;b.ff.push(f)}b.moth=[];b.info=b=>'✨ '+b.n+' of '+(FF.goal.find(g=>b.n<g)||FF.goal[2])+' · '+(tgStars(FF.goal.filter(g=>b.n>=g).length)||'no star yet')},
@@ -4058,7 +4058,7 @@ function fiStep(b,dt){
     const hard=b.mad;if(b.held){b.ten+=dt*(hard?.8:.16)*K.pull/e;b.far-=dt*(hard?.06:.3);b.rs=(b.rs||0)-dt;if(b.rs<0){b.rs=.16;FX.tap()}}else{b.ten-=dt*(hard?.35:.75);b.far+=dt*(hard?.11*K.pull:.03)}b.ten=clamp(b.ten,0,1);
     const[tx,ty]=fiTip(b),q=clamp(b.far/K.d,0,1.3);f.x=clamp(tx+(b.hx-tx)*q+Math.sin(b.t*(hard?15:5))*(hard?13:5),12,b.W-40);f.y=ty+(b.hy-ty)*q+Math.cos(b.t*(hard?11:4))*(hard?6:2);f.a=Math.atan2(f.y-ty,f.x-tx)+Math.sin(b.t*(hard?22:8))*.35;if(hard&&Math.random()<dt*22)tgBits(b,f.x,f.y,3,['#cdefff','#fff'],130);
     if(b.ten>=1){tgPop(b,f.x,f.y-20,'Snap!');fiLost(b,'The line broke! Let go while it fights.');return}if(b.far>K.d*1.3){fiLost(b,'It got away! Hold to reel when it is calm.');return}
-    if(b.far<=.03){b.ph='show';b.pt=1.9;b.fish=b.fish.filter(o=>o!==f);b.sk=f.k;b.f=null;if(f.k==='boot'){b.boot=1;FX.mud();tgSay('An old boot! Not supper. No worm lost, though.')}else{b.got.push(f.k);FX.find(b.got.length*2);buzz([20,30,40]);tgSay(f.k==='whisk'?'You caught the legend himself!':'You caught a '+K.n+'!');tgInfo()}tgBits(b,f.x,f.y,24,['#cdefff','#fff','#8fd8f5'],240)}}
+    if(b.far<=.03){b.ph='show';b.pt=1.9;b.fish=b.fish.filter(o=>o!==f);b.sk=f.k;b.f=null;if(f.k==='boot'){b.boot=1;FX.mud();tgSay('An old boot! No worm lost, though.')}else{b.got.push(f.k);FX.find(b.got.length*2);buzz([20,30,40]);tgSay(f.k==='whisk'?'You caught the legend himself!':'You caught a '+K.n+'! Splash, back it goes.');tgInfo()}tgBits(b,f.x,f.y,24,['#cdefff','#fff','#8fd8f5'],240)}}
   else if(b.ph==='show'){b.pt-=dt;if(b.pt>0)return;if(b.got.length>=FIN){tgWin(b,b.left,'You landed Old Whiskers!','“Forty years I chased that fish,” says Grandpa. “Now put him back, will you?”');return}if(b.sk!=='boot')fiStock(b);fiBack(b,b.got.length===FIN-1?'Old Whiskers is down there. He is the biggest shadow!':'Tap the water near a shadow to cast.')}
 }
 const FIGAME={id:'fish',t:'🎣 Pond Fishing',tip:'Tap the water near a shadow to cast.',cls:'g-creek',pics:['img/c439d5685a54.jpg','img/b6836319550b.webp','img/aaf40a0204a0.webp'],step:fiStep,
@@ -4272,7 +4272,7 @@ const PNGAME={id:'pins',t:'💧 Pull the Pegs',tip:'',cls:'g-field',pics:['img/2
 };
 GI.pins='img/143de60b4562.webp';SG.pins={t:PNGAME.t,f:(k,t,o)=>tgOpen(PNGAME,k,t,o)};
 
-// ---- on trial: Slingshot Booth. Pull back, aim and let an apple fly at the fair's moving shelves. Mind the cat! ----
+// ---- on trial: Slingshot Booth. Pull back, aim and let an apple fly at the fair's moving shelves. Mind Rosa's pie! ----
 // n: apples, g: how fast they drop, v: speed for each bit of pull. Rows from bottom to top: how far and how fast they slide
 const SLZ={n:12,more:11,g:620,v:8.6,max:92,rows:[{y:.5,s:0,u:0},{y:.345,s:.1,u:.9},{y:.19,s:.13,u:1.5}]};
 const slO=b=>[b.W/2,b.H*.79],slT=['img/6af61bc4f488.webp','img/9e0946f33ea8.webp','can','img/73f5769f176d.webp'];
@@ -4283,20 +4283,20 @@ function slFill(b){b.T=mix([0,0,1,1,2,2,2,3,3]).map((k,j)=>({k:slT[k],r:j/3|0,i:
 const slLeft=b=>b.T.filter(o=>!o.down).length;
 // one moment of play. The test player calls this too
 function slStep(b,dt){
-  b.snap=Math.max(0,b.snap-dt*5);b.catIn-=dt;if(!b.cat&&b.catIn<0){const s=Math.random()<.5?1:-1;b.cat={x:s>0?-34:b.W+34,s,r:1+(Math.random()*2|0),h:0};tgSay('Here comes the barn cat. Don\'t hit it!')}
+  b.snap=Math.max(0,b.snap-dt*5);b.catIn-=dt;if(!b.cat&&b.catIn<0){const s=Math.random()<.5?1:-1;b.cat={x:s>0?-34:b.W+34,s,r:1+(Math.random()*2|0),h:0};tgSay('Here comes Rosa\'s prize pie. Don\'t knock it!')}
   const c=b.cat;if(c){c.x+=c.s*(c.h>0?240:48)*dt;if(c.x<-40||c.x>b.W+40){b.cat=null;b.catIn=rnd(7,11)}}
   if(!b.gold&&b.goldIn>0&&(b.goldIn-=dt)<=0){b.gold={x:b.W*rnd(.2,.8),t:6};tgSay('A golden apple! Hit it for 2 more shots.');FX.hint()}if(b.gold&&(b.gold.t-=dt)<0)b.gold=null;
   for(const o of b.T)if(o.down){o.vy+=900*dt;o.x+=o.vx*dt;o.y+=o.vy*dt;o.r2+=o.vr*dt}
   for(const p of b.balls){p.vy+=SLZ.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=dt*9;p.a+=dt;if(p.dead)continue;
     const hit=(X,Y,r)=>Math.hypot(p.x-X,p.y-Y)<r+9,bounce=()=>{p.dead=1;p.vx*=-.25;p.vy=Math.abs(p.vy)*.15};
-    for(const o of b.T)if(!o.down&&hit(slX(b,o),slY(b,o),o.w*.42)){o.x=slX(b,o);o.y=slY(b,o);o.down=1;o.vx=p.vx*.35+rnd(-40,40);o.vy=-190;o.vr=rnd(-9,9);o.r2=0;b.run++;FX[o.k==='can'?'box':o.k===slT[1]?'crack':'barrel']();if(o.k===slT[3])animalSound('duck');buzz(16);tgPop(b,o.x,o.y-16,b.run>2?b.run+' in a row!':pick2(b.run,['Pop!','Bonk!','Clonk!']),b.run>2?'#ffe14a':0);tgBits(b,o.x,o.y,14,['#ffd84a','#fff','#f0903a'],220);tgInfo();bounce();break}
+    for(const o of b.T)if(!o.down&&hit(slX(b,o),slY(b,o),o.w*.42)){o.x=slX(b,o);o.y=slY(b,o);o.down=1;o.vx=p.vx*.35+rnd(-40,40);o.vy=-190;o.vr=rnd(-9,9);o.r2=0;b.run++;FX[o.k==='can'?'box':o.k===slT[1]?'crack':'barrel']();if(o.k===slT[3])FX.tap();buzz(16);tgPop(b,o.x,o.y-16,b.run>2?b.run+' in a row!':pick2(b.run,['Pop!','Bonk!','Clonk!']),b.run>2?'#ffe14a':0);tgBits(b,o.x,o.y,14,['#ffd84a','#fff','#f0903a'],220);tgInfo();bounce();break}
     if(!p.dead&&b.gold&&hit(b.gold.x,b.H*.075,18)){b.gold=null;b.n+=2;FX.find(7);tgPop(b,p.x,p.y,'+2 apples!','#ffe14a');tgBits(b,p.x,p.y,24,['#ffe14a','#fff'],260);tgInfo();bounce()}
-    if(!p.dead&&c&&!(c.h>0)&&hit(c.x,b.H*SLZ.rows[c.r].y-24,20)){c.h=1;b.n=Math.max(0,b.n-1);b.run=0;animalSound('cat');b.shake=.2;tgPop(b,c.x,b.H*SLZ.rows[c.r].y-50,'Meow! -1','#ffb0a0');tgInfo();bounce()}}
+    if(!p.dead&&c&&!(c.h>0)&&hit(c.x,b.H*SLZ.rows[c.r].y-24,20)){c.h=1;b.n=Math.max(0,b.n-1);b.run=0;FX.miss();b.shake=.2;tgPop(b,c.x,b.H*SLZ.rows[c.r].y-50,'Not the pie! -1','#ffb0a0');tgInfo();bounce()}}
   b.balls=b.balls.filter(p=>{const out=p.y>b.H+20||p.x<-40||p.x>b.W+40;if(out&&!p.dead)b.run=0;return!out});
   const L=slLeft(b);if(!L&&!b.wave){b.end=(b.end||0)+dt;if(b.end>.9){b.end=0;b.wave=1;b.n+=SLZ.more;slFill(b);FX.page();tgPop(b,b.W/2,b.H*.3,'Round 2!','#ffe14a');tgSay('Round 2! '+SLZ.more+' more apples, and the shelves move faster.');tgInfo()}return}if(!L){b.end=(b.end||0)+dt;if(b.end>.7)tgWin(b,b.n>=3?3:b.n>=1?2:1,'Every target down! '+b.n+' apple'+(b.n===1?'':'s')+' left.','“Step right up! We have a champion!”');return}
   if(b.n<1&&!b.balls.some(p=>!p.dead)){if(b.wave&&L<=3)tgWin(b,1,18-L+' of 18 down!','So close! One star and a round of applause.');else tgLose(b,'Out of apples, with '+L+' targets left. Watch how they slide!')}
 }
-const SLGAME={id:'sling',t:'🍎 Slingshot Booth',tip:'Pull back, aim and let go. Knock everything off the shelves!',cls:'g-night',pics:slT.filter(s=>s!=='can').concat('img/cff4ea2acf46.jpg','img/3cc94a2a5eb6.webp','img/31dcd64234e0.webp','img/8a731be05fed.webp','img/d7dd720bbc68.webp'),step:slStep,
+const SLGAME={id:'sling',t:'🍎 Slingshot Booth',tip:'Pull back, aim and let go. Knock everything off the shelves!',cls:'g-night',pics:slT.filter(s=>s!=='can').concat('img/cff4ea2acf46.jpg','img/3cc94a2a5eb6.webp','img/05c0014f89fc.webp','img/8a731be05fed.webp','img/d7dd720bbc68.webp'),step:slStep,
   init:b=>{b.n=SLZ.n+b.lost;b.balls=[];b.run=0;b.snap=0;b.catIn=rnd(6,9);b.goldIn=rnd(12,18);b.wave=0;slFill(b);b.info=b=>'🍎 '+b.n+' left · '+slLeft(b)+' to hit · '+'Round '+(b.wave+1)+' of 2'},
   down:(b,X,Y)=>{if(b.n>0)b.pull={x0:X,y0:Y,x:X,y:Y}},move:(b,X,Y)=>{if(b.pull){b.pull.x=X;b.pull.y=Y;const p=slPull(b),d=Math.hypot(...p)/14|0;if(d!==b.pd){b.pd=d;buzz(4)}}},
   up:b=>{const p=slPull(b);b.pull=null;if(p&&p[1]>16&&b.n>0)slShoot(b,...p)},
@@ -4305,7 +4305,7 @@ const SLGAME={id:'sling',t:'🍎 Slingshot Booth',tip:'Pull back, aim and let go
     // the booth: striped cloth at the back, posts and an awning
     const bx=W*.04,bw=W*.92,by=H*.035,bh=H*.55;for(let i=0;i<11;i++){x.fillStyle=i%2?'#7d2438':'#93304a';x.fillRect(bx+i*bw/11,by,bw/11+1,bh)}{const g=x.createLinearGradient(0,by,0,by+bh);g.addColorStop(0,'rgba(10,0,10,.55)');g.addColorStop(.5,'rgba(10,0,10,.12)');g.addColorStop(1,'rgba(10,0,10,.45)');x.fillStyle=g;x.fillRect(bx,by,bw,bh)}
     const can=(X,Y,w,r)=>{x.save();x.translate(X,Y);x.rotate(r||0);const h=w*1.1,a=w*.78,g=x.createLinearGradient(-a/2,0,a/2,0);g.addColorStop(0,'#8a98a6');g.addColorStop(.35,'#f4f8fb');g.addColorStop(1,'#7c8996');x.fillStyle=g;x.strokeStyle='#39434d';x.lineWidth=1.8;x.beginPath();x.roundRect(-a/2,-h/2,a,h,4);x.fill();x.stroke();x.fillStyle='#e8482f';x.fillRect(-a/2+1,-h*.27,a-2,h*.54);x.fillStyle='rgba(255,255,255,.3)';x.fillRect(-a*.28,-h*.27,a*.16,h*.54);tgp(x,'img/8b686cef82e7.webp',0,0,w*.42);x.restore()},thing=(o,X,Y,r)=>o.k==='can'?can(X,Y,o.w,r):tgp(x,o.k,X,Y,o.w*1.1,{r:r||0});
-    SLZ.rows.forEach((R,r)=>{const y=H*R.y;x.fillStyle='rgba(0,0,0,.28)';x.fillRect(bx,y+10,bw,8);tgWood(x,bx,y,bw,11);for(const o of b.T)if(o.r===r&&!o.down){tgSh(x,slX(b,o),y+1,o.w,.35);thing(o,slX(b,o),slY(b,o))}if(b.cat&&b.cat.r===r){const c=b.cat;tgp(x,'img/31dcd64234e0.webp',c.x,y+1-Math.abs(Math.sin(t*(c.h?20:8)))*(c.h?10:3),48,{up:1,f:c.s<0,r:Math.sin(t*8)*.05})}});
+    SLZ.rows.forEach((R,r)=>{const y=H*R.y;x.fillStyle='rgba(0,0,0,.28)';x.fillRect(bx,y+10,bw,8);tgWood(x,bx,y,bw,11);for(const o of b.T)if(o.r===r&&!o.down){tgSh(x,slX(b,o),y+1,o.w,.35);thing(o,slX(b,o),slY(b,o))}if(b.cat&&b.cat.r===r){const c=b.cat;tgp(x,'img/05c0014f89fc.webp',c.x,y+1-(c.h?Math.abs(Math.sin(t*20))*8:0),46,{up:1,r:c.h?Math.sin(t*14)*.12:0})}});
     if(b.gold){const g=b.gold,y=H*.075;x.fillStyle='rgba(255,230,110,'+(.3+.2*Math.sin(t*8))+')';x.beginPath();x.arc(g.x,y,24,0,7);x.fill();tgp(x,'img/8a731be05fed.webp',g.x,y,30*(1+.06*Math.sin(t*8)),{r:Math.sin(t*3)*.2,a:Math.min(1,g.t*2)})}
     for(const q of[0,1])tgWood(x,q?bx+bw-8:bx-3,by,11,H*.6,.15);for(let i=0;i<9;i++){const w=(W+12)/9,X=-6+i*w;x.fillStyle=i%2?'#fff6e6':'#e0382c';x.beginPath();x.moveTo(X,-4);x.lineTo(X+w,-4);x.lineTo(X+w,H*.018);x.arc(X+w/2,H*.018,w/2,0,3.1416);x.closePath();x.fill();x.strokeStyle='rgba(60,10,6,.4)';x.lineWidth=1;x.stroke()}tgWood(x,-4,H*.585,W+8,15);
     for(const o of b.T)if(o.down&&o.y<H+50)thing(o,o.x,o.y,o.r2);
