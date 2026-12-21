@@ -701,6 +701,12 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .qp.vmill{background:url(img/a83446cdb9db.webp) 60% 62%/170%;outline:2px dashed rgba(255,255,255,.75);outline-offset:-6px}.qp.plain{background:#d9c7a0;display:grid;place-items:center;outline:2px dashed rgba(90,60,30,.5);outline-offset:-6px}.qp.plain b{font:700 34px Georgia,serif;color:#34508f}
 /* ten games on trial (34_try_...) */
 #tgc{display:block;border-radius:12px;touch-action:none;cursor:pointer}#mg.g-try #gtip{min-height:2.5em;display:grid;align-content:center}
+/* bee swarms: the piece glows warm and the bees buzz over it */
+.cell.bee{background:radial-gradient(circle,#fff3c0,#ffcf5a 70%,#e8a020);box-shadow:0 0 0 2px #fff6d0,0 0 12px 3px rgba(255,200,60,.85)}
+.cell.bee .p{filter:saturate(.8) brightness(.95)}
+.cell.bee::after{content:"";position:absolute;inset:-26% -16% 26% -16%;filter:drop-shadow(0 3px 2px rgba(60,30,0,.5));z-index:3;pointer-events:none;background:url(img/3d65eb5ec9ac.webp) center/100% 100% no-repeat;animation:beeIn .45s ease-out,beeBuzz 1.1s ease-in-out .45s infinite}
+@keyframes beeIn{from{transform:translate(-40%,-60%) scale(.5);opacity:0}to{transform:none;opacity:1}}
+@keyframes beeBuzz{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2%,-3%) rotate(3deg)}50%{transform:translate(-2%,1%) rotate(-2deg)}75%{transform:translate(1%,3%) rotate(2deg)}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -779,7 +785,7 @@ const ART={1:"img/67420812b845.webp",
 12:"img/0dc37b50f2ae.webp",
 13:"img/2041ba2443ca.webp"};
 ART[15]='img/1933ccbe012b.webp';ART[16]='img/86775e3e7d30.webp';
-Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "25": "img/51aa43d42296.webp", "26": "img/21ced4991b58.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
+Object.assign(ART,{17: "img/e64a36f52bcb.webp", 18: "img/5c8dd674d50b.webp", "19": "img/6af61bc4f488.webp", "20": "img/3cc94a2a5eb6.webp", "21": "img/05c0014f89fc.webp", "22": "img/4bdbe6250bc9.webp", "23": "img/bd6d88f7cf35.webp", "24": "img/30ba55f3b6db.webp", "25": "img/51aa43d42296.webp", "26": "img/21ced4991b58.webp", "27": "img/1c5cc6e774ac.webp", "28": "img/9afce97bedde.webp", "29": "img/b497a78b4d52.webp", "30": "img/2522b2696f17.webp", "31": "img/d6429ad1f852.webp", "32": "img/ff6ddeeb839c.webp", "40": "img/4b3e7625fbf8.webp"});const BK=40; // 40 is the apple basket: it never matches, it has to reach the bottom row
 const ITEMS=[];Object.keys(ART).forEach(k=>ITEMS[k]='<img class="ic" alt="" draggable="false" decoding="sync" src="'+ART[k]+'">');
 const isPU=v=>v>=MAX&&v<=10,can=v=>(v>0&&v<MAX)||(v>10&&v<BK),tierOf=v=>v>10?2:v;
 // things that sit in the gaps of the board
@@ -787,7 +793,7 @@ const THING={weeds:"img/9f074bc08feb.webp",barrel:"img/5afc47f693ba.webp",hay3:"
 const SCENE={"rock": "img/435764269236.webp", "lav": "img/921ebc48185c.webp", "moss": "img/6bda547b9711.webp", "ledge": "img/a06e54335e85.webp", "lavw": "img/2ae34b826f9a.webp", "log": "img/ac5d39cc5034.webp"};
 Object.assign(THING,{vine:"img/6d1c05585e66.webp",lock:"img/07bc76e2e30a.webp"});
 let KV=[],AR=[],drawnAR=null;
-const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a',25:'#f3e4c4',26:'#f0a040'};
+const TC={1:'#6aa8ff',2:'#ffb52e',3:'#5fd69b',4:'#b794ff',5:'#ff6a4d',11:'#a9d65a',12:'#f04a3a',13:'#ff8ac6',14:'#ffd24a',15:'#f0b070',16:'#b9c6d2',17:'#b8bcc4',18:'#d8b276',19:'#ff9b3d',20:'#f04a3a',21:'#e8b45a',22:'#ff7a4a',23:'#7f9cf0',24:'#ffd24a',25:'#f3e4c4',26:'#f0a040',27:'#ffb22e',28:'#e8463a',29:'#e8b84a',30:'#6fa8dc',31:'#c9d2da',32:'#ff8ac6'};
 // x: supplies that appear on that level
 const LEVELS=[
  {m:16,st:0,x:[],f:[11],c:0,ic:0,hi:0,o:[{k:'make',t:2,n:12}]},
@@ -926,7 +932,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='d8139c57db';
+const VERSION='8963382978';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -948,7 +954,7 @@ function loadLvl(s){
 }
 let lvlNo=J.lvlNo||1;
 // after the last story level, levels 41 and up come round again
-const lvlIdx=n=>{if(n<=80)return n-1;if(!B2)return 40+(n-81)%40;if(n<=100)return'b'+n;const m=(n-101)%60;return m<40?40+m:'b'+(m+41)};
+const lvlIdx=n=>{if(n<=80)return n-1;if(!B2)return 40+(n-81)%40;if(n<=160)return'b'+n;const m=(n-161)%60;return m<40?40+m:'b'+(m+41)};
 // the board grew to 9x10 (17 Dec 2026), which made levels easier: these lose one move to stay near their old win rate
 [2,4,7,10,13,16,21,23,32,34,36,47,49,53,62,63,64,65,71,72,75,10,13,32,34,53,71,72].forEach(n=>LEVELS[n-1].m--); // the last seven lose two
 const CH=[
@@ -2263,7 +2269,7 @@ function shake(){quake(.35)}
 const DE=['⚙️','⚙️','🔩','🛢️','🧰','🔥','🪜','🧯','🔌','🔧'];let DECO=[];
 let K=Array(N).fill(0),ICE=Array(N).fill(0),TARGET=23,boost=null,gsel=null,bst={hammer:2,glove:2};
 function nbrs(a){const s=new Set(a);a.forEach(k=>{const x=k%W,y=(k/W)|0;[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([p,q])=>{if(p>=0&&q>=0&&p<W&&q<H)s.add(q*W+p)})});return [...s]}
-function clearIce(a,direct){const D=new Set(direct||[]);let n=0;a.forEach(k=>{if(ICE[k]===3&&!D.has(k)){FX.stuck();return}if(ICE[k]){ICE[k]=D.has(k)?0:ICE[k]-1;if(ICE[k]===0){n++;burst(k,['#bfe6ff','#fff','#8cc8ff'],10);FX.ice();floatTxt(k,'🧊')}else{burst(k,['#fff','#bfe6ff'],5);FX.crack()}}});return n}
+function clearIce(a,direct){const D=new Set(direct||[]);let n=0;a.forEach(k=>{if(ICE[k]===4){shoo(k);return}if(ICE[k]===3&&!D.has(k)){FX.stuck();return}if(ICE[k]){ICE[k]=D.has(k)?0:ICE[k]-1;if(ICE[k]===0){n++;burst(k,['#bfe6ff','#fff','#8cc8ff'],10);FX.ice();floatTxt(k,'🧊')}else{burst(k,['#fff','#bfe6ff'],5);FX.crack()}}});return n}
 // ---- board maker: things in the way are scattered, never walls ----
 // hard (rocks, wells) and soft (weeds, barrels) counts climb slowly with the level
 // scenery per level: q 2x2, t 1x2, w 3x2 along the bottom
@@ -2281,7 +2287,7 @@ function layout(L,loose){
   if(L.boards)return mapBoard(L);
   const K=Array(N).fill(0),KV=Array(N).fill(''),R=n=>Math.random()*n|0,mir=!loose&&Math.random()<.6,M=k=>(k/W|0)*W+W-1-k%W;
   // outline: the top steps in at the corners, nothing more
-  const a=R(3),b=mir?a:R(3),a2=a>1?R(2):0,b2=mir?a2:b>1?R(2):0;for(let x=0;x<W;x++){if(x<a||x>=W-b)K[x]=1;if(x<a2||x>=W-b2)K[W+x]=1}
+  if(!(L.sh&&Math.random()<.85&&boardShape(L.sh[R(L.sh.length)],K,R))){const a=R(3),b=mir?a:R(3),a2=a>1?R(2):0,b2=mir?a2:b>1?R(2):0;for(let x=0;x<W;x++){if(x<a||x>=W-b)K[x]=1;if(x<a2||x>=W-b2)K[W+x]=1}}
   const free=k=>K[k]===0&&!side(k).some(q=>K[q]===1&&q<k),cells_=()=>[...Array(N).keys()].filter(k=>K[k]===0).sort(()=>Math.random()-.5);
   const put=(n,ok,set)=>{let c=0;for(const k of cells_()){if(c>=n)break;if(mir&&n-c===1&&M(k)!==k&&Math.random()<.7)continue;const t=mir&&c+2<=n&&M(k)!==k?[k,M(k)]:[k];if(t.every(q=>K[q]===0&&ok(q))&&(t.length<2||!round8(t[0]).includes(t[1])))t.forEach(q=>{set(q);c++})}return c};
   const rows=Array(H).fill(0),i=lvl;
@@ -2316,6 +2322,7 @@ function loadBoard(){
   DECO=Array.from({length:N},()=>DE[Math.random()*DE.length|0]);
   const room=k=>nbrs([k]).filter(q=>q!==k&&K[q]===0).length,open=[...Array(N).keys()].filter(k=>K[k]===0&&room(k)>2).sort(()=>Math.random()-.5);
   let ic=0;for(const k of open){if(ic>=(L.ic||0)+(L.hi||0))break;ICE[k]=ic<(L.hi||0)?3:2;ic++}
+  beeStart(L,open);
   L.o.forEach(o=>{if(o.k==='crates')o.n=cr;if(o.k==='ice')o.n=ic;if(o.k==='mud'||o.k==='wall')o.n=K.filter(v=>v===6).length;if(o.k==='vine')o.n=K.filter(v=>v===7).length;if(o.k==='lock')o.n=K.filter(v=>v===8).length});
   TARGET=K.filter(v=>v===0).length;
   sel=null;
@@ -2355,7 +2362,7 @@ function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.rem
 function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
-  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
+  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]===4?' bee':ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
     if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;if(winds&&trail[i])followTrail(e,i,U);else{e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}}});
   document.getElementById('lvlname').innerHTML='Level '+lvlNo+(LEVELS[lvl].hard?'<span class="chal">Challenge</span>':'');document.getElementById('jst').textContent=J.stars;
   document.getElementById('goal').innerHTML=LEVELS[lvl].o.map((o,k)=>chip(o,prog[k]||0,LEVELS[lvl].o.length)).join('');document.getElementById('goal').className='g'+LEVELS[lvl].o.length;
@@ -2546,6 +2553,17 @@ function noteMerge(t,nb,ni){
     celebrate(lvlNo,bonus,earn);
   }
 }
+// board shapes for Book Two (sh on a level): squares left out of the board. Pieces drop in from above any gap, like the top edge
+function boardShape(sh,K,R){
+  const cut=(y,n,right)=>{for(let i=0;i<n;i++)K[y*W+(right?W-1-i:i)]=1},both=(y,n)=>{cut(y,n);cut(y,n,1)},fl=R(2);
+  if(sh==='diamond'){[3,2,1].forEach((n,y)=>both(y,n));both(H-1,2);both(H-2,1)}
+  else if(sh==='hourglass'){const y=3+R(3);both(y,1);both(y+1,2);both(y+2,1);cut(0,1);cut(0,1,1)}
+  else if(sh==='stairs'){[4,3,2,1].forEach((n,y)=>cut(y,n,fl));[1,2,3].forEach((n,i)=>cut(H-3+i,n,!fl))}
+  else if(sh==='u'){for(let y=H-3;y<H;y++)for(let x=3;x<6;x++)K[y*W+x]=1;both(0,1)}
+  else if(sh==='rooms'){const gy=3+R(4);for(let y=0;y<H;y++)if(y<gy||y>gy+1)K[y*W+4]=1}
+  else if(sh==='wells'){let n=0;for(let t=0;t<40&&n<2+R(2);t++){const k=(3+R(4))*W+2+R(5);if(K[k]||round8(k).some(q=>K[q]===1))continue;K[k]=1;n++}both(0,1)}
+  else return false;return true}
+
 // ---- Book Two, chapter 2: the bakery. Part of the story when B2 is on (23_book_two_mill.js adds it); the tester menu can also open it with stars of its own ----
 // pictures are cut by tools/art/cut_bakery.py; every box below is printed by that script
 const bkFlame=(x,y,w,h,c,d)=>`<path class='bkfl' style='animation-delay:-${d}s' d='M${x-w/2} ${y}C${x-w*.62} ${y-h*.45} ${x-w*.08} ${y-h*.55} ${x} ${y-h}C${x+w*.1} ${y-h*.6} ${x+w*.62} ${y-h*.42} ${x+w/2} ${y}Z' fill='${c}'/>`;
@@ -2563,6 +2581,27 @@ parts:[
 {n:'Counter',c:5,x:268,y:182,z:5,s:MIMG('img/ba8987b45e04.webp',16.19,0,308.81,220)},
 {n:'Brick oven',c:7,x:164,y:125,z:6,s:MIMG('img/7465ef097f8a.webp',104.44,5.05,119.26,181.42)}
 ]};
+
+// ---- Book Two's new tile: bee swarms. A swarm holds on to a piece so it cannot move.
+// A match right beside it (or one that uses its piece) shoos the bees home. After every move each swarm flies to a piece next door.
+// sw: how many swarms are on the board at once. The 'bee' goal says how many to shoo; new swarms fly in until it is met
+THING.bee='img/3d65eb5ec9ac.webp';
+let beeOut=0;
+function beeGoal(){const L=LEVELS[lvl],i=L.o.findIndex(o=>o.k==='bee');return i<0?0:Math.max(0,L.o[i].n-(prog[i]||0))}
+const beeSpot=k=>K[k]===0&&g[k]>0&&g[k]!==BK&&!isPU(g[k])&&!ICE[k]&&k>=W;
+function beeStart(L,open){beeOut=0;if(!L.sw)return;let n=0;for(const k of open){if(n>=L.sw)break;if(ICE[k]||k<W*2||side(k).some(q=>ICE[q]===4))continue;ICE[k]=4;n++}}
+function shoo(k){
+  ICE[k]=0;const m=mid(k);spray(m.x,m.y,14,{k:'chip',cols:['#ffd24a','#2a1a08','#fff3c0'],v:[80,260],up:160,s:[3,6],d:[.5,.9],g:-120});
+  FX.find(2);buzz(25);floatTxt(k,'🐝 Home!');score+=50;bump('bee',1);beeOut++;
+}
+// after every move: each swarm hops to a piece beside it, then new swarms fly in while more are needed
+function beeTurn(){
+  const L=LEVELS[lvl];if(!L.sw)return;const now=[...ICE.keys()].filter(k=>ICE[k]===4);
+  for(const k of now){const to=mix(side(k).filter(q=>beeSpot(q)&&!side(q).some(n=>n!==k&&ICE[n]===4)));if(!to.length)continue;ICE[k]=0;ICE[to[0]]=4}
+  let on=[...ICE.keys()].filter(k=>ICE[k]===4).length;const want=Math.min(L.sw,beeGoal());
+  for(const k of mix([...Array(N).keys()].filter(beeSpot))){if(on>=want)break;if(side(k).some(q=>ICE[q]===4))continue;ICE[k]=4;on++;msg.textContent='🐝 Another swarm flew in!'}
+  if(beeOut){beeOut=0}render();
+}
 
 // ---- Book Two, chapters 1 and 2 (levels 81 to 100). Part of the story when B2 is on; always in the tester menu ----
 // levels without a boards list use the normal board maker, so their obstacles land in new places every time
@@ -2614,7 +2653,8 @@ function mapBoard(L,use){
   // the slab is drawn in five slices; a rounded end shows wherever no rock hides it
   B.ice.forEach(([y,x0,x1])=>{const[a,b]=fl?[W-1-x1,W-1-x0]:[x0,x1],n=b-a+1,open=x=>x>=0&&x<W&&K[y*W+x]!==2,from=n>4||a===0||open(a-1)?0:b===W-1||open(b+1)?5-n:(5-n)>>1;
     for(let x=a;x<=b;x++){K[y*W+x]=6;KV[y*W+x]='wall2'+'abcde'[Math.min(4,from+x-a)]}});
-  return{K,KV,cr:0,ar};
+  const cr=boardExtras(L,K,KV);if(cr<0)return null;
+  return{K,KV,cr,ar};
 }
 // one match cracks the ice, the next one breaks it. The hammer goes straight through
 function hitWall(q,all){
@@ -2626,6 +2666,18 @@ const b2Tip=n=>{const L=TRIALS[n],ice=L.boards&&L.boards[0].ice.length;return L.
 function playTrial(n){startReplay(n,{trial:1,after:()=>openTester(),msg:b2Tip(n)})}
 // where the square next to it has been knocked out, the slab shows a jagged snapped edge
 function snapped(q){const x=q%W,c=KV[q][5],gone=n=>K[n]===0;return(x>0&&c!=='a'&&gone(q-1)?' snl':'')+(x<W-1&&c!=='e'&&gone(q+1)?' snr':'')}
+// crates, hay, vines and locked boxes on a boulder board: away from the rocks and the ice, and every open square still gets pieces
+function boardExtras(L,K0,KV0){
+  for(let t=0;t<80;t++){const K=K0.slice(),KV=KV0.slice(),cr=extrasTry(L,K,KV);if(cr>=0){K.forEach((v,i)=>{K0[i]=v;KV0[i]=KV[i]});return cr}}return -1}
+function extrasTry(L,K,KV){
+  const want=[[L.c||0,3,''],[L.h||0,5,'hay3'],[L.v||0,7,'vine'],[L.k||0,8,'lock']];if(!want.some(w=>w[0]))return 0;
+  const near=k=>side(k).some(q=>K[q]===2||K[q]===6)||round8(k).some(q=>K[q]===2),cells=mix([...Array(N).keys()].filter(k=>K[k]===0&&(k/W|0)>1&&!near(k)));let cr=0;
+  for(const[n,v,kv]of want){let c=0;for(const k of cells){if(c>=n)break;if(K[k]!==0||side(k).filter(q=>K[q]>2).length>0)continue;K[k]=v;KV[k]=kv;c++;if(v===3)cr++}if(c<n)return -1}
+  const open=[...K.keys()].filter(k=>K[k]===0),F=fedBy(K,1);if(open.some(k=>!F[k]))return -1;const way=k=>K[k]===0||K[k]===6;
+  const seen=new Set([open[0]]),q=[open[0]];while(q.length)side(q.pop()).forEach(n=>{if(way(n)&&!seen.has(n)){seen.add(n);q.push(n)}});if(open.some(k=>!seen.has(k)))return -1;
+  if([...K.keys()].some(k=>K[k]>2&&K[k]!==6&&side(k).filter(n=>K[n]===0).length<2))return -1;
+  return cr;
+}
 
 // ---- Book Two, chapter 1: the old mill. Part of the story when B2 is on; the tester menu can also open it with stars of its own ----
 // pictures are cut by tools/art/cut_mill.py; every box below is printed by that script
@@ -2660,6 +2712,93 @@ function openTry(C){
 const openMill=()=>openTry(MILL);
 function closeMill(){mlRun++;BT=null;$h('build').classList.remove('show');$h('bsvg').classList.remove('run');$h('bnext').textContent='Next level ▶'}
 if(B2){CH.push(MILL,BAKERY);ARCADE.push(['wheel','🌊','Water wheel'],['sacks','📦','Sack stack'],['oven','🥖','Rosa\'s oven'],['recipe','📜','Smudged recipe']);MYST.push('recipe')}
+
+// ---- Book Two, chapters 3 to 9 (levels 101 to 160), from the road map. Part of the story when B2 is on; always in the tester menu ----
+// new pieces: 27 honey jar, 28 tin, 29 school bell, 30 fish, 31 milk churn, 32 flowers. sw: bee swarms on the board at once (23_book_two_bees.js)
+// levels with boards can also have crates (c), hay (h), vines (v) and locked boxes (k): mapBoard sprinkles them in after the rocks
+const MUD2=MS[4],B1=(y,w,r)=>({b:[[r||0,y,w]],ice:[]}),
+  // one ice bridge between two boulders, in a few places
+  BR=mix2([3,4,5],[[3,3],[2,4],[4,2]],(y,[a,c])=>bridge(y,a,c)),
+  // a boulder on each side at different heights, no ice
+  BOTH=mix2([[2,4],[3,3],[3,4]],[[5,4],[6,3],[6,4]],([y,w],[y2,w2])=>({b:[[0,y,w],[1,y2,w2]],ice:[]})),
+  // a bridge high up and a boulder low on the other side
+  // a tunnel: two layers of boulders with a narrow channel, the top plugged with ice. Break it and the pieces pour through
+  TUN=mix2([2,3,4],[[3,4],[4,3],[3,3]],(y,[a,c])=>join(bridge(y,a,c),{b:[[0,y+2,a],[1,y+2,c]],ice:[]})),
+  // a funnel: two boulders at the same height with a narrow gap and no ice
+  FNL=mix2([3,4,5],[[3,4],[4,3],[3,3],[4,2]],(y,[a,c])=>({b:[[0,y,a],[1,y,c]],ice:[]})),
+  BRB=mix2([[2,3,3],[3,3,3],[2,4,2]],[[6,3,0],[6,3,1],[7,3,0],[7,3,1]],([y,a,c],[y2,w,r])=>join(bridge(y,a,c),{b:[[r,y2,w]],ice:[]}));
+const MORE={
+ // chapter 3: the beekeeper's cottage. New: bee swarms
+ 101:{name:'Lavender Lane',tip:'🍯 Match honey jars to collect them.',m:17,x:[27],f:[11],a:'q',o:[{k:'collect',t:27,n:26}]},
+ 102:{name:'Storm Damage',tip:'The storm left crates and mud everywhere!',m:17,x:[27],f:[25],c:4,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'crates',n:4},{k:'collect',t:27,n:16}]},
+ 103:{name:'Meet the Bees',tip:'🐝 Match right beside a swarm to shoo the bees home.',m:15,f:[27],sw:1,a:'',o:[{k:'bee',n:5},{k:'make',t:3,n:4}]},
+ 104:{name:'Busy Bees',sh:['diamond','wells'],tip:'🐝 Two swarms at once. Shoo them home and collect the honey.',m:16,x:[27],f:[11],sw:2,a:'t',o:[{k:'bee',n:8},{k:'collect',t:27,n:18}]},
+ 105:{name:'Garden Gate',sh:['hourglass','u'],tip:'🌿 Cut the vines off Bea\'s garden gate.',m:13,x:[27],f:[11],v:6,vg:1,a:'',o:[{k:'vine',n:6},{k:'collect',t:27,n:18}]},
+ 106:{name:'Hives in the Hay',sh:['stairs','rooms'],tip:'🌾 Hay takes 3 matches. Bees are hiding in it!',m:17,f:[27],sw:2,h:4,a:'',o:[{k:'bee',n:6},{k:'hay',n:4}]},
+ 107:{name:"Bea's Keys",sh:['diamond','u'],tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:16,x:[24,27],f:[11],k:4,a:'',o:[{k:'lock',n:4},{k:'collect',t:27,n:16}]},
+ 108:{name:'Cold Snap',m:18,x:[27],f:[11],o:[{k:'wall',n:0},{k:'collect',t:27,n:24}],
+  boards:[[4,2],[5,2],[6,2],[4,3],[5,3],[6,3]].map(([y,w])=>({b:[[0,y,w],['tall',3]],ice:[[y,w,6]]}))},
+ 109:{name:'The Big Swarm',sh:['hourglass','wells'],hard:1,m:11,f:[27],sw:3,v:4,vg:2,a:'',o:[{k:'bee',n:11},{k:'vine',n:4}]},
+ 110:{name:'Honey Harvest',tip:'🍯 Honey for Rosa\'s honey loaf!',m:25,x:[27,26],f:[11],a:'tt',o:[{k:'collect',t:27,n:22},{k:'collect',t:26,n:22}]},
+ // chapter 4: the general store
+ 111:{name:'Open for Business',tip:'🥫 Stock the shelves with tins and honey.',m:25,x:[28,27],f:[11],a:'q',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:18}]},
+ 112:{name:'Back Room',sh:['rooms','stairs'],tip:'📦 So many crates! Match beside them to open them.',m:14,x:[28],f:[25],c:8,a:'',o:[{k:'crates',n:8},{k:'collect',t:28,n:16}]},
+ 113:{name:"Mr. Ford's Safe",sh:['wells','diamond'],tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:14,x:[24],f:[28],k:5,a:'t',o:[{k:'lock',n:5},{k:'make',t:3,n:5}]},
+ 114:{name:'Feed Corner',sh:['u','hourglass'],tip:'🌾 Hay takes 3 matches.',m:21,x:[28],f:[14],h:5,a:'',o:[{k:'hay',n:5},{k:'collect',t:28,n:18}]},
+ 115:{name:'Delivery Day',sh:['stairs','wells'],tip:'🧺 Bring the baskets down to the glowing bottom row.',m:22,f:[28,27],a:'',o:[{k:'basket',n:3},{k:'make',t:3,n:5}]},
+ 116:{name:'Wagon in the Mud',tip:'🟤 Deep mud! Match beside it to wash it away.',m:18,x:[28],f:[11],a:'',mud:MUD2,o:[{k:'mud',n:9},{k:'collect',t:28,n:18}]},
+ 117:{name:'The Ice Cellar',m:18,x:[28],f:[11],c:3,o:[{k:'wall',n:0},{k:'crates',n:3},{k:'collect',t:28,n:18}],boards:TUN},
+ 118:{name:'Honey on the Shelf',sh:['diamond','rooms'],tip:'🐝 Bees got into the store! Shoo them home.',m:14,x:[27],f:[28],sw:2,c:4,a:'',o:[{k:'bee',n:6},{k:'crates',n:4},{k:'collect',t:27,n:14}]},
+ 119:{name:'Full Shelves',sh:['hourglass','stairs'],hard:1,m:19,x:[24,28],f:[11],k:4,h:3,a:'',o:[{k:'lock',n:4},{k:'hay',n:3},{k:'collect',t:28,n:16}]},
+ 120:{name:'Closing Time',tip:'Last orders of the day!',m:26,x:[28,27],f:[26],a:'t',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:22}]},
+ // chapter 5: the schoolhouse
+ 121:{name:'First Day',tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
+ 122:{name:'Overgrown Yard',sh:['u','wells'],tip:'🌿 Cut the vines in the school yard.',m:14,x:[29],f:[11],v:7,vg:2,a:'',o:[{k:'vine',n:7},{k:'collect',t:29,n:16}]},
+ 123:{name:'Lunch Baskets',sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
+ 124:{name:'The Long Wall',m:19,x:[29],f:[11],o:[{k:'collect',t:29,n:24},{k:'make',t:3,n:4}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
+ 125:{name:'Desk Pile',sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
+ 126:{name:'Puddle Jump',tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
+ 127:{name:'Bees at Recess',sh:['wells','u'],tip:'🐝 Bees in the playground! Shoo them and bring the baskets down.',m:18,f:[29],sw:2,a:'',o:[{k:'bee',n:6},{k:'basket',n:2}]},
+ 128:{name:'Snow Day',m:17,x:[29],f:[11],ic:6,o:[{k:'wall',n:0},{k:'ice',n:6},{k:'collect',t:29,n:16}],boards:BR},
+ 129:{name:'Show and Tell',tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
+ 130:{name:'The Final Exam',sh:['diamond','hourglass'],hard:1,m:13,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
+ // chapter 6: the fishing pond and dock
+ 131:{name:'Early Bite',tip:'🐟 Match fish to collect them.',m:17,x:[30],f:[11],a:'q',o:[{k:'collect',t:30,n:26}]},
+ 132:{name:'Reeds',sh:['stairs','rooms'],tip:'🌿 Cut back the reeds before they spread.',m:13,x:[30],f:[11],v:7,vg:1,a:'',o:[{k:'vine',n:7},{k:'collect',t:30,n:16}]},
+ 133:{name:'Muddy Bank',tip:'🟤 Match beside the mud to wash it away.',m:16,x:[30],f:[14],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:30,n:20}]},
+ 134:{name:'Rocky Shore',tip:'🪨 Squeeze the pieces through the gap in the rocks!',m:18,x:[30],f:[11],o:[{k:'collect',t:30,n:24},{k:'make',t:3,n:4}],boards:FNL},
+ 135:{name:'Tackle Box',sh:['u','diamond'],tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:16,x:[24,30],f:[11],k:5,a:'',o:[{k:'lock',n:5},{k:'collect',t:30,n:14}]},
+ 136:{name:'Crab Pots',sh:['hourglass','wells'],tip:'🧺 Bring the pots down and break the crates.',m:21,f:[30],c:5,a:'',o:[{k:'basket',n:3},{k:'crates',n:5}]},
+ 137:{name:'The Old Culvert',tip:'🧊 Break the ice plug and the pieces pour down the tunnel!',m:19,x:[30],f:[11],o:[{k:'wall',n:0},{k:'collect',t:30,n:22}],boards:TUN},
+ 138:{name:'Picnic on the Dock',tip:'Fish and fresh bread for a picnic!',m:26,x:[30,26],f:[27],a:'tt',o:[{k:'collect',t:30,n:22},{k:'collect',t:26,n:22}]},
+ 139:{name:'Deep Water',hard:1,m:17,x:[30],f:[11],hi:5,a:'',mud:MUD2,o:[{k:'mud',n:9},{k:'ice',n:5},{k:'collect',t:30,n:14}]},
+ 140:{name:'Sunset Catch',sh:['rooms','u'],tip:'🐝 Bees came down to the water. Shoo them home!',m:15,x:[30],f:[27],sw:2,a:'',o:[{k:'bee',n:7},{k:'collect',t:30,n:16}]},
+ // chapter 7: the dairy
+ 141:{name:'Milking Time',tip:'🥛 Match milk churns to collect them.',m:17,x:[31],f:[11],a:'q',o:[{k:'collect',t:31,n:26}]},
+ 142:{name:'Hay Loft',sh:['diamond','stairs'],tip:'🌾 So much hay! Each stack takes 3 matches.',m:22,x:[31],f:[14],h:7,a:'',o:[{k:'hay',n:7},{k:'collect',t:31,n:14}]},
+ 143:{name:'Clover Field',sh:['wells','hourglass'],tip:'🐝 The bees love the clover. Shoo them and fill the churns.',m:15,x:[31],f:[32],sw:2,a:'t',o:[{k:'bee',n:7},{k:'collect',t:31,n:16}]},
+ 144:{name:'Barn Door',sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
+ 145:{name:'Cream on Top',sh:['stairs','diamond'],tip:'Dark ice needs a match that uses its piece.',m:16,x:[31],f:[11],hi:6,a:'',o:[{k:'ice',n:6},{k:'collect',t:31,n:16}]},
+ 146:{name:'Down to the Cellar',m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
+ 147:{name:'Cow Path',tip:'Mud and hay on the cow path.',m:20,x:[31],f:[11],h:3,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'hay',n:3},{k:'collect',t:31,n:12}]},
+ 148:{name:'Cheese and Bread',tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
+ 149:{name:'The Cold Cellar',hard:1,m:21,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
+  boards:[[2,3,3,7,0],[2,3,3,7,1],[3,3,3,7,0],[3,3,3,7,1],[2,4,2,7,0],[2,4,2,7,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))},
+ 150:{name:'The Key Nobody Uses',sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
+ // chapter 8: the blank patch
+ 151:{name:'The Old Gate',sh:['diamond','wells'],tip:'A locked gate, grown over with vines.',m:10,x:[24],f:[32],k:5,v:5,vg:2,a:'',o:[{k:'lock',n:5},{k:'vine',n:5}]},
+ 152:{name:'Through the Weeds',sh:['rooms','wells'],tip:'🌿 Vines everywhere! Cut them before they spread.',m:10,f:[32],v:10,vg:2,a:'',o:[{k:'vine',n:10},{k:'make',t:3,n:5}]},
+ 153:{name:'Stone Wall',m:10,f:[32],v:6,vg:2,o:[{k:'vine',n:6},{k:'make',t:3,n:6}],boards:BOTH},
+ 154:{name:"Mae's Journal",sh:['u','stairs'],tip:'🐝 Bees guard the old boxes. Shoo them, then find the keys.',m:13,x:[24],f:[32],k:4,sw:2,a:'',o:[{k:'lock',n:4},{k:'bee',n:7}]},
+ 155:{name:"Grandpa's Story",tip:'🌸 Match flowers to collect them.',m:17,x:[32],f:[11],a:'q',o:[{k:'collect',t:32,n:26}]},
+ // chapter 9: Mae's flower farm
+ 156:{name:'Breaking Ground',tip:'🟤 Wash away the mud so the flowers can grow.',m:16,x:[32],f:[11],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:32,n:20}]},
+ 157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 The bees are back! Shoo them home and bring the baskets down.',m:17,f:[32],sw:2,a:'t',o:[{k:'bee',n:6},{k:'basket',n:2}]},
+ 158:{name:'Last Frost',m:19,x:[32],f:[11],o:[{k:'wall',n:0},{k:'collect',t:32,n:22}],boards:BRB},
+ 159:{name:'The Whole Valley Helps',sh:['wells','diamond'],hard:1,m:13,x:[32],f:[27],c:3,h:2,v:3,vg:2,sw:1,a:'',o:[{k:'crates',n:3},{k:'hay',n:2},{k:'vine',n:3},{k:'bee',n:3},{k:'collect',t:32,n:12}]},
+ 160:{name:'Full Bloom',tip:'🎆 Flowers everywhere! Make power-ups for fireworks.',m:26,x:[32],f:[26,27],a:'',o:[{k:'collect',t:32,n:30},{k:'make',t:4,n:3}]}};
+Object.assign(TRIALS,MORE);
+Object.entries(MORE).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:[],c:0,ic:0,hi:0},L));
 
 // ---- level complete: the board itself celebrates ----
 let CEL=null;
@@ -2829,7 +2968,7 @@ function usual(skip){const c={};g.forEach(v=>{if(can(v)&&!skip.includes(v))c[v]=
 function henJobs(taken){
   const jobs=[],L=LEVELS[lvl].o.map((o,k)=>[o,k]).filter(([o,k])=>(prog[k]||0)<o.n).map(x=>x[0]),all=[...Array(N).keys()].sort(()=>Math.random()-.5);
   const get=f=>{const k=all.find(q=>!taken.has(q)&&f(q));if(k===undefined)return false;taken.add(k);jobs.push(k);return true};
-  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'||o.k==='wall'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
+  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'||o.k==='wall'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0&&ICE[q]<4):o.k==='bee'?get(q=>ICE[q]===4):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
   for(let n=0;n<9&&jobs.length<3;n++)if(L.length)want(L[n%L.length]);
   while(jobs.length<3&&get(q=>g[q]===1));
   return jobs;
@@ -2889,6 +3028,7 @@ function land(hit,mags,jobs,seen,at,fix){
     else if(K[k]===7)clearVine(k);
     else if(K[k]===8)clearLock(k);
     else if(g[k]===BK){g[k]=0;bump('basket',1);FX.earn();floatTxt(k,'🧺')}
+    else if(ICE[k]===4)shoo(k);
     else if(ICE[k]>0){ICE[k]=1;iced.add(k)}
     else if(g[k]>10){collect(g[k],1);g[k]=0;c++}
     else if(g[k]>0&&g[k]<MAX-1){g[k]++;made(g[k],1);up++;floatTxt(k,'⬆')}
@@ -2909,6 +3049,7 @@ function land(hit,mags,jobs,seen,at,fix){
 function afterMove(){setTimeout(()=>{
   if(over||busy||falling)return;if(deliver())return;
   if(moves<=0){over=true;dropLvl();sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
+  if(LEVELS[lvl].sw)beeTurn();
   if(K.includes(7)){if(moves<vLast){if(vCut)quiet=0;else if(++quiet>=(LEVELS[lvl].vg||1)){quiet=0;growVine()}vLast=moves}vCut=false}
   if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the '+blockName()+'!','So you can reach the '+blockName());
   saveLvl();
@@ -2972,11 +3113,11 @@ function addSeed(D){
   }
   g[best[0]]=best[1];
 }
-const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks'],26:['loaf','loaves']};
+const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks'],26:['loaf','loaves'],27:['honey jar','honey jars'],28:['tin','tins'],29:['school bell','school bells'],30:['fish','fish'],31:['milk churn','milk churns'],32:['flower bunch','flowers']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
-  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
-  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':'Merge '+o.n+' times';
+  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'||o.k==='bee'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
+  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='bee'?'Shoo '+o.n+' swarm'+(one?'s':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':'Merge '+o.n+' times';
   const verb=lb.split(' ')[0],txt=few>2?verb:few===2&&lb.length>14?verb:lb;
   return '<div class="chip'+(ok?' ok':'')+'"><span class="ci">'+ic+'</span><div><small>'+txt+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}
 const need=(n,m)=>Math.ceil(m*(n===3?2:1)/10),starsFor=(mv,m)=>mv>=need(3,m)?3:mv>=need(2,m)?2:1;
@@ -3103,11 +3244,12 @@ const FIRST={
   wall:[()=>'<img alt="" src="'+THING.wall2c+'">','Ice bridge','Pieces cannot fall past the ice. Match right beside it once to crack it, and again to break it.'],
   vine:[()=>'<img alt="" src="'+THING.vine+'">','Vines','Make a match right beside a vine to cut it. Leave them alone and they spread!'],
   basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
-  lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.']
+  lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.'],
+  bee:[()=>'<img alt="" src="'+THING.bee+'">','New! Bee swarms','A swarm holds on to a piece, so it cannot move. Make a match right beside it to shoo the bees home. After every move they fly to a new piece!']
 };
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
-  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8)};
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4)};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
@@ -4549,7 +4691,7 @@ document.addEventListener('click',armBack,true);
 addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
 
 </script>
-<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
+<script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/1c5cc6e774ac.webp", "img/9afce97bedde.webp", "img/b497a78b4d52.webp", "img/2522b2696f17.webp", "img/d6429ad1f852.webp", "img/ff6ddeeb839c.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
 <script async src="img/aeb39ecbd074.js"></script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
