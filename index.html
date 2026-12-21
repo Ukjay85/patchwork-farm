@@ -926,7 +926,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='44e03deb07';
+const VERSION='7eab3dfce0';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1547,7 +1547,7 @@ function mpDraw(){
 function mpHint(){const b=M.b,i=b.at.findIndex((p,i)=>p!==i||b.rot[p]%4);if(i<0)return;const j=b.at.indexOf(i);[b.at[i],b.at[j]]=[b.at[j],b.at[i]];b.rot[i]=Math.ceil(b.rot[i]/4)*4;b.n=Math.min(b.lim,b.n+3);hintSpent();const E=b.E[i];E.classList.add('tip');setTimeout(()=>E.classList.remove('tip'),900);mpDraw()}
 
 // ---- apple catch: slide the basket under the falling apples ----
-const AZ=[{n:26,iv:[1.05,.62],v:[150,215],rot:.17,lim:5,tip:'Slide the basket. Catch the red apples, not the rotten ones!'},{n:38,iv:[.9,.47],v:[180,275],rot:.24,gold:3,wind:1,lim:5,tip:'The wind is up! A golden apple wipes out a miss.'}];
+const AZ=[{n:28,iv:[.92,.5],v:[170,250],rot:.21,two:.12,lim:5,tip:'Slide the basket. Catch the red apples, not the rotten ones!'},{n:40,iv:[.8,.42],v:[200,305],rot:.27,two:.2,gold:3,wind:1,lim:5,tip:'The wind is up! A golden apple wipes out a miss.'}];
 const AIM={};
 function openCatch(k,test,bonus){
   const z=AZ[k],s=mgOpen({t:'🍎 Apple Catch',tip:z.tip,test,bonus,cls:'g-orch',again:()=>openCatch(k,test,bonus)}),m=M,W=gw(),H=Math.min(440,gh()),d=Math.min(2,devicePixelRatio||1);
@@ -1566,7 +1566,9 @@ function acStep(dt){
   const m=M,b=m.b,z=b.z,f=b.i/z.n;b.t+=dt;const px=b.x;b.x+=(b.to-b.x)*Math.min(1,dt*16);b.tilt+=((b.x-px)*.012-b.tilt)*.2;
   b.fx=b.fx.filter(p=>(p.t+=dt)<p.d);b.fx.forEach(p=>{p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt});b.say=b.say.filter(p=>(p.t+=dt)<.8);if(!b.run||m.done||m.out)return;
   if(z.wind)b.w=Math.sin(b.t*.55)*34;
-  if((b.wait-=dt)<=0&&b.i<b.q.length){const c=b.q[b.i++],r=b.W*.55;let x;do x=rnd(26,b.W-26);while(Math.abs(x-b.lx)>r||Math.abs(x-b.lx)<26);b.lx=x;b.on.push({c,x,y:-24,v:(z.v[0]+(z.v[1]-z.v[0])*f)*b.H/440*rnd(.92,1.1),r:rnd(-.4,.4),s:rnd(-1.6,1.6)});b.wait=z.iv[0]+(z.iv[1]-z.iv[0])*f}
+  if((b.wait-=dt)<=0&&b.i<b.q.length){const c=b.q[b.i++],r=b.W*.62;let x;do x=rnd(26,b.W-26);while(Math.abs(x-b.lx)>r||Math.abs(x-b.lx)<26);b.lx=x;b.on.push({c,x,y:-24,v:(z.v[0]+(z.v[1]-z.v[0])*f)*b.H/440*rnd(.92,1.1),r:rnd(-.4,.4),s:rnd(-1.6,1.6)});b.wait=z.iv[0]+(z.iv[1]-z.iv[0])*f;
+    // later in the round two can fall together, far apart, so one has to be let go or reached fast
+    if(f>.4&&z.two&&c!=='golden'&&b.i<b.q.length&&Math.random()<z.two){const c2=b.q[b.i++],x2=x<b.W/2?rnd(b.W*.62,b.W-26):rnd(26,b.W*.38);b.on.push({c:c2,x:x2,y:-24-rnd(30,70),v:b.on[b.on.length-1].v*rnd(.9,1),r:0,s:rnd(-1.6,1.6)});b.wait*=1.35}}
   const by=b.H-66;
   b.on=b.on.filter(a=>{const y=a.y;a.y+=a.v*dt;a.x=Math.max(20,Math.min(b.W-20,a.x+b.w*dt));a.r+=a.s*dt;
     if(y<by&&a.y>=by&&Math.abs(a.x-b.x)<b.bw*.5+6){acGet(a);return false}
