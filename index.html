@@ -949,7 +949,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='a9c2c60ad9';
+const VERSION='9fea87d20a';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1745,7 +1745,7 @@ function bookTwo(on){
 function skipToMill(){CH.slice(0,9).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));J.due=null;J.hal=0;goLevel(80);J.won=80;saveJ();busy=true;openBuild()}
 function skipToBakery(){CH.slice(0,10).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));BAKERY.parts.forEach((_,k)=>delete J.built['10-'+k]);J.due=null;J.hal=1;J.rosa=0;[J.wins,J.pz]=[J.wins||{},J.pz||{}];J.wins[10]=J.pz[10]=0;J.pz[9]=4;J.ch=9;goLevel(90);J.won=90;saveJ();busy=true;openBuild()}
 function openTester(){
-  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],['🐝 Book Two ch. 3: Bea\'s hive frames',()=>SG.frames.f(0,true)],['🍯 Book Two ch. 3: Honey Pour',()=>SG.pour.f(0,true)],['🍯 Book Two ch. 3: Honey Pegs',()=>SG.hpegs.f(0,true)],['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],['🐝 Book Two ch. 3: Bea\'s hive frames',()=>SG.frames.f(0,true)],['🍯 Book Two ch. 3: Honey Pour',()=>SG.pour.f(0,true)],['🍯 Book Two ch. 3: Honey Pegs',()=>SG.hpegs.f(0,true)],['🔐 Book Two ch. 4: Mr. Ford\'s safe',()=>SG.safe.f(0,true)],['🥫 Book Two ch. 4: Stock the Shelves',()=>SG.stock.f(0,true)],['📦 Book Two ch. 4: Delivery Day',()=>SG.dcatch.f(0,true)],['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -2745,7 +2745,7 @@ const MUD2=MS[4],B1=(y,w,r)=>({b:[[r||0,y,w]],ice:[]}),
   FNL=mix2([3,4,5],[[3,4],[4,3],[3,3],[4,2]],(y,[a,c])=>({b:[[0,y,a],[1,y,c]],ice:[]})),
   BRB=mix2([[2,3,3],[3,3,3],[2,4,2]],[[6,3,0],[6,3,1],[7,3,0],[7,3,1]],([y,a,c],[y2,w,r])=>join(bridge(y,a,c),{b:[[r,y2,w]],ice:[]}));
 const MORE={
- // chapter 3: the beekeeper's cottage. New: bee swarms
+ // chapter 3: the beekeeper's cottage, in spring. New: bee swarms. Seasons run in order: spring 3-4, summer 5-6, fall 7, winter 8, spring again 9
  101:{name:'Lavender Lane',tip:'🍯 Match honey jars to collect them.',m:17,x:[27],f:[11],a:'q',o:[{k:'collect',t:27,n:26}]},
  102:{name:'Storm Damage',tip:'The storm left crates and mud everywhere!',m:17,x:[27],f:[25],c:4,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'crates',n:4},{k:'collect',t:27,n:16}]},
  103:{name:'Meet the Bees',tip:'🐝 Match right beside a swarm to shoo the bees home.',m:15,f:[27],sw:1,a:'',o:[{k:'bee',n:5},{k:'make',t:3,n:4}]},
@@ -2757,7 +2757,7 @@ const MORE={
   boards:[[4,2],[5,2],[6,2],[4,3],[5,3],[6,3]].map(([y,w])=>({b:[[0,y,w],['tall',3]],ice:[[y,w,6]]}))},
  109:{name:'The Big Swarm',sh:['hourglass','wells'],hard:1,m:9,f:[27],sw:3,v:4,vg:2,a:'',o:[{k:'bee',n:11},{k:'vine',n:4}]},
  110:{name:'Honey Harvest',tip:'🍯 Honey for Rosa\'s honey loaf!',m:25,x:[27,26],f:[11],a:'tt',o:[{k:'collect',t:27,n:22},{k:'collect',t:26,n:22}]},
- // chapter 4: the general store
+ // chapter 4: the general store, in spring
  111:{name:'Open for Business',tip:'🥫 Stock the shelves with tins and honey.',m:25,x:[28,27],f:[11],a:'q',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:18}]},
  112:{name:'Back Room',sh:['rooms','stairs'],tip:'📦 So many crates! Match beside them to open them.',m:14,x:[28],f:[25],c:8,a:'',o:[{k:'crates',n:8},{k:'collect',t:28,n:16}]},
  113:{name:"Mr. Ford's Safe",sh:['wells','diamond'],tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:14,x:[24],f:[28],k:5,a:'t',o:[{k:'lock',n:5},{k:'make',t:3,n:5}]},
@@ -2768,18 +2768,18 @@ const MORE={
  118:{name:'Honey on the Shelf',sh:['diamond','rooms'],tip:'🐝 Bees got into the store! Shoo them home.',m:14,x:[27],f:[28],sw:2,c:4,a:'',o:[{k:'bee',n:6},{k:'crates',n:4},{k:'collect',t:27,n:14}]},
  119:{name:'Full Shelves',sh:['hourglass','stairs'],hard:1,m:17,x:[24,28],f:[11],k:4,h:3,a:'',o:[{k:'lock',n:4},{k:'hay',n:3},{k:'collect',t:28,n:16}]},
  120:{name:'Closing Time',tip:'Last orders of the day!',m:26,x:[28,27],f:[26],a:'t',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:22}]},
- // chapter 5: the schoolhouse, in winter. New: snow drifts and icicles. No bees in the winter chapters
- 121:{name:'First Day',winter:1,tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
- 122:{name:'Overgrown Yard',winter:1,sh:['u','wells'],tip:'🌿 Cut the vines in the school yard.',m:14,x:[29],f:[11],v:7,vg:2,a:'',o:[{k:'vine',n:7},{k:'collect',t:29,n:16}]},
- 123:{name:'Lunch Baskets',winter:1,sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
- 124:{name:'The Long Wall',winter:1,tip:'❄️ Snow on the wall! Match right beside it to brush it off.',m:19,x:[29],f:[11],sn:3,o:[{k:'snow',n:7},{k:'collect',t:29,n:20}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
- 125:{name:'Desk Pile',winter:1,sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
- 126:{name:'Puddle Jump',winter:1,tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
- 127:{name:'Snowy Recess',winter:1,sh:['wells','u'],tip:'❄️ Snow in the playground! Brush it off and bring the baskets down.',m:18,f:[29],sn:3,a:'',o:[{k:'snow',n:6},{k:'basket',n:2}]},
- 128:{name:'Snow Day',winter:1,tip:'🧊 Icicles! The number shows how many moves until one drips and freezes a piece.',m:17,x:[29],f:[11],sn:2,icl:2,o:[{k:'wall',n:0},{k:'snow',n:5},{k:'collect',t:29,n:16}],boards:BR},
- 129:{name:'Show and Tell',winter:1,tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
- 130:{name:'The Final Exam',winter:1,sh:['diamond','hourglass'],hard:2,m:10,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
- // chapter 6: the fishing pond and dock
+ // chapter 5: the schoolhouse, in summer
+ 121:{name:'First Day',tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
+ 122:{name:'Overgrown Yard',sh:['u','wells'],tip:'🌿 Cut the vines in the school yard.',m:14,x:[29],f:[11],v:7,vg:2,a:'',o:[{k:'vine',n:7},{k:'collect',t:29,n:16}]},
+ 123:{name:'Lunch Baskets',sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
+ 124:{name:'The Long Wall',m:18,x:[29],f:[11],o:[{k:'collect',t:29,n:24},{k:'make',t:3,n:4}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
+ 125:{name:'Desk Pile',sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
+ 126:{name:'Puddle Jump',tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
+ 127:{name:'Bees at Recess',sh:['wells','u'],tip:'🐝 Bees in the playground! Shoo them and bring the baskets down.',m:16,f:[29],sw:2,a:'',o:[{k:'bee',n:6},{k:'basket',n:2}]},
+ 128:{name:'Hailstorm',tip:'🧊 A summer hailstorm froze the path! Match a frozen piece to break its ice.',m:17,x:[29],f:[11],ic:6,o:[{k:'wall',n:0},{k:'ice',n:6},{k:'collect',t:29,n:16}],boards:BR},
+ 129:{name:'Show and Tell',tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
+ 130:{name:'The Final Exam',sh:['diamond','hourglass'],hard:2,m:10,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
+ // chapter 6: the fishing pond and dock, in summer
  131:{name:'Early Bite',tip:'🐟 Match fish to collect them.',m:17,x:[30],f:[11],a:'q',o:[{k:'collect',t:30,n:26}]},
  132:{name:'Reeds',sh:['stairs','rooms'],tip:'🌿 Cut back the reeds before they spread.',m:13,x:[30],f:[11],v:7,vg:1,a:'',o:[{k:'vine',n:7},{k:'collect',t:30,n:16}]},
  133:{name:'Muddy Bank',tip:'🟤 Match beside the mud to wash it away.',m:16,x:[30],f:[14],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:30,n:20}]},
@@ -2790,27 +2790,27 @@ const MORE={
  138:{name:'Picnic on the Dock',tip:'Fish and fresh bread for a picnic!',m:26,x:[30,26],f:[27],a:'tt',o:[{k:'collect',t:30,n:22},{k:'collect',t:26,n:22}]},
  139:{name:'Deep Water',hard:1,m:13,x:[30],f:[11],hi:5,a:'',mud:MUD2,o:[{k:'mud',n:9},{k:'ice',n:5},{k:'collect',t:30,n:14}]},
  140:{name:'Sunset Catch',sh:['rooms','u'],tip:'🐝 Bees came down to the water. Shoo them home!',m:15,x:[30],f:[27],sw:2,a:'',o:[{k:'bee',n:7},{k:'collect',t:30,n:16}]},
- // chapter 7: the dairy, in winter. Snow, icicles in the cellar, no bees
- 141:{name:'Milking Time',winter:1,tip:'🥛 Match milk churns to collect them.',m:17,x:[31],f:[11],a:'q',o:[{k:'collect',t:31,n:26}]},
- 142:{name:'Hay Loft',winter:1,sh:['diamond','stairs'],tip:'🌾 So much hay! Each stack takes 3 matches.',m:22,x:[31],f:[14],h:7,a:'',o:[{k:'hay',n:7},{k:'collect',t:31,n:14}]},
- 143:{name:'Frosty Pasture',winter:1,sh:['wells','hourglass'],tip:'❄️ Snow on the pasture. Brush it off and fill the churns.',m:17,x:[31],f:[32],sn:3,a:'t',o:[{k:'snow',n:7},{k:'collect',t:31,n:16}]},
- 144:{name:'Barn Door',winter:1,sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
- 145:{name:'Cream on Top',winter:1,sh:['stairs','diamond'],tip:'Dark ice needs a match that uses its piece.',m:16,x:[31],f:[11],hi:6,a:'',o:[{k:'ice',n:6},{k:'collect',t:31,n:16}]},
- 146:{name:'Down to the Cellar',winter:1,m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
- 147:{name:'Cow Path',winter:1,tip:'Mud and snow on the cow path.',m:19,x:[31],f:[11],sn:3,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'snow',n:6},{k:'collect',t:31,n:12}]},
- 148:{name:'Cheese and Bread',winter:1,tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
- 149:{name:'The Cold Cellar',winter:1,hard:1,icl:2,m:19,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
+ // chapter 7: the dairy, in fall
+ 141:{name:'Milking Time',tip:'🥛 Match milk churns to collect them.',m:17,x:[31],f:[11],a:'q',o:[{k:'collect',t:31,n:26}]},
+ 142:{name:'Hay Loft',sh:['diamond','stairs'],tip:'🌾 So much hay! Each stack takes 3 matches.',m:22,x:[31],f:[14],h:7,a:'',o:[{k:'hay',n:7},{k:'collect',t:31,n:14}]},
+ 143:{name:'Clover Field',sh:['wells','hourglass'],tip:'🐝 The bees love the last of the clover. Shoo them and fill the churns.',m:14,x:[31],f:[32],sw:2,a:'t',o:[{k:'bee',n:7},{k:'collect',t:31,n:16}]},
+ 144:{name:'Barn Door',sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
+ 145:{name:'Cream on Top',sh:['stairs','diamond'],tip:'Dark ice needs a match that uses its piece.',m:16,x:[31],f:[11],hi:6,a:'',o:[{k:'ice',n:6},{k:'collect',t:31,n:16}]},
+ 146:{name:'Down to the Cellar',m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
+ 147:{name:'Cow Path',tip:'Mud and hay on the cow path.',m:20,x:[31],f:[11],h:3,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'hay',n:3},{k:'collect',t:31,n:12}]},
+ 148:{name:'Cheese and Bread',tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
+ 149:{name:'The Cold Cellar',hard:1,m:19,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
   boards:[[2,3,3,7,0],[2,3,3,7,1],[3,3,3,7,0],[3,3,3,7,1],[2,4,2,7,0],[2,4,2,7,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))},
- 150:{name:'The Key Nobody Uses',winter:1,sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
- // chapter 8: the blank patch
- 151:{name:'The Old Gate',sh:['diamond','wells'],tip:'A locked gate, grown over with vines.',m:10,x:[24],f:[32],k:5,v:5,vg:2,a:'',o:[{k:'lock',n:5},{k:'vine',n:5}]},
- 152:{name:'Through the Weeds',sh:['rooms','wells'],tip:'🌿 Vines everywhere! Cut them before they spread.',m:10,f:[32],v:10,vg:2,a:'',o:[{k:'vine',n:10},{k:'make',t:3,n:5}]},
- 153:{name:'Stone Wall',m:10,f:[32],v:6,vg:2,o:[{k:'vine',n:6},{k:'make',t:3,n:6}],boards:BOTH},
- 154:{name:"Mae's Journal",hard:1,sh:['u','stairs'],tip:'🐝 Bees guard the old boxes. Shoo them, then find the keys.',m:11,x:[24],f:[32],k:5,sw:2,a:'',o:[{k:'lock',n:5},{k:'bee',n:9}]},
- 155:{name:"Grandpa's Story",tip:'🌸 Match flowers to collect them.',m:17,x:[32],f:[11],a:'q',o:[{k:'collect',t:32,n:26}]},
- // chapter 9: Mae's flower farm
+ 150:{name:'The Key Nobody Uses',sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
+ // chapter 8: the blank patch, in winter. New: snow drifts and icicles. No bees in winter
+ 151:{name:'The Old Gate',winter:1,sh:['diamond','wells'],tip:'A locked gate, deep in snow.',m:11,x:[24],f:[28],k:5,sn:2,a:'',o:[{k:'lock',n:5},{k:'snow',n:5}]},
+ 152:{name:'Snowed Under',winter:1,sh:['rooms','wells'],tip:'❄️ Snow on the blank patch! Match right beside it to brush it off.',m:12,f:[28],sn:3,a:'',o:[{k:'snow',n:8},{k:'make',t:3,n:5}]},
+ 153:{name:'Stone Wall',winter:1,tip:'🧊 Icicles! The number shows how many moves until one drips and freezes a piece.',m:12,f:[28],icl:2,c:4,o:[{k:'crates',n:4},{k:'make',t:3,n:6}],boards:BOTH},
+ 154:{name:"Mae's Journal",winter:1,hard:1,sh:['u','stairs'],tip:'❄️ The old boxes are snowed in. Brush off the snow, then find the keys.',m:10,x:[24],f:[28],k:5,sn:3,a:'',o:[{k:'lock',n:5},{k:'snow',n:9}]},
+ 155:{name:"Grandpa's Story",winter:1,tip:'☕ A warm story by the stove. Match tins to collect them.',m:17,x:[28],f:[11],a:'q',o:[{k:'collect',t:28,n:26}]},
+ // chapter 9: Mae's flower farm, in spring again: the year comes full circle
  156:{name:'Breaking Ground',tip:'🟤 Wash away the mud so the flowers can grow.',m:16,x:[32],f:[11],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:32,n:20}]},
- 157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 The bees are back! Shoo them home and bring the baskets down.',m:17,f:[32],sw:2,a:'t',o:[{k:'bee',n:6},{k:'basket',n:2}]},
+ 157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 Spring is here and the bees are back! Shoo them home and bring the baskets down.',m:17,f:[32],sw:2,a:'t',o:[{k:'bee',n:6},{k:'basket',n:2}]},
  158:{name:'Last Frost',m:18,x:[32],f:[11],o:[{k:'wall',n:0},{k:'collect',t:32,n:22}],boards:BRB},
  159:{name:'The Whole Valley Helps',sh:['wells','diamond'],hard:2,m:10,x:[32],f:[27],c:5,v:5,vg:2,sw:1,a:'',o:[{k:'crates',n:5},{k:'vine',n:5},{k:'bee',n:5},{k:'collect',t:32,n:20}]},
  160:{name:'Full Bloom',tip:'🎆 Flowers everywhere! Make power-ups for fireworks.',m:26,x:[32],f:[26,27],a:'',o:[{k:'collect',t:32,n:30},{k:'make',t:4,n:3}]}};
@@ -2819,7 +2819,7 @@ Object.entries(MORE).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:
 
 // ---- Book Two winter tiles: snow drifts and icicles.
 // Snow (ICE 5) covers a piece so it cannot move. A match right beside it (or one that uses its piece) brushes it off.
-// Leave the snow alone for sg moves (default 2) and more snow settles next to it, until the 'snow' goal is met.
+// After snow is brushed off, new snow falls so the board keeps sn drifts until the 'snow' goal is met. Leave it alone for sg moves (default 2) and one extra settles.
 // sn: snow drifts at the start. icl: icicles hanging over the board; every icd moves (default 4) each one drips and freezes the top piece of its column.
 let snOut=0,snQuiet=0,snLast=0,ICL=[];
 function snowGoal(){const L=LEVELS[lvl],i=L.o.findIndex(o=>o.k==='snow');return i<0?0:Math.max(0,L.o[i].n-(prog[i]||0))}
@@ -2839,10 +2839,9 @@ function brush(k){
 function snowTurn(){
   const L=LEVELS[lvl];if(moves>=snLast){snLast=moves;return}snLast=moves;
   if(L.sn){
-    if(snOut){snOut=0;snQuiet=0}
-    else if(++snQuiet>=(L.sg||2)&&snowGoal()>0){snQuiet=0;const on=ICE.filter(v=>v===5).length;
-      if(on<Math.min(L.sn+1,snowGoal())){const near=mix([...Array(N).keys()].filter(k=>snowSpot(k)&&side(k).some(q=>ICE[q]===5)));const top=mix([...Array(W*3).keys()].filter(snowSpot));const k=(near.length?near:top)[0];
-        if(k!==undefined){ICE[k]=5;msg.textContent='❄️ More snow fell!'}}}
+    const on=ICE.filter(v=>v===5).length,left=snowGoal(),fall=()=>{const near=mix([...Array(N).keys()].filter(k=>snowSpot(k)&&side(k).some(q=>ICE[q]===5)));const top=mix([...Array(W*3).keys()].filter(snowSpot));const k=(near.length?near:top)[0];if(k!==undefined){ICE[k]=5;msg.textContent='❄️ More snow fell!'}};
+    if(snOut){snOut=0;snQuiet=0;if(on<Math.min(L.sn,left))fall()}
+    else if(++snQuiet>=(L.sg||2)&&left>0){snQuiet=0;if(on<Math.min(L.sn+1,left))fall()}
   }
   for(const c of ICL){if(--c.t>0)continue;c.t=L.icd||4;
     for(let y=0;y<H;y++){const k=y*W+c.x;if(K[k]>1)break;if(K[k]!==0)continue;if(!snowSpot(k))continue;ICE[k]=2;const m=mid(k);spray(m.x,m.y,12,{k:'shard',cols:['#ffffff','#bfe6ff','#8cc8ff'],v:[60,200],up:80,s:[3,6],d:[.4,.8],g:300});FX.crack();msg.textContent='🧊 An icicle dripped and froze a piece!';break}}
@@ -4223,6 +4222,877 @@ const HPGAME={id:'pour',t:'🍯 Honey Pour',tip:'Hold to pour. Let go just befor
 };
 GI.pour='img/1c5cc6e774ac.webp';SG.pour={t:HPGAME.t,f:(k,t,o)=>tgOpen(HPGAME,k,t,o)};
 
+// ---- Book Two chapter 4, Mr. Ford's general store: Delivery Day. Apple Catch's spring cousin ----
+// the delivery wagon hit a bump and goods tumble off the top of its tall stack. Slide Mr. Ford's crate along the boardwalk to catch them.
+// heavy things (tins, flour) fall fast and straight, seed packets flutter and drift, honey jars wobble and must land in the middle of the crate.
+// rain drops from a spring shower would make the goods soggy: let them fall. A golden special order wipes out a miss.
+// step(b,dt) is one moment of play (the test player calls it too)
+// kinds: v speed at the start and end of the round (for a 440 tall game), s size, lt light (it flutters and the breeze pushes it), fr fragile
+const DVK={tin:{v:[215,300],s:40},flour:{v:[205,285],s:44},honey:{v:[150,205],s:42,fr:1},seed:{v:[88,118],s:34,lt:1},gold:{v:[140,165],s:44},rain:{v:[220,290],s:30}};
+const DVZ={n:30,lim:5,iv:[.98,.56],two:.16,rain:.2,gold:2,breeze:.35};
+const DVGOODS=['tin','flour','seed','honey'],dvGood=c=>c!=='rain';
+const dvStars=m=>m<=1?3:m<=3?2:1;
+const dvGy=b=>b.H*.8,dvRim=b=>b.H-12-b.bw*.58,dvBy=b=>dvRim(b)+5;
+// the round is dealt out first: easy heavy things to start, seeds and honey a little later, never two rain drops in a row
+function dvDeal(b){
+  // goods come from a shuffled bag, so every round has a fair mix of all four
+  const q=[],bag=[];for(let i=0;i<DVZ.n;i++){let c;
+    if(i>3&&q[i-1]!=='rain'&&Math.random()<DVZ.rain)c='rain';
+    else if(i<3)c=tgPick(['tin','flour']);
+    else if(i<5)c=tgPick(['tin','flour','seed']);
+    else{if(!bag.length)bag.push(...DVGOODS,...DVGOODS);c=bag.splice(Math.random()*bag.length|0,1)[0]}
+    q.push(c)}
+  // the golden ones go in about a third and two thirds of the way, in place of a tin or a flour sack
+  for(let k=0;k<DVZ.gold;k++){const p=((k+1)*DVZ.n/(DVZ.gold+1))|0;let j=p;for(let d=0;d<DVZ.n;d++){const u=p+(d%2?-(d+1)/2:d/2);if(u>3&&u<DVZ.n&&(q[u]==='tin'||q[u]==='flour')){j=u;break}}q[j]='gold'}
+  // never two rain drops in a row, even after the golden ones go in
+  for(let i=1;i<q.length;i++)if(q[i]==='rain'&&q[i-1]==='rain')q[i]='tin';
+  return q;
+}
+function dvInit(b){
+  const e=b.lost||0;b.q=dvDeal(b);b.goods=b.q.filter(dvGood).length;b.i=0;b.wait=.3;b.on=[];b.lie=[];b.fly=[];b.rip=[];b.puff=[];b.stack=[];
+  b.sp=1-.08*e;b.bw=Math.min(100,b.W*.27)*(1+.1*e);b.ivk=1+.08*e;b.two=Math.max(0,DVZ.two*(1-.25*e));b.bz=1-.15*e;
+  b.x=b.to=b.W*.42;b.tilt=0;b.bump=0;b.jolt=0;b.miss=0;b.got=0;b.w=0;b.run=false;b.tut=1;b.lx=b.W/2;b.said={};b.left=DVZ.lim;b.lim=DVZ.lim;
+  b.info=b=>'Caught '+b.got+' of '+b.goods+' · '+tgHearts(b)+' · '+tgStars(dvStars(b.miss));
+}
+function dvAim(b,X){b.to=clamp(X,b.bw*.4,b.W-b.bw*.4)}
+// where the stack on the wagon is, and how tall it still is
+const dvStackX=b=>b.W*.85,dvStackTop=b=>{const f=b.i/DVZ.n,L=2+Math.round(3.4*(1-f));return b.H*.6-L*b.H*.088};
+// a new thing falls. Goods are tossed off the top of the stack first, rain drops fall from a little cloud. o: for the tests (no toss, no sway)
+function dvAdd(b,c,X,o){
+  o=o||{};const K=DVK[c],f=Math.min(1,b.i/DVZ.n),v=(K.v[0]+(K.v[1]-K.v[0])*f)*b.H/440*b.sp*(o.v||rnd(.94,1.06));
+  const a={c,x0:X,x:X,dx:0,y:o.y!==undefined?o.y:c==='rain'?-18:26,v,age:0,ph:rnd(0,6.3),r:0,s:rnd(-1.5,1.5),sw:o.sw!==undefined?o.sw:c==='seed'?26:c==='honey'?9:0,kv:rnd(0,3)|0,toss:0};
+  if(c!=='rain'&&!o.now){a.toss=.5;a.sx=dvStackX(b)+rnd(-10,10);a.sy=dvStackTop(b)}
+  // fair timing: nothing reaches the crate within a moment of another thing, so there is always time to get under each one.
+  // a thing that would come too soon waits a little on the stack (or in the cloud) first
+  if(!o.now){const by=dvBy(b),T=q=>(q.hold||0)+Math.max(0,q.toss)+(by-q.y)/(q.v*(DVK[q.c].lt?.75:1)),gap=.55*b.ivk,t0=T(a);let t=t0;
+    for(const u of b.on.filter(q=>q.y<by).map(T).sort((p,q)=>p-q))if(Math.abs(u-t)<gap)t=u+gap;a.hold=t-t0}
+  if(!a.hold)dvGo(b,a);b.on.push(a);return a;
+}
+// it leaves the stack (the stack jolts) or the cloud puffs up
+function dvGo(b,a){if(a.c==='rain')b.puff.push({x:a.x0,t:0});else if(a.toss>0){b.jolt=1;FX.box&&FX.box()}}
+function dvStep(b,dt){
+  const z=DVZ,f=b.i/z.n,px=b.x;b.x+=(b.to-b.x)*Math.min(1,dt*16);b.tilt+=((b.x-px)*.012-b.tilt)*.2;b.bump=Math.max(0,b.bump-dt*4);b.jolt=Math.max(0,b.jolt-dt*2.2);
+  dvLooks(b,dt);if(!b.run)return;
+  // a spring breeze in the second part of the round pushes the light things
+  b.w=f>z.breeze?Math.sin(b.t*.55)*40*b.bz:0;if(Math.abs(b.w)>22&&!b.said.w){b.said.w=1;tgSay('A spring breeze! It blows the seed packets sideways.')}
+  if((b.wait-=dt)<=0&&b.i<b.q.length){
+    const c=b.q[b.i++],r=b.W*.62;let X,n=0;do X=rnd(28,b.W-28);while((Math.abs(X-b.lx)>r||Math.abs(X-b.lx)<30)&&n++<40);b.lx=X;dvAdd(b,c,X);
+    b.wait=(z.iv[0]+(z.iv[1]-z.iv[0])*f)*b.ivk*(c==='seed'?1.15:1);
+    if(c==='honey'&&!b.said.h){b.said.h=1;tgSay('Honey jars are fragile! Catch them in the middle of the crate.')}
+    if(c==='rain'&&!b.said.r){b.said.r=1;tgSay('A spring shower! Let the rain drops fall, or the goods get soggy.')}
+    if(c==='gold'&&!b.said.g){b.said.g=1;tgSay('A golden special order! Catch it to wipe out a miss.')}
+    // later in the round two things can come close together, far apart
+    if(f>.45&&c!=='gold'&&c!=='rain'&&b.i<b.q.length&&b.q[b.i]!=='gold'&&Math.random()<b.two){const c2=b.q[b.i++],X2=X<b.W/2?rnd(b.W*.62,b.W-28):rnd(28,b.W*.38);dvAdd(b,c2,X2);b.wait*=1.35}}
+  const by=dvBy(b),gy=b.H-16;
+  b.on=b.on.filter(a=>{
+    if(a.hold>0){a.hold-=dt;if(a.hold<=0)dvGo(b,a);return true}
+    if(a.toss>0){a.toss-=dt;return true}
+    const y=a.y,K=DVK[a.c];a.age+=dt;
+    if(K.lt){a.dx+=b.w*dt;a.y+=a.v*(.75+.35*Math.sin(a.age*5.2+a.ph))*dt;a.r=Math.sin(a.age*2.6+a.ph)*.55}
+    else if(a.c==='honey'){a.dx+=b.w*.25*dt;a.y+=a.v*dt;a.r=Math.sin(a.age*5+a.ph)*.3}
+    else if(a.c==='rain'){a.y+=a.v*dt;a.r=0}
+    else{a.y+=a.v*dt;a.r+=a.s*dt*(a.c==='gold'?.3:1)}
+    a.x=clamp(a.x0+a.dx+Math.sin(a.age*(K.lt?2.6:3)+a.ph)*a.sw,18,b.W-18);
+    if(y<by&&a.y>=by&&Math.abs(a.x-b.x)<b.bw*.5+6){dvGet(b,a);return false}
+    if(a.y>gy){dvGround(b,a);return false}return true});
+  if(b.i>=b.q.length&&!b.on.length)dvEnd(b);
+}
+// only for looks: dust, ripples, things lying on the boardwalk, bounced jars
+function dvLooks(b,dt){
+  for(const p of b.fly){p.vy+=900*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.y>b.H-22&&p.vy>0){p.y=b.H-22;p.vy*=-.35;p.vx*=.6;p.vr*=.5;if(Math.abs(p.vy)<40){p.vy=0;p.vr=0;p.done=1}}}
+  b.fly.filter(p=>p.done).forEach(p=>b.lie.push({c:p.c,x:p.x,r:p.r,kv:p.kv,t:0}));b.fly=b.fly.filter(p=>!p.done);
+  b.lie.forEach(p=>p.t+=dt);b.lie=b.lie.filter(p=>p.t<2.4);b.rip.forEach(p=>p.t+=dt);b.rip=b.rip.filter(p=>p.t<.8);b.puff.forEach(p=>p.t+=dt);b.puff=b.puff.filter(p=>p.t<1.4);
+}
+function dvGet(b,a){
+  if(a.c==='rain'){b.bump=.6;tgBits(b,a.x,dvBy(b),14,['#9fd8ff','#e2f5ff','#5fb0ea'],170);return dvMiss(b,a,'Splash!','Rain makes the goods soggy. Let the drops fall!')}
+  // a honey jar that lands on the edge bounces out
+  if(a.c==='honey'&&Math.abs(a.x-b.x)>b.bw*.34){const s=Math.sign(a.x-b.x)||1;b.fly.push({c:a.c,x:a.x,y:dvBy(b)-6,vx:s*rnd(90,130),vy:-rnd(240,300),r:a.r,vr:s*7,kv:a.kv});b.bump=.4;return dvMiss(b,a,'Bounced out!','Catch honey jars in the middle of the crate.')}
+  b.got++;b.stack.push({c:a.c,kv:a.kv,r:rnd(-.25,.25)});b.bump=a.c==='tin'||a.c==='flour'?1:.5;
+  if(a.c==='gold'){const w=b.miss>0;if(w)b.miss--;b.left=b.lim-b.miss;tgPop(b,clamp(a.x,95,b.W-95),dvBy(b)-34,w?'✨ A miss wiped out!':'✨ Special order!','#ffe27a');tgBits(b,a.x,dvBy(b),22,['#ffe27a','#fff6c0','#ffb627'],240);[0,4,7,12,16].forEach((n,i)=>tgNote(n+5,i*.06,.35,.2,'box'))}
+  else{tgPop(b,a.x,dvBy(b)-30,a.c==='honey'?'Gently!':'+1','#fff3c4');tgBits(b,a.x,dvBy(b),6,a.c==='seed'?['#8fe06a','#ff9ac0','#fff3a0']:a.c==='flour'?['#fffaf0','#efe4cc']:['#ffd84a','#ff7a5a'],130)}
+  FX.pick&&FX.pick();play('match',.45,1+Math.min(.5,b.got*.015));buzz(12);tgInfo();
+}
+function dvGround(b,a){
+  if(a.c==='rain'){b.rip.push({x:a.x,t:0});return}
+  b.lie.push({c:a.c,x:a.x,r:a.r+(a.c==='seed'?0:1.2),kv:a.kv,t:0});tgBits(b,a.x,b.H-18,6,['#d9b98a','#b28652'],110);
+  if(a.c!=='gold')dvMiss(b,a,'Dropped!');
+}
+function dvMiss(b,a,s,tip){
+  b.miss++;b.left=b.lim-b.miss;b.shake=.14;FX.miss();buzz([30,30,30]);tgPop(b,clamp(a.x,70,b.W-70),b.H-90,s,'#ffb0a0');if(tip)tgSay(tip);
+  if(b.miss>=b.lim)return tgLose(b,'Too many slipped away! Try once more, it gets a little easier.');tgInfo();
+}
+function dvEnd(b){const s=dvStars(b.miss);tgWin(b,s,b.got+' goods safe in the crate!',s===3?'Mr. Ford is delighted! Not a thing was spoiled.':'Lovely work! Fewer misses give more stars.')}
+// keeps the crate and the sparkles moving after the round is over
+function dvAfter(b,dt){const px=b.x;b.x+=(b.to-b.x)*Math.min(1,dt*16);b.tilt+=((b.x-px)*.012-b.tilt)*.2;b.bump=Math.max(0,b.bump-dt*4);b.jolt=Math.max(0,b.jolt-dt*2.2);dvLooks(b,dt)}
+// ---- painting ----
+// a seed packet: paper with a colored front and a flower on it
+function dvSeed(x,X,Y,s,r,v){
+  const w=s*.74,h=s,cols=[['#7cc25a','#4e8f32','#ffd84a'],['#f08bb0','#c25a82','#fff3a0'],['#7cc5ea','#3f8fbf','#ff9a6a']][v%3];x.save();x.translate(X,Y);x.rotate(r);
+  x.fillStyle='rgba(40,20,0,.2)';x.beginPath();x.roundRect(-w/2+2,-h/2+3,w,h,3);x.fill();
+  const g=x.createLinearGradient(-w/2,0,w/2,0);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#efe2c6');x.fillStyle=g;x.beginPath();x.roundRect(-w/2,-h/2,w,h,3);x.fill();
+  x.fillStyle=cols[0];x.beginPath();x.roundRect(-w/2+3,-h/2+h*.22,w-6,h*.62,2);x.fill();
+  // the flower picture
+  x.fillStyle=cols[2];for(let k=0;k<5;k++){const a=k*1.257;x.beginPath();x.ellipse(Math.cos(a)*w*.13,h*.04+Math.sin(a)*w*.13,w*.1,w*.07,a,0,7);x.fill()}x.fillStyle=cols[1];x.beginPath();x.arc(0,h*.04,w*.07,0,7);x.fill();
+  x.strokeStyle=cols[1];x.lineWidth=1.2;x.beginPath();x.moveTo(0,h*.12);x.lineTo(0,h*.3);x.stroke();
+  // the folded top with a zigzag edge
+  x.fillStyle='#e6d3ae';x.beginPath();x.moveTo(-w/2,-h/2+h*.16);for(let k=0;k<=6;k++)x.lineTo(-w/2+k*w/6,-h/2+(k%2?h*.2:h*.16));x.lineTo(w/2,-h/2);x.lineTo(-w/2,-h/2);x.fill();
+  x.fillStyle='rgba(90,60,20,.55)';x.fillRect(-w*.3,h*.38,w*.6,1.5);
+  x.strokeStyle='#8a6a40';x.lineWidth=1.2;x.beginPath();x.roundRect(-w/2,-h/2,w,h,3);x.stroke();x.fillStyle='rgba(255,255,255,.45)';x.fillRect(-w/2+2,-h/2+2,2,h-4);x.restore();
+}
+// a cloth sack of flour, tied at the top
+function dvFlour(x,X,Y,s,r){
+  const w=s*.8,h=s;x.save();x.translate(X,Y);x.rotate(r);
+  const sack=()=>{x.beginPath();x.moveTo(-w*.2,-h*.36);x.quadraticCurveTo(-w*.55,-h*.2,-w*.5,h*.22);x.quadraticCurveTo(-w*.5,h*.5,0,h*.5);x.quadraticCurveTo(w*.5,h*.5,w*.5,h*.22);x.quadraticCurveTo(w*.55,-h*.2,w*.2,-h*.36);x.closePath()};
+  x.fillStyle='rgba(40,20,0,.2)';x.save();x.translate(2,3);sack();x.fill();x.restore();
+  const g=x.createRadialGradient(-w*.15,-h*.05,2,0,h*.1,w*.7);g.addColorStop(0,'#fffdf6');g.addColorStop(.7,'#f1e6cf');g.addColorStop(1,'#d8c6a2');x.fillStyle=g;sack();x.fill();
+  x.save();sack();x.clip();x.fillStyle='#6fa8dc';x.fillRect(-w,h*.02,w*2,h*.08);x.fillStyle='#4a7fb5';x.fillRect(-w,h*.27,w*2,h*.05);x.restore();
+  x.fillStyle='#7a5a32';x.font='900 '+(s*.16)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('FLOUR',0,h*.19);
+  // the gathered neck and the string
+  x.fillStyle='#efe2c4';x.beginPath();x.moveTo(-w*.2,-h*.36);x.lineTo(-w*.28,-h*.5);x.quadraticCurveTo(0,-h*.42,w*.28,-h*.5);x.lineTo(w*.2,-h*.36);x.fill();x.strokeStyle='#b28652';x.lineWidth=1;x.stroke();
+  x.strokeStyle='#a0522d';x.lineWidth=2.2;x.beginPath();x.moveTo(-w*.22,-h*.36);x.lineTo(w*.22,-h*.36);x.stroke();x.beginPath();x.moveTo(w*.05,-h*.36);x.quadraticCurveTo(w*.2,-h*.26,w*.14,-h*.2);x.stroke();
+  x.strokeStyle='#9a8060';x.lineWidth=1.3;sack();x.stroke();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(-w*.27,-h*.02,w*.06,h*.18,.15,0,7);x.fill();x.restore();
+}
+// the golden special order: a shining parcel with a red bow
+function dvGold(x,X,Y,s,r,t){
+  const w=s*.78;x.save();x.translate(X,Y);
+  const gl=x.createRadialGradient(0,0,2,0,0,s*.85);gl.addColorStop(0,'rgba(255,240,150,.75)');gl.addColorStop(1,'rgba(255,220,90,0)');x.fillStyle=gl;x.beginPath();x.arc(0,0,s*.85,0,7);x.fill();
+  x.rotate(r);x.fillStyle='rgba(60,30,0,.25)';x.fillRect(-w/2+2,-w/2+4,w,w);
+  const g=x.createLinearGradient(-w/2,-w/2,w/2,w/2);g.addColorStop(0,'#fff1a8');g.addColorStop(.45,'#ffc93a');g.addColorStop(1,'#d48a10');x.fillStyle=g;x.beginPath();x.roundRect(-w/2,-w/2,w,w,4);x.fill();x.strokeStyle='#a8650a';x.lineWidth=1.5;x.stroke();
+  x.fillStyle='#e0413a';x.fillRect(-w*.08,-w/2,w*.16,w);x.fillRect(-w/2,-w*.08,w,w*.16);
+  x.fillStyle='#f0554b';for(const q of[-1,1]){x.beginPath();x.ellipse(q*w*.17,-w*.56,w*.17,w*.1,q*.5,0,7);x.fill()}x.fillStyle='#b82a24';x.beginPath();x.arc(0,-w*.53,w*.07,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.55)';x.fillRect(-w/2+3,-w/2+3,w*.22,3);x.restore();
+  // twinkles around it
+  for(let k=0;k<3;k++){const a=t*1.7+k*2.1,R=s*.62,px=X+Math.cos(a)*R,py=Y+Math.sin(a)*R,q=2+1.6*Math.sin(t*6+k);x.fillStyle='#fffbe0';x.beginPath();x.moveTo(px,py-q*2);x.lineTo(px+q*.5,py);x.lineTo(px,py+q*2);x.lineTo(px-q*.5,py);x.fill();x.beginPath();x.moveTo(px-q*2,py);x.lineTo(px,py+q*.5);x.lineTo(px+q*2,py);x.lineTo(px,py-q*.5);x.fill()}
+}
+// a rain drop from the spring shower, with a little drop beside it
+function dvDrop(x,X,Y,s,still){
+  const one=(X,Y,s,a)=>{x.save();x.translate(X,Y);x.globalAlpha*=a;const g=x.createLinearGradient(-s*.3,-s*.4,s*.3,s*.4);g.addColorStop(0,'#d8f2ff');g.addColorStop(.55,'#6cc0f2');g.addColorStop(1,'#2a86cc');x.fillStyle=g;
+    x.beginPath();x.moveTo(0,-s*.55);x.bezierCurveTo(s*.12,-s*.3,s*.34,-s*.05,s*.34,s*.15);x.arc(0,s*.15,s*.34,0,Math.PI);x.bezierCurveTo(-s*.34,-s*.05,-s*.12,-s*.3,0,-s*.55);x.fill();x.strokeStyle='#1f6fae';x.lineWidth=1.3;x.stroke();
+    x.fillStyle='rgba(255,255,255,.8)';x.beginPath();x.ellipse(-s*.13,s*.06,s*.06,s*.13,.3,0,7);x.fill();x.restore()};
+  if(!still){x.strokeStyle='rgba(120,190,240,.55)';x.lineWidth=1.5;x.beginPath();for(const q of[-.25,0,.25]){x.moveTo(X+q*s,Y-s*.8);x.lineTo(X+q*s,Y-s*1.35)}x.stroke()}
+  one(X,Y,s,1);one(X+s*.48,Y-s*.32,s*.42,.9);one(X-s*.42,Y-s*.55,s*.3,.8);
+}
+// any of the falling things
+function dvItem(x,c,X,Y,s,r,kv,t){
+  if(c==='tin')tgp(x,'img/9afce97bedde.webp',X,Y,s,{r});else if(c==='honey')tgp(x,'img/1c5cc6e774ac.webp',X,Y,s,{r});else if(c==='seed')dvSeed(x,X,Y,s,r,kv||0);
+  else if(c==='flour')dvFlour(x,X,Y,s,r);else if(c==='gold')dvGold(x,X,Y,s,r,t||0);else dvDrop(x,X,Y,s);
+}
+function dvCloud(x,X,Y,s,a){x.save();x.globalAlpha*=a;x.fillStyle='#fff';for(const[q,w,r]of[[0,0,12],[14,3,9],[-14,3,9],[7,-7,10],[-6,-5,8]]){x.beginPath();x.arc(X+q*s,Y+w*s,r*s,0,7);x.fill()}x.restore()}
+// the storefront: false front with the big sign, an awning, a shop window and the door
+function dvStore(b,x){
+  const{W,H,t}=b,R=W*.66,top=H*.12,gy=dvGy(b);
+  // the clapboard wall
+  x.save();x.beginPath();x.moveTo(0,top+H*.05);x.lineTo(W*.05,top+H*.05);x.lineTo(W*.05,top);x.lineTo(R-W*.05,top);x.lineTo(R-W*.05,top+H*.05);x.lineTo(R,top+H*.05);x.lineTo(R,gy);x.lineTo(0,gy);x.closePath();x.clip();
+  const wg=x.createLinearGradient(0,top,0,gy);wg.addColorStop(0,'#cfe8c6');wg.addColorStop(1,'#a9cf9c');x.fillStyle=wg;x.fillRect(0,top,R,gy-top);
+  for(let y=top+4;y<gy;y+=9){x.fillStyle='rgba(60,100,50,.18)';x.fillRect(0,y,R,1.4);x.fillStyle='rgba(255,255,255,.22)';x.fillRect(0,y+1.4,R,1)}
+  x.fillStyle='rgba(255,250,220,.25)';x.fillRect(0,top,R,H*.04);x.restore();
+  // trim on the edges and the cap of the false front
+  const trim=(X,Y,w,h)=>{const g=x.createLinearGradient(X,0,X+w,0);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#ddd0b4');x.fillStyle=g;x.fillRect(X,Y,w,h)};
+  trim(W*.05-2,top-5,R-W*.1+4,6);trim(W*.05-2,top,5,H*.05);trim(R-W*.05-3,top,5,H*.05);trim(R-5,top+H*.05,5,gy-top-H*.05);
+  // the big sign
+  const sx=W*.08,sy=top+H*.025,sw=R-W*.16,sh=H*.1;x.fillStyle='rgba(40,20,0,.25)';x.fillRect(sx+3,sy+4,sw,sh);tgWood(x,sx,sy,sw,sh,.12);x.strokeStyle='#fff3d6';x.lineWidth=2.5;x.strokeRect(sx+4,sy+4,sw-8,sh-8);
+  tgt(x,"FORD'S",sx+sw/2,sy+sh*.37,tgFit(x,"FORD'S",sh*.44,sw*.8),'#ffd84a','#4a2409');tgt(x,'GENERAL STORE',sx+sw/2,sy+sh*.74,tgFit(x,'GENERAL STORE',sh*.24,sw*.8),'#fff3d6','#4a2409');
+  // two small windows upstairs with flower boxes
+  const uy=sy+sh+H*.03,uh=H*.08;for(const q of[.22,.68]){const ux=R*q-W*.06,uw=W*.12;x.fillStyle='#fffaf0';x.fillRect(ux-3,uy-3,uw+6,uh+6);const g=x.createLinearGradient(ux,uy,ux+uw,uy+uh);g.addColorStop(0,'#bfe6fa');g.addColorStop(1,'#78b6d8');x.fillStyle=g;x.fillRect(ux,uy,uw,uh);
+    x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.moveTo(ux+3,uy+uh-3);x.lineTo(ux+uw*.45,uy+3);x.lineTo(ux+uw*.6,uy+3);x.lineTo(ux+uw*.15,uy+uh-3);x.fill();x.fillStyle='#fffaf0';x.fillRect(ux+uw/2-1.5,uy,3,uh);
+    x.fillStyle='#a0522d';x.fillRect(ux-4,uy+uh+2,uw+8,6);for(let k=0;k<5;k++){x.fillStyle=['#ff8fb1','#ffd84a','#fff','#ff6f91','#c89cf0'][k];x.beginPath();x.arc(ux+2+k*(uw-4)/4,uy+uh+1+Math.sin(k*2)*1.5,2.6,0,7);x.fill()}}
+  // the awning: red and cream stripes with a scalloped edge
+  const ay=H*.4,ah=H*.065,ax=W*.02,aw=R-W*.04,n=9,sw2=aw/n;x.fillStyle='rgba(30,40,10,.2)';x.fillRect(ax,ay+ah,aw,H*.03);
+  for(let k=0;k<n;k++){const X=ax+k*sw2;x.fillStyle=k%2?'#fff4e0':'#e0504a';x.beginPath();x.moveTo(X+sw2*.12,ay);x.lineTo(X+sw2*.88,ay);x.lineTo(X+sw2,ay+ah);x.arc(X+sw2/2,ay+ah,sw2/2,0,Math.PI);x.closePath();x.fill()}
+  const ag=x.createLinearGradient(0,ay,0,ay+ah+sw2/2);ag.addColorStop(0,'rgba(255,255,255,.25)');ag.addColorStop(.5,'rgba(255,255,255,0)');ag.addColorStop(1,'rgba(80,0,0,.18)');x.fillStyle=ag;x.fillRect(ax,ay,aw,ah+sw2/2);x.fillStyle='#b8322e';x.fillRect(ax+sw2*.1,ay-3,aw-sw2*.2,4);
+  // the shop window, goods on shelves inside
+  const wx=W*.04,wy=ay+ah+sw2/2+6,ww=W*.3,wh=gy-wy-H*.06;x.fillStyle='#fffaf0';x.fillRect(wx-4,wy-4,ww+8,wh+8);const ig=x.createLinearGradient(0,wy,0,wy+wh);ig.addColorStop(0,'#5a4030');ig.addColorStop(1,'#3a281c');x.fillStyle=ig;x.fillRect(wx,wy,ww,wh);
+  for(let r=0;r<2;r++){const yy=wy+wh*(.48+r*.47);x.fillStyle='#b98a55';x.fillRect(wx,yy,ww,3);for(let k=0;k<4;k++){const X=wx+ww*(.14+k*.24),s=wh*.32;if((k+r)%2)tgp(x,'img/9afce97bedde.webp',X,yy,s,{up:1});else tgp(x,'img/1c5cc6e774ac.webp',X,yy,s,{up:1})}}
+  x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.moveTo(wx,wy+wh*.7);x.lineTo(wx+ww*.5,wy);x.lineTo(wx+ww*.68,wy);x.lineTo(wx,wy+wh);x.fill();x.fillStyle='#fffaf0';x.fillRect(wx+ww/2-1.5,wy,3,wh);
+  x.fillStyle='#8f4f24';x.fillRect(wx-6,wy+wh+3,ww+12,H*.035);tgp(x,'img/ff6ddeeb839c.webp',wx+ww*.25,wy+wh+5,ww*.36,{up:1});tgp(x,'img/ff6ddeeb839c.webp',wx+ww*.72,wy+wh+5,ww*.36,{up:1,f:1});
+  // the door, with OPEN hanging in its window
+  const dx=W*.4,dw=W*.17,dy=ay+ah+sw2/2+2;x.fillStyle='#fffaf0';x.fillRect(dx-4,dy-4,dw+8,gy-dy+4);const dg=x.createLinearGradient(dx,0,dx+dw,0);dg.addColorStop(0,'#3f7a5a');dg.addColorStop(1,'#2c5a40');x.fillStyle=dg;x.fillRect(dx,dy,dw,gy-dy);
+  x.fillStyle='#bfe6fa';x.fillRect(dx+dw*.15,dy+5,dw*.7,(gy-dy)*.38);x.fillStyle='rgba(255,255,255,.4)';x.fillRect(dx+dw*.2,dy+8,dw*.12,(gy-dy)*.3);x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=1;x.strokeRect(dx+dw*.15,dy+(gy-dy)*.55,dw*.7,(gy-dy)*.35);
+  x.fillStyle='#ffd84a';x.beginPath();x.arc(dx+dw*.82,dy+(gy-dy)*.5,2.6,0,7);x.fill();
+  const sw3=dw*.62,sx3=dx+dw/2,sy3=dy+(gy-dy)*.24+Math.sin(t*1.4)*.8;x.strokeStyle='#5a3a1a';x.lineWidth=1;x.beginPath();x.moveTo(sx3-sw3*.3,sy3-6);x.lineTo(sx3,sy3-13);x.lineTo(sx3+sw3*.3,sy3-6);x.stroke();
+  tgPlate(x,sx3-sw3/2,sy3-7,sw3,14,'#fff3d6','#8a5a2a',3);x.fillStyle='#c0392b';x.font='900 '+tgFit(x,'OPEN',10,sw3-6)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('OPEN',sx3,sy3);
+}
+// bunting strung across the street, swaying in the breeze
+function dvBunting(b,x){
+  const{W,H,t}=b,y0=H*.265,cols=['#e0504a','#ffd84a','#7cc25a','#6cb8e8','#f08bb0'],sway=Math.sin(t*1.3)*2+b.w*.06;
+  const at=k=>[k*W,y0+Math.sin(k*Math.PI)*H*.06+k*H*.02];x.strokeStyle='#7a5a32';x.lineWidth=1.4;x.beginPath();for(let k=0;k<=20;k++){const[p,q]=at(k/20);k?x.lineTo(p,q):x.moveTo(p,q)}x.stroke();
+  for(let k=0;k<11;k++){const u=(k+.5)/11,[X,Y]=at(u),w=W*.042;x.fillStyle=cols[k%5];x.beginPath();x.moveTo(X-w,Y);x.lineTo(X+w,Y);x.lineTo(X+sway*(1+(k%3)*.3),Y+w*2.2);x.closePath();x.fill();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.moveTo(X-w,Y);x.lineTo(X-w*.3,Y);x.lineTo(X+sway,Y+w*1.6);x.fill()}
+}
+// the delivery wagon, the tall stack of goods on it, and the calm donkey hitched in front
+function dvWagon(b,x){
+  const{W,H,t}=b,gy=dvGy(b),bedY=H*.6,bx=W*.62,bw=W*.45,rw=H*.07,top=dvStackTop(b),sx=dvStackX(b),j=b.jolt;
+  // the donkey stands happily, ears up, eating a little
+  const dx=W*.5,dsc=1+Math.sin(t*1.6)*.008;tgSh(x,dx,gy+2,H*.24,.25);tgp(x,'img/328144c594ce.webp',dx,gy+4,H*.27,{up:1,sy:dsc});
+  // the shafts from the wagon to the donkey's harness
+  x.strokeStyle='#6a3d1a';x.lineWidth=4;x.lineCap='round';x.beginPath();x.moveTo(bx+6,bedY+H*.045);x.lineTo(dx+H*.02,gy-H*.14);x.stroke();x.strokeStyle='rgba(255,220,170,.4)';x.lineWidth=1.2;x.beginPath();x.moveTo(bx+6,bedY+H*.04);x.lineTo(dx+H*.02,gy-H*.145);x.stroke();x.lineCap='butt';
+  // the stack: sways a little each time something tumbles off
+  x.save();x.translate(sx,bedY);x.rotate(Math.sin(t*22)*.03*j+Math.sin(t*1.1)*.006);x.translate(-sx,-bedY);
+  const lv=Math.max(1,Math.round((bedY-top)/(H*.088))),lh=(bedY-top)/lv;
+  for(let k=0;k<lv;k++){const y=bedY-(k+1)*lh,w=bw*(.78-k*.07),X=sx-w/2+(k%2?4:-3);
+    if(k%2===0){const n=Math.max(1,Math.round(w/(lh*1.05)));for(let q=0;q<n;q++)tgp(x,'img/0a3dd0830b39.webp',X+(q+.5)*w/n,y+lh,Math.min(lh*1.15,w/n*1.02),{up:1})}
+    else{const n=Math.max(2,Math.round(w/(lh*.8)));for(let q=0;q<n;q++)dvFlour(x,X+(q+.5)*w/n,y+lh*.52,lh*1.05,(q%2?.08:-.08))}}
+  // the top: a few loose tins and seed packets, ready to tumble
+  tgp(x,'img/9afce97bedde.webp',sx-10,top+2,H*.06,{up:1,r:-.15});dvSeed(x,sx+12,top-6,H*.06,.35,1);tgp(x,'img/1c5cc6e774ac.webp',sx+28,top+2,H*.055,{up:1,r:.2});
+  // ropes over the stack
+  x.strokeStyle='#c9a26a';x.lineWidth=2;x.beginPath();x.moveTo(sx-bw*.38,bedY);x.quadraticCurveTo(sx-bw*.1,(bedY+top)/2,sx+bw*.06,top+8);x.moveTo(sx+bw*.4,bedY);x.quadraticCurveTo(sx+bw*.15,(bedY+top)/2,sx-bw*.05,top+10);x.stroke();
+  x.restore();
+  // the wagon bed
+  x.fillStyle='rgba(30,20,5,.25)';x.fillRect(bx,bedY+H*.055,bw,6);tgWood(x,bx,bedY,bw,H*.055,.05);x.fillStyle='rgba(255,230,180,.35)';x.fillRect(bx,bedY,bw,2);
+  x.fillStyle='#c0392b';x.fillRect(bx,bedY+H*.045,bw,3);
+  // two spoked wheels, and the little stone the wagon bumped over
+  for(const wx of[bx+bw*.2,bx+bw*.72]){const wy=gy-rw+2;x.fillStyle='rgba(20,14,4,.2)';x.beginPath();x.ellipse(wx,gy+2,rw,rw*.18,0,0,7);x.fill();
+    x.strokeStyle='#5a3412';x.lineWidth=5;x.beginPath();x.arc(wx,wy,rw-3,0,7);x.stroke();x.strokeStyle='#b8783c';x.lineWidth=2;x.beginPath();x.arc(wx,wy,rw-3,0,7);x.stroke();
+    x.strokeStyle='#8a5225';x.lineWidth=2.2;for(let k=0;k<8;k++){const a=k*.785;x.beginPath();x.moveTo(wx,wy);x.lineTo(wx+Math.cos(a)*(rw-4),wy+Math.sin(a)*(rw-4));x.stroke()}x.fillStyle='#e0a020';x.beginPath();x.arc(wx,wy,4,0,7);x.fill()}
+  const st=bx+bw*.2-rw-8;x.fillStyle='#9a9a92';x.beginPath();x.ellipse(st,gy-3,7,5,0,Math.PI,0);x.fill();x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.ellipse(st-2,gy-6,2.5,1.2,0,0,7);x.fill();
+}
+// Mr. Ford's crate: back wall, the goods piled inside, then the slatted front
+function dvCrate(b,x){
+  const{H,t}=b,bw=b.bw,bh=bw*.58,sq=1-.08*b.bump,X=b.x,yb=H-12;x.save();x.translate(X,yb);x.rotate(clamp(b.tilt,-.15,.15));x.scale(1+.04*b.bump,sq);
+  tgSh(x,0,2,bw*1.15,.35);
+  // the inside: a dark back wall a little higher than the front
+  const ig=x.createLinearGradient(0,-bh-8,0,-bh+14);ig.addColorStop(0,'#7a4a22');ig.addColorStop(1,'#3a200c');x.fillStyle=ig;x.beginPath();x.roundRect(-bw/2+4,-bh-9,bw-8,24,3);x.fill();x.fillStyle='#a8703c';x.fillRect(-bw/2+4,-bh-9,bw-8,3);
+  // the goods inside, piling up as the crate fills
+  const n=b.stack.length,k=Math.min(1,n/Math.max(1,b.goods)),py=-bh+3-k*20,s=bw*.27,last=b.stack.slice(-8),back=last.slice(0,Math.max(0,last.length-4)),front=last.slice(-4);
+  const row=(R,Y,o)=>R.forEach((p,i)=>dvItem(x,p.c,(i-1.5)*bw*.22+o,Y,s*(p.c==='flour'?1.05:p.c==='seed'?.85:.95),p.r,p.kv,t));if(n>4)row(n>=8?back:back,py-8,bw*.1);row(front,py,0);
+  // the slatted front of the crate
+  const fy=-bh,pl=bh/3;x.fillStyle='#8a5a2c';x.fillRect(-bw/2,fy,bw,bh);for(let q=0;q<3;q++){const g=x.createLinearGradient(0,fy+q*pl,0,fy+(q+1)*pl);g.addColorStop(0,'#e0a868');g.addColorStop(.5,'#c88a4c');g.addColorStop(1,'#a06a34');x.fillStyle=g;x.beginPath();x.roundRect(-bw/2,fy+q*pl+.8,bw,pl-1.6,2);x.fill();x.fillStyle='rgba(90,45,10,.25)';for(let z=0;z<3;z++)x.fillRect(-bw/2+bw*(.15+z*.3),fy+q*pl+pl*.35,bw*.14,1)}
+  x.strokeStyle='#8a5225';x.lineWidth=bw*.07;x.beginPath();x.moveTo(-bw/2+bw*.1,-3);x.lineTo(bw/2-bw*.1,fy+3);x.stroke();
+  for(const q of[-1,1]){const g=x.createLinearGradient(q*bw/2-bw*.06,0,q*bw/2+bw*.06,0);g.addColorStop(0,'#b67a40');g.addColorStop(1,'#7a4a1e');x.fillStyle=g;x.fillRect(q*bw/2-(q<0?0:bw*.11),fy-1,bw*.11,bh+1);x.fillStyle='#4a3a2a';x.beginPath();x.arc(q*(bw/2-bw*.055),fy+5,1.6,0,7);x.arc(q*(bw/2-bw*.055),-5,1.6,0,7);x.fill()}
+  x.fillStyle='rgba(255,240,200,.5)';x.fillRect(-bw/2,fy,bw,2);x.strokeStyle='#5a3412';x.lineWidth=1.5;x.strokeRect(-bw/2,fy,bw,bh);
+  tgt(x,"FORD'S",0,fy+bh*.52,Math.min(14,bw*.15),'#fff3d6','#5a3412');x.restore();
+}
+function dvDraw(b,x){
+  const{W,H,t}=b,gy=dvGy(b);x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();
+  // a sunny spring sky
+  const sk=x.createLinearGradient(0,0,0,gy);sk.addColorStop(0,'#7cc8f2');sk.addColorStop(.7,'#cdeeff');sk.addColorStop(1,'#eaf8ff');x.fillStyle=sk;x.fillRect(0,0,W,gy);
+  const sun=x.createRadialGradient(W*.9,H*.04,4,W*.9,H*.04,W*.45);sun.addColorStop(0,'rgba(255,250,210,1)');sun.addColorStop(.12,'rgba(255,240,170,.7)');sun.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=sun;x.fillRect(0,0,W,gy);
+  dvCloud(x,((W*.3+t*5)%(W+80))-40,H*.06,.9,.9);dvCloud(x,((W*.75+t*3)%(W+80))-40,H*.13,.65,.8);
+  // a blossom tree and soft hills behind the store
+  x.fillStyle='#a8d88a';x.beginPath();x.moveTo(0,gy);x.quadraticCurveTo(W*.4,H*.45,W,H*.52);x.lineTo(W,gy);x.fill();
+  x.fillStyle='#7a5032';x.fillRect(W*.72,H*.36,6,H*.2);for(const[p,q,r,c]of[[.73,.33,.07,'#ffc6da'],[.68,.36,.05,'#ffb3cc'],[.78,.35,.055,'#ffd7e4'],[.74,.29,.05,'#ffe0ea']]){x.fillStyle=c;x.beginPath();x.arc(W*p,H*q,W*r,0,7);x.fill()}
+  dvStore(b,x);dvBunting(b,x);
+  // a strip of grass and flowers at the foot of the store
+  tgbg(x,'img/ae664e5431a5.webp',0,gy-H*.03,W,H*.035,.02,.5);
+  dvWagon(b,x);
+  // the boardwalk
+  tgWood(x,0,gy,W,H-gy,.0);const bg=x.createLinearGradient(0,gy,0,H);bg.addColorStop(0,'rgba(255,230,180,.4)');bg.addColorStop(.15,'rgba(255,230,180,0)');bg.addColorStop(1,'rgba(40,15,0,.3)');x.fillStyle=bg;x.fillRect(0,gy,W,H-gy);
+  x.fillStyle='rgba(60,25,5,.35)';for(let X=34;X<W;X+=68){x.fillRect(X,gy,1.5,H-gy)}x.fillStyle='rgba(255,240,200,.7)';x.fillRect(0,gy,W,2);x.fillStyle='rgba(40,15,0,.25)';x.fillRect(0,gy+2,W,3);
+  // the barrow by the door
+  tgp(x,'img/dba3158c609c.webp',W*.12,gy+6,H*.13,{up:1,f:1,a:.95});
+  // things that fell on the boardwalk lie there a moment, rain makes little ripples
+  for(const p of b.lie){x.globalAlpha=clamp((2.4-p.t)*2,0,1);dvItem(x,p.c,p.x,H-26,DVK[p.c].s*.85,p.r,p.kv,t);x.globalAlpha=1}
+  for(const p of b.rip){const k=p.t/.8;x.strokeStyle='rgba(140,200,240,'+(1-k)+')';x.lineWidth=2;x.beginPath();x.ellipse(p.x,H-20,6+k*22,2+k*5,0,0,7);x.stroke()}
+  for(const p of b.fly)dvItem(x,p.c,p.x,p.y,DVK[p.c].s,p.r,p.kv,t);
+  dvCrate(b,x);
+  // the breeze: soft white swirls
+  if(Math.abs(b.w)>14){x.strokeStyle='rgba(255,255,255,'+Math.min(.5,(Math.abs(b.w)-14)/40)+')';x.lineWidth=2;x.beginPath();for(let i=0;i<5;i++){const y=H*.12+i*H*.13,X=((t*300*Math.sign(b.w)+i*97)%(W+160)+W+160)%(W+160)-80;x.moveTo(X,y);x.bezierCurveTo(X+22,y-6,X+48,y+6,X+74,y)}x.stroke()}
+  // rain clouds where a drop is coming
+  for(const p of b.puff){const a=p.t<.2?p.t*5:Math.max(0,(1.4-p.t)/1.2);x.save();x.globalAlpha=a;dvCloud(x,p.x,14,.8,1);x.fillStyle='rgba(160,175,190,.5)';x.beginPath();x.ellipse(p.x,20,16,5,0,0,7);x.fill();x.restore()}
+  // the falling things, tossed off the stack first
+  for(const a of b.on){if(a.hold>0)continue;let X=a.x,Y=a.y,r=a.r;if(a.toss>0){const k=1-a.toss/.5,e=tgEase(k);X=a.sx+(a.x-a.sx)*e;Y=a.sy+(a.y-a.sy)*k-Math.sin(k*Math.PI)*45;r=k*6.3*(a.x<a.sx?-1:1)*.5}
+    const s=DVK[a.c].s;x.save();x.shadowColor='rgba(0,0,0,.3)';x.shadowBlur=6;x.shadowOffsetY=3;dvItem(x,a.c,X,Y,s,r,a.kv,t);x.restore()}
+  if(b.tut)dvTut(b,x);
+  x.restore();
+}
+// how to play, until the first touch: what to catch, what to let fall, and a hand that slides the crate
+function dvTut(b,x){
+  const{W,H,t}=b,cw=Math.min(W-24,330),cx0=(W-cw)/2,cy=H*.17,sh=b.lost?0:1,ch=sh?134:80;
+  x.fillStyle='rgba(60,30,8,.25)';x.beginPath();x.roundRect(cx0+2,cy+3,cw,ch,12);x.fill();tgPlate(x,cx0,cy,cw,ch,'#fffaea','#c9963e',12);
+  const L=[['Slide the crate to catch the goods!','800 ','#5a2e08']].concat(sh?[['Catch honey jars in the middle, gently.','600 ','#8a5a1c'],['A gold parcel wipes out a miss.','600 ','#8a5a1c']]:[]);
+  L.forEach(([s,w,c],i)=>{x.font=w+tgFit(x,s,15,cw-20)+'px system-ui,sans-serif';x.fillStyle=c;x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,cy+16+i*19)});
+  // catch these, not these
+  const ry=cy+(sh?84:46),ks=['tin','flour','seed','honey','gold'],iw=Math.min(36,cw/9);ks.forEach((c,i)=>{const X=cx0+cw*.08+i*iw*1.08+iw/2;dvItem(x,c,X,ry,iw*(c==='seed'?.85:1),0,i%3,t)});
+  const ok=cx0+cw*.08+5*iw*1.08+4;tgt(x,'✓',ok+6,ry,18,'#5cc43a','#245a12');const rx=cx0+cw*.82;dvDrop(x,rx,ry+3,iw*.8,1);tgt(x,'✕',rx+iw*.62,ry,18,'#ff6a5a','#6a1a10');
+  if(sh){x.font='700 '+tgFit(x,'Catch these',12,cw*.5)+'px system-ui,sans-serif';x.fillStyle='#4e8f32';x.fillText('Catch these',cx0+cw*.08+2.7*iw*1.08,ry+29);x.fillStyle='#c0392b';x.fillText("Let rain fall",rx,ry+29)}
+  // a hand that slides along under the crate
+  const p=Math.sin(t*2.4),fx=b.x+p*b.bw*.45,fy=H-26,pl=.75+.25*Math.sin(t*5);x.globalAlpha=.95;x.font='34px system-ui';x.textAlign='center';x.fillText('👆',fx,fy+6);
+  x.strokeStyle='rgba(255,255,255,'+pl+')';x.lineWidth=3;x.beginPath();x.moveTo(b.x-b.bw*.55,fy-26);x.lineTo(b.x+b.bw*.55,fy-26);x.stroke();for(const q of[-1,1]){x.beginPath();x.moveTo(b.x+q*b.bw*.55,fy-26);x.lineTo(b.x+q*b.bw*.55-q*8,fy-32);x.moveTo(b.x+q*b.bw*.55,fy-26);x.lineTo(b.x+q*b.bw*.55-q*8,fy-20);x.stroke()}
+  tgt(x,'Slide the crate',clamp(b.x,70,W-70),dvRim(b)-30,17*(1+.04*pl),'#fff6c0');x.globalAlpha=1;
+}
+const DVGAME={id:'dcatch',t:'📦 Delivery Day',tip:'Slide the crate to catch the goods. Let the rain drops fall!',cls:'g-dcatch',
+  pics:['img/0a3dd0830b39.webp','img/9afce97bedde.webp','img/1c5cc6e774ac.webp','img/ff6ddeeb839c.webp','img/328144c594ce.webp','img/dba3158c609c.webp','img/ae664e5431a5.webp','img/d7dd720bbc68.webp'],step:dvStep,draw:dvDraw,after:dvAfter,init:dvInit,
+  down:(b,X)=>{b.run=true;b.tut=0;dvAim(b,X)},move:(b,X)=>{if(b.held||!b.touch)dvAim(b,X)}
+};
+GI.dcatch='img/0a3dd0830b39.webp';SG.dcatch={t:DVGAME.t,f:(k,t,o)=>tgOpen(DVGAME,k,t,o)};
+
+// ---- Book Two, chapter 4 mystery: Mr. Ford's Safe. He forgot the numbers, but he always hid them in his ledger ----
+// every clue gives one number, from things you can read or count: the ledger page, the shelf, a receipt, or a number before it.
+// each puzzle is made fresh, then every possible code is tried: it is only used if exactly one code fits every clue
+const SFH='"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE","Marker Felt",sans-serif',SFN=40,SFS=Math.PI*2/SFN;
+const SFD=['Monday','Tuesday','Wednesday','Thursday','Friday'],SFO=['1st','2nd','3rd','4th'],SFWHO=['Mrs. Hill','Mr. Pike','Miss Rose','Old Sam'];
+// the ledger columns: key, short name, what is counted, picture
+const SFI=[['h','honey','honey jars','img/1c5cc6e774ac.webp'],['p','peaches','peach tins','img/9afce97bedde.webp'],['f','flowers','flower bunches','img/ff6ddeeb839c.webp']];
+const SFMAE=['20 packets of lavender seed','— for the blank patch.','Don\'t tell Bea yet!','— M.'];
+const sfR=n=>Math.random()*n|0,sfNear=(t,c)=>t+Math.PI*2*Math.round((c-t)/(Math.PI*2));
+// the shop: the shelf and the year stay the same, a new ledger week and receipt for each lock
+function sfShop(){const sh=[0,1].map(()=>{const t=1+sfR(5);return{t,j:sfR(Math.min(3,6-t)+1)}});return{yr:21+sfR(39),sh}}
+function sfWeek(E,wk){
+  E.wk=wk;E.L=SFD.map(()=>({h:1+sfR(9),p:1+sfR(9),f:1+sfR(9)}));
+  let a,pa,c,pc;do{a=1+sfR(3);pa=2+sfR(7);c=1+sfR(3);pc=2+sfR(7)}while(a*pa+c*pc>39||pa===pc);E.rc={who:SFWHO[sfR(4)],a,pa,c,pc};return E;
+}
+// ---- the kinds of clue. lv: 0 simple, 1 a little sum, 2 a real puzzle. f: does a number fit what the clue says (c: the numbers before it) ----
+const SFK={
+  read:(E)=>{const d=sfR(5),q=tgPick(SFI),n=E.L[d][q[0]];return{lv:0,t:sfCap(q[2])+' sold on '+SFD[d]+'.',v:()=>n,f:v=>v===E.L[d][q[0]],why:()=>'In the ledger, '+SFD[d]+' has '+n+' in the '+q[1]+' column.',hot:[['cell',d,q[0]]]}},
+  shelf:(E)=>{const s=sfR(2),j=Math.random()<.4&&E.sh[s].j>0,n=j?E.sh[s].j:E.sh[s].t,w=j?'honey jars':'tins',S=s?'bottom':'top';return{lv:0,t:sfCap(w)+' on the '+S+' shelf.',v:()=>n,f:v=>v===(j?E.sh[s].j:E.sh[s].t),why:()=>'There '+(n===1?'is ':'are ')+n+' '+(n===1?w.replace(/s$/,''):w)+' on the '+S+' shelf.',hot:[['shelf',s]]}},
+  twice:(E,i)=>{if(!i)return null;const j=sfR(i);return{lv:0,rel:1,t:'Twice the '+SFO[j]+' number.',v:c=>2*c[j],f:(v,c)=>v===2*c[j],why:c=>'The '+SFO[j]+' number is '+c[j]+'. Twice '+c[j]+' is '+2*c[j]+'.',hot:[['slot',j]]}},
+  more:(E,i)=>{if(!i)return null;const j=sfR(i),k=2+sfR(8);return{lv:0,rel:1,t:k+' more than the '+SFO[j]+' number.',v:c=>c[j]+k,f:(v,c)=>v===c[j]+k,why:c=>'The '+SFO[j]+' number is '+c[j]+'. '+c[j]+' and '+k+' more is '+(c[j]+k)+'.',hot:[['slot',j]]}},
+  two:(E)=>{const[d1,d2]=mix([0,1,2,3,4]).slice(0,2).sort((u,v)=>u-v),q=tgPick(SFI),a=E.L[d1][q[0]],c=E.L[d2][q[0]];return{lv:1,t:sfCap(q[2])+' sold on '+SFD[d1]+' and '+SFD[d2]+', added.',v:()=>a+c,f:v=>v===E.L[d1][q[0]]+E.L[d2][q[0]],why:()=>SFD[d1]+' sold '+a+' and '+SFD[d2]+' sold '+c+'. '+a+' + '+c+' = '+(a+c)+'.',hot:[['cell',d1,q[0]],['cell',d2,q[0]]]}},
+  diff:(E)=>{const[d1,d2]=mix([0,1,2,3,4]).slice(0,2),q=tgPick(SFI),a=E.L[d1][q[0]],c=E.L[d2][q[0]];if(a<=c)return null;return{lv:1,t:sfCap(q[2])+' sold on '+SFD[d1]+', take away '+SFD[d2]+'\'s.',v:()=>a-c,f:v=>v===E.L[d1][q[0]]-E.L[d2][q[0]],why:()=>SFD[d1]+' sold '+a+' and '+SFD[d2]+' sold '+c+'. '+a+' take away '+c+' is '+(a-c)+'.',hot:[['cell',d1,q[0]],['cell',d2,q[0]]]}},
+  tins:(E)=>{const a=E.sh[0].t,c=E.sh[1].t;return{lv:1,t:'All the tins on both shelves.',v:()=>a+c,f:v=>v===E.sh[0].t+E.sh[1].t,why:()=>a+' tins on top and '+c+' on the bottom. '+a+' + '+c+' = '+(a+c)+'.',hot:[['shelf',0],['shelf',1]]}},
+  all:(E)=>{const s=sfR(2),S=s?'bottom':'top',o=E.sh[s];if(!o.j)return null;return{lv:1,t:'Everything on the '+S+' shelf, tins and jars.',v:()=>o.t+o.j,f:v=>v===E.sh[s].t+E.sh[s].j,why:()=>'The '+S+' shelf has '+o.t+' tin'+(o.t>1?'s':'')+' and '+o.j+' jar'+(o.j>1?'s':'')+'. That is '+(o.t+o.j)+'.',hot:[['shelf',s]]}},
+  year:(E)=>{const y=E.yr,lo=Math.max(1,y-39),k=lo+sfR(y-5-lo+1);return{lv:1,t:'The year the store opened (last two numbers), take away '+k+'.',v:()=>y-k,f:v=>v===E.yr-k,why:()=>'The ledger says the store opened in 19'+y+'. '+y+' take away '+k+' is '+(y-k)+'.',hot:[['year']]}},
+  sum:(E,i)=>{if(i<2)return null;const[a,c]=mix([...Array(i).keys()]).slice(0,2).sort((u,v)=>u-v);return{lv:1,rel:1,t:'The '+SFO[a]+' and '+SFO[c]+' numbers, added.',v:q=>q[a]+q[c],f:(v,q)=>v===q[a]+q[c],why:q=>'The '+SFO[a]+' is '+q[a]+' and the '+SFO[c]+' is '+q[c]+'. '+q[a]+' + '+q[c]+' = '+(q[a]+q[c])+'.',hot:[['slot',a],['slot',c]]}},
+  half:(E,i)=>{if(!i)return null;const j=sfR(i);return{lv:1,rel:1,t:'Half the '+SFO[j]+' number.',v:c=>c[j]/2,f:(v,c)=>v*2===c[j],why:c=>'The '+SFO[j]+' number is '+c[j]+'. Half of '+c[j]+' is '+c[j]/2+'.',hot:[['slot',j]]}},
+  week:(E)=>{const q=tgPick(SFI),L=E.L.map(o=>o[q[0]]),n=L.reduce((s,v)=>s+v,0);return{lv:2,t:'All the '+q[2]+' sold this week.',v:()=>n,f:v=>v===E.L.reduce((s,o)=>s+o[q[0]],0),why:()=>L.join(' + ')+' = '+n+'.',hot:[['col',q[0]]]}},
+  most:(E)=>sfBest(E,1),least:(E)=>sfBest(E,0),
+  rc:(E)=>{const r=E.rc,n=r.a*r.pa+r.c*r.pc;return{lv:2,t:r.who+'\'s total, in cents. Add up the receipt!',v:()=>n,f:v=>v===E.rc.a*E.rc.pa+E.rc.c*E.rc.pc,why:()=>r.a+' honey at '+r.pa+'¢ is '+r.a*r.pa+'¢. '+r.c+' peaches at '+r.pc+'¢ is '+r.c*r.pc+'¢. Together, '+n+'¢.',hot:[['rc']]}}
+};
+const sfCap=s=>s[0].toUpperCase()+s.slice(1);
+// the day the most (or fewest) of one thing sold: what else sold that day. Every day that ties counts, so a tie can never sneak through
+function sfBest(E,most){
+  const[q1,q2]=mix(SFI.slice()).slice(0,2),A=E.L.map(o=>o[q1[0]]),m=most?Math.max(...A):Math.min(...A);if(A.filter(v=>v===m).length>1)return null;const d=A.indexOf(m),n=E.L[d][q2[0]];
+  return{lv:2,t:sfCap(q2[2])+' sold on the day the '+(most?'most':'fewest')+' '+q1[1]+' sold.',v:()=>n,f:v=>E.L.some(o=>o[q1[0]]===(most?Math.max:Math.min)(...E.L.map(o=>o[q1[0]]))&&o[q2[0]]===v),
+    why:()=>'The '+(most?'most':'fewest')+' '+q1[1]+' ('+m+') sold on '+SFD[d]+'. That day, '+n+' '+q2[2]+' sold.',hot:[['col',q1[0]],['cell',d,q2[0]]]}
+}
+// how many codes fit every clue (stops counting at 2)
+function sfCount(C,n,lk,sol){let k=0;const c=[],go=i=>{if(k>1)return;if(i===n){k++;return}for(let v=0;v<SFN;v++){if(i===lk&&v!==sol[i])continue;if(C[i].f(v,c)){c[i]=v;go(i+1)}}};go(0);return k}
+// a lock of n numbers. simple: only easy clues. lock: one number Mr. Ford remembers
+function sfMake(n,lock,simple,E){
+  const K=Object.keys(SFK);
+  for(let tries=0;tries<500;tries++){
+    const C=[],sol=[],used={};let rel=0,ok=true;
+    for(let i=0;i<n&&ok;i++){let c=null;
+      for(let g=0;g<40&&!c;g++){const k=tgPick(K),q=SFK[k](E,i);if(!q)continue;q.k=k;if(simple&&q.lv>0)continue;if((used[k]||0)>=(k==='read'||k==='shelf'?2:1))continue;if(q.rel&&rel>=(n>3?2:1))continue;if(!simple&&q.lv===0&&!q.rel&&Math.random()<.5)continue;
+        if(C.some(o=>o.t===q.t))continue;const v=q.v(sol);if(!Number.isInteger(v)||v<1||v>=SFN||sol.includes(v))continue;c=q;sol.push(v)}
+      if(!c)ok=false;else{C.push(c);used[c.k]=(used[c.k]||0)+1;if(c.rel)rel++}}
+    if(!ok)continue;
+    // normal locks need real puzzles in them: a sum or two, and the four-number box at least one hard clue
+    if(!simple&&(C.filter(c=>c.lv>0).length<Math.min(2,n-1)||(n>3&&!C.some(c=>c.lv>1))))continue;
+    const lk=lock?sfR(n):-1;if(sfCount(C,n,lk,sol)!==1)continue;
+    return{n,C,sol,lock:lk};
+  }
+  return null;
+}
+// ---- one lock: 0 the big safe, 1 the cash box inside ----
+function sfRound(b){
+  const L=b.lost,n=b.r===0?(L>=4?2:3):(L>=3?3:4),lock=b.r===0?L>=2:L>=1,simple=L>=2;
+  if(b.r===0)b.E=sfShop();let z=null;while(!z){sfWeek(b.E,b.r?'May 10':'May 3');z=sfMake(n,lock,simple,b.E)}Object.assign(b,z);
+  b.code=b.sol.map((v,i)=>i===b.lock?v:0);b.hinted=b.sol.map(()=>0);b.seen=b.sol.map((v,i)=>i===b.lock?1:0);b.sel=b.lock===0?1:0;b.rot=b.rt=0;b.drag=null;b.ph='play';b.hl=null;b.glow=0;b.hr=0;b.jig=0;b.op=0;b.yt=0;b.pg=b.r?1:0;
+  sfLay(b);tgInfo();
+  tgSay(b.r===0?'Each clue gives one number. Tap a number box, then turn the dial: drag round it, or tap + and −. Then pull the handle!':'The safe is open! Inside is a cash box with '+(n===4?'four':'three')+' numbers. The clues are on the next ledger page.'+(b.lock>=0?' Mr. Ford remembers one.':''));
+}
+// where everything goes on the canvas
+function sfLay(b){
+  const{W,H}=b,x=document.createElement('canvas').getContext('2d'),eh=128,lw=Math.round(W*.55);
+  b.lg={x:6,y:6,w:lw,h:eh};b.shf={x:lw+12,y:6,w:W-lw-18,h:66};b.rcp={x:lw+14,y:77,w:W-lw-22,h:eh-73};
+  const nb={x:8,y:eh+12,w:W-16},tw=nb.w-80,wrap=(t,z)=>{x.font='600 '+z+'px '+SFH;const w=t.split(' '),L=[];let s='';for(const q of w){const u=s?s+' '+q:q;if(x.measureText(u).width>tw&&s){L.push(s);s=q}else s=u}L.push(s);return L};
+  const room=H-nb.y-(b.r?226:208);let z=14,rows;for(;;z-=.5){rows=b.C.map(c=>wrap(c.t,z));const h=rows.reduce((s,L)=>s+L.length*z*1.28+5,0)+30;if(h<=room||z<=10.5)break}
+  let y=nb.y+28;b.ly=rows.map(L=>{const o={y,L,h:L.length*z*1.28};y+=o.h+5;return o});nb.h=y-nb.y+4;b.nb=nb;b.z=z;
+  // the safe (or cash box) fills the rest
+  const top=nb.y+nb.h+10,cash=b.r===1,s={x:10,y:top+(cash?16:0),w:W-20,h:H-top-(cash?16:0)-4};b.sf=s;
+  const d={x:s.x+11,y:s.y+(cash?30:10),w:s.w-22,h:s.h-(cash?38:20)};b.door=d;
+  const sw=Math.min(50,(d.w-30)/b.n-10),sh=34,gap=Math.min(16,(d.w-30-sw*b.n)/(b.n-1||1)),rw=sw*b.n+gap*(b.n-1);b.sl=b.sol.map((_,i)=>[d.x+d.w/2-rw/2+i*(sw+gap),d.y+12,sw,sh]);
+  const t2=d.y+12+sh+10,bot=d.y+d.h-8,R=Math.max(34,Math.min((bot-t2)/2-11,d.w*.2));b.dl={x:d.x+d.w*.43,y:(t2+bot)/2+3,R};
+  b.pm=[[d.x+22,b.dl.y-24,15,1],[d.x+22,b.dl.y+24,15,-1]];b.hd=[d.x+d.w*.83,b.dl.y-6,Math.min(34,d.w*.12)];
+}
+const sfIn=(r,X,Y,m)=>X>r[0]-(m||0)&&X<r[0]+r[2]+(m||0)&&Y>r[1]-(m||0)&&Y<r[1]+r[3]+(m||0);
+function sfSel(b,i){if(i===b.lock){FX.poor();b.pin=1.2;tgSay('Mr. Ford remembers that one. It is already right.');return}if(b.sel!==i){b.sel=i;FX.tap();buzz(6)}b.rt=sfNear(-b.code[i]*SFS,b.rot)}
+function sfSet(b,v){v=(v%SFN+SFN)%SFN;if(v===b.code[b.sel])return;b.code[b.sel]=v;b.seen[b.sel]=1;b.turned=1;const n=performance.now();if(!(n-(b.tk||0)<45)){b.tk=n;tgNote(31,0,.06,.07,'box')}buzz(3)}
+function sfStep(b,d){if(b.sel===b.lock)return;sfSet(b,b.code[b.sel]+d);b.rt-=d*SFS;b.pb=[d,.25]}
+function sfTry(b){
+  if(b.ph!=='play')return;const right=b.code.every((v,i)=>v===b.sol[i]);
+  if(right){b.ph='yay';b.yt=0;FX.find(3+b.r*2);buzz([20,30,40]);[0,4,7,12].forEach((q,i)=>tgNote(q+7,i*.11,1,.2,'box'));tgSay(b.r===0?'Click, click, click! The handle turns…':'Click! The cash box lid pops up…');return}
+  b.wrong++;b.left--;b.shake=.3;b.jig=.6;FX.poor();tgNote(-17,0,.35,.3,'bass');tgNote(-12,.05,.3,.22,'bass');buzz([60,40,60]);tgInfo();
+  if(b.left<=0){tgLose(b,'Out of hearts. Mr. Ford chuckles: try again, no rush!');return}
+  const k=b.code.filter((v,i)=>v===b.sol[i]).length,w=['no','one','two','three'][k];
+  tgSay('Not quite. The dial clunks. You heard '+w+' click'+(k===1?'':'s')+', so '+w+' number'+(k===1?' is':'s are')+' right. Check the others!');
+}
+function sfHint(){
+  const b=M.b;if(!b||b.ph!=='play')return;const wr=b.sol.map((v,i)=>i).filter(i=>i!==b.lock&&b.code[i]!==b.sol[i]);if(!wr.length){b.glow=3;tgSay('Every number is right. Pull the handle!');return}
+  hintSpent();b.hints++;const i=wr.includes(b.sel)?b.sel:wr[0],c=b.C[i];b.sel=i;b.code[i]=b.sol[i];b.hinted[i]=1;b.seen[i]=1;b.rt=sfNear(-b.code[i]*SFS,b.rot);b.hl={i,t:6};FX.tap();
+  tgSay(c.why(b.sol)+' So the '+SFO[i]+' number is '+b.sol[i]+'.');tgInfo();
+}
+const sfStars=b=>Math.max(1,3-b.wrong);
+const SFGAME={id:'safe',t:'🔐 Mr. Ford\'s Safe',h:540,tip:'Read the clues. Tap a number box, turn the dial to set it, then pull the handle.',cls:'g-attic',quiet:1,hint:'Hint',hintf:sfHint,
+  pics:['img/b51e8d350def.webp','img/9afce97bedde.webp','img/1c5cc6e774ac.webp','img/ff6ddeeb839c.webp','img/b497a78b4d52.webp','img/d7dd720bbc68.webp'],
+  init:b=>{b.r=0;b.wrong=0;b.hints=0;b.info=b=>(b.r?'Cash box':'Safe')+' · '+tgHearts(b)+' · '+tgStars(sfStars(b));sfRound(b)},
+  down:(b,X,Y)=>{
+    if(b.ph!=='play')return;const h=b.hd,dl=b.dl;
+    if(Math.hypot(X-h[0],Y-h[1])<h[2]*1.25){b.press=1;b.hr=.12;return}
+    for(const p of b.pm)if(Math.hypot(X-p[0],Y-p[1])<p[2]*1.45){if(b.sel===b.lock){sfSel(b,b.lock);return}sfStep(b,p[3]);return}
+    for(let i=0;i<b.n;i++)if(sfIn(b.sl[i],X,Y,6)){sfSel(b,i);return}
+    const r=Math.hypot(X-dl.x,Y-dl.y);if(r<dl.R*1.3){if(b.sel===b.lock){sfSel(b,b.lock);return}b.drag={a:Math.atan2(Y-dl.y,X-dl.x)};return}
+    b.ly.forEach((o,i)=>{if(Y>o.y-3&&Y<o.y+o.h+3&&X>b.nb.x&&X<b.nb.x+b.nb.w)sfSel(b,i)})},
+  move:(b,X,Y)=>{const d=b.drag;if(!d)return;const dl=b.dl,a=Math.atan2(Y-dl.y,X-dl.x);if(Math.hypot(X-dl.x,Y-dl.y)<dl.R*.15)return;b.rot+=angTo(d.a,a);d.a=a;b.rt=b.rot;sfSet(b,Math.round(-b.rot/SFS))},
+  up:(b,X,Y)=>{
+    if(b.press){b.press=0;b.hr=0;const h=b.hd;if(Math.hypot(X-h[0],Y-h[1])<h[2]*1.6)sfTry(b);return}
+    if(b.drag){b.drag=null;b.rt=sfNear(-b.code[b.sel]*SFS,b.rot)}},
+  step:(b,dt)=>{
+    if(!b.drag)b.rot+=(b.rt-b.rot)*Math.min(1,dt*14);for(const k of['glow','pin','jig','pg'])if(b[k]>0)b[k]=Math.max(0,b[k]-dt);if(b.pb){b.pb[1]-=dt;if(b.pb[1]<=0)b.pb=null}if(b.hl){b.hl.t-=dt;if(b.hl.t<=0)b.hl=null}
+    if(b.ph==='yay'){b.yt+=dt;b.hr=Math.min(1,b.yt/.5);if(b.yt>.55&&!b.cl){b.cl=1;FX.box()}if(b.yt>.7){b.cl=0;if(b.r===0){b.ph='open';b.op=0}else{b.ph='mae';b.op=0}}}
+    if(b.ph==='open'){b.op+=dt;if(b.op>2.3){b.r=1;b.hr=0;sfRound(b);FX.page()}}
+    if(b.ph==='mae'){b.op+=dt;if(b.op>.9&&!b.o1){b.o1=1;FX.page();[7,11,14,19].forEach((q,i)=>tgNote(q,i*.16,1.4,.18,'box'))}
+      if(b.op>3.6){tgWin(b,sfStars(b),'Both locks are open!','Inside the cash box is an old order slip, in Mae\'s handwriting: “'+SFMAE.join(' ')+'” The blank patch… where could that be?');b.bits=[]}}},
+  after:(b,dt)=>{b.op=(b.op||0)+dt;b.rot+=(b.rt-b.rot)*Math.min(1,dt*14)},
+  draw:(b,x)=>{
+    const{W,H}=b;x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();
+    tgbg(x,'img/b51e8d350def.webp',0,0,W,H,.7);x.fillStyle='rgba(30,14,2,.22)';x.fillRect(0,0,W,H);{const g=x.createRadialGradient(W*.5,H*.3,20,W*.5,H*.3,W*.95);g.addColorStop(0,'rgba(255,226,150,.32)');g.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    sfShelf(b,x);sfReceipt(b,x);sfLedger(b,x);sfNotes(b,x);
+    if(b.r===0)sfSafe(b,x);else sfCash(b,x);
+    if(b.ph==='mae')sfMae(b,x);x.restore()}
+};
+// ---- painting: the ledger page ----
+function sfHot(b,k,a,c){if(!b.hl)return false;return b.C[b.hl.i].hot.some(h=>h[0]===k&&(a===undefined||h[1]===a)&&(c===undefined||h[2]===c))}
+function sfGlow(x,b,X,Y,w,h){x.fillStyle='rgba(255,214,40,'+(.42+.18*Math.sin(b.t*8))+')';x.beginPath();x.roundRect(X,Y,w,h,3);x.fill()}
+function sfLedger(b,x){
+  const l=b.lg,E=b.E,t=b.t,sx=b.pg>0?Math.max(.04,Math.abs(Math.cos(b.pg*Math.PI))):1;x.save();x.translate(l.x+l.w/2,l.y+l.h/2);x.scale(sx,1);x.rotate(-.012);x.translate(-l.w/2,-l.h/2);
+  x.save();x.fillStyle='rgba(20,8,0,.45)';x.filter='blur(6px)';x.fillRect(3,7,l.w,l.h);x.restore();
+  let g=x.createLinearGradient(0,0,l.w,l.h);g.addColorStop(0,'#fdf6e2');g.addColorStop(1,'#efdfb8');x.fillStyle=g;x.fillRect(0,0,l.w,l.h);
+  g=x.createLinearGradient(0,0,0,l.h);g.addColorStop(0,'rgba(150,100,40,.12)');g.addColorStop(.15,'rgba(150,100,40,0)');g.addColorStop(.85,'rgba(150,100,40,0)');g.addColorStop(1,'rgba(150,100,40,.16)');x.fillStyle=g;x.fillRect(0,0,l.w,l.h);
+  // the page edges, a little worn
+  x.strokeStyle='rgba(130,90,40,.5)';x.lineWidth=1;x.strokeRect(.5,.5,l.w-1,l.h-1);
+  // the heading: the store and the year it opened
+  if(sfHot(b,'year'))sfGlow(x,b,l.w-52,16,48,15);
+  x.fillStyle='#8a2c1c';x.font='800 '+Math.min(10,l.w*.054)+'px Georgia,serif';x.textAlign='left';x.textBaseline='middle';x.fillText('FORD\'S GENERAL STORE',6,11,l.w-12);
+  x.font='italic 700 10px Georgia,serif';x.textAlign='right';x.fillText('est. 19'+E.yr,l.w-7,24);x.textAlign='left';
+  x.fillStyle='#5a3a1a';x.font='600 9.5px '+SFH;x.textAlign='left';x.fillText('Week of '+E.wk,6,24);
+  const dw=Math.min(40,l.w*.24),cw=(l.w-dw-6)/3,top=32,rh=(l.h-top-18)/5,hy=top+8;
+  // column pictures
+  SFI.forEach((q,c)=>{const X=dw+cw*(c+.5);if(sfHot(b,'col',q[0]))sfGlow(x,b,dw+cw*c+2,top-1,cw-4,l.h-top-2);tgp(x,q[3],X,hy,16)});
+  x.strokeStyle='rgba(110,150,200,.45)';x.lineWidth=1;for(let r=0;r<=5;r++){const y=top+17+r*rh;x.beginPath();x.moveTo(3,y);x.lineTo(l.w-3,y);x.stroke()}
+  x.strokeStyle='rgba(210,80,70,.5)';x.beginPath();x.moveTo(dw-2,top);x.lineTo(dw-2,l.h-3);x.stroke();x.strokeStyle='rgba(110,150,200,.3)';for(let c=1;c<3;c++){x.beginPath();x.moveTo(dw+cw*c,top+17);x.lineTo(dw+cw*c,l.h-3);x.stroke()}
+  E.L.forEach((o,d)=>{const y=top+17+d*rh+rh/2;x.fillStyle='#4a3420';x.font='700 10.5px '+SFH;x.textAlign='left';x.fillText(SFD[d].slice(0,3),5,y+1);
+    SFI.forEach((q,c)=>{const X=dw+cw*(c+.5);if(sfHot(b,'cell',d,q[0]))sfGlow(x,b,dw+cw*c+3,y-rh/2+1,cw-6,rh-2);x.fillStyle='#1f2f5c';x.font='700 '+Math.min(14,rh*.9)+'px '+SFH;x.textAlign='center';x.fillText(o[q[0]],X+((d*7+c*3)%5-2)*.6,y+1)})});
+  // a coffee ring
+  x.save();x.translate(l.w*.8,l.h*.78);x.rotate(.3);x.strokeStyle='rgba(120,70,25,.2)';x.lineWidth=3.5;x.beginPath();x.ellipse(0,0,19,17,0,.2,5.9);x.stroke();x.strokeStyle='rgba(120,70,25,.12)';x.lineWidth=1.5;x.beginPath();x.ellipse(1,1,15,13.5,0,1,6.8);x.stroke();x.restore();
+  x.restore();
+}
+// ---- the shop shelf: tins and honey jars ----
+function sfShelf(b,x){
+  const s=b.shf,E=b.E;x.save();x.fillStyle='rgba(20,8,0,.4)';x.filter='blur(5px)';x.fillRect(s.x+3,s.y+6,s.w,s.h);x.restore();
+  tgWood(x,s.x,s.y,s.w,s.h,.5);x.fillStyle='rgba(20,8,0,.25)';x.fillRect(s.x+4,s.y+4,s.w-8,s.h-8);
+  const pl=[s.y+s.h*.47,s.y+s.h-5];pl.forEach((py,k)=>{
+    if(sfHot(b,'shelf',k))sfGlow(x,b,s.x+3,py-s.h*.43,s.w-6,s.h*.43+3);
+    const o=E.sh[k],items=[...Array(o.t).fill('img/9afce97bedde.webp'),...Array(o.j).fill('img/1c5cc6e774ac.webp')],iw=Math.min(19,(s.w-10)/Math.max(5,items.length));
+    items.forEach((p,i)=>{const X=s.x+6+iw*(i+.5)+(s.w-12-iw*items.length)/2;tgp(x,p,X,py+1,iw*1.08,{up:1})});tgWood(x,s.x+1,py,s.w-2,5,.1)});
+  x.fillStyle='#fff0c0';x.font='800 8px system-ui,sans-serif';x.textAlign='left';x.textBaseline='middle';x.globalAlpha=.75;x.fillText('TOP',s.x+5,s.y+8);x.fillText('BOTTOM',s.x+5,pl[0]+10);x.globalAlpha=1;
+}
+// ---- a receipt pinned under the shelf ----
+function sfReceipt(b,x){
+  const r=b.rcp,o=b.E.rc,hot=sfHot(b,'rc');x.save();x.translate(r.x+r.w/2,r.y+r.h/2);x.rotate(.035);x.translate(-r.w/2,-r.h/2);
+  x.save();x.fillStyle='rgba(20,8,0,.35)';x.filter='blur(4px)';x.fillRect(2,5,r.w,r.h);x.restore();
+  x.beginPath();x.moveTo(0,0);x.lineTo(r.w,0);x.lineTo(r.w,r.h-3);for(let i=0;i<=10;i++)x.lineTo(r.w-r.w*i/10,r.h-(i%2?0:4));x.closePath();x.fillStyle=hot?'#fff7c8':'#fbfaf4';x.fill();x.strokeStyle=hot?'rgba(240,180,20,'+(.6+.3*Math.sin(b.t*8))+')':'rgba(120,100,70,.4)';x.lineWidth=hot?2.5:1;x.stroke();
+  x.fillStyle='#b23a2a';x.beginPath();x.arc(8,6,3,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(7,5,1,0,7);x.fill();
+  x.fillStyle='#8a2c1c';x.font='800 7.5px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('RECEIPT',r.w/2,8);
+  const z=Math.min(10.5,r.w*.085,(r.h-15)/4.2),y0=9+z*1.05;x.fillStyle='#2a2a5a';x.font='700 '+z+'px '+SFH;x.textAlign='left';x.fillText(o.who,5,y0);x.font='600 '+z*.92+'px '+SFH;x.fillText(o.a+' honey × '+o.pa+'¢',5,y0+z*1.05);x.fillText(o.c+' peaches × '+o.pc+'¢',5,y0+z*2.1);
+  const ty=y0+z*3.15;x.fillText('Total:',5,ty);const tw=x.measureText('Total: ').width;x.fillStyle='#c0392b';x.font='900 '+z*1.15+'px '+SFH;x.fillText('?',8+tw,ty);x.restore();
+}
+// ---- Mr. Ford's clue card: one line per number ----
+function sfNotes(b,x){
+  const n=b.nb,t=b.t;x.save();x.translate(n.x+n.w/2,n.y+n.h/2);x.rotate(.006);x.translate(-n.w/2,-n.h/2);
+  x.save();x.fillStyle='rgba(20,8,0,.45)';x.filter='blur(6px)';x.fillRect(4,8,n.w,n.h);x.restore();
+  const g=x.createLinearGradient(0,0,n.w,n.h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e6c6');x.fillStyle=g;x.beginPath();x.roundRect(0,0,n.w,n.h,4);x.fill();
+  x.strokeStyle='rgba(120,160,210,.4)';x.lineWidth=1;for(const o of b.ly)o.L.forEach((_,j)=>{const y=o.y-n.y+(j+1)*b.z*1.28+1;x.beginPath();x.moveTo(8,y);x.lineTo(n.w-8,y);x.stroke()});
+  x.strokeStyle='rgba(220,90,90,.45)';x.beginPath();x.moveTo(36,4);x.lineTo(36,n.h-4);x.stroke();
+  // a strip of tape holds it on
+  x.fillStyle='rgba(255,250,220,.6)';x.save();x.translate(n.w/2,1);x.rotate(-.04);x.fillRect(-26,-6,52,12);x.restore();
+  x.fillStyle='#6b3d16';x.font='700 14px '+SFH;x.textAlign='left';x.textBaseline='middle';x.fillText('Where I hid the numbers',42,15);
+  x.font='600 10px '+SFH;x.textAlign='right';x.fillStyle='rgba(107,61,22,.75)';x.fillText('— Ford',n.w-10,16);
+  b.ly.forEach((o,i)=>{const y=o.y-n.y,sel=i===b.sel&&b.ph==='play',hl=b.hl&&b.hl.i===i,lk=i===b.lock;
+    if(hl)sfGlow(x,b,38,y-2,n.w-44,o.h+4);else if(sel){x.fillStyle='rgba(255,226,120,.38)';x.beginPath();x.roundRect(38,y-2,n.w-44,o.h+4,5);x.fill()}
+    sfBadge(x,21,y+b.z*.66,i,sel);
+    x.fillStyle=lk?'rgba(42,37,88,.45)':'#2a2558';x.font='600 '+b.z+'px '+SFH;x.textAlign='left';x.textBaseline='middle';o.L.forEach((s,j)=>x.fillText(s,42,y+b.z*.66+j*b.z*1.28));
+    if(lk||b.hinted[i]){x.fillStyle=lk?'#9a6a2a':'#2f7a2f';x.font='800 '+(b.z+1)+'px '+SFH;x.textAlign='right';x.fillText((lk?'📌 ':'= ')+b.sol[i],n.w-10,y+b.z*.66+(o.L.length-1)*b.z*1.28)}});
+  x.restore();
+}
+function sfBadge(x,X,Y,i,on){const g=x.createRadialGradient(X-3,Y-3,1,X,Y,10);g.addColorStop(0,'#fff0b0');g.addColorStop(.55,on?'#f0b83a':'#dba43a');g.addColorStop(1,'#7a4e12');x.fillStyle=g;x.strokeStyle='#3b210a';x.lineWidth=1.5;x.beginPath();x.arc(X,Y,9,0,7);x.fill();x.stroke();x.fillStyle='#3b210a';x.font='900 11px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(i+1,X,Y+.5)}
+// ---- the big safe: dark green iron, gold pinstripes, a door that swings open ----
+function sfIron(x,s,c,r){
+  x.save();x.fillStyle='rgba(8,4,0,.55)';x.filter='blur(10px)';x.beginPath();x.roundRect(s.x+5,s.y+12,s.w,s.h,r);x.fill();x.restore();
+  const g=x.createLinearGradient(s.x,s.y,s.x+s.w*.6,s.y+s.h);g.addColorStop(0,c[0]);g.addColorStop(.5,c[1]);g.addColorStop(1,c[2]);x.fillStyle=g;x.strokeStyle='#050505';x.lineWidth=2.5;x.beginPath();x.roundRect(s.x,s.y,s.w,s.h,r);x.fill();x.stroke();
+  const h=x.createLinearGradient(0,s.y,0,s.y+14);h.addColorStop(0,'rgba(255,255,255,.22)');h.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=h;x.beginPath();x.roundRect(s.x+2,s.y+2,s.w-4,14,[r-2,r-2,0,0]);x.fill();
+}
+function sfStripe(x,d,k){
+  x.strokeStyle='#d8b25a';x.lineWidth=1.6;x.beginPath();x.roundRect(d.x+k,d.y+k,d.w-k*2,d.h-k*2,6);x.stroke();x.strokeStyle='rgba(216,178,90,.55)';x.lineWidth=.8;x.beginPath();x.roundRect(d.x+k+4,d.y+k+4,d.w-k*2-8,d.h-k*2-8,4);x.stroke();
+  // little gold curls in the corners
+  x.strokeStyle='#e2bf68';x.lineWidth=1.3;for(const[p,q]of[[0,0],[1,0],[0,1],[1,1]]){const X=d.x+k+4+p*(d.w-k*2-8),Y=d.y+k+4+q*(d.h-k*2-8),u=p?-1:1,v=q?-1:1;x.beginPath();x.moveTo(X+u*16,Y);x.quadraticCurveTo(X+u*6,Y+v*2,X+u*7,Y+v*7);x.quadraticCurveTo(X+u*8,Y+v*11,X+u*12,Y+v*9);x.moveTo(X,Y+v*16);x.quadraticCurveTo(X+u*2,Y+v*6,X+u*7,Y+v*7);x.stroke()}
+}
+function sfRivets(x,s){x.fillStyle='#0b0f0b';for(const[p,q]of[[0,0],[1,0],[0,1],[1,1]]){const X=s.x+7+p*(s.w-14),Y=s.y+7+q*(s.h-14),g=x.createRadialGradient(X-1,Y-1,.5,X,Y,3.4);g.addColorStop(0,'#c9c9b8');g.addColorStop(1,'#2a2a24');x.fillStyle=g;x.beginPath();x.arc(X,Y,3.2,0,7);x.fill()}}
+function sfSafe(b,x){
+  const s=b.sf,d=b.door,op=b.ph==='open'?tgEase((b.op-.15)/1.1):0;sfIron(x,s,['#35573f','#1d3526','#0c1a11'],14);sfRivets(x,s);
+  if(op>0){// inside: a dark box, a shelf, and the cash box waiting
+    const g=x.createLinearGradient(0,d.y,0,d.y+d.h);g.addColorStop(0,'#0a0d0a');g.addColorStop(1,'#1d1a12');x.fillStyle=g;x.fillRect(d.x,d.y,d.w,d.h);
+    x.fillStyle='rgba(255,210,110,'+.25*op+')';x.beginPath();x.ellipse(d.x+d.w/2,d.y+d.h*.6,d.w*.4,d.h*.3,0,0,7);x.fill();
+    const cb={x:d.x+d.w*.26,y:d.y+d.h*.42,w:d.w*.48,h:d.h*.42};sfIron(x,cb,['#9a3a28','#6a1e14','#3a0c06'],7);sfStripe(x,cb,4);tgWood(x,d.x+4,cb.y+cb.h,d.w-8,7,.3);
+    x.strokeStyle='#d8b25a';x.lineWidth=3;x.beginPath();x.arc(cb.x+cb.w/2,cb.y,cb.w*.16,Math.PI,0);x.stroke();
+    x.save();x.translate(d.x,0);x.transform(1-op*.88,-op*.18,0,1,0,0);x.translate(-d.x,0);x.globalAlpha=1;}
+  // the door
+  const g=x.createLinearGradient(d.x,d.y,d.x+d.w,d.y+d.h);g.addColorStop(0,'#2f5038');g.addColorStop(1,'#122318');x.fillStyle=g;x.strokeStyle='#040704';x.lineWidth=2;x.beginPath();x.roundRect(d.x,d.y,d.w,d.h,8);x.fill();x.stroke();sfStripe(x,d,5);
+    sfLock(b,x);if(op>0){x.fillStyle='rgba(0,0,0,'+op*.5+')';x.fillRect(d.x,d.y,d.w,d.h);x.restore()}
+  // hinges on the left
+  for(const q of[.2,.8]){const Y=d.y+d.h*q;x.fillStyle='#1a1a16';x.fillRect(s.x+2,Y-10,10,20);x.fillStyle='#8a8a78';x.fillRect(s.x+4,Y-9,3,18)}
+}
+// ---- the cash box: red japanned tin, a handle on top, a lid that pops up ----
+function sfCash(b,x){
+  const s=b.sf,d=b.door,lid=b.ph==='mae'?tgEase(b.op/.7):0,ly=s.y+24;
+  sfIron(x,s,['#a3402c','#6e1f14','#360a04'],10);sfRivets(x,{x:s.x,y:ly,w:s.w,h:s.h-(ly-s.y)});
+  if(lid>0){x.save();x.globalCompositeOperation='lighter';for(let i=0;i<9;i++){const a=-1.57+(i-4)*.2+Math.sin(b.t*.7+i)*.04;x.fillStyle='rgba(255,214,110,'+.12*lid+')';x.beginPath();x.moveTo(b.W/2,ly);x.lineTo(b.W/2+Math.cos(a-.07)*b.H*.6,ly+Math.sin(a-.07)*b.H*.6);x.lineTo(b.W/2+Math.cos(a+.07)*b.H*.6,ly+Math.sin(a+.07)*b.H*.6);x.fill()}x.restore()}
+  // the lid and its carrying handle
+  x.save();x.translate(0,-lid*30);if(lid>0){x.translate(b.W/2,ly);x.scale(1,1-lid*.45);x.translate(-b.W/2,-ly)}
+  x.strokeStyle='#3b210a';x.lineWidth=7;x.beginPath();x.arc(b.W/2,s.y+4,s.w*.14,Math.PI*1.08,Math.PI*1.92);x.stroke();x.strokeStyle='#e0b85a';x.lineWidth=4;x.stroke();
+  const L={x:s.x-3,y:s.y,w:s.w+6,h:24};sfIron(x,L,['#b04a32','#7a2418','#4a0e06'],8);x.strokeStyle='#d8b25a';x.lineWidth=1.3;x.beginPath();x.moveTo(L.x+10,L.y+L.h-6);x.lineTo(L.x+L.w-10,L.y+L.h-6);x.stroke();
+  x.fillStyle='#ecc870';x.font='italic 900 12px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('C A S H',b.W/2,L.y+10);x.restore();
+  sfStripe(x,d,2);sfLock(b,x);
+}
+// ---- the parts of a lock: number boxes, the dial, + and −, the handle ----
+function sfLock(b,x){
+  const t=b.t,play=b.ph==='play';
+  b.sl.forEach((r,i)=>{const[X,Y,w,h]=r,sel=i===b.sel&&play,lk=i===b.lock,hl=b.hl&&(b.hl.i===i||b.C[b.hl.i].hot.some(q=>q[0]==='slot'&&q[1]===i));
+    x.save();x.fillStyle='rgba(0,0,0,.4)';x.filter='blur(3px)';x.fillRect(X+1,Y+3,w,h);x.restore();
+    const g=x.createLinearGradient(X,Y,X,Y+h);g.addColorStop(0,'#fff0b0');g.addColorStop(.45,'#d9a73e');g.addColorStop(1,'#7a4e12');x.fillStyle=g;x.strokeStyle='#3b210a';x.lineWidth=1.5;x.beginPath();x.roundRect(X-3,Y-3,w+6,h+6,6);x.fill();x.stroke();
+    const f=x.createLinearGradient(X,Y,X,Y+h);f.addColorStop(0,'#d9cdb0');f.addColorStop(.25,'#fbf5e4');f.addColorStop(.8,'#f0e6cc');f.addColorStop(1,'#bfb092');x.fillStyle=f;x.fillRect(X,Y,w,h);
+    const v=b.code[i],shown=b.seen[i]||v>0;x.fillStyle=lk?'#7a4a12':b.hinted[i]?'#2f6a2f':'#1d1d1d';x.font='800 '+h*.62+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText(shown?v:'–',X+w/2,Y+h/2+1);
+    x.fillStyle='rgba(0,0,0,.12)';x.fillRect(X,Y,w,3);
+    sfBadge(x,X-1,Y-2,i,sel);if(lk){const k=b.pin>0?1+.25*Math.sin(b.pin*20):1;x.save();x.translate(X+w-2,Y+3);x.scale(k,k);x.fillStyle='#c0392b';x.strokeStyle='#5a120c';x.lineWidth=1.5;x.beginPath();x.arc(0,0,5,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(-1.6,-1.6,1.4,0,7);x.fill();x.restore()}
+    if(sel||hl){x.strokeStyle=hl?'rgba(255,230,60,'+(.7+.3*Math.sin(t*8))+')':'rgba(255,246,170,'+(.75+.25*Math.sin(t*5))+')';x.lineWidth=3;x.beginPath();x.roundRect(X-6,Y-6,w+12,h+12,8);x.stroke()}
+    if(sel){x.fillStyle='#ffe680';x.beginPath();x.moveTo(X+w/2-6,Y+h+7);x.lineTo(X+w/2+6,Y+h+7);x.lineTo(X+w/2,Y+h+13);x.fill()}});
+  sfDial(b,x);
+  // + and −
+  for(const[X,Y,R,dd]of b.pm){const on=b.pb&&b.pb[0]===dd,g=x.createRadialGradient(X-4,Y-5,1,X,Y,R);g.addColorStop(0,'#fff0b0');g.addColorStop(.55,on?'#f0b83a':'#d4a03a');g.addColorStop(1,'#6a420e');x.fillStyle='rgba(0,0,0,.4)';x.beginPath();x.arc(X+1,Y+3,R,0,7);x.fill();x.fillStyle=g;x.strokeStyle='#3b210a';x.lineWidth=1.6;x.beginPath();x.arc(X,Y+(on?1.5:0),R,0,7);x.fill();x.stroke();
+    x.fillStyle='#3b210a';x.fillRect(X-6,Y-1.6+(on?1.5:0),12,3.2);if(dd>0)x.fillRect(X-1.6,Y-6+(on?1.5:0),3.2,12)}
+  // the handle: three brass spokes that turn when the lock opens
+  const[hx,hy,hr]=b.hd,ready=play&&b.seen.every(v=>v),a=b.hr*Math.PI*.55+(b.jig>0?Math.sin(b.jig*40)*.12*b.jig:0);
+  if(ready||b.glow>0){x.fillStyle='rgba(255,230,120,'+(.18+.12*Math.sin(t*5))+')';x.beginPath();x.arc(hx,hy,hr*1.35,0,7);x.fill()}
+  x.save();x.translate(hx,hy+2);x.rotate(a);x.lineCap='round';for(let i=0;i<3;i++){const q=i*2.094-1.57;x.strokeStyle='rgba(0,0,0,.4)';x.lineWidth=7;x.beginPath();x.moveTo(1,3);x.lineTo(Math.cos(q)*hr+1,Math.sin(q)*hr+3);x.stroke()}x.restore();
+  x.save();x.translate(hx,hy);x.rotate(a);x.lineCap='round';for(let i=0;i<3;i++){const q=i*2.094-1.57,ex=Math.cos(q)*hr,ey=Math.sin(q)*hr;x.strokeStyle='#3b210a';x.lineWidth=7;x.beginPath();x.moveTo(0,0);x.lineTo(ex,ey);x.stroke();x.strokeStyle='#e0b050';x.lineWidth=4;x.stroke();
+    const g=x.createRadialGradient(ex-2,ey-2,1,ex,ey,7);g.addColorStop(0,'#fff3c0');g.addColorStop(1,'#9a6a1c');x.fillStyle=g;x.strokeStyle='#3b210a';x.lineWidth=1.5;x.beginPath();x.arc(ex,ey,6.5,0,7);x.fill();x.stroke()}
+  const g=x.createRadialGradient(-3,-3,1,0,0,hr*.32);g.addColorStop(0,'#fff0b0');g.addColorStop(1,'#8a5a16');x.fillStyle=g;x.beginPath();x.arc(0,0,hr*.3,0,7);x.fill();x.stroke();x.restore();
+  tgt(x,'Pull',hx,hy+hr+13,12,ready?'#ffe680':'#f4e2b0','#1a1006');
+  // the hand that shows how to turn the dial, until the dial has been turned once
+  if(play&&b.r===0&&!b.turned&&b.sel!==b.lock){const{x:X,y:Y,R}=b.dl,u=(t*.55)%1,an=-2.4+tgEase(Math.min(1,u*1.4))*1.7,hx2=X+Math.cos(an)*R*.78,hy2=Y+Math.sin(an)*R*.78;
+    x.strokeStyle='rgba(255,246,200,.8)';x.lineWidth=3;x.setLineDash([5,5]);x.beginPath();x.arc(X,Y,R*.78,-2.4,-.7);x.stroke();x.setLineDash([]);x.fillStyle='rgba(255,246,200,.9)';x.beginPath();const ax=X+Math.cos(-.7)*R*.78,ay=Y+Math.sin(-.7)*R*.78;x.moveTo(ax+6,ay-3);x.lineTo(ax-4,ay-7);x.lineTo(ax-1,ay+5);x.fill();
+    x.globalAlpha=u<.85?1:Math.max(0,1-(u-.85)*7);x.font='30px system-ui,sans-serif';x.textAlign='center';x.textBaseline='top';x.fillText('👆',hx2+4,hy2-4);x.globalAlpha=1;tgt(x,'Drag round!',X,Y+R*1.1+3,12,'#fff3c4','#1a1006')}
+}
+function sfDial(b,x){
+  const{x:X,y:Y,R}=b.dl;x.save();x.fillStyle='rgba(0,0,0,.5)';x.filter='blur(6px)';x.beginPath();x.arc(X+3,Y+7,R*1.14,0,7);x.fill();x.restore();
+  // the brass ring
+  let g=x.createRadialGradient(X-R*.4,Y-R*.5,R*.2,X,Y,R*1.16);g.addColorStop(0,'#fff2c0');g.addColorStop(.5,'#d9a73e');g.addColorStop(1,'#6a420e');x.fillStyle=g;x.strokeStyle='#2a1806';x.lineWidth=2;x.beginPath();x.arc(X,Y,R*1.14,0,7);x.fill();x.stroke();
+  x.fillStyle='#1a1408';x.beginPath();x.arc(X,Y,R*1.01,0,7);x.fill();
+  // the turning face: ticks and numbers
+  x.save();x.translate(X,Y);x.rotate(b.rot);g=x.createRadialGradient(-R*.3,-R*.3,R*.1,0,0,R);g.addColorStop(0,'#3e3d36');g.addColorStop(1,'#121210');x.fillStyle=g;x.beginPath();x.arc(0,0,R*.98,0,7);x.fill();
+  for(let k=0;k<SFN;k++){const a=k*SFS-Math.PI/2,big=k%5===0,r0=R*(big?.78:.85);x.strokeStyle=big?'#f3e6c4':'rgba(230,220,190,.75)';x.lineWidth=big?2.2:1.1;x.beginPath();x.moveTo(Math.cos(a)*r0,Math.sin(a)*r0);x.lineTo(Math.cos(a)*R*.95,Math.sin(a)*R*.95);x.stroke()}
+  x.fillStyle='#f3e6c4';x.font='800 '+Math.max(9,R*.17)+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';for(let k=0;k<SFN;k+=5){const a=k*SFS;x.save();x.rotate(a);x.fillText(k,0,-R*.62);x.restore()}
+  // the knob with a ridged edge
+  g=x.createRadialGradient(-R*.12,-R*.14,R*.03,0,0,R*.38);g.addColorStop(0,'#fff0b0');g.addColorStop(.6,'#c8922e');g.addColorStop(1,'#6a420e');x.fillStyle=g;x.strokeStyle='#2a1806';x.lineWidth=1.5;x.beginPath();x.arc(0,0,R*.36,0,7);x.fill();x.stroke();
+  x.strokeStyle='rgba(60,35,5,.55)';x.lineWidth=1;for(let k=0;k<24;k++){const a=k*Math.PI/12;x.beginPath();x.moveTo(Math.cos(a)*R*.3,Math.sin(a)*R*.3);x.lineTo(Math.cos(a)*R*.36,Math.sin(a)*R*.36);x.stroke()}
+  x.fillStyle='rgba(60,35,5,.6)';x.fillRect(-R*.035,-R*.28,R*.07,R*.2);x.restore();
+  // a soft shine across the glass-smooth face, and the gold pointer at the top
+  x.fillStyle='rgba(255,255,255,.07)';x.beginPath();x.ellipse(X-R*.25,Y-R*.4,R*.6,R*.32,-.5,0,7);x.fill();
+  x.fillStyle='#ffd84a';x.strokeStyle='#3b210a';x.lineWidth=1.5;x.beginPath();x.moveTo(X-7,Y-R*1.24);x.lineTo(X+7,Y-R*1.24);x.lineTo(X,Y-R*.98);x.closePath();x.fill();x.stroke();
+}
+// ---- the end: the order slip rises out of the cash box ----
+function sfMae(b,x){
+  const{W,H}=b,q=tgEase((b.op-.6)/.9);if(q<=0)return;const sx=W/2,sy=b.sf.y+20;
+  x.fillStyle='rgba(20,8,0,'+.5*q+')';x.fillRect(0,0,W,H);const cw=Math.min(W*.86,300),chh=cw*.74,X=sx,Y=sy+(H*.42-sy)*q,k=.25+.75*q;
+  x.save();x.translate(X,Y);x.scale(k,k);x.rotate(-.035*q);
+  x.fillStyle='rgba(0,0,0,.35)';x.save();x.filter='blur(8px)';x.fillRect(-cw/2+4,-chh/2+10,cw,chh);x.restore();
+  const g=x.createLinearGradient(-cw/2,-chh/2,cw/2,chh/2);g.addColorStop(0,'#fbf0d4');g.addColorStop(1,'#e8d3a2');x.fillStyle=g;x.strokeStyle='#a9814a';x.lineWidth=1.5;x.beginPath();x.rect(-cw/2,-chh/2,cw,chh);x.fill();x.stroke();
+  // the printed top of the slip
+  x.fillStyle='#8a2c1c';x.font='800 '+cw*.045+'px Georgia,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('FORD\'S GENERAL STORE · ORDER SLIP',0,-chh/2+chh*.1);x.strokeStyle='rgba(138,44,28,.6)';x.lineWidth=1;x.beginPath();x.moveTo(-cw*.44,-chh/2+chh*.17);x.lineTo(cw*.44,-chh/2+chh*.17);x.stroke();
+  x.strokeStyle='rgba(110,150,200,.35)';for(let i=0;i<4;i++){const y=-chh*.2+i*chh*.19+chh*.07;x.beginPath();x.moveTo(-cw*.44,y);x.lineTo(cw*.44,y);x.stroke()}
+  // a sprig of lavender in the corner
+  x.save();x.translate(cw*.36,chh*.05);x.rotate(.35);x.strokeStyle='#6f8f4a';x.lineWidth=1.6;x.beginPath();x.moveTo(0,chh*.32);x.lineTo(0,-chh*.12);x.stroke();for(let i=0;i<7;i++){x.fillStyle=i%2?'#9b7fd6':'#7a5cc0';for(const s of[-1,1]){x.beginPath();x.ellipse(s*3,-chh*.12+i*6,3,4,s*.4,0,7);x.fill()}}x.restore();
+  x.fillStyle='#3a2a6a';const z=Math.min(19,cw*.062);x.font='600 '+z+'px '+SFH;SFMAE.forEach((s,i)=>{const last=i===SFMAE.length-1;x.textAlign=last?'right':'left';x.fillText(s,last?cw*.2:-cw*.44,-chh*.27+i*chh*.19,cw*.7)});
+  x.restore();if(q>.9&&Math.random()<.2)tgBits(b,X+rnd(-cw/2,cw/2),Y-chh/2,1,['#ffe680','#fff3c4','#c9b6ff'],40,{g:30});
+}
+GI.safe='img/9afce97bedde.webp';SG.safe={t:SFGAME.t,f:(k,t,o)=>tgOpen(SFGAME,k,t,o)};
+
+// ---- Book Two chapter 4, Mr. Ford's general store in spring: Stock the Shelves. Goods slide along the counter, swipe each one up to its shelf (or tap the shelf) ----
+// step(b,dt) is one moment of play (the test player calls it too). stSend(b,i) sends the front item to shelf i (0 is the left one)
+// the shelves: n the word on the label, c the shelf's back, d the darker edge
+const STK={tin:{n:'Tins',c:'#f4b9ab',d:'#b4574a'},jar:{n:'Jars',c:'#f7d995',d:'#b9821f'},seed:{n:'Seeds',c:'#c7e6ab',d:'#4f8a36'},candy:{n:'Candy',c:'#f8c4dc',d:'#c0587f'}};
+// n goods in a round, candy: the good that opens the Candy shelf, gold: golden special orders, v: counter speed (parts of the width a second) at the start and the end,
+// iv: seconds between goods at the start and the end, fly/wob/back: seconds to fly up, to wobble on a wrong shelf, to drop back down
+const STZ={n:26,candy:10,gold:[7,15,22],v:[.17,.28],iv:[1.75,1.05],fly:.42,wob:.45,back:.34};
+const stYC=b=>b.H*.775,stRow=(b,r)=>b.H*[.52,.38,.24][r],stTop=b=>b.H*.1,stDr=b=>b.H*.61,stCT=b=>b.H*.705,stEnd=b=>b.W*.15,stReg=b=>b.W*.865;
+// how fast the counter moves and how long between goods, p: how far through the round (0 to 1). Each loss in a row slows both
+const stSpeed=(b,p)=>b.W*(STZ.v[0]+(STZ.v[1]-STZ.v[0])*clamp(p,0,1))*(1-.1*(b.lost||0));
+const stGap=(b,p)=>(STZ.iv[0]+(STZ.iv[1]-STZ.iv[0])*clamp(p,0,1))*(1+.12*(b.lost||0));
+// stars: 3 with no slips, one fewer for each slip (a wrong shelf or a good in the crate). Every golden special order sorted right makes up for one slip
+const stStars=(m,g,G)=>clamp(3-m+(G&&g>=G?1:0),1,3);
+const stMis=b=>3-b.left;
+// the shelf columns across the cabinet. A new shelf grows in from the right
+function stCols(b){const m=10,n=b.sh.length,g=n===4?b.grow:1,w=(b.W-2*m)/(n-1+g);let X=m;return b.sh.map((k,i)=>{const ww=i===3?w*g:w,c={k,x:X+ww/2,w:ww,a:i===3?g:1};X+=ww;return c})}
+// a fresh round. b.lost: 2 or more keeps it to three shelves, 3 or more brings fewer goods
+function stRound(b){
+  const e=b.lost||0;b.G=0;b.N=e>=3?22:STZ.n;b.four=e<2;b.sh=['tin','jar','seed'];b.grow=1;b.items=[];b.cnt={tin:0,jar:0,seed:0,candy:0};
+  for(let i=0;i<b.N;i++){const ks=b.four&&i>=STZ.candy?Object.keys(STK):['tin','jar','seed'];let k;
+    if(!i)k='jar';else if(b.four&&i===STZ.candy)k='candy';
+    else{const lo=Math.min(...ks.map(q=>b.cnt[q])),c=ks.filter(q=>b.cnt[q]<=lo+1&&!(i>1&&b.items[i-1].k===q&&b.items[i-2].k===q));k=tgPick(c.length?c:ks)}
+    b.cnt[k]++;if(STZ.gold.includes(i))b.G=(b.G||0)+1;b.items.push({i,k,v:i?Math.random()*3|0:0,g:STZ.gold.includes(i),st:'q',t:0,x:0})}
+}
+// the next good comes out from behind the cash register
+function stSpawn(b){
+  const it=b.items[b.si];if(!it)return;
+  if(b.four&&b.si===STZ.candy){b.sh.push('candy');b.grow=0;tgSay('A new shelf opens: Candy! Sweets go up there.');tgNote(7,0,.3,.18,'box');tgNote(12,.1,.4,.18,'box')}
+  else if(it.g&&!b.seenG){b.seenG=1;tgSay('A golden special order! Sort it right for a bonus.')}
+  it.st='c';it.x=stReg(b);it.t=0;b.si++;b.sp=stGap(b,b.si/b.N);
+}
+// the front good on the counter, once it is out from behind the register
+const stCur=b=>{const it=b.items.find(q=>q.st==='c');return it&&it.x<b.W*.8?it:null};
+function stSend(b,i){
+  const it=stCur(b),C=stCols(b);if(!it||!C[i])return false;const k=C[i].k;
+  it.st='f';it.t=0;it.to=k;it.ok=k===it.k;it.fx=it.x;if(it.ok)it.slot=b.fill[k]++;if(b.tut)b.sp=Math.min(b.sp,.5);b.tut=0;b.aim=-1;FX.tap();return true;
+}
+// which shelf a swipe points at: follow the swipe's line up to the middle of the cabinet
+function stAimCol(b,x0,y0,x1,y1){
+  const tY=b.H*.4,dy=y1-y0;let px=x1;if(y0>tY+10&&dy<-4)px=x0+(x1-x0)*Math.min(3.5,(tY-y0)/dy);
+  const C=stCols(b);let bi=0,bd=1e9;C.forEach((c,i)=>{const d=Math.abs(px-c.x)-c.w/2;if(d<bd){bd=d;bi=i}});return bi;
+}
+// a good lands on the right shelf
+function stRight(b,it){
+  b.ok++;b.streak++;b.best=Math.max(b.best,b.streak);const T=stTarget(b,it);
+  tgBits(b,T.X,T.Y-T.s*.4,it.g?18:7,it.g?['#ffd84a','#fff4b0','#ffb347']:['#fff6d8','#ffe7a8',STK[it.k].c],it.g?200:110);
+  tgNote([0,2,4,5,7,9,11,12][Math.min(7,b.streak-1)]+5,0,.28,.2,'box');buzz(8);
+  if(it.g){b.gold++;b.bell=1;tgPop(b,b.W/2,b.H*.47,'Special order! 🔔','#ffe14a');[12,16,19,24].forEach((n,i)=>tgNote(n,.06+i*.08,.5,.2,'box'));tgSay(tgPick(['Ding! Mr. Ford rings the bell.','A golden order, just right!']))}
+  else if(b.streak%5===0){tgPop(b,b.W/2,b.H*.47,b.streak+' in a row!','#d4ffb8');tgSay(tgPick(['Speedy hands!','The shelves are filling up nicely.','Mr. Ford whistles a happy tune.']))}
+  tgInfo();
+}
+// a good goes to the wrong shelf: it wobbles and drops back down
+function stWrong(b,it){
+  b.left--;b.streak=0;it.g=false;b.shake=.15;const T=stTarget(b,it);tgPop(b,T.X,T.Y-b.s,'Not here!','#ffb0a0');tgNote(-8,0,.4,.15,'bass');buzz([40,30,40]);
+  tgSay('Oops! That goes on the '+STK[it.k].n+' shelf. Look at the labels.');tgInfo();
+}
+// where a good is going: its spot on the right shelf, or the front of the wrong one
+function stTarget(b,it){
+  const C=stCols(b),c=C.find(q=>q.k===it.to)||C[0];if(!it.ok)return{X:c.x,Y:stRow(b,0),s:b.s*.85};
+  const n=b.cnt[it.k],per=Math.ceil(n/3),r=Math.floor(it.slot/per),j=it.slot%per,u=c.w-16,sp=u/per;
+  return{X:c.x-u/2+sp*(j+.5),Y:stRow(b,Math.min(2,r)),s:Math.min(b.s*.74,sp*1.3)};
+}
+// everything that moves on its own: flights, wobbles, drops. quiet: after the game is over, nothing is scored
+function stAnim(b,dt,quiet){
+  for(const it of b.items){if(it.st==='q'||it.st==='x')continue;it.t+=dt;
+    if(it.st==='f'&&it.t>=STZ.fly){it.t=0;if(it.ok){it.st='s';if(!quiet)stRight(b,it)}else{it.st='w';if(!quiet)stWrong(b,it)}}
+    else if(it.st==='w'&&it.t>=STZ.wob){it.st='b';it.t=0}
+    else if(it.st==='b'&&it.t>=STZ.back){it.st='c';it.t=0;if(!quiet)FX.crate()}
+    else if(it.st==='m'&&it.t>=.55)it.st='x'}
+  b.grow=Math.min(1,b.grow+dt*1.4);b.bell=Math.max(0,b.bell-dt*.6);
+}
+function stStep(b,dt){
+  stAnim(b,dt);if(b.left<=0)return stLose(b);
+  if(!b.tut){b.sp-=dt;if(b.si<b.N&&b.sp<=0)stSpawn(b)}
+  // the goods slide left and wait in line behind one another
+  const v=stSpeed(b,b.si/b.N),gap=b.s*1.2;let last=-1e9;
+  for(const it of b.items){
+    if(it.st==='c'){it.x-=v*dt;if(b.tut&&!it.i)it.x=Math.max(it.x,b.W*.56);it.x=Math.max(it.x,last+gap);
+      if(it.x<=stEnd(b)){it.st='m';it.t=0;it.mx=it.x;b.left--;b.streak=0;it.g=false;b.shake=.12;tgPop(b,b.W*.2,stYC(b)-b.s*1.3,'Missed!','#ffb0a0');FX.crate();buzz([30,30]);
+        tgSay('Too slow, it slid into the crate. Sort the front one before it gets there!');tgInfo();continue}}
+    if(it.st==='c'||it.st==='w'||it.st==='b'||it.st==='f'&&!it.ok)last=it.x}
+  if(b.left<=0)return stLose(b);
+  if(b.si>=b.N&&b.items.every(it=>it.st==='x'||it.st==='s'&&it.t>.3))stWin(b);
+}
+function stLose(b){tgLose(b,b.ok+' goods shelved. Match each one to the label on its shelf.')}
+function stWin(b){const m=stMis(b),s=stStars(m,b.gold,b.G);tgWin(b,s,b.ok+' goods shelved'+(b.gold?', '+b.gold+' special order'+(b.gold>1?'s':''):'')+'.',s===3?'Mr. Ford beams: the shelves look grand!':'Nicely stocked! Fewer slips give more stars. Get every golden order right to make up for one.')}
+// ---- painting the goods. X,Y: the bottom middle, s: about how wide ----
+function stTin(x,X,Y,s,v){
+  if(!v)return tgp(x,'img/9afce97bedde.webp',X,Y+s*.04,s*1.02,{up:1});
+  const w=s*.7,h=s*.88,L=X-w/2,T=Y-h,g=x.createLinearGradient(L,0,L+w,0);g.addColorStop(0,'#7f878d');g.addColorStop(.3,'#f4f7f8');g.addColorStop(.62,'#c5ccd0');g.addColorStop(1,'#6a7378');
+  x.fillStyle=g;x.beginPath();x.roundRect(L,T,w,h,w*.1);x.fill();
+  const lc=v===1?['#62b04e','#2e7426']:['#f6c53c','#c4840e'],lg=x.createLinearGradient(L,0,L+w,0);lg.addColorStop(0,lc[1]);lg.addColorStop(.38,lc[0]);lg.addColorStop(1,lc[1]);x.fillStyle=lg;x.fillRect(L,T+h*.2,w,h*.6);
+  x.fillStyle='rgba(255,255,255,.75)';x.fillRect(L,T+h*.2,w,1.2);x.fillRect(L,T+h*.8-1.2,w,1.2);
+  x.fillStyle='#fff7e2';x.beginPath();x.ellipse(X,T+h*.5,w*.31,h*.2,0,0,7);x.fill();
+  if(v===1){x.fillStyle='#4f9a35';x.beginPath();x.ellipse(X,T+h*.5,w*.24,h*.09,-.2,0,7);x.fill();x.fillStyle='#9be36a';for(let k=-1;k<=1;k++){x.beginPath();x.arc(X+k*w*.13,T+h*.5-k*w*.025,w*.065,0,7);x.fill()}}
+  else{x.fillStyle='#5ea83c';x.beginPath();x.ellipse(X+w*.1,T+h*.52,w*.08,h*.16,.6,0,7);x.fill();x.fillStyle='#ffd23a';x.beginPath();x.ellipse(X-w*.03,T+h*.5,w*.11,h*.15,.35,0,7);x.fill();x.strokeStyle='rgba(190,120,10,.6)';x.lineWidth=.7;for(let k=-2;k<=2;k++){x.beginPath();x.moveTo(X-w*.1+k*w*.03,T+h*.38);x.lineTo(X+w*.03+k*w*.03,T+h*.62);x.stroke()}}
+  x.fillStyle='rgba(255,255,255,.32)';x.fillRect(L+w*.18,T+h*.04,w*.09,h*.92);
+  x.strokeStyle='rgba(70,76,80,.45)';x.lineWidth=1;for(const q of[.09,.14,.86,.91]){x.beginPath();x.moveTo(L+1,T+h*q);x.lineTo(L+w-1,T+h*q);x.stroke()}
+  x.fillStyle='#eef2f3';x.strokeStyle='#7d868c';x.beginPath();x.ellipse(X,T+1,w/2-.5,h*.07,0,0,7);x.fill();x.stroke();x.strokeStyle='rgba(90,96,100,.5)';x.beginPath();x.ellipse(X,T+1,w*.38,h*.045,0,0,7);x.stroke();
+  x.strokeStyle='rgba(50,56,60,.7)';x.lineWidth=1.2;x.beginPath();x.roundRect(L,T,w,h,w*.1);x.stroke();
+}
+function stJar(x,X,Y,s,v){
+  if(!v)return tgp(x,'img/1c5cc6e774ac.webp',X,Y+s*.03,s*.98,{up:1});
+  const w=s*.68,h=s*.88,L=X-w/2,T=Y-h,lh=h*.17,bt=T+lh*.75;
+  x.save();x.beginPath();x.roundRect(L,bt,w,Y-bt,[w*.12,w*.12,w*.2,w*.2]);x.clip();
+  const f=x.createLinearGradient(0,bt,0,Y);if(v===1){f.addColorStop(0,'#e0405a');f.addColorStop(1,'#7a0c22')}else{f.addColorStop(0,'#cfd864');f.addColorStop(1,'#6b8a22')}x.fillStyle=f;x.fillRect(L,bt,w,Y-bt);
+  if(v===1){x.fillStyle='rgba(255,150,160,.55)';for(let k=0;k<6;k++){x.beginPath();x.arc(L+w*(.2+(k*.37)%0.65),bt+(Y-bt)*(.25+(k*.29)%.65),w*.05,0,7);x.fill()}}
+  else{x.fillStyle='#4f7a1c';for(let k=0;k<3;k++){x.save();x.translate(L+w*(.28+k*.22),bt+(Y-bt)*(.55-k*.08));x.rotate(.3-k*.25);x.beginPath();x.ellipse(0,0,w*.09,h*.27,0,0,7);x.fill();x.restore()}x.fillStyle='rgba(255,255,220,.35)';for(let k=0;k<4;k++){x.beginPath();x.arc(L+w*(.2+k*.2),bt+(Y-bt)*(.2+(k%2)*.4),1.3,0,7);x.fill()}}
+  const e=x.createLinearGradient(L,0,L+w,0);e.addColorStop(0,'rgba(40,10,0,.35)');e.addColorStop(.35,'rgba(255,255,255,0)');e.addColorStop(1,'rgba(40,10,0,.4)');x.fillStyle=e;x.fillRect(L,bt,w,Y-bt);x.restore();
+  x.strokeStyle='rgba(90,110,115,.75)';x.lineWidth=1.3;x.beginPath();x.roundRect(L,bt,w,Y-bt,[w*.12,w*.12,w*.2,w*.2]);x.stroke();
+  x.fillStyle='#fff3dc';x.strokeStyle='rgba(150,100,50,.6)';x.lineWidth=.8;x.beginPath();x.roundRect(L+w*.14,T+h*.5,w*.72,h*.24,2);x.fill();x.stroke();
+  x.fillStyle=v===1?'#d23048':'#5f8f22';x.beginPath();x.arc(X,T+h*.62,w*.075,0,7);x.fill();if(v===1){x.fillStyle='#5aa83c';x.fillRect(X-w*.04,T+h*.62-w*.11,w*.08,w*.05)}
+  x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.roundRect(L+w*.12,bt+4,w*.08,(Y-bt)*.36,w*.04);x.fill();
+  if(v===1){// a checked cloth cap tied with string
+    x.save();x.beginPath();x.moveTo(L-w*.06,T+lh*1.15);x.quadraticCurveTo(X,T-lh*.6,L+w*1.06,T+lh*1.15);x.lineTo(L+w*.88,T+lh*.95);x.lineTo(L+w*.12,T+lh*.95);x.closePath();x.fillStyle='#fff8f0';x.fill();x.clip();
+    x.fillStyle='rgba(220,60,80,.6)';for(let k=-6;k<7;k++){x.fillRect(X+k*w*.12,T-lh,w*.06,lh*3);x.fillRect(L-w*.2,T-lh+k*w*.12,w*1.4,w*.06)}x.restore();
+    x.strokeStyle='#b77b4a';x.lineWidth=1.4;x.beginPath();x.moveTo(L+w*.08,T+lh*.98);x.lineTo(L+w*.92,T+lh*.98);x.stroke()}
+  else{const g=x.createLinearGradient(L,0,L+w,0);g.addColorStop(0,'#a87418');g.addColorStop(.4,'#ffe08a');g.addColorStop(1,'#8a5a10');x.fillStyle=g;x.beginPath();x.roundRect(L+w*.04,T+lh*.05,w*.92,lh,2);x.fill();x.strokeStyle='rgba(90,55,10,.7)';x.lineWidth=.8;x.stroke();for(let k=1;k<6;k++){x.beginPath();x.moveTo(L+w*.04+k*w*.153,T+lh*.15);x.lineTo(L+w*.04+k*w*.153,T+lh*.95);x.stroke()}}
+}
+function stSeed(x,X,Y,s,v){
+  const w=s*.7,h=s*.92,L=X-w/2,T=Y-h,C=[['#fbe9ad','#d8962a'],['#fbd8e0','#cf5674'],['#dcf0cc','#d8741f']][v];
+  x.fillStyle='rgba(40,20,0,.18)';x.fillRect(L+2,T+2,w,h);const pg=x.createLinearGradient(L,T,L+w,Y);pg.addColorStop(0,'#fffdf4');pg.addColorStop(.25,C[0]);pg.addColorStop(1,C[0]);x.fillStyle=pg;x.fillRect(L,T,w,h);
+  x.fillStyle=C[1];x.beginPath();x.moveTo(L,T);x.lineTo(L+w,T);x.lineTo(L+w,T+h*.12);for(let k=6;k>=0;k--)x.lineTo(L+w*k/6,T+h*(k%2?.15:.11));x.closePath();x.fill();
+  const wx=L+w*.12,wy=T+h*.2,ww=w*.76,wh=h*.52,sg=x.createLinearGradient(0,wy,0,wy+wh);sg.addColorStop(0,'#bfe6ff');sg.addColorStop(1,'#f4fbff');x.fillStyle=sg;x.fillRect(wx,wy,ww,wh);
+  x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();const cx=wx+ww/2,cy=wy+wh*.45;x.fillStyle='#7cc35a';x.fillRect(wx,wy+wh*.82,ww,wh*.2);
+  x.strokeStyle='#4e9a35';x.lineWidth=1.4;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx,wy+wh);x.stroke();
+  if(v===0){x.fillStyle='#ffcc1a';for(let k=0;k<10;k++){const a=k*.628;x.beginPath();x.ellipse(cx+Math.cos(a)*ww*.17,cy+Math.sin(a)*ww*.17,ww*.1,ww*.045,a,0,7);x.fill()}x.fillStyle='#7a4a1a';x.beginPath();x.arc(cx,cy,ww*.12,0,7);x.fill()}
+  else if(v===1){x.fillStyle='#4e9a35';x.beginPath();x.ellipse(cx-ww*.14,cy+wh*.3,ww*.06,wh*.2,-.5,0,7);x.fill();x.fillStyle='#e8405e';x.beginPath();x.moveTo(cx-ww*.17,cy-wh*.18);x.lineTo(cx-ww*.08,cy-wh*.05);x.lineTo(cx,cy-wh*.22);x.lineTo(cx+ww*.08,cy-wh*.05);x.lineTo(cx+ww*.17,cy-wh*.18);x.quadraticCurveTo(cx+ww*.2,cy+wh*.15,cx,cy+wh*.14);x.quadraticCurveTo(cx-ww*.2,cy+wh*.15,cx-ww*.17,cy-wh*.18);x.fill();x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.ellipse(cx-ww*.07,cy,ww*.03,wh*.08,0,0,7);x.fill()}
+  else{x.fillStyle='#55a83a';for(const a of[-.5,0,.5]){x.beginPath();x.ellipse(cx+a*ww*.15,cy-wh*.2,ww*.05,wh*.16,a,0,7);x.fill()}x.fillStyle='#f07b1e';x.beginPath();x.moveTo(cx-ww*.14,cy-wh*.06);x.lineTo(cx+ww*.14,cy-wh*.06);x.lineTo(cx,cy+wh*.52);x.closePath();x.fill();x.strokeStyle='rgba(150,60,0,.5)';x.lineWidth=.7;for(let k=1;k<4;k++){x.beginPath();x.moveTo(cx-ww*.1+k*ww*.02,cy+k*wh*.1);x.lineTo(cx-ww*.02+k*ww*.02,cy+k*wh*.1);x.stroke()}}
+  x.restore();x.strokeStyle=C[1];x.lineWidth=1;x.strokeRect(wx,wy,ww,wh);
+  x.font='900 '+Math.max(5,h*.13)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=C[1];x.fillText('SEEDS',X,T+h*.86);
+  x.strokeStyle='rgba(120,80,30,.45)';x.lineWidth=.8;x.strokeRect(L,T,w,h);
+}
+function stCandy(x,X,Y,s,v){
+  if(v===0){// a swirly lollipop
+    const r=s*.3,cy=Y-s*.62;x.fillStyle='#f3ead8';x.fillRect(X-1.5,cy,3,Y-cy);x.strokeStyle='rgba(120,90,50,.5)';x.lineWidth=.6;x.strokeRect(X-1.5,cy,3,Y-cy);
+    const g=x.createRadialGradient(X-r*.3,cy-r*.3,1,X,cy,r);g.addColorStop(0,'#ffd0e4');g.addColorStop(1,'#ec5f98');x.fillStyle=g;x.beginPath();x.arc(X,cy,r,0,7);x.fill();
+    x.strokeStyle='#fff';x.lineWidth=r*.16;x.beginPath();for(let a=0;a<14;a+=.3){const q=r*.9*a/14;x.lineTo(X+Math.cos(a)*q,cy+Math.sin(a)*q)}x.stroke();x.strokeStyle='#b83c6e';x.lineWidth=1;x.beginPath();x.arc(X,cy,r,0,7);x.stroke();
+    x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(X-r*.45,cy-r*.45,r*.18,r*.1,-.7,0,7);x.fill();return}
+  if(v===1){// a wrapped candy with twisted ends
+    const cy=Y-s*.24,w=s*.3,h=s*.22;for(const q of[-1,1]){x.fillStyle='#ffe28a';x.strokeStyle='#c8941e';x.lineWidth=.8;x.beginPath();x.moveTo(X+q*w*.8,cy);x.lineTo(X+q*w*1.6,cy-h*.9);x.lineTo(X+q*w*1.45,cy);x.lineTo(X+q*w*1.6,cy+h*.9);x.closePath();x.fill();x.stroke()}
+    const g=x.createLinearGradient(0,cy-h,0,cy+h);g.addColorStop(0,'#ffb06a');g.addColorStop(1,'#e0602a');x.fillStyle=g;x.beginPath();x.ellipse(X,cy,w,h,0,0,7);x.fill();
+    x.save();x.clip();x.fillStyle='rgba(255,245,210,.85)';for(let k=-3;k<4;k++){x.beginPath();x.moveTo(X+k*w*.4-w*.1,cy-h);x.lineTo(X+k*w*.4+w*.1,cy-h);x.lineTo(X+k*w*.4-w*.1,cy+h);x.lineTo(X+k*w*.4-w*.3,cy+h);x.fill()}x.restore();
+    x.strokeStyle='#a8481c';x.lineWidth=1;x.beginPath();x.ellipse(X,cy,w,h,0,0,7);x.stroke();x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(X-w*.35,cy-h*.45,w*.25,h*.15,0,0,7);x.fill();return}
+  // a bundle of striped candy sticks tied with a bow
+  const h=s*.86;for(let k=-1;k<=1;k++){const sx=X+k*s*.13,w=s*.11;x.save();x.beginPath();x.roundRect(sx-w/2,Y-h+Math.abs(k)*s*.06,w,h-Math.abs(k)*s*.06,w/2);x.fillStyle='#fffaf2';x.fill();x.clip();
+    x.fillStyle=k?'#e2384e':'#4fb36a';for(let q=0;q<12;q++){x.beginPath();x.moveTo(sx-w,Y-q*s*.13);x.lineTo(sx+w,Y-q*s*.13-s*.09);x.lineTo(sx+w,Y-q*s*.13-s*.14);x.lineTo(sx-w,Y-q*s*.13-s*.05);x.fill()}x.restore();
+    x.strokeStyle='rgba(120,40,40,.45)';x.lineWidth=.7;x.beginPath();x.roundRect(sx-w/2,Y-h+Math.abs(k)*s*.06,w,h-Math.abs(k)*s*.06,w/2);x.stroke()}
+  const by=Y-h*.42;x.fillStyle='#5aa0e0';x.fillRect(X-s*.24,by-2,s*.48,4);for(const q of[-1,1]){x.beginPath();x.moveTo(X,by);x.lineTo(X+q*s*.17,by-s*.09);x.lineTo(X+q*s*.17,by+s*.07);x.closePath();x.fill()}x.fillStyle='#3d7fc0';x.beginPath();x.arc(X,by,2.6,0,7);x.fill();
+}
+const STD={tin:stTin,jar:stJar,seed:stSeed,candy:stCandy};
+// one good, with a turn r and a squash sq. g: a golden special order
+function stGood(b,x,k,v,X,Y,s,r,sq,g){
+  if(g){const p=.7+.3*Math.sin(b.t*6),gl=x.createRadialGradient(X,Y-s*.45,2,X,Y-s*.45,s*.85);gl.addColorStop(0,'rgba(255,236,120,'+.75*p+')');gl.addColorStop(1,'rgba(255,210,60,0)');x.fillStyle=gl;x.beginPath();x.arc(X,Y-s*.45,s*.85,0,7);x.fill()}
+  x.save();x.translate(X,Y);if(r)x.rotate(r);if(sq&&sq!==1)x.scale(1+(1-sq)*.7,sq);STD[k](x,0,0,s,v);x.restore();
+  if(g){x.save();x.translate(X+s*.36,Y-s*.86);x.rotate(Math.sin(b.t*5)*.25);x.fillStyle='#ffd84a';x.strokeStyle='#9a6a10';x.lineWidth=1.2;x.beginPath();x.roundRect(-s*.15,-s*.12,s*.3,s*.24,4);x.fill();x.stroke();x.font=(s*.17)+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('🔔',0,1);x.restore();
+    for(let k2=0;k2<3;k2++){const a=b.t*2+k2*2.1,q=(b.t*1.3+k2*.33)%1;x.globalAlpha=1-q;stSpark(x,X+Math.cos(a)*s*.55,Y-s*.45+Math.sin(a)*s*.5,2+3*(1-q));x.globalAlpha=1}}
+}
+function stSpark(x,X,Y,r){x.fillStyle='#fff6b0';x.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,q=i%2?r*.35:r;x.lineTo(X+Math.cos(a)*q,Y+Math.sin(a)*q)}x.closePath();x.fill()}
+// where a good is drawn right now
+function stPos(b,it){
+  const yC=stYC(b),s=b.s,t=it.t;
+  if(it.st==='c')return{X:it.x,Y:yC,s,r:Math.sin(b.t*13+it.i)*.025};
+  const T=it.st==='m'||it.st==='x'?null:stTarget(b,it);
+  if(it.st==='f'){const p=clamp(t/STZ.fly,0,1),e=p*p*(3-2*p);return{X:it.fx+(T.X-it.fx)*e,Y:yC+(T.Y-yC)*e-b.H*.13*Math.sin(Math.PI*p),s:s+(T.s-s)*e,r:Math.sin(Math.PI*p)*.45*(T.X<it.fx?-1:1)}}
+  if(it.st==='s'){const q=t<.3?Math.sin(t/.3*Math.PI)*.22*(1-t/.3):0;return{X:T.X,Y:T.Y,s:T.s,sq:1-q}}
+  if(it.st==='w')return{X:T.X,Y:T.Y,s:T.s,r:Math.sin(t*38)*.32*(1-t/STZ.wob)};
+  if(it.st==='b'){const p=clamp(t/STZ.back,0,1);return{X:T.X+(it.x-T.X)*p,Y:T.Y+(yC-T.Y)*p*p,s:T.s+(s-T.s)*p,r:p*.4*(it.x<T.X?-1:1)}}
+  const cx=b.W*.075,cy=yC-b.H*.01;if(it.st==='m'){const p=clamp(t/.55,0,1);return{X:it.mx+(cx-it.mx)*p,Y:yC+(cy-yC)*p-b.H*.06*Math.sin(Math.PI*p),s:s*(1-.25*p),r:-p*2.2}}
+  return{X:cx+((it.i*7)%9-4)*1.6,Y:cy,s:s*.75,r:((it.i*5)%7-3)*.12};
+}
+// ---- painting the store ----
+function stCabinet(b,x){
+  const{W,H}=b,C=stCols(b),top=stTop(b),bot=stRow(b,0),dr=stDr(b),m=10;
+  tgWood(x,m-7,top-9,W-2*m+14,dr-top+13,.12);
+  for(const c of C){const L=c.x-c.w/2+3,w=Math.max(0,c.w-6),K=STK[c.k];x.globalAlpha=c.a;
+    const g=x.createLinearGradient(0,top,0,bot);g.addColorStop(0,K.c);g.addColorStop(1,'#fff3e2');x.fillStyle=g;x.fillRect(L,top,w,bot-top);
+    x.fillStyle='rgba(255,255,255,.22)';for(let q=L+4;q<L+w;q+=10)x.fillRect(q,top,4,bot-top);
+    // a soft shadow under each board
+    for(let r=0;r<3;r++){const y0=r===2?top:stRow(b,r+1)+7,sg=x.createLinearGradient(0,y0,0,y0+12);sg.addColorStop(0,'rgba(60,30,10,.35)');sg.addColorStop(1,'rgba(60,30,10,0)');x.fillStyle=sg;x.fillRect(L,y0,w,12)}
+    // a big faint picture of what goes here
+    if(w>36){x.globalAlpha=c.a*.16;STD[c.k](x,c.x,stRow(b,1)-4,Math.min(w*.62,(stRow(b,0)-stRow(b,1))*.85),c.k==='candy'?2:c.k==='seed'?0:1);x.globalAlpha=c.a}
+    const hl=b.aim===C.indexOf(c);if(hl){x.fillStyle='rgba(255,255,200,'+(.35+.15*Math.sin(b.t*12))+')';x.fillRect(L,top,w,bot-top)}
+    x.globalAlpha=1}
+  // posts between the shelves
+  for(let i=0;i<=C.length;i++){const X=i<C.length?C[i].x-C[i].w/2:C[i-1].x+C[i-1].w/2,g=x.createLinearGradient(X-4,0,X+4,0);g.addColorStop(0,'#6e3e18');g.addColorStop(.45,'#c58a52');g.addColorStop(1,'#6e3e18');x.fillStyle=g;x.fillRect(X-3.5,top-2,7,dr-top+2)}
+  // the boards
+  for(let r=0;r<3;r++){const y=stRow(b,r),g=x.createLinearGradient(0,y,0,y+8);g.addColorStop(0,'#e2a86a');g.addColorStop(.3,'#b9773f');g.addColorStop(1,'#7a4620');x.fillStyle=g;x.fillRect(m-4,y,W-2*m+8,8);x.fillStyle='rgba(255,236,200,.65)';x.fillRect(m-4,y,W-2*m+8,1.5)}
+  // the drawers below, each with a brass label holder
+  for(const c of C){const L=c.x-c.w/2+5,w=c.w-10,y0=bot+11,h=dr-y0-3,K=STK[c.k];if(w<40)continue;x.globalAlpha=c.a;
+    const g=x.createLinearGradient(0,y0,0,y0+h);g.addColorStop(0,'#b47a44');g.addColorStop(1,'#83502a');x.fillStyle=g;x.beginPath();x.roundRect(L,y0,w,h,3);x.fill();x.strokeStyle='rgba(50,22,4,.6)';x.lineWidth=1;x.stroke();x.fillStyle='rgba(255,230,190,.35)';x.fillRect(L+2,y0+1,w-4,1.2);
+    const lw=Math.min(w-8,84),lh=h-6,lx=c.x-lw/2,ly=y0+3,bg=x.createLinearGradient(0,ly,0,ly+lh);bg.addColorStop(0,'#fff0b0');bg.addColorStop(.4,'#d9a83c');bg.addColorStop(1,'#9a6a18');x.fillStyle=bg;x.beginPath();x.roundRect(lx,ly,lw,lh,4);x.fill();
+    x.fillStyle='#fffaf0';x.beginPath();x.roundRect(lx+2.5,ly+2.5,lw-5,lh-5,2.5);x.fill();x.fillStyle=K.c;x.fillRect(lx+2.5,ly+lh-5.5,lw-5,3);
+    const ic=lh*.95,tz=tgFit(x,K.n,Math.min(14,lh*.62),lw-ic-10);STD[c.k](x,lx+4+ic*.42,ly+lh-3,ic*.82,c.k==='candy'?2:c.k==='seed'?0:1);
+    x.font='900 '+tz+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=K.d;x.fillText(K.n,lx+ic*.8+(lw-ic*.8)/2,ly+lh/2-.5);x.globalAlpha=1}
+}
+function stRegister(b,x){
+  const{W,H}=b,X=stReg(b),w=W*.25,yb=stYC(b)+7,h=H*.18,L=X-w/2,T=yb-h;tgSh(x,X,yb,w*1.1,.3);
+  const brass=(y0,y1)=>{const g=x.createLinearGradient(L,y0,L+w,y1);g.addColorStop(0,'#fff0a8');g.addColorStop(.3,'#e0aa3e');g.addColorStop(.7,'#b8801f');g.addColorStop(1,'#7c5010');return g};
+  // the money drawer and the body
+  x.fillStyle=brass(yb-h*.3,yb);x.beginPath();x.roundRect(L-3,yb-h*.28,w+6,h*.28,3);x.fill();x.strokeStyle='#6a4208';x.lineWidth=1.2;x.stroke();x.fillStyle='#6a4208';x.beginPath();x.roundRect(X-w*.12,yb-h*.16,w*.24,3,1.5);x.fill();
+  x.fillStyle=brass(T,yb);x.beginPath();x.moveTo(L+w*.06,yb-h*.28);x.lineTo(L+w*.18,T+h*.28);x.lineTo(L+w*.82,T+h*.28);x.lineTo(L+w*.94,yb-h*.28);x.closePath();x.fill();x.stroke();
+  // round keys in rows
+  for(let r=0;r<3;r++){const yy=T+h*.37+r*h*.11,n=5,sp=(w*.6+r*w*.06)/n;for(let k=0;k<n;k++){const kx=X-sp*(n-1)/2+k*sp;x.fillStyle='#2a1a08';x.beginPath();x.arc(kx,yy+1,w*.033,0,7);x.fill();x.fillStyle='#fffaf0';x.beginPath();x.arc(kx,yy,w*.03,0,7);x.fill();x.fillStyle='#c0392b';x.beginPath();x.arc(kx,yy,w*.012,0,7);x.fill()}}
+  // the top box shows how many goods are on the shelves
+  x.fillStyle=brass(T,T+h*.3);x.beginPath();x.roundRect(L+w*.2,T,w*.6,h*.3,[8,8,2,2]);x.fill();x.stroke();
+  x.strokeStyle='rgba(255,250,210,.6)';x.lineWidth=1;x.beginPath();x.arc(X,T+h*.03,w*.12,.2,Math.PI-.2);x.stroke();
+  const n=String(b.ok).padStart(2,'0');for(let k=0;k<2;k++){const tx=X-w*.11+k*w*.12;x.fillStyle='#fffaf0';x.fillRect(tx,T+h*.09,w*.1,h*.16);x.strokeStyle='#6a4208';x.strokeRect(tx,T+h*.09,w*.1,h*.16);x.font='900 '+h*.13+'px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillStyle='#2a1a08';x.fillText(n[k],tx+w*.05,T+h*.175)}
+  // the crank on the side
+  const a=b.t*.0+b.ok*.9;x.strokeStyle='#7c5010';x.lineWidth=3;x.beginPath();x.moveTo(L+w*.92,yb-h*.4);x.lineTo(L+w*.92+Math.cos(a)*w*.1,yb-h*.4+Math.sin(a)*w*.1);x.stroke();x.fillStyle='#3a2208';x.beginPath();x.arc(L+w*.92+Math.cos(a)*w*.1,yb-h*.4+Math.sin(a)*w*.1,3,0,7);x.fill();
+  x.fillStyle='rgba(255,255,255,.35)';x.fillRect(L+w*.24,T+h*.3,2,h*.4);
+}
+function stCrate(b,x,front){
+  const{W,H}=b,X=W*.075,w=W*.15,yb=stYC(b)+6,h=H*.075,L=X-w/2,T=yb-h;
+  if(!front){tgSh(x,X,yb,w*1.15,.3);x.fillStyle='#4a2810';x.fillRect(L+2,T-3,w-4,h);const g=x.createLinearGradient(0,T-3,0,T+10);g.addColorStop(0,'rgba(0,0,0,.4)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(L+2,T-3,w-4,13);return}
+  const T0=T;{const T=T0+4,h=yb-T;for(let k=0;k<3;k++){const y=T+k*h/3,g=x.createLinearGradient(0,y,0,y+h/3-1.5);g.addColorStop(0,'#e0a868');g.addColorStop(1,'#a2642f');x.fillStyle=g;x.fillRect(L,y,w,h/3-1.5)}
+  x.strokeStyle='#5a2e10';x.lineWidth=1.2;x.strokeRect(L,T,w,h);x.fillStyle='#6a3a16';x.fillRect(L,T,4,h);x.fillRect(L+w-4,T,4,h);x.fillStyle='#3a3a3a';for(const q of[[L+2,T+3],[L+w-2,T+3],[L+2,yb-3],[L+w-2,yb-3]]){x.beginPath();x.arc(q[0],q[1],1.1,0,7);x.fill()}}
+}
+function stDraw(b,x){
+  const{W,H,t}=b,top=stTop(b),dr=stDr(b),ct=stCT(b),yC=stYC(b),cf=H*.8;x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();
+  // the painted wall: soft mint boards
+  const wg=x.createLinearGradient(0,0,0,ct);wg.addColorStop(0,'#d7efe0');wg.addColorStop(1,'#bfe0cc');x.fillStyle=wg;x.fillRect(0,0,W,ct);x.fillStyle='rgba(80,130,100,.12)';for(let q=0;q<W;q+=22)x.fillRect(q,0,1.2,ct);
+  // the window between the cabinet and the counter, with a blossom branch and the sun
+  const wx=W*.2,ww=W*.42,wy=dr+5,wh=ct-dr-9;x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();const sk=x.createLinearGradient(0,wy,0,wy+wh);sk.addColorStop(0,'#8fd0f5');sk.addColorStop(1,'#e3f6ff');x.fillStyle=sk;x.fillRect(wx,wy,ww,wh);
+  const sun=x.createRadialGradient(wx+ww*.8,wy+wh*.2,2,wx+ww*.8,wy+wh*.2,ww*.5);sun.addColorStop(0,'rgba(255,250,210,1)');sun.addColorStop(.2,'rgba(255,240,170,.6)');sun.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=sun;x.fillRect(wx,wy,ww,wh);
+  x.fillStyle='#93cf6a';x.beginPath();x.ellipse(wx+ww*.5,wy+wh*1.15,ww*.7,wh*.45,0,0,7);x.fill();
+  x.strokeStyle='#7a5434';x.lineWidth=2;x.beginPath();x.moveTo(wx-2,wy+wh*.25);x.quadraticCurveTo(wx+ww*.3,wy+wh*.1,wx+ww*.55,wy+wh*.45);x.stroke();
+  for(let k=0;k<9;k++){const px=wx+ww*(.04+k*.06),py=wy+wh*(.2+.25*Math.sin(k*1.7)),r=2.2+(k%3)*.6;x.fillStyle=k%2?'#ffc6da':'#fff0f5';for(let q=0;q<5;q++){x.beginPath();x.arc(px+Math.cos(q*1.26)*r,py+Math.sin(q*1.26)*r,r*.7,0,7);x.fill()}x.fillStyle='#e0507a';x.beginPath();x.arc(px,py,1,0,7);x.fill()}
+  x.restore();const fr=(X,Y,w,h)=>{const g=x.createLinearGradient(X,Y,X+w,Y+h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#dcccb0');x.fillStyle=g;x.fillRect(X,Y,w,h)};fr(wx-4,wy-4,ww+8,4);fr(wx-4,wy-4,4,wh+8);fr(wx+ww,wy-4,4,wh+8);fr(wx+ww/2-1.5,wy,3,wh);fr(wx-6,wy+wh,ww+12,4);
+  tgp(x,'img/ff6ddeeb839c.webp',W*.78,ct+1,W*.15,{up:1,r:Math.sin(t*.8)*.02});
+  // the store sign and bunting along the top
+  const sw=W*.6,sx=W*.42-sw/2,sh=top-12;for(const q of[[6,sx],[sx+sw,W*.82]]){x.strokeStyle='#8a6a40';x.lineWidth=1;x.beginPath();x.moveTo(q[0],4);x.quadraticCurveTo((q[0]+q[1])/2,14,q[1],4);x.stroke();const n=4;for(let k=0;k<n;k++){const p=(k+.5)/n,px=q[0]+(q[1]-q[0])*p,py=4+10*4*p*(1-p)*.5*2,c=['#f7a8c4','#ffe28a','#a8dcf5','#bfe6a0'][k%4];x.save();x.translate(px,py);x.rotate(Math.sin(t*1.5+k)*.08);x.fillStyle=c;x.beginPath();x.moveTo(-5,0);x.lineTo(5,0);x.lineTo(0,10);x.closePath();x.fill();x.restore()}}
+  tgWood(x,sx,3,sw,sh,0);x.fillStyle='rgba(255,236,200,.4)';x.fillRect(sx,3,sw,1.5);tgt(x,"FORD'S GENERAL STORE",sx+sw/2,3+sh/2+1,tgFit(x,"FORD'S GENERAL STORE",sh*.55,sw-16),'#ffe9a8','#3a1d08');
+  // the bell over the door rings for a special order
+  const bx=W*.92,by0=2,sw2=Math.sin(t*14)*.5*b.bell;x.strokeStyle='#5a3a1a';x.lineWidth=2.5;x.beginPath();x.moveTo(W,by0+4);x.lineTo(bx,by0+4);x.stroke();x.fillStyle='#5a3a1a';x.beginPath();x.arc(bx,by0+4,2.5,0,7);x.fill();
+  x.save();x.translate(bx,by0+5);x.rotate(sw2);tgp(x,"img/b497a78b4d52.webp",0,W*.045,W*.09);x.restore();
+  if(b.bell>.3){x.strokeStyle='rgba(255,220,90,'+b.bell+')';x.lineWidth=1.8;for(const q of[-1,1]){x.beginPath();x.arc(bx,by0+18,16+(1-b.bell)*10,q<0?Math.PI*.6:-.3,q<0?Math.PI*1.1:.25);x.stroke()}}
+  stCabinet(b,x);
+  // the goods on the shelves
+  for(const it of b.items)if(it.st==='s'){const p=stPos(b,it);stGood(b,x,it.k,it.v,p.X,p.Y,p.s,0,p.sq,false)}
+  // sunbeams slant in from the left
+  x.save();x.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const X0=W*(-.1+i*.17),g=x.createLinearGradient(X0,0,X0+W*.5,H);g.addColorStop(0,'rgba(255,235,170,'+(.1+.035*Math.sin(t*.7+i))+')');g.addColorStop(1,'rgba(255,235,170,0)');x.fillStyle=g;x.beginPath();x.moveTo(X0,0);x.lineTo(X0+W*.08,0);x.lineTo(X0+W*.55,H*.8);x.lineTo(X0+W*.4,H*.8);x.fill()}x.restore();
+  // the counter
+  tgWood(x,0,ct,W,cf-ct,0);const tg=x.createLinearGradient(0,ct,0,cf);tg.addColorStop(0,'rgba(255,236,190,.45)');tg.addColorStop(1,'rgba(255,236,190,0)');x.fillStyle=tg;x.fillRect(0,ct,W,cf-ct);x.fillStyle='rgba(60,30,10,.25)';x.fillRect(0,ct,W,2);
+  tgWood(x,0,cf,W,H-cf,.32);x.fillStyle='rgba(255,226,170,.7)';x.fillRect(0,cf,W,2.5);x.fillStyle='rgba(30,10,0,.35)';x.fillRect(0,cf+2.5,W,3);
+  for(let k=0;k<4;k++){const px=8+k*(W-16)/4,pw=(W-16)/4-8;x.strokeStyle='rgba(30,10,0,.35)';x.lineWidth=2;x.strokeRect(px+4,cf+10,pw,H-cf-44);x.strokeStyle='rgba(255,220,170,.22)';x.lineWidth=1;x.strokeRect(px+6,cf+12,pw-4,H-cf-48)}
+  // the crate at the end of the counter, the goods, then the register in front
+  stCrate(b,x,0);for(const it of b.items)if(it.st==='x'){const p=stPos(b,it);stGood(b,x,it.k,it.v,p.X,p.Y,p.s,p.r)}stCrate(b,x,1);
+  const cur=stCur(b);
+  for(const it of b.items)if(it.st==='c'){const p=stPos(b,it);tgSh(x,p.X,p.Y+1,p.s*.85,.25);
+    if(it===cur){const pl=.5+.5*Math.sin(t*6);x.fillStyle='rgba(255,255,220,'+(.35+.25*pl)+')';x.beginPath();x.ellipse(p.X,p.Y+1,p.s*.62,p.s*.16,0,0,7);x.fill()}
+    stGood(b,x,it.k,it.v,p.X,p.Y,p.s,p.r,1,it.g);
+    if(it===cur){const ay=p.Y-p.s*1.08-Math.abs(Math.sin(t*5))*5;x.fillStyle='#fff6c8';x.strokeStyle='#5a2e08';x.lineWidth=2;x.beginPath();x.moveTo(p.X,ay-9);x.lineTo(p.X+8,ay);x.lineTo(p.X+3,ay);x.lineTo(p.X+3,ay+6);x.lineTo(p.X-3,ay+6);x.lineTo(p.X-3,ay);x.lineTo(p.X-8,ay);x.closePath();x.stroke();x.fill()}}
+  stRegister(b,x);
+  for(const it of b.items)if(it.st==='m'){const p=stPos(b,it);stGood(b,x,it.k,it.v,p.X,p.Y,p.s,p.r)}
+  for(const it of b.items)if(it.st==='f'||it.st==='w'||it.st==='b'){const p=stPos(b,it);stGood(b,x,it.k,it.v,p.X,p.Y,p.s,p.r,1,it.g);if(it.st==='w'){x.globalAlpha=1-it.t/STZ.wob;tgt(x,'✕',p.X+p.s*.4,p.Y-p.s*.9,18,'#ff7a6a');x.globalAlpha=1}}
+  // pink petals drift past
+  for(let k=0;k<6;k++){const q=(t*.05+k/6)%1,px=W*(1.05-q*1.2),py=H*(.12+.1*k)+Math.sin(t*1.3+k*2)*12;x.save();x.translate(px,py);x.rotate(t*2+k);x.fillStyle=k%2?'rgba(255,190,215,.85)':'rgba(255,235,242,.9)';x.beginPath();x.ellipse(0,0,3.4,2,0,0,7);x.fill();x.restore()}
+  // how far along, and the hearts
+  const hy=H-17,bw=W-118;tgPlate(x,6,hy-11,bw+20,22,'rgba(60,32,10,.55)','rgba(255,230,170,.5)',11);tgBar(x,14,hy-4,bw-36,8,b.ok/b.N,'#8fe06a');tgt(x,b.ok+'/'+b.N,bw-2,hy,12,'#fff6d0');
+  for(let k=0;k<3;k++){x.globalAlpha=k<b.left?1:.25;tgt(x,'❤️',W-18-k*22,hy,15,'#ff8090','rgba(0,0,0,0)');x.globalAlpha=1}
+  // how to play, on the first good until it is sorted
+  if(b.tut&&cur&&!cur.i){const cw=W*.9,cx0=(W-cw)/2,cy=6,L=b.lost?['Swipe each good UP to its shelf.','Or tap the shelf with the same label.']:['Goods slide along the counter.','Swipe each one UP to its shelf,','or tap the shelf it belongs on.','Match the labels: jars go on Jars!'],ch=12+L.length*19;
+    x.fillStyle='rgba(60,30,8,.25)';x.beginPath();x.roundRect(cx0+2,cy+3,cw,ch,12);x.fill();tgPlate(x,cx0,cy,cw,ch,'#fffaea','#c9963e',12);
+    L.forEach((s,i)=>{x.font=(i<3?'800 ':'700 ')+tgFit(x,s,15,cw-20)+'px system-ui,sans-serif';x.fillStyle=i===L.length-1?'#3f7a1c':'#5a2e08';x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,cy+15+i*19)});
+    // a hand shows the swipe from the jar up to the Jars shelf
+    const C=stCols(b),c=C.find(q=>q.k===cur.k),p=stPos(b,cur),fx=p.X,fy=p.Y-p.s*.4,tx=c.x,ty=stRow(b,0)-b.s*.35,ph=(t*.75)%1,e=tgEase(clamp((ph-.15)/.55,0,1));
+    x.strokeStyle='rgba(255,255,255,.85)';x.setLineDash([5,5]);x.lineDashOffset=-t*20;x.lineWidth=3;x.beginPath();x.moveTo(fx,fy);x.quadraticCurveTo((fx+tx)/2+12,(fy+ty)/2,tx,ty+12);x.stroke();x.setLineDash([]);
+    x.fillStyle='#fff';x.beginPath();x.moveTo(tx,ty);x.lineTo(tx+8,ty+12);x.lineTo(tx-8,ty+12);x.closePath();x.fill();
+    x.strokeStyle='rgba(255,250,200,'+(.5+.5*Math.sin(t*6))+')';x.lineWidth=3;x.strokeRect(c.x-c.w/2+4,stTop(b)+1,c.w-8,stRow(b,0)-stTop(b)-2);
+    const hx=fx+(tx-fx)*e,hy2=fy+30+(ty-fy-22)*e;x.globalAlpha=ph<.1?ph/.1:ph>.85?(1-ph)/.15:1;x.font='34px system-ui';x.textAlign='center';x.textBaseline='middle';x.fillText('👆',hx,hy2);
+    if(ph<.2){x.strokeStyle='rgba(255,255,255,'+(1-ph*5)+')';x.lineWidth=2.5;x.beginPath();x.arc(hx-4,hy2-16,6+ph*60,0,7);x.stroke()}x.globalAlpha=1;tgt(x,'Swipe up',fx,yC+20,14,'#fff6c0')}
+  x.restore();
+}
+const STGAME={id:'stock',t:'🥫 Stock the Shelves',tip:'Swipe each good up to the shelf with its label. Or tap the shelf.',cls:"g-stock",
+  pics:['img/9afce97bedde.webp','img/1c5cc6e774ac.webp','img/b497a78b4d52.webp','img/ff6ddeeb839c.webp','img/d7dd720bbc68.webp'],step:stStep,draw:stDraw,after:(b,dt)=>stAnim(b,dt,1),
+  init:b=>{b.s=Math.min(b.W*.135,b.H*.1);b.tut=1;b.si=0;b.sp=0;b.ok=0;b.gold=0;b.streak=0;b.best=0;b.bell=0;b.aim=-1;b.seenG=0;b.fill={tin:0,jar:0,seed:0,candy:0};stRound(b);stSpawn(b);
+    b.info=b=>'Shelved '+b.ok+' of '+b.N+' · '+tgHearts(b)+(b.gold?' · 🔔 '+b.gold:'')+' · '+tgStars(stStars(stMis(b),b.gold,b.G))},
+  down:(b,x,y)=>{b.px=x;b.py=y;b.aim=-1},
+  move:(b,x,y)=>{if(b.held&&b.py!==undefined)b.aim=y-b.py<-14&&stCur(b)?stAimCol(b,b.px,b.py,x,y):-1},
+  up:(b,x,y)=>{const dx=x-b.px,dy=y-b.py;b.aim=-1;
+    if(dy<-24&&-dy>Math.abs(dx)*.35)stSend(b,stAimCol(b,b.px,b.py,x,y));
+    else if(Math.hypot(dx,dy)<16){if(y<stDr(b)+4){const C=stCols(b),i=C.findIndex(c=>Math.abs(x-c.x)<=c.w/2);if(i>=0)stSend(b,i)}else tgSay('Swipe up from the counter to a shelf, or tap the shelf.')}}
+};
+GI.stock='img/9afce97bedde.webp';SG.stock={t:STGAME.t,f:(k,t,o)=>tgOpen(STGAME,k,t,o)};
+
 // ---- Book Two, chapter 2 side game: Rosa's oven. Bread goes from pale to golden to burnt; tap each one while it is golden ----
 // glow: the first breads are ringed with light when golden, log: seconds between fresh logs, which make everything bake faster for a moment
 // spot: oven places in rows from the back [x, y, size] in parts of the picture's width and height
@@ -5258,7 +6128,7 @@ GI.wheel='img/b9632a565d4c.webp';SG.wheel={t:'🌊 The water wheel',f:(k,t,b)=>o
 // per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v last answer (1 liked / -1 not / 0 not sure), y, n and u how many thumbs up, thumbs down and not sure
 // FUNTEST: while the game is being tested, ask after every mini game. Set to false before release to ask only once per game
 const FUNTEST=true;
-const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Sack stack'],['wheel','Water wheel'],['oven','Rosa\'s oven'],['recipe','Smudged recipe'],['chores','Morning chores'],['hens','Hen roundup'],['frames','Bea\'s hive frames'],['pour','Honey pour'],['hpegs','Honey pegs'],['fish','Pond fishing'],['box','Puzzle box'],['flies','Firefly jar'],['pins','Pull the pegs'],['dance','Barn dance'],['sling','Slingshot booth'],['pie','Who took the pie'],['derby','Donkey derby']]));
+const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Sack stack'],['wheel','Water wheel'],['oven','Rosa\'s oven'],['recipe','Smudged recipe'],['chores','Morning chores'],['hens','Hen roundup'],['frames','Bea\'s hive frames'],['pour','Honey pour'],['hpegs','Honey pegs'],['safe','Mr. Ford\'s safe'],['dcatch','Delivery day'],['stock','Stock the shelves'],['fish','Pond fishing'],['box','Puzzle box'],['flies','Firefly jar'],['pins','Pull the pegs'],['dance','Barn dance'],['sling','Slingshot booth'],['pie','Who took the pie'],['derby','Donkey derby']]));
 let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
 // the first sack game was replaced by Sack Stack, so its old answers no longer count
 if(!FUN._stack){delete FUN.sacks;FUN._stack=1}
