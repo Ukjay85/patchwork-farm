@@ -949,7 +949,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='08858a07d1';
+const VERSION='a9c2c60ad9';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1745,7 +1745,7 @@ function bookTwo(on){
 function skipToMill(){CH.slice(0,9).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));J.due=null;J.hal=0;goLevel(80);J.won=80;saveJ();busy=true;openBuild()}
 function skipToBakery(){CH.slice(0,10).forEach((c,a)=>c.parts.forEach((_,k)=>J.built[a+'-'+k]=1));BAKERY.parts.forEach((_,k)=>delete J.built['10-'+k]);J.due=null;J.hal=1;J.rosa=0;[J.wins,J.pz]=[J.wins||{},J.pz||{}];J.wins[10]=J.pz[10]=0;J.pz[9]=4;J.ch=9;goLevel(90);J.won=90;saveJ();busy=true;openBuild()}
 function openTester(){
-  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery]]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],['🐝 Book Two ch. 3: Bea\'s hive frames',()=>SG.frames.f(0,true)],['🍯 Book Two ch. 3: Honey Pour',()=>SG.pour.f(0,true)],['🍯 Book Two ch. 3: Honey Pegs',()=>SG.hpegs.f(0,true)],['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -3658,6 +3658,571 @@ function bigShuffle(why,small){
   setTimeout(()=>{const ok=same();e.remove();if(RSG===e)RSG=null;if(!ok)return;busy=false;resetHint();saveLvl()},1750);
 }
 
+// ---- Book Two, chapter 3 mystery: Bea's Hive Frames. A spring storm mixed up the frames; put them back in the order Bea's notebook describes ----
+// every puzzle is made fresh: a secret order, then clues are added until only one order fits, then any clue not needed is taken away
+// HFF: name, honey colour, how dark (0 lightest), the little flower painted on the top bar, its petal and middle colours
+const HFF=[['Apple blossom','#f8eaa8',0,'five','#fde4ea','#f3c548'],['Lavender','#f3d873',1,'spike','#9b7fd6','#7a5cc0'],['Clover','#ecc04e',2,'puff','#f39bc4','#e0779f'],['Sunflower','#eca92a',3,'ray','#ffc72a','#6b3d12'],
+  ['Dandelion','#e2941c',4,'ray','#ffe03a','#f2b000'],['Wild rose','#cf7a22',5,'five','#f58fb4','#ffd54a'],['Heather','#a35418',6,'bells','#c975c4','#8e3f8c'],['Buckwheat','#6a3311',7,'cluster','#fff3ea','#f2b9c6']];
+const HFH='"Segoe Print","Bradley Hand","Comic Sans MS","Chalkboard SE","Marker Felt",sans-serif',HFA={},HFP={};
+const HFMAE=['Mae kept her seeds','where the bees','could find them.','— M.'];
+// every order of n frames, with where each frame sits
+function hfPerms(n){if(HFP[n])return HFP[n];const r=[],go=(o,u)=>{if(o.length===n){const p=[];o.forEach((id,s)=>p[id]=s);r.push({o:o.slice(),p});return}for(let i=0;i<n;i++)if(!u[i]){u[i]=1;o.push(i);go(o,u);o.pop();u[i]=0}};go([],[]);return HFP[n]=r}
+const hfPos=o=>{const p=[];o.forEach((id,s)=>p[id]=s);return p};
+// every true thing Bea could write about this order. who: the frames a clue talks about
+function hfPool(fl,sol,n){
+  const N=i=>HFF[fl[i]][0],p=hfPos(sol),C=[],add=(k,t,f,who,w)=>C.push({k,t,f,who,w:w||0}),two=['one frame','two frames','three frames'];
+  for(let a=0;a<n;a++){
+    if(p[a]===0||p[a]===n-1)add('end',N(a)+' is at one end.',q=>q[a]===0||q[a]===n-1,[a]);else add('end',N(a)+' is not at either end.',q=>q[a]>0&&q[a]<n-1,[a]);
+    if(n%2&&p[a]===(n-1)/2)add('at',N(a)+' is in the middle.',q=>q[a]===(n-1)/2,[a],.7);else add('at',N(a)+' is in spot '+(p[a]+1)+'.',q=>q[a]===p[a],[a],.7);
+    for(let s=0;s<n;s++)if(s!==p[a])add('not',N(a)+' is not in spot '+(s+1)+'.',q=>q[a]!==s,[a],.35);
+    for(let b=0;b<n;b++){if(b===a)continue;const d=p[b]-p[a];
+      if(a<b){if(Math.abs(d)===1)add('next',N(a)+' is right next to '+N(b)+'.',q=>Math.abs(q[a]-q[b])===1,[a,b]);else add('next',N(a)+' is not next to '+N(b)+'.',q=>Math.abs(q[a]-q[b])!==1,[a,b]);
+        if(Math.abs(d)>1)add('gap','There '+(Math.abs(d)>2?'are ':'is ')+two[Math.abs(d)-2]+' between '+N(a)+' and '+N(b)+'.',q=>Math.abs(q[a]-q[b])===Math.abs(d),[a,b])}
+      if(d===1)add('just',N(a)+' is just left of '+N(b)+'.',q=>q[b]-q[a]===1,[a,b]);if(d>1)add('left',N(a)+' is somewhere left of '+N(b)+'.',q=>q[a]<q[b],[a,b]);
+      for(let c=b+1;c<n;c++)if(c!==a&&(p[b]<p[a]&&p[a]<p[c]||p[c]<p[a]&&p[a]<p[b]))add('btw',N(a)+' is somewhere between '+N(b)+' and '+N(c)+'.',q=>q[b]<q[a]&&q[a]<q[c]||q[c]<q[a]&&q[a]<q[b],[a,b,c])}}
+  // the darkest and lightest honey, only when they are easy to tell apart by eye
+  const R=fl.map(f=>HFF[f][2]),S=R.slice().sort((u,v)=>u-v),dk=R.indexOf(S[n-1]),lt=R.indexOf(S[0]),okD=S[n-1]-S[n-2]>=2,okL=S[1]-S[0]>=2;
+  if(okD){const D='The darkest honey';if(p[dk]===0||p[dk]===n-1)add('dark',D+' is at one end.',q=>q[dk]===0||q[dk]===n-1,[dk]);else add('dark',D+' is not at either end.',q=>q[dk]>0&&q[dk]<n-1,[dk]);
+    if(n%2&&p[dk]===(n-1)/2)add('at',D+' is in the middle.',q=>q[dk]===(n-1)/2,[dk],.5);
+    for(let a=0;a<n;a++)if(a!==dk&&Math.abs(p[a]-p[dk])===1)add('dark',D+' is right next to '+N(a)+'.',q=>Math.abs(q[a]-q[dk])===1,[dk,a])}
+  if(okD&&okL){const nx=Math.abs(p[lt]-p[dk])===1;add('dark',nx?'The lightest and darkest honey sit side by side.':'The lightest and darkest honey are not side by side.',q=>(Math.abs(q[lt]-q[dk])===1)===nx,[lt,dk]);
+    add('dark','The lightest honey is somewhere '+(p[lt]<p[dk]?'left':'right')+' of the darkest.',q=>(q[lt]<q[dk])===(p[lt]<p[dk]),[lt,dk])}
+  return C;
+}
+// a puzzle of n frames with exactly one answer. lock: one frame already pinned in its right place
+function hfMake(n,lock){
+  const most=n>4?6:n>3?5:3,P0=hfPerms(n);let best=null;
+  for(let tries=0;tries<300;tries++){
+    const fl=mix([0,1,2,3,4,5,6,7]).slice(0,n),sol=mix([...Array(n).keys()]),lk=lock?Math.random()*n|0:-1,P=P0.filter(q=>lk<0||q.o[lk]===sol[lk]);
+    const pool=hfPool(fl,sol,n).map(c=>Object.assign(c,{r:Math.random()+c.w})).sort((u,v)=>u.r-v.r);let cand=P,ch=[];
+    for(const c of pool){if(cand.length===1)break;if((c.k==='at'||c.k==='not')&&ch.some(q=>q.k==='at'||q.k==='not'))continue;const nc=cand.filter(q=>c.f(q.p));if(nc.length<cand.length){ch.push(c);cand=nc}}
+    if(cand.length!==1)continue;
+    for(const c of mix(ch.slice())){const rest=ch.filter(q=>q!==c);if(P.filter(q=>rest.every(r=>r.f(q.p))).length===1)ch=rest}
+    if(ch.length<(n>3?2:1)||ch.length>most)continue;
+    const z={n,fl,sol,lock:lk,C:ch.sort((u,v)=>u.k==='dark'?1:v.k==='dark'?-1:0)};if(ch.some(c=>c.k==='dark')||tries>40)return z;best=best||z;
+  }
+  return best;
+}
+// ---- the round: frames sizes, how much is pinned ----
+function hfRound(b){
+  const L=b.lost,n=b.r===0?(L>=4?3:4):(L>=3?4:5),lock=b.r===0?L>=2:L>=1,z=hfMake(n,lock);Object.assign(b,z);b.ord=z.sol.slice();
+  // a starting muddle that breaks at least two notes (or all of them if there are fewer)
+  for(let k=0;k<400;k++){const o=mix(z.sol.slice());if(z.lock>=0){const j=o.indexOf(z.sol[z.lock]);[o[j],o[z.lock]]=[o[z.lock],o[j]]}const p=hfPos(o),br=z.C.filter(c=>!c.f(p)).length;if(o.some((v,i)=>v!==z.sol[i])&&br>=Math.min(2,z.C.length)){b.ord=o;break}}
+  b.sel=-1;b.drag=null;b.ok=b.C.map(()=>0);b.ck=b.C.map(()=>0);b.hl=null;b.ph='play';b.glow=0;b.fx=[];b.lift=[];hfLay(b);hfMark(b,1);
+  b.ord.forEach((id,s)=>{b.fx[id]=hfSlot(b,s).x;b.lift[id]=0});tgInfo();
+  tgSay(b.r===0?'Tap a frame, then tap another to swap them. Make every note in Bea\'s book true, then press Check. Bea will tick the notes that are right.':'The big hive! Five frames this time.'+(b.lock>=0?' Bea pinned one for you.':''));
+}
+// where everything goes on the canvas
+function hfLay(b){
+  const{W,H}=b,x=document.createElement('canvas').getContext('2d'),nb={x:8,y:7,w:W-16},tw=nb.w-48;let z=14.5,rows;
+  const wrap=(t,z)=>{x.font='600 '+z+'px '+HFH;const w=t.split(' '),L=[];let s='';for(const q of w){const u=s?s+' '+q:q;if(x.measureText(u).width>tw&&s){L.push(s);s=q}else s=u}L.push(s);return L};
+  for(;z>11;z-=.5){rows=b.C.map(c=>wrap(c.t,z));const h=rows.reduce((s,L)=>s+L.length*z*1.32+6,0);if(h<=H*.39)break}
+  let y=nb.y+34;b.ly=rows.map(L=>{const o={y,L,h:L.length*z*1.32};y+=o.h+6;return o});nb.h=y-nb.y+6;b.nb=nb;b.z=z;
+  const bh=42,by=H-bh-8,top=nb.y+nb.h+30,tag=b.n>4?30:26,fh=Math.min(165,by-14-tag-top),sw=(W-22)/b.n,fw=Math.min(sw*.84,fh*.62,78);
+  b.fr={top:top+Math.max(0,(by-14-tag-top-fh)/2),fh,fw,sw,tag};b.btn=[W/2-74,by,148,bh];
+}
+const hfSlot=(b,s)=>({x:b.W/2+(s-(b.n-1)/2)*b.fr.sw,y:b.fr.top,w:b.fr.fw,h:b.fr.fh});
+function hfAt(b,X,Y){const f=b.fr;if(Y<f.top-16||Y>f.top+f.fh+f.tag+6)return-1;const s=Math.round((X-b.W/2)/f.sw+(b.n-1)/2);return s>=0&&s<b.n&&Math.abs(X-hfSlot(b,s).x)<f.sw/2?s:-1}
+// which notes are true now; a new check mark gets drawn in
+function hfMark(b,quiet){const p=hfPos(b.ord);let nw=0;b.C.forEach((c,i)=>{const v=c.f(p)?1:0;if(v&&!b.ok[i]){b.ck[i]=quiet?1:0;nw++}if(!v)b.ck[i]=0;b.ok[i]=v});}
+function hfSwap(b,i,j){if(i===j||i<0||j<0)return;if(i===b.lock||j===b.lock){FX.poor();tgSay('Bea pinned that one. It is already in the right spot.');b.pin=1.2;return}[b.ord[i],b.ord[j]]=[b.ord[j],b.ord[i]];b.moves=(b.moves||0)+1;b.see=0;FX.slide();buzz(8);b.hl=null;hfMark(b)}
+function hfCheck(b){
+  if(b.ph!=='play')return;const right=b.ord.every((v,i)=>v===b.sol[i]);
+  if(right){b.ph='yay';b.yt=0;FX.find(3+b.r*2);buzz([20,30,40]);[0,4,7,12].forEach((q,i)=>tgNote(q+12,i*.11,1,.2,'box'));const f=b.fr;tgBits(b,b.W/2,f.top+f.fh*.4,26,['#ffd84a','#fff3c4','#f6a8c8','#c9b6ff'],200);
+    tgSay(b.r===0?'Yes! The bees hum happily. Now the big hive…':'All in order! Wait… something is tucked in the last frame.');return}
+  b.wrong++;b.left--;b.shake=.3;b.see=1;b.ck=b.ck.map(()=>0);FX.poor();buzz([60,40,60]);tgInfo();const k=b.ok.findIndex(v=>!v);if(k>=0){b.hl={i:k,t:2.5}}
+  if(b.left<=0){tgLose(b,'Out of hearts. Bea says try again, no rush!');return}
+  tgSay('Not quite. Bea ticked the notes that are true so far. Fix the others!');
+}
+function hfHint(){
+  const b=M.b;if(!b||b.ph!=='play')return;const br=b.C.map((c,i)=>i).filter(i=>!b.ok[i]);if(!br.length){b.glow=3;tgSay('Every note is true. Press Check!');return}
+  hintSpent();b.hints++;const i=tgPick(br);b.hl={i,t:5};tgSay('This note is not true yet: “'+b.C[i].t+'” Look at the glowing frames.');tgInfo();
+}
+const hfStars=b=>Math.max(1,3-b.wrong);
+const HFGAME={id:'frames',t:'🐝 Bea\'s Hive Frames',h:500,tip:'Tap a frame, then tap another to swap them. Make every note true, then press Check.',cls:'g-attic',quiet:1,hint:'Hint',hintf:hfHint,
+  pics:['img/b51e8d350def.webp','img/d7dd720bbc68.webp','img/1c5cc6e774ac.webp','img/ff6ddeeb839c.webp','img/51aaceff9310.webp'],
+  init:b=>{b.r=0;b.wrong=0;b.hints=0;b.bees=[0,1,2].map(i=>({ph:i*2.1+Math.random(),sp:.5+Math.random()*.3,k:i}));b.info=b=>'Hive '+(b.r+1)+' of 2 · '+tgHearts(b)+' · '+tgStars(hfStars(b));hfRound(b)},
+  down:(b,X,Y)=>{if(b.ph!=='play')return;const[bx,by,bw,bh]=b.btn;if(X>bx-6&&X<bx+bw+6&&Y>by-6&&Y<by+bh+6){b.press=1;return}const s=hfAt(b,X,Y);if(s>=0)b.drag={s,x0:X,y0:Y,X,Y,mv:0}},
+  move:(b,X,Y)=>{const d=b.drag;if(!d)return;d.X=X;d.Y=Y;if(Math.hypot(X-d.x0,Y-d.y0)>9&&d.s!==b.lock)d.mv=1},
+  up:(b,X,Y)=>{
+    if(b.press){b.press=0;const[bx,by,bw,bh]=b.btn;if(X>bx-10&&X<bx+bw+10&&Y>by-10&&Y<by+bh+10)hfCheck(b);return}
+    const d=b.drag;b.drag=null;if(!d)return;
+    if(d.mv){const f=b.fr;let t=Math.round((X-b.W/2)/f.sw+(b.n-1)/2);t=clamp(t,0,b.n-1);b.fx[b.ord[d.s]]=X;if(t!==d.s)hfSwap(b,d.s,t);b.sel=-1;return}
+    if(d.s===b.lock){FX.poor();b.pin=1.2;tgSay('Bea pinned this one. It is already in the right spot.');return}
+    if(b.sel<0){b.sel=d.s;FX.tap();buzz(6)}else if(b.sel===d.s)b.sel=-1;else{hfSwap(b,b.sel,d.s);b.sel=-1}},
+  step:(b,dt)=>{
+    const f=b.fr;b.ord.forEach((id,s)=>{const tx=hfSlot(b,s).x;b.fx[id]+=(tx-b.fx[id])*Math.min(1,dt*14);const up=s===b.sel||(b.drag&&b.drag.s===s&&!b.drag.mv)?1:0;b.lift[id]+=(up-b.lift[id])*Math.min(1,dt*16)});
+    b.ck=b.ck.map((v,i)=>b.ok[i]?Math.min(1,v+dt*3.2):0);for(const k of['glow','pin'])if(b[k]>0)b[k]-=dt;if(b.hl){b.hl.t-=dt;if(b.hl.t<=0)b.hl=null}
+    if(b.ph==='yay'){b.yt+=dt;if(b.yt>1.9){if(b.r===0){b.r=1;hfRound(b)}else{b.ph='mae';b.op=0;FX.box()}}}
+    if(b.ph==='mae'){b.op+=dt;if(b.op>1.1&&!b.o1){b.o1=1;FX.page();[7,11,14,19].forEach((q,i)=>tgNote(q,i*.16,1.4,.18,'box'))}
+      if(b.op>3.4){tgWin(b,hfStars(b),'Bea\'s frames are back in order!','A note in the last frame: “Mae kept her seeds where the bees could find them. — M.” Bea has never seen it before…');b.bits=[]}}},
+  after:(b,dt)=>{b.op=(b.op||0)+dt;b.ck=b.ck.map(v=>Math.min(1,v+dt*3))},
+  draw:(b,x)=>{
+    const{W,H,t}=b,f=b.fr;x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();
+    tgbg(x,'img/b51e8d350def.webp',0,0,W,H,.78);x.fillStyle='rgba(30,14,2,.18)';x.fillRect(0,0,W,H);{const g=x.createRadialGradient(W*.5,H*.55,20,W*.5,H*.55,W*.9);g.addColorStop(0,'rgba(255,222,140,.35)');g.addColorStop(1,'rgba(255,200,110,0)');x.fillStyle=g;x.fillRect(0,0,W,H)}
+    hfBook(b,x);hfRack(b,x);
+    // the frames: the one being dragged is drawn last, on top
+    const sh=b.ph==='yay'?Math.sin(b.yt*14)*Math.max(0,1-b.yt)*3:0,order=b.ord.map((id,s)=>s).sort((u,v)=>(b.drag&&b.drag.mv&&b.drag.s===u?1:0)-(b.drag&&b.drag.mv&&b.drag.s===v?1:0));
+    for(const s of order){const id=b.ord[s],d=b.drag&&b.drag.mv&&b.drag.s===s?b.drag:null;let X=b.fx[id],Y=f.top-b.lift[id]*9+(s%2?sh:-sh);if(d){X=d.X;Y=f.top+(d.Y-d.y0)*.35-12}
+      const hot=b.hl&&b.C[b.hl.i].who.includes(id),mae=b.ph==='mae'&&s===b.n-1?tgEase(b.op/.7)*22:0;hfFrame(b,x,id,X,Y-mae,s===b.sel||!!d,hot,s===b.lock,s)}
+    // the Check button between a honey jar and a bunch of flowers
+    const[bx,by,bw,bh]=b.btn,all=b.see&&b.ok.every(v=>v)&&b.ph==='play',k=all?1+.04*Math.sin(t*7):1;tgp(x,'img/1c5cc6e774ac.webp',30,by+bh/2-1,50,{r:-.06});tgp(x,'img/ff6ddeeb839c.webp',W-30,by+bh/2-4,52,{r:.1});
+    x.save();x.translate(bx+bw/2,by+bh/2+(b.press?2:0));x.scale(k,k);x.fillStyle='rgba(20,8,0,.35)';x.beginPath();x.roundRect(-bw/2+2,-bh/2+5,bw,bh,bh/2);x.fill();
+    const g=x.createLinearGradient(0,-bh/2,0,bh/2);g.addColorStop(0,all?'#ffe680':'#ffd25c');g.addColorStop(1,all?'#f0a21e':'#dc8f22');x.fillStyle=g;x.strokeStyle='#5a3210';x.lineWidth=2.5;x.beginPath();x.roundRect(-bw/2,-bh/2,bw,bh,bh/2);x.fill();x.stroke();
+    x.fillStyle='rgba(255,255,255,.4)';x.beginPath();x.roundRect(-bw/2+10,-bh/2+4,bw-20,bh*.3,bh*.15);x.fill();if(all||b.glow>0){x.strokeStyle='rgba(255,250,200,'+(.5+.5*Math.sin(t*8))+')';x.lineWidth=4;x.beginPath();x.roundRect(-bw/2-4,-bh/2-4,bw+8,bh+8,bh/2+4);x.stroke()}
+    tgt(x,'Check ✓',0,1,21,'#fff8e0','#6a3a0c');x.restore();
+    hfBees(b,x);if(b.ph==='mae')hfMae(b,x);x.restore()}
+};
+// ---- Bea's notebook ----
+function hfBook(b,x){
+  const n=b.nb,t=b.t;x.save();x.translate(n.x+n.w/2,n.y+n.h/2);x.rotate(-.008);x.translate(-n.w/2,-n.h/2);
+  x.save();x.fillStyle='rgba(20,8,0,.45)';x.filter='blur(6px)';x.fillRect(4,8,n.w,n.h);x.restore();
+  const g=x.createLinearGradient(0,0,n.w,n.h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#f3e6c6');x.fillStyle=g;x.beginPath();x.roundRect(0,0,n.w,n.h,4);x.fill();
+  x.strokeStyle='rgba(120,160,210,.4)';x.lineWidth=1;for(const o of b.ly)o.L.forEach((_,j)=>{const y=o.y-n.y+(j+1)*b.z*1.32+1;x.beginPath();x.moveTo(8,y);x.lineTo(n.w-8,y);x.stroke()});
+  x.strokeStyle='rgba(220,90,90,.45)';x.beginPath();x.moveTo(36,4);x.lineTo(36,n.h-4);x.stroke();
+  // rings along the top
+  for(let X=18;X<n.w-8;X+=22){x.fillStyle='#5a4632';x.beginPath();x.arc(X,5,2.6,0,7);x.fill();x.strokeStyle='#b9b2a6';x.lineWidth=2.2;x.beginPath();x.arc(X,1,4.2,Math.PI*.15,Math.PI*1.05,true);x.stroke()}
+  x.fillStyle='#6b3d16';x.font='700 15px '+HFH;x.textAlign='left';x.textBaseline='middle';x.fillText('Bea\'s notes',42,21);const hw=x.measureText('Bea\'s notes').width;hfBee(x,42+hw+14,19+Math.sin(t*3)*1.5,6,t,0);
+  x.font='600 11px '+HFH;x.textAlign='right';x.fillStyle='rgba(107,61,22,.75)';x.fillText(b.n+' frames',n.w-10,21);
+  b.ly.forEach((o,i)=>{const y=o.y-n.y,hl=b.hl&&b.hl.i===i;
+    if(hl){x.fillStyle='rgba(255,220,40,'+(.5+.2*Math.sin(t*8))+')';x.beginPath();x.roundRect(38,y-1,n.w-44,o.h+4,5);x.fill()}
+    // a pencil circle, and a soft green check drawn in when the note is true
+    const cx=21,cy=y+b.z*.72;x.strokeStyle='rgba(90,70,50,.55)';x.lineWidth=1.3;x.beginPath();x.ellipse(cx,cy,7,6.4,.2,0,6.1);x.stroke();
+    const q=b.see?b.ck[i]:0;if(q>0){x.strokeStyle='#3e9a3a';x.lineWidth=2.6;x.lineCap='round';x.lineJoin='round';x.beginPath();const P=[[cx-5,cy],[cx-1,cy+4.5],[cx+8,cy-7]],L1=.35;x.moveTo(...P[0]);if(q<L1)x.lineTo(P[0][0]+(P[1][0]-P[0][0])*q/L1,P[0][1]+(P[1][1]-P[0][1])*q/L1);else{x.lineTo(...P[1]);const u=(q-L1)/(1-L1);x.lineTo(P[1][0]+(P[2][0]-P[1][0])*u,P[1][1]+(P[2][1]-P[1][1])*u)}x.stroke()}
+    x.fillStyle=b.see&&b.ok[i]?'#4a4a78':'#2a2558';x.font='600 '+b.z+'px '+HFH;x.textAlign='left';x.textBaseline='middle';o.L.forEach((s,j)=>x.fillText(s,42,y+b.z*.7+j*b.z*1.32));
+    if(b.see&&b.ok[i]&&q>=1){x.globalAlpha=.07;x.fillStyle='#3e9a3a';x.fillRect(38,y,n.w-44,o.h);x.globalAlpha=1}});
+  x.restore();
+}
+// ---- the wooden rack the frames hang on, with numbered spots ----
+function hfRack(b,x){
+  const f=b.fr,a=hfSlot(b,0).x-f.sw/2-4,e=hfSlot(b,b.n-1).x+f.sw/2+4,ry=f.top+3,low=f.top+f.fh+f.tag+4;
+  tgSh(x,b.W/2,low+2,e-a+30,.35);for(const X of[a-6,e-4])tgWood(x,X,ry-6,10,low-ry+6,.25);
+  x.save();x.fillStyle='rgba(20,8,0,.35)';x.filter='blur(4px)';x.fillRect(a-8,ry+4,e-a+16,8);x.restore();tgWood(x,a-10,ry,e-a+20,9,.15);
+  for(let s=0;s<b.n;s++){const X=hfSlot(b,s).x,Y=f.top-17,g=x.createRadialGradient(X-3,Y-3,1,X,Y,10);g.addColorStop(0,'#fff0b0');g.addColorStop(.55,'#dba43a');g.addColorStop(1,'#7a4e12');x.fillStyle=g;x.strokeStyle='#3b210a';x.lineWidth=1.5;x.beginPath();x.arc(X,Y,9.5,0,7);x.fill();x.stroke();
+    x.fillStyle='#3b210a';x.font='900 12px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s+1,X,Y+.5)}
+}
+// ---- one frame: wood all round, honeycomb inside, a flower painted on the top bar, a name tag ----
+function hfFrame(b,x,id,X,Y,up,hot,pinned,s){
+  const f=b.fr,w=f.fw,h=f.fh,fl=b.fl[id],F=HFF[fl],t=b.t;
+  x.save();x.fillStyle='rgba(20,8,0,'+(up?.42:.32)+')';x.filter='blur('+(up?8:5)+'px)';x.fillRect(X-w/2+3,Y+(up?12:6),w,h);x.restore();
+  if(up||hot){x.save();x.shadowColor=hot?'rgba(255,230,80,.95)':'rgba(255,240,170,.9)';x.shadowBlur=hot?14+6*Math.sin(t*8):16;x.fillStyle='rgba(255,240,160,.6)';x.fillRect(X-w/2-2,Y-2,w+4,h+4);x.restore()}
+  const Lg=Math.max(2,Math.min(w*.09,(f.sw-w)/2-3)),art=hfArt(fl,w,h,Lg);if(art)x.drawImage(art,X-w/2-art.L,Y,art.cw,h);else hfPaint(x,fl,X-w/2,Y,w,h,Lg);
+  if(up||hot){x.strokeStyle=hot?'rgba(255,214,40,'+(.75+.25*Math.sin(t*8))+')':'#ffe680';x.lineWidth=hot?3.5:3;x.beginPath();x.roundRect(X-w/2-Lg-2,Y-2,w+Lg*2+4,h+4,4);x.stroke()}
+  if(b.ph==='yay'||b.ph==='mae'){x.fillStyle='rgba(255,240,170,'+(.18+.12*Math.sin(t*6+s))+')';x.fillRect(X-w/2,Y,w,h)}
+  // the name tag
+  const ty=Y+h+3,tw=Math.min(f.sw-3,w+12),words=F[0].split(' '),two=words.length>1,th=f.tag-4;x.save();x.translate(X,ty);x.rotate((s%2?1:-1)*.03);
+  x.fillStyle='rgba(20,8,0,.3)';x.fillRect(-tw/2+1,2,tw,th);x.fillStyle=pinned?'#fff1c2':'#fbf3de';x.strokeStyle=pinned?'#c9932c':'#a8875a';x.lineWidth=pinned?2:1;x.beginPath();x.roundRect(-tw/2,0,tw,th,3);x.fill();x.stroke();
+  x.fillStyle='#4a2a10';x.textAlign='center';x.textBaseline='middle';const z=Math.min(12,tgFit(x,two?words.reduce((u,v)=>u.length>v.length?u:v):F[0],12,tw-6));x.font='800 '+z+'px system-ui,sans-serif';
+  if(two){x.fillText(words[0],0,th*.3);x.fillText(words.slice(1).join(' '),0,th*.72)}else x.fillText(F[0],0,th/2);x.restore();
+  if(pinned){const k=b.pin>0?1+.25*Math.sin(b.pin*20):1;x.save();x.translate(X+w/2-5,Y+6);x.scale(k,k);x.fillStyle='#c0392b';x.strokeStyle='#5a120c';x.lineWidth=1.5;x.beginPath();x.arc(0,0,5.5,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.arc(-1.8,-1.8,1.6,0,7);x.fill();x.restore()}
+}
+// the frame picture is made once and kept (once the wood picture has loaded)
+function hfArt(fl,w,h,L){
+  const k=fl+'_'+Math.round(w)+'_'+Math.round(h)+'_'+Math.round(L);if(HFA[k])return HFA[k];if(!tgok(tgi('img/d7dd720bbc68.webp')))return null;
+  L=Math.round(L);const d=2,c=document.createElement('canvas');c.width=(w+L*2)*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);hfPaint(x,fl,L,0,w,h,L);c.L=L;c.cw=w+L*2;return HFA[k]=c;
+}
+function hfPaint(x,fl,X,Y,w,h,L){
+  const F=HFF[fl],tb=Math.max(15,h*.12),sb=Math.max(4,w*.08),bb=Math.max(4,h*.03),cx=X+sb,cy=Y+tb,cw=w-sb*2,ch=h-tb-bb;
+  // the comb: wax behind, then hexagon cells, capped at the top and open and glossy lower down
+  x.save();x.beginPath();x.rect(cx,cy,cw,ch);x.clip();x.fillStyle=hfMix(F[1],'#5a3008',.35);x.fillRect(cx,cy,cw,ch);
+  const r=Math.max(3.4,cw/8.6),dx=r*Math.sqrt(3),dy=r*1.5;let seed=fl*97+13;const rn=()=>(seed=(seed*9301+49297)%233280)/233280;
+  for(let j=0,y=cy+r*.4;y<cy+ch+r;j++,y+=dy)for(let i=-1,xx=cx+(j%2?dx/2:0)-dx*.3;xx<cx+cw+dx;i++,xx+=dx){
+    const cap=(y-cy)/ch<.5+rn()*.22&&rn()>.06,v=rn()*.16-.08,col=hfMix(F[1],v>0?'#ffffff':'#3a1a00',Math.abs(v));
+    x.beginPath();for(let q=0;q<6;q++){const a=Math.PI/6+q*Math.PI/3;x.lineTo(xx+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9)}x.closePath();
+    if(cap){const g=x.createRadialGradient(xx-r*.3,y-r*.35,r*.1,xx,y,r);g.addColorStop(0,hfMix(col,'#fff4d0',.5));g.addColorStop(1,hfMix(col,'#e8c47a',.22));x.fillStyle=g}else{const g=x.createRadialGradient(xx,y,r*.1,xx,y,r);g.addColorStop(0,hfMix(col,'#fff6c8',.25));g.addColorStop(1,hfMix(col,'#3a1800',.25));x.fillStyle=g}
+    x.fill();x.strokeStyle='rgba(110,60,10,.45)';x.lineWidth=.7;x.stroke();if(!cap){x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.ellipse(xx-r*.28,y-r*.3,r*.24,r*.13,-.6,0,7);x.fill()}}
+  // shade under the top bar and a glossy shine
+  let g=x.createLinearGradient(0,cy,0,cy+ch*.22);g.addColorStop(0,'rgba(40,16,0,.45)');g.addColorStop(1,'rgba(40,16,0,0)');x.fillStyle=g;x.fillRect(cx,cy,cw,ch*.22);
+  g=x.createLinearGradient(cx,cy,cx+cw,cy+ch);g.addColorStop(.18,'rgba(255,255,255,0)');g.addColorStop(.3,'rgba(255,255,255,.28)');g.addColorStop(.38,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(cx,cy,cw,ch);x.restore();
+  // the wood: sides, bottom, and a top bar with lugs that rest on the rack
+  for(const sx of[X,X+w-sb]){x.save();x.translate(sx+sb,cy);x.rotate(Math.PI/2);tgWood(x,0,0,ch+bb,sb,.12);x.restore()}tgWood(x,X,Y+h-bb,w,bb,.18);
+  tgWood(x,X-L,Y,w+L*2,tb,.0);x.fillStyle='rgba(255,236,190,.35)';x.fillRect(X-L,Y,w+L*2,2.5);x.fillStyle='rgba(40,14,0,.35)';x.fillRect(X-L,Y+tb-3,w+L*2,3);x.strokeStyle='#3a1a04';x.lineWidth=1.5;x.strokeRect(X-L,Y,w+L*2,tb);
+  x.fillStyle='rgba(255,246,220,.55)';x.beginPath();x.ellipse(X+w/2,Y+tb/2,tb*.62,tb*.42,0,0,7);x.fill();hfFlower(x,X+w/2,Y+tb/2,tb*.42,F);
+}
+// a little flower painted on the wood
+function hfFlower(x,X,Y,R,F){
+  const[, , ,ty,pc,mc]=F;x.save();x.translate(X,Y);x.strokeStyle='rgba(60,25,5,.55)';x.lineWidth=.8;
+  const stem=()=>{x.strokeStyle='#5f8f3a';x.lineWidth=1.3;x.beginPath();x.moveTo(0,R*.9);x.lineTo(0,R*1.1);x.stroke()};
+  if(ty==='five'){for(let i=0;i<5;i++){const a=i*1.2566-1.57;x.fillStyle=pc;x.beginPath();x.ellipse(Math.cos(a)*R*.5,Math.sin(a)*R*.5,R*.48,R*.36,a,0,7);x.fill();x.stroke()}x.fillStyle=mc;x.beginPath();x.arc(0,0,R*.28,0,7);x.fill()}
+  else if(ty==='ray'){for(let i=0;i<12;i++){const a=i*.5236;x.fillStyle=pc;x.beginPath();x.ellipse(Math.cos(a)*R*.6,Math.sin(a)*R*.6,R*.42,R*.15,a,0,7);x.fill()}x.fillStyle=mc;x.beginPath();x.arc(0,0,R*.38,0,7);x.fill();x.stroke()}
+  else if(ty==='spike'){x.strokeStyle='#5f8f3a';x.lineWidth=1.2;for(const s of[-1,0,1]){x.beginPath();x.moveTo(s*R*.55,R);x.lineTo(s*R*.7,-R*.2);x.stroke();for(let i=0;i<4;i++){x.fillStyle=i%2?pc:mc;x.beginPath();x.ellipse(s*R*.7+s*i*.6,-R*.2-i*R*.26+R*.1,R*.2,R*.15,0,0,7);x.fill()}}}
+  else if(ty==='puff'){for(let i=0;i<9;i++){const a=i*.7,q=i<1?0:R*.42;x.fillStyle=i%2?pc:mc;x.beginPath();x.arc(Math.cos(a)*q,Math.sin(a)*q,R*.36,0,7);x.fill()}x.fillStyle='#fff';x.globalAlpha=.5;x.beginPath();x.arc(-R*.2,-R*.25,R*.18,0,7);x.fill();x.globalAlpha=1}
+  else if(ty==='bells'){x.strokeStyle='#5f8f3a';x.lineWidth=1.2;x.beginPath();x.moveTo(-R*.8,R);x.quadraticCurveTo(0,-R*1.2,R*.9,-R*.2);x.stroke();for(let i=0;i<5;i++){const u=i/4,px=-R*.7+u*R*1.5,py=R*.7-Math.sin(u*2.6)*R*1.1;x.fillStyle=i%2?pc:mc;x.beginPath();x.ellipse(px,py+R*.18,R*.2,R*.26,0,0,7);x.fill()}}
+  else{for(let i=0;i<7;i++){const a=i*.9,q=i?R*.5:0;x.fillStyle=i%3?pc:mc;x.beginPath();x.arc(Math.cos(a)*q,Math.sin(a)*q-R*.1,R*.27,0,7);x.fill();x.stroke()}}
+  x.restore();
+}
+function hfMix(a,c,k){const p=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=p(a),C=p(c);return'#'+A.map((v,i)=>Math.round(v+(C[i]-v)*k).toString(16).padStart(2,'0')).join('')}
+// ---- happy bees: they drift about, and dance round the frames when a hive is right ----
+function hfBee(x,X,Y,s,t,ph,f){
+  x.save();x.translate(X,Y);if(f)x.scale(-1,1);const fl=Math.sin(t*40+ph)*.5;x.fillStyle='rgba(255,255,255,.75)';x.strokeStyle='rgba(90,110,140,.6)';x.lineWidth=.8;
+  for(const q of[-1,1]){x.save();x.translate(-s*.1,-s*.5);x.rotate(q*.5+fl*q);x.beginPath();x.ellipse(0,-s*.45,s*.32,s*.6,0,0,7);x.fill();x.stroke();x.restore()}
+  const g=x.createRadialGradient(-s*.3,-s*.3,s*.1,0,0,s*1.1);g.addColorStop(0,'#ffe680');g.addColorStop(1,'#f0a81c');x.fillStyle=g;x.strokeStyle='#3a2408';x.lineWidth=1;x.beginPath();x.ellipse(0,0,s,s*.72,0,0,7);x.fill();x.stroke();
+  x.save();x.beginPath();x.ellipse(0,0,s,s*.72,0,0,7);x.clip();x.fillStyle='#3a2408';for(const q of[-.35,.25])x.fillRect(q*s-s*.12,-s,s*.24,s*2);x.restore();
+  x.fillStyle='#2a1a06';x.beginPath();x.arc(s*.6,-s*.12,s*.13,0,7);x.fill();x.strokeStyle='#2a1a06';x.lineWidth=.9;x.beginPath();x.arc(s*.55,s*.1,s*.18,.2,1.6);x.stroke();
+  x.fillStyle='rgba(255,140,140,.6)';x.beginPath();x.arc(s*.38,s*.22,s*.12,0,7);x.fill();x.restore();
+}
+function hfBees(b,x){
+  const{W,t}=b,f=b.fr,yay=b.ph!=='play';for(const o of b.bees){let X,Y,dir;
+    if(yay){const a=t*2.2+o.k*2.1,cx=W/2,cy=f.top+f.fh*.45;X=cx+Math.cos(a)*W*.38;Y=cy+Math.sin(a*2)*f.fh*.35;dir=-Math.sin(a)<0}
+    else{const q=t*o.sp+o.ph;X=W*(.5+.44*Math.sin(q*.7));Y=f.top-26+Math.sin(q*1.9)*7;dir=Math.cos(q*.7)<0;if(o.k===2){X=38+Math.sin(q*1.3)*16;Y=b.btn[1]-6+Math.cos(q*2.1)*6;dir=Math.cos(q*1.3)<0}}
+    hfBee(x,X,Y,6.5,t,o.k,dir)}
+}
+// ---- the end: a pressed flower and a scrap of paper slide out of the last frame ----
+function hfMae(b,x){
+  const{W,H,t}=b,q=tgEase((b.op-.7)/.9);if(q<=0)return;const s=hfSlot(b,b.n-1),sx=s.x,sy=s.y+s.h*.5;
+  x.fillStyle='rgba(20,8,0,'+.5*q+')';x.fillRect(0,0,W,H);const cw=Math.min(W*.84,290),chh=cw*.72,X=sx+(W/2-sx)*q,Y=sy+(H*.42-sy)*q,k=.25+.75*q;
+  x.save();x.translate(X,Y);x.scale(k,k);x.rotate(-.04*q);
+  // the scrap: torn edges, old paper
+  x.fillStyle='rgba(0,0,0,.35)';x.save();x.filter='blur(8px)';x.fillRect(-cw/2+4,-chh/2+10,cw,chh);x.restore();
+  x.beginPath();let sd=7;const rn=()=>(sd=(sd*9301+49297)%233280)/233280;x.moveTo(-cw/2,-chh/2);for(let i=1;i<=12;i++)x.lineTo(-cw/2+cw*i/12,-chh/2+rn()*5-2);for(let i=1;i<=9;i++)x.lineTo(cw/2+rn()*5-2,-chh/2+chh*i/9);for(let i=11;i>=0;i--)x.lineTo(-cw/2+cw*i/12,chh/2+rn()*6-3);x.closePath();
+  const g=x.createLinearGradient(-cw/2,-chh/2,cw/2,chh/2);g.addColorStop(0,'#fbf0d4');g.addColorStop(1,'#ead6a6');x.fillStyle=g;x.fill();x.strokeStyle='#a9814a';x.lineWidth=1.5;x.stroke();
+  // a pressed forget-me-not, flat and pale, tucked in the corner
+  x.save();x.translate(-cw*.34,-chh*.12);x.rotate(-.4);x.scale(1.35,1.35);x.strokeStyle='#7d9a5a';x.lineWidth=1.6;x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(-6,26,4,48);x.stroke();x.fillStyle='rgba(125,154,90,.8)';x.beginPath();x.ellipse(-6,26,4,9,-.5,0,7);x.fill();
+  for(const[px,py,R]of[[0,0,9],[13,-10,6.5],[-11,-12,6]]){for(let i=0;i<5;i++){const a=i*1.2566;x.fillStyle='rgba(120,160,225,.85)';x.beginPath();x.ellipse(px+Math.cos(a)*R*.55,py+Math.sin(a)*R*.55,R*.5,R*.4,a,0,7);x.fill()}x.fillStyle='#f6d860';x.beginPath();x.arc(px,py,R*.25,0,7);x.fill()}x.restore();
+  x.fillStyle='#4a2a10';x.textAlign='left';x.textBaseline='middle';const z=Math.min(19,cw*.068);x.font='600 '+z+'px '+HFH;HFMAE.forEach((s,i)=>{const last=i===HFMAE.length-1;x.textAlign=last?'right':'left';x.fillText(s,last?cw*.42:-cw*.17+(i?0:0),-chh*.3+i*chh*.2,cw*.62)});
+  x.restore();if(q>.9&&Math.random()<.2)tgBits(b,X+rnd(-cw/2,cw/2),Y-chh/2,1,['#ffe680','#fff3c4'],40,{g:30});
+}
+GI.frames='img/51aaceff9310.webp';SG.frames={t:HFGAME.t,f:(k,t,o)=>tgOpen(HFGAME,k,t,o)};
+
+// ---- Book Two, chapter 3: Honey Pegs. Pull the Pegs again, at Bea's cottage in spring ----
+// Thick golden honey must ooze down into Bea's jar. Rain spoils honey, so lead the rain away to the rain barrel. Flower petals are harmless.
+// every puzzle is 100 wide and 112 tall. w: boards, p: pegs [x,y, x,y, which end has the ring], a: boxes of honey (1), rain (2) or petals (3), ok: an order that works, d: how hard (1 to 5)
+const HGR=1.75,HGT=1.5;
+// the jar in the middle and the rain barrel on the right. They are drawn as glass and wood, not as boards
+const HGW=[[29,87,33,92],[33,92,33,106],[33,106,36,109],[36,109,60,109],[60,109,63,106],[63,106,63,92],[63,92,67,87],[73,93,75,108.5],[75,108.5,97,108.5],[97,108.5,99,93]];
+// a column with a way out to the barrel on the right, the sloped peg that leads there, and a peg that can block that way out
+const HGCOL=[[38,2,38,86],[62,2,62,55],[62,73,62,86],[62,71,81,80],[62,55,97,62],[97,62,97,92]],HGSL=[37,58,64,71,0],HGBK=[66,52,66,76,1];
+// two side tanks that pour into the top of the column
+const HGTK=[[38,2,38,18],[62,2,62,18],[38,32,38,86],[62,32,62,55],[62,73,62,86],[62,71,81,80],[62,55,97,62],[97,62,97,92],[4,6,4,22],[4,22,38,32],[4,6,38,6],[96,6,96,22],[96,22,62,32],[62,6,96,6]];
+// the long slide: a shelf on the left down to the jar. On the right, a tall bin over a tipping peg: with the peg in, things roll to the jar; with it out, they drop in the barrel
+const HGZZ=[[4,2,4,20],[4,20,50,35],[66,2,66,48],[97,2,97,92],[62,68,74,90]],HGS=[99,46,52,62,1],HGH=[64,18,99,18,0],HGM=[64,34,99,34,0],HGLP=[40,12,40,34,0];
+const HGPZ=[
+  // 1: just pull the honey peg. The rain stays put
+  {d:1,w:[[18,4,18,26],[82,4,82,26],[18,26,41,40],[82,26,59,40],[41,40,41,60],[59,40,59,86],[41,78,41,86],[5,56,41,56],[5,56,5,66],[5,66,41,78]],p:[[38,46,63,46,1],[31,53,31,76,0]],a:[[28,9,72,24,1],[8,59,28,67,2]],ok:[0],say:'Pull the peg under the honey. Leave the rain alone!'},
+  // 2: the rain is under the honey. Send it down the slope first
+  {d:1,w:HGCOL,p:[[36,26,65,26,1],[36,46,65,46,0],HGSL],a:[[40,4,60,24,1],[40,30,60,44,2]],ok:[1,2,0],say:'Rain is under the honey. Send the rain to the barrel first!'},
+  // 3: the honey is underneath now
+  {d:2,w:HGCOL,p:[[36,26,65,26,0],[36,46,65,46,1],HGSL],a:[[40,8,60,24,2],[40,29,60,44,1]],ok:[2,1],say:'This time the honey is underneath. Where will it fall?'},
+  // 4: petals in the middle, rain at the bottom behind a peg
+  {d:2,w:HGCOL,p:[[36,26,65,26,1],[36,46,65,46,0],HGSL,HGBK],a:[[40,4,60,24,1],[40,30,60,44,3],[40,48,60,56,2]],ok:[3,1,2,0],say:'Petals are fine anywhere. Rain is not!'},
+  // 5: a honey tank on the side
+  {d:3,w:HGCOL.filter(s=>s[0]!==38||s[2]!==38).concat([[38,2,38,20],[38,34,38,86],[4,8,4,24],[4,24,38,34],[4,8,38,8]]),p:[[35,10,35,33,0],[36,45,65,45,1],HGSL,[66,52,66,76,1]],a:[[40,36,60,43,2],[7,11,32,24,1]],ok:[3,1,2,0],say:'Something blocks the barrel. Start at the bottom!'},
+  // 6: two honey tanks, rain in the middle
+  {d:3,w:HGTK,p:[[35,8,35,31,0],[65,8,65,31,0],[36,45,65,45,1],HGSL],a:[[40,36,60,43,2],[7,9,32,22,1],[68,9,93,22,1]],ok:[2,3,0,1],say:'Two honey tanks. Bea wants them both!'},
+  // 7: the long slide. Rain up on the right must drop in the barrel. Honey on the left oozes down the shelf
+  {d:3,w:HGZZ,p:[HGS,HGH,HGLP],a:[[69,3,95,16,2],[7,6,30,19,1]],ok:[0,1,2],say:'The tipping peg sends things to the jar. Without it, they fall in the barrel.'},
+  // 8: a honey tank and a rain tank both pour into the column
+  {d:5,w:HGTK,p:[[35,8,35,31,0],[65,8,65,31,0],[36,45,65,45,1],HGSL,HGBK],a:[[7,9,32,22,1],[68,9,93,22,2],[40,36,60,43,3],[40,48,60,56,3]],ok:[4,1,2,3,0],say:'Rain on one side, honey on the other. Think it through!'},
+  // 9: the long slide. Honey on both sides, rain over the honey on the right
+  {d:4,w:HGZZ,p:[HGS,HGH,HGM,HGLP],a:[[69,3,95,16,2],[69,21,95,31,1],[7,6,28,19,1]],ok:[2,3],say:'Bea needs the honey from both sides. Keep the rain up high!'}];
+// turn the puzzle around half the time, so it is never quite the same
+function hgFlip(L){const f=s=>[100-s[0],s[1],100-s[2],s[3],...s.slice(4)];return Object.assign({},L,{w:L.w.map(f),p:L.p.map(f),a:L.a.map(a=>[100-a[2],a[1],100-a[0],a[3],a[4]]),fl:1})}
+// three puzzles a round: one easy, one middle, one hard. Losses in a row make the round gentler
+function hgRound(lost){const by=d=>HGPZ.map((L,i)=>L.d===d?i:-1).filter(i=>i>=0),one=ds=>tgPick([].concat(...ds.map(by)));return lost>=2?[one([1]),one([2]),one([3])]:lost>=1?[one([1,2]),one([2,3]),one([3,4])]:[one([1,2]),one([3]),one([4,5])]}
+function hgLoad(b){
+  const i=b.L[b.n];let L=HGPZ[i];if(b.flip===undefined)b.flip=Math.random()<.5;L=b.flip?hgFlip(L):Object.assign({fl:0},L);const W=b.flip?HGW.map(s=>[100-s[0],s[1],100-s[2],s[3]]):HGW;
+  b.S=L;b.walls=L.w.concat(W);b.pins=L.p.map(s=>({s,out:0,on:1}));b.d=[];for(const[x0,y0,x1,y1,k]of L.a)for(let y=y1-HGR;y>y0;y-=3.5)for(let x=x0+HGR;x<x1-HGR+.1;x+=3.6)b.d.push({x:x+rnd(-.1,.1),y,k,g:Math.random(),r:Math.random()*6.3});b.d.forEach(o=>{o.px=o.x;o.py=o.y});b.sp=[];
+  b.honey=b.d.filter(o=>o.k===1).length;b.need=Math.min(30,Math.round(b.honey*(b.lost>=3?.5:.66)));b.in=0;b.jar=0;b.rip=[];b.rain=0;b.ph='play';b.idle=0;b.acc=0;b.hint=0;b.fill=0;tgSay(L.say);tgInfo();
+}
+// how high the honey pool in the jar is: full when there is enough
+const hgLv=b=>108.4-15.6*Math.min(1.04,b.jar/b.need),hgX=(b,o)=>b.S.fl?100-o.x:o.x,hgIn=(b,o)=>{const x=hgX(b,o);return o.y>90&&x>32&&x<64},hgBar=(b,o)=>o.y>92&&hgX(b,o)>73;
+function hgHitSeg(o,s,R){const dx=s[2]-s[0],dy=s[3]-s[1],q=clamp(((o.x-s[0])*dx+(o.y-s[1])*dy)/(dx*dx+dy*dy),0,1),X=o.x-s[0]-dx*q,Y=o.y-s[1]-dy*q,d2=X*X+Y*Y;if(d2<R*R&&d2>1e-6){const d=Math.sqrt(d2),k=(R-d)/d;o.x+=X*k;o.y+=Y*k;o.st=1}}
+// how each thing moves. d: how much speed it keeps, v: its top speed, f: how much it sticks to boards, g: how hard it falls
+const HGK={1:{d:.988,v:.3,f:.012,g:1},2:{d:.998,v:.9,f:0,g:1},3:{d:.99,v:.45,f:.01,g:.7}};
+function hgSub(b,h){
+  const D=b.d,G=95*h*h;for(const o of D){const K=HGK[o.k];let vx=(o.x-o.px)*K.d,vy=(o.y-o.py)*K.d;if(o.st){vx*=1-K.f;vy*=1-K.f;o.st=0}o.px=o.x;o.py=o.y;o.x+=clamp(vx,-K.v,K.v);o.y+=clamp(vy+G*K.g,-K.v,K.v)}
+  // neighbors are found with a sorted list, so each drop only checks the ones beside it
+  D.sort((p,q)=>p.x-q.x);const R=HGR*2,R2=R*R;
+  for(let k=0;k<2;k++){for(let i=0;i<D.length;i++){const p=D[i];for(let j=i+1;j<D.length;j++){const q=D[j],dx=q.x-p.x;if(dx>R+.6)break;const dy=q.y-p.y,d2=dx*dx+dy*dy;if(d2<R2&&d2>1e-6){const d=Math.sqrt(d2),m=(R-d)/d*.5;p.x-=dx*m;p.y-=dy*m;q.x+=dx*m;q.y+=dy*m}}}
+    for(const o of D){for(const s of b.walls)hgHitSeg(o,s,HGR+HGT);for(const p of b.pins)if(p.on)hgHitSeg(o,p.s,HGR+1.1)}}
+}
+function hgPull(b,i){const p=b.pins[i];if(!p||!p.on||b.ph!=='play')return;p.on=0;b.idle=0;b.hint=0;FX.slide();FX.barrel();buzz(16);b.pulled=(b.pulled||0)+1}
+// the next peg of an order that works, for the glow
+const hgNext=b=>{const i=b.S.ok.find(i=>b.pins[i].on);return i===undefined?-1:i};
+// it glows after a hint, or all the time after two losses in a row
+const hgGlow=b=>(b.hint||b.lost>=2)&&b.ph==='play'?hgNext(b):-1;
+// one moment of play. The test player calls this too
+function hgStep(b,dt){
+  b.acc=Math.min(.06,b.acc+dt);while(b.acc>0){b.acc-=1/180;hgSub(b,1/180)}for(const p of b.pins)if(!p.on&&p.out<1)p.out=Math.min(1,p.out+dt*4.5);
+  // honey that reaches the pool in the jar melts into it, so the jar fills smoothly from the bottom
+  const lv=hgLv(b);b.d=b.d.filter(o=>{if(o.k===1&&hgIn(b,o)&&o.y>lv-6){b.jar++;b.rip.push({x:o.x,t0:b.t});return false}return o.y<122});b.rip=b.rip.filter(r=>b.t-r.t0<.8);let n=b.jar,m=0,w=0;b.sp=b.sp.filter(q=>b.t-q.t0<.7);
+  for(const o of b.d){if(!o.hit&&o.y>88&&(hgIn(b,o)||hgBar(b,o))){o.hit=1;if(b.sp.length<60&&o.k!==3)for(let k=0;k<2;k++)b.sp.push({x:o.x,y:o.y-1,vx:rnd(-12,12),vy:o.k===1?rnd(-10,-4):rnd(-26,-12),t0:b.t,k:o.k})}
+    if(hgIn(b,o)){if(o.k===1)n++;else if(o.k===2)m++}else if(o.k===1&&o.y<88)w++}
+  if(n>b.in){b.ws=(b.ws||0)-dt;if(b.ws<=0){FX.water(1);b.ws=.6}}b.in=n;b.rain=m;b.fill+=(clamp(n/b.need,0,1)-b.fill)*Math.min(1,dt*4);
+  if(b.ph==='play'){
+    if(m>=4){hgFail(b,'Oh no! Rain got in the honey.');return}if(n>=b.need){b.ph='won';b.pt=2;FX.find(b.n*2+2);buzz([20,30,40]);return}
+    // honey that has run off can't be won back
+    if(n+w<b.need){b.idle+=dt;if(b.idle>1.2)hgFail(b,'Bea needs more honey than that.')}else if(b.pins.every(p=>!p.on)){b.idle+=dt;if(b.idle>9)hgFail(b,'Not enough honey got there.')}}
+  else{b.pt-=dt;if(b.pt>0)return;if(b.ph==='won'){if(++b.n>=b.L.length){b.n=b.L.length-1;tgWin(b,b.left,'A full jar of honey for Bea!','“Sweet as clover! Thank you, dear.”');return}b.flip=undefined;hgLoad(b)}else if(b.left<1)tgLose(b,'Look where the rain will fall before you pull.');else hgLoad(b)}
+}
+function hgFail(b,t){b.ph='lost';b.pt=1.6;b.left--;b.shake=.3;FX.stuck();buzz([40,40,40]);tgSay(t+(b.left?' Try that one again.':''));tgInfo()}
+function hgHint(){const b=M&&M.b;if(!b||b.ph!=='play'||b.hint)return;b.hint=1;hintSpent();tgSay('Pull the glowing peg next.')}
+const hgAt=b=>{const s=Math.min(b.W/101,b.H/113);return{s,x:(b.W-100*s)/2,y:b.H-112*s}};
+// a little bee: body, stripes, wings
+function hgBee(x,X,Y,z,t,f){x.save();x.translate(X,Y);x.scale(f?-z:z,z);x.fillStyle='rgba(255,255,255,.75)';const w=Math.sin(t*60)*.5;x.beginPath();x.ellipse(-.3,-1.3,1.1,.6+w*.3,-.5,0,7);x.ellipse(.6,-1.3,1.1,.6-w*.3,.5,0,7);x.fill();x.fillStyle='#3a2408';x.beginPath();x.ellipse(0,0,1.75,1.25,0,0,7);x.fill();x.fillStyle='#ffc61a';x.beginPath();x.ellipse(0,0,1.45,1,0,0,7);x.fill();x.fillStyle='#3a2408';x.fillRect(-.55,-1,.4,2);x.fillRect(.3,-1,.4,2);x.beginPath();x.arc(1.35,0,.7,0,7);x.fill();x.fillStyle='#fff';x.beginPath();x.arc(1.5,-.25,.22,0,7);x.fill();x.restore()}
+const HGGAME={id:'hpegs',t:'🍯 Honey Pegs',tip:'',cls:'g-field',hint:'Hint',hintf:hgHint,pics:['img/1c5cc6e774ac.webp','img/51aaceff9310.webp','img/ff6ddeeb839c.webp','img/f9db8cb89c9d.jpg','img/d7dd720bbc68.webp'],step:hgStep,
+  init:b=>{b.n=0;b.L=hgRound(b.lost);M.b=b;b.info=b=>'Puzzle '+(b.n+1)+' of '+b.L.length+' · '+tgHearts(b)+' · '+tgStars(Math.max(1,b.left));hgLoad(b);
+    tgSay('Tap a peg to pull it out. Honey goes in Bea\'s jar. Rain goes in the barrel. Rain spoils honey!')},
+  down:(b,X,Y)=>{const A=hgAt(b),x=(X-A.x)/A.s,y=(Y-A.y)/A.s;let g=-1,d0=8.5;b.pins.forEach((p,i)=>{if(!p.on)return;const s=p.s,dx=s[2]-s[0],dy=s[3]-s[1],q=clamp(((x-s[0])*dx+(y-s[1])*dy)/(dx*dx+dy*dy),-.2,1.2),d=Math.hypot(x-s[0]-dx*q,y-s[1]-dy*q);if(d<d0){d0=d;g=i}});if(g>=0)hgPull(b,g)},
+  draw:(b,x)=>{
+    const{W,H,t}=b,A=hgAt(b),s=A.s,fl=b.S.fl,mx=v=>fl?100-v:v,won=b.ph==='won',bad=b.ph==='lost';x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();tgbg(x,'img/f9db8cb89c9d.jpg',0,0,W,H,.2);
+    // spring meadow: grass, then rows of lavender and clover
+    {const Y=A.y+88*s,g=x.createLinearGradient(0,Y,0,H);g.addColorStop(0,'#7cbc4c');g.addColorStop(1,'#5b9a36');x.fillStyle=g;x.fillRect(0,Y,W,H);
+      for(let i=0;i<30;i++){const X=(i*37.3)%W,y0=Y+(3+(i*11)%14)*s,h=(7+(i%4)*1.6)*s;x.strokeStyle='#4f8a2c';x.lineWidth=1.2;x.beginPath();x.moveTo(X,y0);x.lineTo(X+Math.sin(t*1.5+i)*1.5,y0-h);x.stroke();x.fillStyle=i%3?'#9a6fd6':'#b78ce8';for(let k=0;k<5;k++){x.beginPath();x.ellipse(X+Math.sin(t*1.5+i)*1.5*(k+3)/8,y0-h*(.45+k*.12),1.4*s/2+.6,2*s/2+.6,0,0,7);x.fill()}}
+      for(let i=0;i<14;i++){const X=(i*71.7+20)%W,y0=Y+(10+(i*5)%10)*s;x.fillStyle='#fff';for(let k=0;k<6;k++){x.beginPath();x.arc(X+Math.cos(k)*2,y0+Math.sin(k)*2,1.5,0,7);x.fill()}x.fillStyle='#ffe066';x.beginPath();x.arc(X,y0,1.3,0,7);x.fill()}}
+    x.translate(A.x,A.y);x.scale(s,s);
+    // the big board everything is nailed to, with a faint honeycomb pressed into it
+    x.save();x.globalAlpha=.95;for(let i=0;i<7;i++)tgWood(x,1,-12+i*14,98,14,i%2?.48:.55);x.restore();
+    x.save();x.beginPath();x.rect(1,-12,98,98);x.clip();x.strokeStyle='rgba(255,200,90,.11)';x.lineWidth=.6;for(let r=0;r<14;r++)for(let c=0;c<13;c++){const X=c*8.6+(r%2)*4.3,Y=-12+r*7.5;x.beginPath();for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6;x.lineTo(X+Math.cos(a)*4.6,Y+Math.sin(a)*4.6)}x.closePath();x.stroke()}x.restore();
+    x.fillStyle='rgba(20,8,0,.25)';x.fillRect(1,82,98,4);{const g=x.createRadialGradient(50,40,18,50,40,74);g.addColorStop(0,'rgba(255,215,140,.12)');g.addColorStop(1,'rgba(20,8,0,.45)');x.fillStyle=g;x.fillRect(1,-12,98,98)}for(const[X,Y]of[[4,-8],[96,-8],[4,82],[96,82]]){x.fillStyle='#2a2a2a';x.beginPath();x.arc(X,Y,1.3,0,7);x.fill();x.fillStyle='#9a9a9a';x.beginPath();x.arc(X-.3,Y-.3,.6,0,7);x.fill()}
+    // the hive on the left, with bees about
+    tgSh(x,mx(13),109,22);tgp(x,'img/51aaceff9310.webp',mx(13),110,22,{up:1,f:fl});
+    const J=mx(48),bees=won?8:3;for(let i=0;i<bees;i++){const a=t*(won?2.4:1.3)+i*2.1,X=won?J+Math.cos(a)*(15+i%3*3):mx(13)+Math.cos(a)*(8+i*2),Y=won?96+Math.sin(a*1.3)*9-6:93+Math.sin(a*1.7)*5-i*2;hgBee(x,X,Y,.95,t+i,Math.sin(a)>0)}
+    // the rain barrel: the back of it first
+    const BX=mx(86);{x.fillStyle='rgba(20,14,4,.3)';x.beginPath();x.ellipse(BX,109.5,14,2.2,0,0,7);x.fill();x.fillStyle='#3a2210';x.beginPath();x.ellipse(BX,93.5,12.6,2.6,0,0,7);x.fill()}
+    // the jar: the back of the glass
+    {x.fillStyle='rgba(20,14,4,.3)';x.beginPath();x.ellipse(48,110,17,2.2,0,0,7);x.fill();const g=x.createLinearGradient(33,0,63,0);g.addColorStop(0,'rgba(210,240,255,.28)');g.addColorStop(.5,'rgba(230,248,255,.12)');g.addColorStop(1,'rgba(200,230,250,.3)');x.fillStyle=g;x.beginPath();x.moveTo(29,87);x.lineTo(33,92);x.lineTo(33,106);x.quadraticCurveTo(33,109,36,109);x.lineTo(60,109);x.quadraticCurveTo(63,109,63,106);x.lineTo(63,92);x.lineTo(67,87);x.closePath();x.fill()}
+    // the honey pool in the jar, with a shiny top and rings where drops melt in
+    if(b.jar>0){const lv=hgLv(b);x.save();x.beginPath();x.moveTo(33.6,92);x.lineTo(33.6,106);x.quadraticCurveTo(33.6,108.4,36,108.4);x.lineTo(60,108.4);x.quadraticCurveTo(62.4,108.4,62.4,106);x.lineTo(62.4,92);x.closePath();x.clip();const g=x.createLinearGradient(0,lv,0,109);g.addColorStop(0,'#ffbf3a');g.addColorStop(.25,'#ec9a16');g.addColorStop(1,'#a85402');x.fillStyle=g;x.fillRect(33,lv,30,20);
+      x.fillStyle='rgba(120,55,0,.35)';x.fillRect(33,lv,1.6,20);x.fillRect(61,lv,1.6,20);x.fillStyle='#ffd468';x.beginPath();x.ellipse(48,lv,14.4,1.2,0,0,7);x.fill();x.fillStyle='rgba(255,252,230,.75)';x.beginPath();x.ellipse(41,lv-.1,4.5,.35,0,0,7);x.ellipse(55,lv+.1,1.6,.25,0,0,7);x.fill();
+      x.strokeStyle='rgba(255,245,200,.8)';for(const r of b.rip){const a=(b.t-r.t0)/.8;x.globalAlpha=1-a;x.lineWidth=.5;x.beginPath();x.ellipse(r.x,lv+.2,1+a*5,.3+a*.9,0,0,7);x.stroke()}x.globalAlpha=1;
+      x.fillStyle='rgba(255,230,150,.35)';for(let i=0;i<5;i++){const X=36+((i*7.3+b.t*.6)%24),Y=107-((b.t*1.5+i*3.1)%Math.max(1,107-lv-1));x.beginPath();x.arc(X,Y,.45,0,7);x.fill()}x.restore()}
+    // honey, rain and petals: big soft drops under, small bright ones over
+    const blob=(L,r,dy)=>{x.beginPath();for(const o of L){const q=r*(o.s||1);x.moveTo(o.x+q,o.y+dy);x.arc(o.x,o.y+dy,q,0,7)}x.fill()};
+    const R=b.d.filter(o=>o.k===2);if(R.length){x.fillStyle='rgba(0,0,0,.22)';blob(R,3.2,1);x.fillStyle='#1d5d96';blob(R,3.2,0);x.fillStyle='#3d9be0';blob(R,2.85,0);{const top=R.filter(o=>!R.some(q=>q!==o&&Math.abs(q.x-o.x)<2.6&&q.y<o.y-1&&q.y>o.y-4.6));x.fillStyle='#86d0fa';blob(top,2,-1)}
+      x.fillStyle='#effbff';x.globalAlpha=.8;x.beginPath();for(const o of R){const v=Math.hypot(o.x-o.px,o.y-o.py);if(o.g<.1||v>.3){x.moveTo(o.x+.4,o.y-1.3);x.ellipse(o.x-.4,o.y-1.3,.9,.45,-.4,0,7)}}x.fill();x.globalAlpha=1}
+    const P=b.d.filter(o=>o.k===3);for(const o of P){o.r+=(o.x-o.px)*.8;x.save();x.translate(o.x,o.y);x.rotate(o.r);x.fillStyle='rgba(60,20,40,.25)';x.beginPath();x.ellipse(.4,.6,2.6,1.5,0,0,7);x.fill();x.fillStyle=o.g<.4?'#ff9cc6':o.g<.75?'#ffe3ef':'#c59bf0';x.beginPath();x.ellipse(0,0,2.6,1.5,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.beginPath();x.ellipse(-.6,-.4,1.2,.4,0,0,7);x.fill();x.strokeStyle='rgba(120,40,80,.35)';x.lineWidth=.3;x.beginPath();x.moveTo(-2,0);x.lineTo(2,0);x.stroke();x.restore()}
+    const L=b.d.filter(o=>o.k===1);if(L.length){
+      // a moving drop pulls a tail behind it, and a falling drop hangs on a sticky string to the honey above, so it pours as one thick ribbon
+      const A=L.slice(),S=[];for(const o of L){const vx=o.x-o.px,vy=o.y-o.py,v=Math.hypot(vx,vy);if(v<.03)continue;const k=Math.min(3.4,v*14)/v;A.push({x:o.x-vx*k*.5,y:o.y-vy*k*.5,s:.92},{x:o.x-vx*k,y:o.y-vy*k,s:.8});
+        if(vy>.08){let best=null,bd=11;for(const q of L){if(q===o||q.y>o.y-2)continue;const d=Math.hypot(q.x-o.x,q.y-o.y);if(d<bd&&Math.abs(q.x-o.x)<4){bd=d;best=q}}if(best)S.push([best,o,bd])}}
+      const strands=(c,w)=>{x.strokeStyle=c;x.lineCap='round';for(const[q,o,d]of S){x.lineWidth=Math.max(.9,w-d*.3);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(o.x,o.y);x.stroke()}};
+      x.fillStyle='rgba(70,30,0,.28)';blob(A,3.7,1.2);strands('#7a3a00',4.4);x.fillStyle='#7a3a00';blob(A,3.7,0);strands('#d47e08',3.4);x.fillStyle='#d47e08';blob(A,3.3,0);x.fillStyle='#eda020';blob(A,2.8,-.3);
+      {const top=L.filter(o=>!L.some(q=>q!==o&&Math.abs(q.x-o.x)<2.8&&q.y<o.y-1&&q.y>o.y-5));x.fillStyle='#ffc23d';blob(top,2.5,-1);x.fillStyle='rgba(255,226,140,.9)';blob(top.filter(o=>o.g<.55),1.3,-1.7)}
+      x.fillStyle='rgba(255,252,235,.92)';x.beginPath();for(const o of L)if(o.g<.12||o.g>.95){x.moveTo(o.x-.2,o.y-1.2);x.ellipse(o.x-.9,o.y-1.2,.8,.38,-.5,0,7)}x.fill();
+      x.fillStyle='rgba(255,240,180,.5)';x.beginPath();for(const o of L)if(o.g>.45&&o.g<.53){x.moveTo(o.x+1.6,o.y+.8);x.arc(o.x+1.1,o.y+.8,.5,0,7)}x.fill()}
+    for(const q of b.sp){const a=b.t-q.t0,X=q.x+q.vx*a,Y=q.y+q.vy*a+60*a*a;x.globalAlpha=Math.max(0,1-a/.7);x.fillStyle=q.k===1?'#ffc23d':'#bfefff';x.beginPath();x.arc(X,Y,Math.max(.1,(q.k===1?1.4:1.1)-a*1.4),0,7);x.fill()}x.globalAlpha=1;
+    // the front of the jar: glass shine, the rim, and a little label
+    {x.strokeStyle='rgba(235,250,255,.75)';x.lineWidth=.9;x.lineJoin='round';x.beginPath();x.moveTo(29,87);x.lineTo(33,92);x.lineTo(33,106);x.quadraticCurveTo(33,109,36,109);x.lineTo(60,109);x.quadraticCurveTo(63,109,63,106);x.lineTo(63,92);x.lineTo(67,87);x.stroke();
+      x.strokeStyle='rgba(90,120,140,.55)';x.lineWidth=.4;x.stroke();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.roundRect(35,93,1.6,12,.8);x.fill();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.roundRect(37.6,94,.8,8,.4);x.fill();x.fillStyle='rgba(255,255,255,.22)';x.beginPath();x.roundRect(59.6,93,1,13,.5);x.fill();
+      x.fillStyle='#cfe8f2';x.strokeStyle='#6d8a99';x.lineWidth=.4;x.beginPath();x.roundRect(28,85.6,6,2.2,1);x.roundRect(62,85.6,6,2.2,1);x.fill();x.stroke();
+      x.fillStyle='#fff6dc';x.strokeStyle='#b07a2a';x.lineWidth=.5;x.beginPath();x.roundRect(41,99.5,14,6.5,1.5);x.fill();x.stroke();hgBee(x,45,102.8,.8,t,0);x.fillStyle='#a05a10';x.font='900 2.6px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('BEA',51,102.9);
+      // the fill line on the side of the jar
+      const F=b.fill;x.fillStyle='rgba(60,30,0,.45)';x.beginPath();x.roundRect(64.6,92,1.8,15,.9);x.fill();if(F>.03){x.fillStyle=F>=1?'#8fe06a':'#ffc23d';x.beginPath();x.roundRect(64.9,92.3+14.4*(1-F),1.2,14.4*F,.6);x.fill()}}
+    // the front of the rain barrel: staves, hoops and a spout
+    {const X=BX;x.save();x.beginPath();x.moveTo(X-12.6,93.5);x.quadraticCurveTo(X-14.4,101,X-12,108.6);x.lineTo(X+12,108.6);x.quadraticCurveTo(X+14.4,101,X+12.6,93.5);x.ellipse(X,93.5,12.6,2.6,0,0,Math.PI);x.closePath();x.clip();const g=x.createLinearGradient(X-14,0,X+14,0);g.addColorStop(0,'#5a3212');g.addColorStop(.35,'#b07038');g.addColorStop(.6,'#9a5e2c');g.addColorStop(1,'#4a2810');x.fillStyle=g;x.fillRect(X-15,90,30,20);x.strokeStyle='rgba(40,20,5,.45)';x.lineWidth=.35;for(let k=-10;k<=10;k+=4){x.beginPath();x.moveTo(X+k,94);x.quadraticCurveTo(X+k*1.12,101,X+k*.95,109);x.stroke()}
+      for(const Y of[96.5,105]){x.fillStyle='#3d464d';x.fillRect(X-15,Y-1,30,2);x.fillStyle='rgba(255,255,255,.35)';x.fillRect(X-15,Y-1,30,.5)}x.restore();x.strokeStyle='#2a1606';x.lineWidth=.7;x.beginPath();x.ellipse(X,93.5,12.6,2.6,0,0,7);x.stroke();x.strokeStyle='#c08850';x.lineWidth=.4;x.beginPath();x.ellipse(X,93.3,12.2,2.3,0,Math.PI,7);x.stroke();
+      if(b.d.some(o=>o.k===2&&hgBar(b,o))){x.fillStyle='rgba(110,190,240,.8)';x.beginPath();x.ellipse(X,94,11,1.8,0,0,7);x.fill();x.fillStyle='rgba(255,255,255,.5)';x.beginPath();x.ellipse(X-3,93.6,3,.4,0,0,7);x.fill()}}
+    // the boards, like the old water pipes
+    const seg=(q,c,w)=>{x.strokeStyle=c;x.lineWidth=w;x.lineCap='round';x.beginPath();x.moveTo(q[0],q[1]);x.lineTo(q[2],q[3]);x.stroke()};const N=b.S.w.length,Wl=b.walls.slice(0,N);Wl.forEach(q=>seg([q[0]+.9,q[1]+1.4,q[2]+.9,q[3]+1.4],'rgba(15,6,0,.4)',4.6));Wl.forEach(q=>seg(q,'#2f1705',4.2));Wl.forEach(q=>seg(q,'#c98647',2.8));Wl.forEach(q=>seg([q[0]-.3,q[1]-.5,q[2]-.3,q[3]-.5],'rgba(255,222,160,.55)',.7));Wl.forEach(q=>seg([q[0]+.4,q[1]+.6,q[2]+.4,q[3]+.6],'rgba(120,55,15,.5)',.9));
+    {const Jn=new Map();for(const q of Wl)for(const[X,Y]of[[q[0],q[1]],[q[2],q[3]]])Jn.set(Math.round(X)+','+Math.round(Y),[X,Y]);for(const[X,Y]of Jn.values()){x.fillStyle='#3a2308';x.beginPath();x.arc(X,Y,2.75,0,7);x.fill();x.fillStyle='#d9a441';x.beginPath();x.arc(X,Y,2.1,0,7);x.fill();x.fillStyle='#fff0b0';x.beginPath();x.arc(X-.6,Y-.7,.7,0,7);x.fill()}}
+    // the pegs, with a lavender ring to pull. The next good peg glows after a hint, or after two losses in a row
+    const glow=hgGlow(b);
+    b.pins.forEach((p,i)=>{if(p.out>=1)return;const e=p.s[4],a=e?[p.s[2],p.s[3]]:[p.s[0],p.s[1]],z=e?[p.s[0],p.s[1]]:[p.s[2],p.s[3]],Ln=Math.hypot(a[0]-z[0],a[1]-z[1]),u=[(a[0]-z[0])/Ln,(a[1]-z[1])/Ln],o=p.out*p.out*40,wig=p.on&&b.ph==='play'?Math.sin(t*3+i*2)*.35:0,m=o+wig;x.globalAlpha=1-p.out;const q=[z[0]+u[0]*m,z[1]+u[1]*m,a[0]+u[0]*m,a[1]+u[1]*m],X=q[2]+u[0]*4.2,Y=q[3]+u[1]*4.2;
+      if(i===glow){const k=.55+.45*Math.sin(t*5);x.save();x.shadowColor='rgba(255,236,120,'+k+')';x.shadowBlur=16*s;seg(q,'rgba(255,240,150,'+(.75*k)+')',8);x.fillStyle='rgba(255,240,150,'+(.8*k)+')';x.beginPath();x.arc(X,Y,7+k,0,7);x.fill();x.restore()}
+      seg([q[0]+.9,q[1]+1.5,q[2]+.9,q[3]+1.5],'rgba(15,6,0,.4)',4);x.fillStyle='rgba(15,6,0,.4)';x.beginPath();x.arc(X+.9,Y+1.5,4.6,0,7);x.arc(X+.9,Y+1.5,2,0,7,true);x.fill();seg(q,'#3b2206',3.8);seg(q,'#ffcf4a',2.4);seg([q[0]-.2,q[1]-.4,q[2]-.2,q[3]-.4],'#fff3b8',.7);
+      x.lineWidth=3.6;x.strokeStyle='#2c1640';x.beginPath();x.arc(X,Y,3.3,0,7);x.stroke();x.lineWidth=2.1;x.strokeStyle='#9a62e0';x.stroke();x.lineWidth=.7;x.strokeStyle='#e0c8ff';x.beginPath();x.arc(X,Y,3.3,3.6,5.2);x.stroke();
+      if(p.on&&b.ph==='play'){const g=((t*.45+i*.37)%1.6);if(g<1){const G=[q[0]+(q[2]-q[0])*g,q[1]+(q[3]-q[1])*g];x.fillStyle='rgba(255,255,255,'+(.85*Math.sin(g*Math.PI))+')';x.beginPath();x.ellipse(G[0]-.2,G[1]-.4,1.6,.5,Math.atan2(u[1],u[0]),0,7);x.fill()}}x.globalAlpha=1});
+    // how to play, on the first puzzle until the first peg comes out: what goes where, and a hand on a peg
+    if(b.n===0&&!b.pulled&&b.ph==='play'){const tag=(X,Y,t1,c,line)=>{x.font='900 4.2px system-ui,sans-serif';const w=x.measureText(t1).width+5;x.fillStyle=c;x.strokeStyle=line;x.lineWidth=.6;x.beginPath();x.roundRect(X-w/2,Y-3.4,w,6.8,3.4);x.fill();x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(t1,X,Y+.2)},bob=Math.sin(t*4)*.8;
+      tag(48,95+bob,'🍯 Honey here','#c77a0a','#5a3000');tag(clamp(mx(86),15,85),87+bob,'💧 Rain here','#2a7cc0','#0d3a60');
+      const k=b.S.ok[0],pp=b.pins[k].s,e=pp[4],R0=e?[pp[2],pp[3]]:[pp[0],pp[1]],Z=e?[pp[0],pp[1]]:[pp[2],pp[3]],Lq=Math.hypot(R0[0]-Z[0],R0[1]-Z[1]),HX=R0[0]+(R0[0]-Z[0])/Lq*4.2,HY=R0[1]+(R0[1]-Z[1])/Lq*4.2,tp=(t*1.2)%1.6,push=tp<.3?tp/.3:tp<.6?1-(tp-.3)/.3:0;
+      x.font='9px system-ui,sans-serif';x.textAlign='center';x.textBaseline='top';x.globalAlpha=.95;x.fillText('👆',HX+2,HY+1.5+push*-1.5+ (1-push)*1);x.globalAlpha=1;tag(clamp(HX<50?HX-16:HX+16,14,86),HY-9,'Tap to pull','#7a4ec0','#2c1640')}
+    if(won||bad)tgt(x,won?'Sweet!':'Oh no!',50,40,15+Math.sin(t*9)*.5,won?'#ffe07a':'#ffb0a0',won?'#6a3a00':'#7a1a0c');x.restore()}
+};
+GI.hpegs='img/1c5cc6e774ac.webp';SG.hpegs={t:HGGAME.t,f:(k,t,o)=>tgOpen(HGGAME,k,t,o)};
+
+// ---- Book Two chapter 3, the beekeeper's cottage: Honey Pour. Hold to pour honey from Bea's dipper, let go at the green line ----
+// honey is slow: it takes a moment to start, and keeps dripping a little after you let go. step(b,dt) is one moment of play (the test player calls it too)
+// jar kinds: w and h are parts of the game's width and height, ft: seconds to fill it to the brim at full flow
+const HPK={s:{w:.24,h:.22,ft:2.1},m:{w:.29,h:.27,ft:2.6},t:{w:.23,h:.32,ft:2.5},b:{w:.35,h:.25,ft:3}};
+// the seven jars of a round: kind choices, where the line is, does it keep sliding
+const HPR=[[['m'],.7,0],[['s','m'],.6,0],[['t'],.78,0],[['b','m'],.55,0],[['m','s'],.76,1],[['t','b'],.62,1],[['s','m'],.84,1]];
+const HPZ={up:7,dn:5,perf:.04,good:.1};
+const hpCx=b=>b.W*.5,hpBy=b=>b.H*.905,hpDipY=b=>b.H*.36;
+// a fresh round. b.lost (losses in a row, 0 to 4) widens the bands, slows the honey and the sliding jars
+function hpRound(b){
+  const e=b.lost||0;b.J=HPR.map(([ks,c,mv],i)=>{const K=HPK[tgPick(ks)],w=b.W*K.w,h=b.H*K.h;
+    return{w,h,ft:K.ft,nh:w*.31,c:clamp(c+rnd(-.05,.05),.45,.88),perf:(HPZ.perf-i*.0025)*(1+.2*e),good:(HPZ.good-i*.004)*(1+.16*e),rate:(1+i*.035)*(1-.07*e)/K.ft,mv:mv?b.W*(.036+.005*(i-4))*(1-.2*e):0,dn:HPZ.dn*(1+.15*e)}});
+  b.i=0;b.res=[];hpNext(b,true);
+}
+function hpNext(b,first){const j=b.J[b.i];b.ph='in';b.pt=0;b.f=0;b.q=0;b.over=0;b.ot=0;b.lid=0;b.x=b.W+j.w;b.x0=j.mv?hpCx(b)+j.nh-2:hpCx(b);if(!first)FX.slide();
+  if(b.i===4)tgSay('These jars keep sliding! Pour while the jar is under the dipper.');else if(!b.i)tgSay(HPGAME.tip)}
+const hpJar=b=>b.J[Math.min(b.i,b.J.length-1)];
+// where the honey would stop if you let go right now
+const hpPredict=b=>{const j=hpJar(b);return b.f+b.q*j.rate/j.dn};
+const hpUnder=b=>Math.abs(b.x-hpCx(b))<hpJar(b).nh-4;
+const hpPerf=b=>b.res.filter(r=>r==='perf').length,hpGood=b=>b.res.filter(r=>r==='perf'||r==='good').length;
+const hpStars=n=>n>=5?3:n>=3?2:1;
+function hpStep(b,dt){
+  const j=hpJar(b),cx=hpCx(b),by=hpBy(b);b.pt+=dt;if(!b.held)b.need=0;b.wob=Math.max(0,(b.wob||0)-dt*2);
+  // the bees and the drips are only for looks
+  for(const d of b.drops){d.vy+=900*dt;d.y+=d.vy*dt;if(d.y>=d.to){d.dead=1;if(d.pud)hpPuddle(b,d.x)}}b.drops=b.drops.filter(d=>!d.dead);
+  if(b.ph==='in'){const k=tgEase(b.pt/.9);b.x=b.W+j.w+(b.x0-b.W-j.w)*k;if(b.pt>=.9){b.ph='wait';b.pt=0;b.wob=1}}
+  else if(b.ph==='wait'){if(j.mv){b.x-=j.mv*dt;if(b.x<cx-j.nh+4)return hpJudge(b,'slow')}if(b.held&&!b.need){b.ph='pour';b.pt=0;b.tut=0;b.q=Math.max(b.q,.05)}}
+  else if(b.ph==='pour'){
+    if(j.mv)b.x-=j.mv*dt;
+    if(b.held)b.q+=(1-b.q)*Math.min(1,HPZ.up*dt);else b.q-=b.q*Math.min(1,j.dn*dt);
+    const un=hpUnder(b);
+    if(un&&!b.over){b.f+=b.q*j.rate*dt;if(b.f>=1){b.f=1;b.over=1;FX.miss&&FX.miss()}}
+    else if(!un&&b.q>.08&&Math.random()<dt*14)b.drops.push({x:cx+rnd(-2,2),y:by-j.h*.6,vy:200,to:by+4,pud:1});
+    if(b.over)b.ot+=dt;
+    if(b.q>.3&&Math.random()<dt*3)tgNote(-5+rnd(0,3)|0,0,.12,.05,'box');
+    if(!b.held&&b.q<.02||b.ot>.7||j.mv&&b.x<cx-j.w*.55){b.need=b.held?1:0;hpJudge(b)}
+  }else{b.q-=b.q*Math.min(1,6*dt);
+    if(b.ph==='show'){b.lid=Math.min(1,b.lid+dt*2.2);if(j.mv)b.x-=j.mv*dt;if(b.pt>1.25){if(b.left<=0)return tgLose(b,hpGood(b)+' good jars. Let go a little before the line, the honey keeps dripping.');b.ph='out';b.pt=0;b.xs=b.x;FX.slide()}}
+    else if(b.ph==='out'){b.x=b.xs-(b.xs+j.w)*tgEase(b.pt/.8);if(b.pt>=.8){b.i++;if(b.i>=b.J.length)return hpEnd(b);hpNext(b);tgInfo()}}}
+  // a little honey keeps dripping from the dipper after a pour
+  if(b.ph!=='pour'&&b.drip>0){b.drip-=dt;if(Math.random()<dt*2.2)b.drops.push({x:cx+1,y:hpDipY(b)+24,vy:30,to:b.ph==='show'?hpY(by,j.h,b.f):by+3,pud:0})}
+}
+function hpPuddle(b,X){const p=b.pud.find(p=>Math.abs(p.x-X)<14);if(p)p.r=Math.min(26,p.r+1.2);else if(b.pud.length<8)b.pud.push({x:X,r:5})}
+function hpJudge(b,why){
+  const j=hpJar(b),d=Math.abs(b.f-j.c),X=b.x+j.w*.7,Y=hpBy(b)-j.h-26;b.drip=1.4;
+  const r=why||(b.over?'over':d<=j.perf?'perf':d<=j.good?'good':b.f<j.c?'low':'high');b.res.push(r);b.ph='show';b.pt=0;b.lid=r==='perf'||r==='good'?0:-1;
+  if(r==='perf'){tgPop(b,b.W/2,Y,'Perfect!','#ffe14a');tgBits(b,b.x,hpBy(b)-j.h,16,['#ffd84a','#fff4b0','#ffb347'],200);[0,4,7,12].forEach((n,i)=>tgNote(n+5,i*.07,.35,.22,'box'));buzz(16);FX.toss(2)}
+  else if(r==='good'){tgPop(b,b.W/2,Y,'Good','#d4ffb8');tgBits(b,b.x,hpBy(b)-j.h,8,['#ffd84a','#fff'],140);[0,4].forEach((n,i)=>tgNote(n+5,i*.08,.3,.2,'box'));buzz(9)}
+  else{b.left--;b.shake=.16;tgPop(b,b.W/2,Y,{over:'Too much!',high:'A bit too much',low:'Too little',slow:'Too slow'}[r],'#ffb0a0');tgNote(-8,0,.4,.15,'bass');buzz([40,30,40]);
+    tgSay(r==='low'?'Too little. Hold a little longer, up to the green line.':r==='slow'?'Start pouring as soon as the jar is under the dipper.':'Let go sooner! Honey keeps dripping after you let go.')}
+  if(r==='perf'||r==='good')tgSay(r==='perf'?tgPick(['Bea says: just right!','Lovely! Right on the line.','A perfect jar of honey!']):'Good! The middle of the green line is perfect.');
+  tgInfo();
+}
+function hpEnd(b){const p=hpPerf(b),s=hpStars(p);tgWin(b,s,hpGood(b)+' jars filled, '+p+' perfect.',s===3?'Bea is thrilled! Every jar is just right.':'Lovely honey! More perfect jars give more stars.')}
+// ---- painting ----
+// a glass jar's outline: a round body and a short neck
+function hpJarPath(x,X,by,w,h,inset){const i=inset||0,nw=w*.62/2-i,bw=w/2-i,top=by-h+i,sh=by-h*.8,r=w*.2;
+  x.beginPath();x.moveTo(X-nw,top);x.lineTo(X-nw,top+h*.09);x.quadraticCurveTo(X-bw,top+h*.1,X-bw,sh);x.lineTo(X-bw,by-r-i);x.quadraticCurveTo(X-bw,by-i,X-bw+r,by-i);x.lineTo(X+bw-r,by-i);x.quadraticCurveTo(X+bw,by-i,X+bw,by-r-i);x.lineTo(X+bw,sh);x.quadraticCurveTo(X+bw,top+h*.1,X+nw,top+h*.09);x.lineTo(X+nw,top);x.closePath()}
+const hpY=(by,h,f)=>by-6-(h-10)*f;
+function hpHoneyFill(x,y0,y1){const g=x.createLinearGradient(0,y0,0,y1);g.addColorStop(0,'#ffcf4a');g.addColorStop(.25,'#f7a91f');g.addColorStop(1,'#b8580a');return g}
+function hpDrawJar(b,x,j,X,f,live){
+  const by=hpBy(b),{w,h}=j,top=by-h,sy=hpY(by,h,f),t=b.t,wob=(b.wob||0)*Math.sin(t*30)*.04;
+  x.save();x.translate(X,by);x.rotate(wob);x.translate(-X,-by);tgSh(x,X,by+2,w*1.15,.3);
+  // the glass, back side
+  hpJarPath(x,X,by,w,h);const gl=x.createLinearGradient(X-w/2,0,X+w/2,0);gl.addColorStop(0,'rgba(210,235,240,.55)');gl.addColorStop(.5,'rgba(255,255,255,.16)');gl.addColorStop(1,'rgba(190,220,230,.5)');x.fillStyle=gl;x.fill();
+  // the honey inside
+  x.save();hpJarPath(x,X,by,w,h,3);x.clip();
+  if(f>0){const g=hpHoneyFill(x,sy,by);x.fillStyle=g;x.fillRect(X-w,sy,w*2,by-sy+2);
+    // round sides make the honey darker at the edges
+    const e=x.createLinearGradient(X-w/2,0,X+w/2,0);e.addColorStop(0,'rgba(110,40,0,.45)');e.addColorStop(.3,'rgba(110,40,0,0)');e.addColorStop(.7,'rgba(255,240,170,.12)');e.addColorStop(1,'rgba(110,40,0,.5)');x.fillStyle=e;x.fillRect(X-w,sy,w*2,by-sy+2);
+    // a soft glow where the sun shines through
+    const sg=x.createRadialGradient(X-w*.12,sy+(by-sy)*.45,2,X-w*.12,sy+(by-sy)*.45,w*.55);sg.addColorStop(0,'rgba(255,236,150,.55)');sg.addColorStop(1,'rgba(255,220,120,0)');x.fillStyle=sg;x.fillRect(X-w,sy,w*2,by-sy);
+    // the top of the honey, with a little ripple where the stream lands
+    const rw=w*.5,rip=live&&b.q>.05?b.q:0;x.fillStyle='#ffd76a';x.beginPath();x.ellipse(X,sy,rw,4+rip*1.5,0,0,7);x.fill();x.fillStyle='rgba(255,250,210,.7)';x.beginPath();x.ellipse(X-rw*.35,sy-1,rw*.3,1.6,0,0,7);x.fill();
+    if(rip){x.strokeStyle='rgba(190,95,10,'+.55*rip+')';x.lineWidth=1.3;for(let k=0;k<2;k++){const p=(t*1.8+k*.5)%1;x.beginPath();x.ellipse(hpCx(b),sy,4+p*rw*.7,(1+p*3),0,0,7);x.globalAlpha=1-p;x.stroke()}x.globalAlpha=1;
+      x.fillStyle='#f5a623';x.beginPath();x.ellipse(hpCx(b),sy-2*rip,5*rip+2,3.5*rip+1,0,0,7);x.fill()}
+    // tiny bubbles rising slowly
+    x.fillStyle='rgba(255,245,200,.55)';for(let k=0;k<4;k++){const p=(t*.12+k*.27+X*.001)%1,yy=by-6-(by-6-sy)*p;if(yy>sy+4){x.beginPath();x.arc(X-w*.3+((k*37)%(w*.6)),yy,1.4,0,7);x.fill()}}}
+  // the line: green band for good, bright middle for perfect
+  if(live!==2&&j.c){const g0=hpY(by,h,j.c+j.good),g1=hpY(by,h,j.c-j.good),p0=hpY(by,h,j.c+j.perf),p1=hpY(by,h,j.c-j.perf),pl=.75+.25*Math.sin(t*5);
+    x.fillStyle='rgba(120,215,90,'+.22*pl+')';x.fillRect(X-w,g0,w*2,g1-g0);x.fillStyle='rgba(110,225,70,'+.5*pl+')';x.fillRect(X-w,p0,w*2,p1-p0);
+    x.strokeStyle='rgba(60,140,30,.75)';x.lineWidth=1;x.setLineDash([4,3]);for(const yy of[g0,g1]){x.beginPath();x.moveTo(X-w,yy);x.lineTo(X+w,yy);x.stroke()}x.setLineDash([]);x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.moveTo(X-w,(p0+p1)/2);x.lineTo(X+w,(p0+p1)/2);x.stroke()}
+  x.restore();
+  // glass front: outline and shine
+  hpJarPath(x,X,by,w,h);x.strokeStyle='rgba(95,120,125,.8)';x.lineWidth=2;x.stroke();hpJarPath(x,X,by,w,h,2);x.strokeStyle='rgba(255,255,255,.45)';x.lineWidth=1;x.stroke();
+  x.fillStyle='rgba(255,255,255,.55)';x.beginPath();x.roundRect(X-w*.38,top+h*.24,w*.08,h*.56,w*.04);x.fill();x.fillStyle='rgba(255,255,255,.3)';x.beginPath();x.roundRect(X-w*.25,top+h*.3,w*.035,h*.3,w*.02);x.fill();x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.roundRect(X+w*.3,top+h*.5,w*.05,h*.25,w*.03);x.fill();
+  // the rim
+  x.fillStyle='rgba(225,240,242,.9)';x.strokeStyle='rgba(95,120,125,.85)';x.lineWidth=1.5;x.beginPath();x.ellipse(X,top+1,w*.31,3.5,0,0,7);x.fill();x.stroke();x.fillStyle='rgba(120,140,140,.35)';x.beginPath();x.ellipse(X,top+1.5,w*.26,2,0,0,7);x.fill();
+  // an arrow by the line so it is easy to see
+  if(live!==2&&j.c){const yy=hpY(by,h,j.c),ax=X+w/2+6+Math.sin(t*4)*2;x.fillStyle='#5cc43a';x.strokeStyle='#245a12';x.lineWidth=1.5;x.beginPath();x.moveTo(ax,yy);x.lineTo(ax+11,yy-7);x.lineTo(ax+11,yy+7);x.closePath();x.fill();x.stroke()}
+  // too much: honey runs over the rim and down the glass
+  if(b.over&&live===1){const k=Math.min(1,b.ot*1.6+(b.ph!=='pour'?1:0));x.fillStyle=hpHoneyFill(x,top-6,by);x.beginPath();x.ellipse(X,top,w*.32,6,0,Math.PI,0);x.fill();
+    for(const[q,l]of[[-1,.8],[1,.55],[-.6,.35]]){const sx=X+q*w*.31,len=h*l*k;x.beginPath();x.moveTo(sx-3,top);x.lineTo(sx-3,top+len);x.arc(sx,top+len,3,Math.PI,0,true);x.lineTo(sx+3,top);x.fill()}}
+  // a cloth cap with string when the jar is filled well
+  if(b.lid>0&&live===1){const k=tgEase(b.lid),ly=top-30*(1-k);x.globalAlpha=k;hpCap(x,X,ly,w*.72);x.globalAlpha=1}
+  x.restore();
+}
+// a checked cloth cap tied with string
+function hpCap(x,X,Y,w){x.save();x.beginPath();x.moveTo(X-w/2,Y+2);x.quadraticCurveTo(X,Y-w*.32,X+w/2,Y+2);x.lineTo(X+w*.56,Y+w*.22);x.quadraticCurveTo(X+w*.3,Y+w*.12,X,Y+w*.24);x.quadraticCurveTo(X-w*.3,Y+w*.12,X-w*.56,Y+w*.22);x.closePath();x.fillStyle='#fff6ea';x.fill();x.clip();
+  x.fillStyle='rgba(230,120,150,.55)';for(let i=-6;i<6;i++){x.fillRect(X+i*w*.12,Y-w,w*.06,w*2);x.fillRect(X-w,Y-w*.3+i*w*.12,w*2,w*.06)}x.restore();x.strokeStyle='#b77b4a';x.lineWidth=2;x.beginPath();x.moveTo(X-w*.47,Y+w*.08);x.quadraticCurveTo(X,Y+w*.16,X+w*.47,Y+w*.08);x.stroke();x.fillStyle='#b77b4a';x.beginPath();x.arc(X+w*.3,Y+w*.12,2.5,0,7);x.fill()}
+// Bea's wooden dipper. p: how much honey is pouring
+function hpDipper(b,x,p){
+  const X=hpCx(b),Y=hpDipY(b),t=b.t,r=-.16*p+Math.sin(t*1.3)*.02;x.save();x.translate(X,Y);x.rotate(r);
+  // the handle goes up and off to the right, as if Bea holds it
+  const hg=x.createLinearGradient(0,-8,0,8);x.save();x.rotate(-1.05);hg.addColorStop(0,'#e3b07a');hg.addColorStop(.5,'#c78b52');hg.addColorStop(1,'#8a5528');x.fillStyle=hg;x.beginPath();x.roundRect(10,-5,b.H*.42,10,5);x.fill();x.strokeStyle='#5d3412';x.lineWidth=1.2;x.stroke();x.fillStyle='rgba(255,255,255,.25)';x.fillRect(14,-3.5,b.H*.4,2);x.restore();
+  // the grooved head
+  const hw=21,hh=40;for(let k=0;k<5;k++){const yy=-hh/2+k*hh/4.6,g=x.createLinearGradient(-hw,0,hw,0);g.addColorStop(0,'#9a6131');g.addColorStop(.35,'#e5b47c');g.addColorStop(1,'#7c4a20');x.fillStyle=g;x.beginPath();x.ellipse(0,yy+4,hw-(k===0||k===4?3:0),5.4,0,0,7);x.fill();x.strokeStyle='#5d3412';x.lineWidth=1;x.stroke()}
+  // honey coats the bottom of the dipper
+  const hc=x.createLinearGradient(0,0,0,hh*.7);hc.addColorStop(0,'rgba(255,200,60,.85)');hc.addColorStop(1,'#d07a10');x.fillStyle=hc;x.beginPath();x.moveTo(-hw+1,2);x.quadraticCurveTo(-hw,hh*.55,-4,hh*.62);x.quadraticCurveTo(0,hh*.62+6+p*6,4,hh*.62);x.quadraticCurveTo(hw,hh*.55,hw-1,2);x.quadraticCurveTo(0,8,-hw+1,2);x.fill();
+  x.fillStyle='rgba(255,252,220,.75)';x.beginPath();x.ellipse(-hw*.45,hh*.3,2.2,6,.2,0,7);x.fill();x.restore();
+}
+// the honey stream from the dipper down to the honey, or to the table if the jar is not under it
+function hpStream(b,x){
+  const q=b.q;if(q<.02)return;const j=hpJar(b),X=hpCx(b),Y0=hpDipY(b)+25,by=hpBy(b),un=hpUnder(b)&&b.ph!=='in';
+  const y1=un?hpY(by,j.h,b.f)-2:by-(Math.abs(b.x-X)<j.w/2?j.h*.82:0),wd=1+6.5*Math.pow(q,.7),t=b.t;
+  const g=x.createLinearGradient(X-wd,0,X+wd,0);g.addColorStop(0,'#c06808');g.addColorStop(.35,'#ffc93c');g.addColorStop(.55,'#ffe58a');g.addColorStop(1,'#d77d0c');
+  x.fillStyle=g;x.beginPath();const n=14;for(let i=0;i<=n;i++){const k=i/n,yy=Y0+(y1-Y0)*k,ww=wd*(1.35-.4*k)+Math.sin(t*9+k*7)*.5*q;x.lineTo(X-ww+Math.sin(t*3+k*4)*.6,yy)}for(let i=n;i>=0;i--){const k=i/n,yy=Y0+(y1-Y0)*k,ww=wd*(1.35-.4*k)+Math.sin(t*9+k*7)*.5*q;x.lineTo(X+ww+Math.sin(t*3+k*4)*.6,yy)}x.fill();
+  // a shiny line down the stream
+  x.strokeStyle='rgba(255,255,235,'+(.4+.4*q)+')';x.lineWidth=Math.max(.8,wd*.3);x.beginPath();x.moveTo(X-wd*.3,Y0+3);x.lineTo(X-wd*.25,y1-3);x.stroke();
+  // little lumps sliding down
+  x.fillStyle='rgba(255,236,150,.7)';for(let k=0;k<3;k++){const p=(t*1.6+k/3)%1;x.beginPath();x.ellipse(X,Y0+(y1-Y0)*p,wd*.6,wd*1.1,0,0,7);x.fill()}
+}
+// a happy little bee: wings flutter, it smiles
+function hpBee(x,X,Y,s,t,f){x.save();x.translate(X,Y);x.scale(f?-s:s,s);
+  x.fillStyle='rgba(255,255,255,.75)';x.strokeStyle='rgba(120,150,170,.6)';x.lineWidth=.8;const fl=.6+.4*Math.abs(Math.sin(t*38));x.save();x.scale(1,fl);x.beginPath();x.ellipse(-2,-9,5,8,-.5,0,7);x.fill();x.stroke();x.beginPath();x.ellipse(4,-9,4.5,7,.4,0,7);x.fill();x.stroke();x.restore();
+  const g=x.createRadialGradient(-2,-3,1,0,0,10);g.addColorStop(0,'#fff27a');g.addColorStop(1,'#f5b512');x.fillStyle=g;x.beginPath();x.ellipse(0,0,10,7.5,0,0,7);x.fill();x.save();x.clip();x.fillStyle='#4a2c14';x.fillRect(-5,-8,3.2,16);x.fillRect(1,-8,3.2,16);x.restore();x.strokeStyle='#4a2c14';x.lineWidth=1;x.beginPath();x.ellipse(0,0,10,7.5,0,0,7);x.stroke();
+  x.fillStyle='#fff';x.beginPath();x.arc(6.5,-1.5,2.4,0,7);x.fill();x.fillStyle='#2a1808';x.beginPath();x.arc(7.2,-1.3,1.3,0,7);x.fill();x.strokeStyle='#2a1808';x.lineWidth=.9;x.beginPath();x.arc(6.5,2,1.8,.2,2.4);x.stroke();x.fillStyle='rgba(255,120,120,.5)';x.beginPath();x.arc(4.5,2.5,1.3,0,7);x.fill();
+  x.beginPath();x.moveTo(7,-5);x.quadraticCurveTo(9,-11,12,-11);x.stroke();x.restore()}
+// a pot of lavender for the windowsill
+function hpLavender(x,X,Y,s,t){for(let i=0;i<7;i++){const a=-.55+i*.18+Math.sin(t*1.2+i)*.03,L=s*(.8+.25*Math.sin(i*2.1));x.strokeStyle='#5f8f3a';x.lineWidth=1.4;x.beginPath();x.moveTo(X,Y);x.lineTo(X+Math.sin(a)*L,Y-Math.cos(a)*L);x.stroke();for(let k=0;k<5;k++){const q=.55+k*.1;x.fillStyle=k%2?'#9a78d6':'#b597ea';x.beginPath();x.ellipse(X+Math.sin(a)*L*q,Y-Math.cos(a)*L*q,2.4,3.2,a,0,7);x.fill()}}
+  const g=x.createLinearGradient(X-s*.3,0,X+s*.3,0);g.addColorStop(0,'#b5603a');g.addColorStop(.4,'#e08a5c');g.addColorStop(1,'#8f4526');x.fillStyle=g;x.beginPath();x.moveTo(X-s*.3,Y-2);x.lineTo(X+s*.3,Y-2);x.lineTo(X+s*.22,Y+s*.38);x.lineTo(X-s*.22,Y+s*.38);x.fill();x.fillStyle='#c96f45';x.fillRect(X-s*.33,Y-4,s*.66,6)}
+function hpSign(x,X,Y,w,t){const h=w*.42;x.save();x.translate(X,Y);x.rotate(Math.sin(t*.9)*.03);x.strokeStyle='#7a5230';x.lineWidth=1.5;x.beginPath();x.moveTo(-w*.3,-h/2);x.lineTo(0,-h*1.1);x.lineTo(w*.3,-h/2);x.stroke();x.fillStyle='#7a5230';x.beginPath();x.arc(0,-h*1.1,2.5,0,7);x.fill();
+  tgWood(x,-w/2,-h/2,w,h,0);x.fillStyle='rgba(255,230,180,.25)';x.fillRect(-w/2,-h/2,w,2);tgt(x,"Bea's",0,-h*.17,w*.17,'#fff3c4','#4a2409');tgt(x,'Honey',0,h*.2,w*.19,'#ffd84a','#4a2409');x.restore()}
+function hpDraw(b,x){
+  const{W,H,t}=b,wx=W*.07,wy=8,ww=W*.86,wh=H*.43,sill=wy+wh,ty=H*.79;x.save();x.beginPath();x.roundRect(0,0,W,H,12);x.clip();
+  // the cottage wall: warm cream with a soft flower print
+  const wg=x.createLinearGradient(0,0,0,ty);wg.addColorStop(0,'#fbefd4');wg.addColorStop(1,'#efd9b0');x.fillStyle=wg;x.fillRect(0,0,W,ty);
+  x.fillStyle='rgba(205,160,190,.28)';for(let r=0;r<9;r++)for(let c=0;c<8;c++){const px=(c+(r%2)*.5)*W/7,py=r*H/10+6;for(let k=0;k<5;k++){x.beginPath();x.arc(px+Math.cos(k*1.26)*2.6,py+Math.sin(k*1.26)*2.6,1.7,0,7);x.fill()}}
+  // the window: sky, the meadow, a hive in the grass far off
+  x.save();x.beginPath();x.rect(wx,wy,ww,wh);x.clip();const sk=x.createLinearGradient(0,wy,0,wy+wh*.5);sk.addColorStop(0,'#8fd0f5');sk.addColorStop(1,'#d8f1ff');x.fillStyle=sk;x.fillRect(wx,wy,ww,wh);
+  x.fillStyle='rgba(255,255,255,.9)';for(const[cx0,cy,s]of[[.25,.12,1],[.72,.2,.8]]){const X=wx+((cx0*ww+t*4*s)%(ww+60))-30,Y=wy+cy*wh;for(const[a,c,r]of[[0,0,12],[13,3,9],[-13,3,9],[6,-6,9]]){x.beginPath();x.arc(X+a*s,Y+c*s,r*s,0,7);x.fill()}}
+  const sun=x.createRadialGradient(wx+ww*.85,wy+wh*.1,4,wx+ww*.85,wy+wh*.1,ww*.4);sun.addColorStop(0,'rgba(255,248,200,.95)');sun.addColorStop(.15,'rgba(255,240,170,.6)');sun.addColorStop(1,'rgba(255,240,170,0)');x.fillStyle=sun;x.fillRect(wx,wy,ww,wh);
+  tgbg(x,'img/ae664e5431a5.webp',wx,wy+wh*.42,ww,wh*.58,.15,.5);x.fillStyle='rgba(120,200,90,.15)';x.fillRect(wx,wy+wh*.42,ww,4);
+  tgp(x,'img/7f4f9dbab9c0.webp',wx+ww*.7,wy+wh*.74,ww*.12,{up:1});tgp(x,'img/7f4f9dbab9c0.webp',wx+ww*.82,wy+wh*.76,ww*.13,{up:1});tgp(x,'img/3d65eb5ec9ac.webp',wx+ww*.76+Math.sin(t*.9)*6,wy+wh*.55+Math.cos(t*1.3)*4,ww*.08,{a:.9});
+  x.fillStyle='rgba(255,255,255,.08)';x.fillRect(wx,wy,ww,wh);x.restore();
+  // the window frame and curtains
+  const fr=(X,Y,w,h)=>{const g=x.createLinearGradient(X,Y,X+w,Y+h);g.addColorStop(0,'#fffaf0');g.addColorStop(1,'#e2d3b8');x.fillStyle=g;x.fillRect(X,Y,w,h);x.strokeStyle='rgba(120,90,50,.35)';x.lineWidth=1;x.strokeRect(X,Y,w,h)};
+  fr(wx-6,wy-6,ww+12,8);fr(wx-6,wy-6,8,wh+10);fr(wx+ww-2,wy-6,8,wh+10);fr(wx+ww/2-3,wy,6,wh);fr(wx,wy+wh*.47-3,ww,6);
+  for(const s of[-1,1]){const cx0=s<0?wx-4:wx+ww+4,cw=ww*.17;x.save();x.beginPath();x.moveTo(cx0,wy-8);x.lineTo(cx0-s*-cw,wy-8);x.quadraticCurveTo(cx0-s*-cw*.45,wy+wh*.5,cx0-s*-cw*.2,wy+wh*.62);x.quadraticCurveTo(cx0-s*-cw*.55,wy+wh*.85,cx0-s*-cw*.9,sill-2);x.lineTo(cx0,sill-2);x.closePath();
+    x.fillStyle='#fff3f3';x.fill();x.clip();x.fillStyle='rgba(235,130,160,.38)';for(let i=0;i<14;i++){x.fillRect(cx0-cw*1.5+i*9,wy-10,4.5,wh+20);x.fillRect(cx0-cw*1.5,wy-10+i*9,cw*3,4.5)}x.restore();
+    x.fillStyle='#e06e90';x.beginPath();x.ellipse(cx0-s*-cw*.22,wy+wh*.62,5,3,0,0,7);x.fill()}
+  // the sill with lavender and a jug of wildflowers
+  const sg=x.createLinearGradient(0,sill,0,sill+12);sg.addColorStop(0,'#fffaf0');sg.addColorStop(1,'#d9c39c');x.fillStyle=sg;x.beginPath();x.roundRect(wx-14,sill,ww+28,10,3);x.fill();x.fillStyle='rgba(80,50,20,.18)';x.fillRect(wx-10,sill+10,ww+20,4);
+  hpLavender(x,wx+ww*.13,sill-12,H*.09,t);tgp(x,'img/ff6ddeeb839c.webp',wx+ww*.88,sill+2,ww*.2,{up:1,r:Math.sin(t*.8)*.02});
+  // sunbeams slant in from the window
+  x.save();x.globalCompositeOperation='lighter';for(let i=0;i<3;i++){const X0=wx+ww*(.55+i*.13),g=x.createLinearGradient(X0,wy,X0-W*.3,H);g.addColorStop(0,'rgba(255,230,150,'+(.13+.04*Math.sin(t*.7+i))+')');g.addColorStop(1,'rgba(255,230,150,0)');x.fillStyle=g;x.beginPath();x.moveTo(X0,wy);x.lineTo(X0+W*.07,wy);x.lineTo(X0-W*.25,H);x.lineTo(X0-W*.45,H);x.fill()}x.restore();
+  // a little wooden sign on the wall
+  hpSign(x,W*.16,H*.6,W*.25,t);
+  // the table
+  tgWood(x,0,ty,W,H-ty,.05);const tg=x.createLinearGradient(0,ty,0,H);tg.addColorStop(0,'rgba(255,230,180,.35)');tg.addColorStop(.12,'rgba(255,230,180,0)');tg.addColorStop(1,'rgba(40,15,0,.35)');x.fillStyle=tg;x.fillRect(0,ty,W,H-ty);x.fillStyle='rgba(255,240,200,.6)';x.fillRect(0,ty,W,2);
+  x.fillStyle='rgba(30,10,0,.3)';x.fillRect(0,H-34,W,34);x.fillStyle='rgba(255,220,160,.25)';x.fillRect(0,H-34,W,1.5);
+  for(const p of b.pud){const g=x.createRadialGradient(p.x-2,hpBy(b)+5,1,p.x,hpBy(b)+6,p.r);g.addColorStop(0,'#ffd35a');g.addColorStop(1,'#c56a0c');x.fillStyle=g;x.beginPath();x.ellipse(p.x,hpBy(b)+6,p.r,p.r*.28,0,0,7);x.fill()}
+  // the jars waiting on the right, and the finished ones on the left
+  const done=b.res.length-(b.ph==='show'||b.ph==='out'?1:0);for(let k=b.i+1;k<Math.min(b.J.length,b.i+3);k++){const j=b.J[k],X=W+j.w*.2+(k-b.i-1)*j.w*.9;if(b.ph==='in'||X<W+j.w*.6)hpDrawJar(b,x,{w:j.w,h:j.h},X+(b.ph==='in'?(1-tgEase(b.pt/.9))*j.w:0),0,2)}
+  const j=hpJar(b);if(b.i<b.J.length)hpDrawJar(b,x,j,b.x,b.f,1);
+  hpStream(b,x);hpDipper(b,x,b.q);
+  for(const d of b.drops){x.fillStyle='#f5a623';x.beginPath();x.ellipse(d.x,d.y,2.4,3.6,0,0,7);x.fill();x.fillStyle='rgba(255,250,210,.8)';x.beginPath();x.arc(d.x-.8,d.y-1,.9,0,7);x.fill()}
+  // two friendly bees drift about
+  for(let k=0;k<2;k++){const a=t*(.45+k*.17)+k*2.3,X=W*(.5+.38*Math.sin(a)),Y=H*(.18+.1*k+.07*Math.sin(a*2.1)),vx=Math.cos(a);hpBee(x,X,Y+Math.sin(t*6+k)*2,.95-.15*k,t+k,vx<0)}
+  // the jars of this round across the top: honey for good, a star for perfect, faint for a miss
+  const n=b.J.length,iw=Math.min(25,(W-110)/n),hx=12,hy=H-17;tgPlate(x,hx-6,hy-iw*.6,n*iw+12,iw*1.2,'rgba(60,32,10,.55)','rgba(255,230,170,.5)',iw*.6);
+  for(let k=0;k<n;k++){const r=b.res[k],X=hx+k*iw+iw/2,cur=k===b.i&&!r;x.globalAlpha=r?(r==='perf'||r==='good'?1:.25):cur?.85+.15*Math.sin(t*6):.35;tgp(x,'img/1c5cc6e774ac.webp',X,hy-(cur?Math.abs(Math.sin(t*4))*2:0),iw*.92);x.globalAlpha=1;if(r==='perf')tgt(x,'⭐',X+iw*.28,hy-iw*.3,iw*.42);if(r&&r!=='perf'&&r!=='good')tgt(x,'✕',X,hy,iw*.5,'#ffb0a0')}
+  for(let k=0;k<3;k++){x.globalAlpha=k<b.left?1:.25;tgt(x,'❤️',W-18-k*21,hy,15,'#ff8090','rgba(0,0,0,0)');x.globalAlpha=1}
+  // how to play, on the first jar until the first pour
+  if(b.tut&&b.i===0){const a=b.ph==='in'?tgEase(b.pt/.9):1,cw=W*.86,cx0=(W-cw)/2,cy=wy+14,ch=b.lost?60:86;x.globalAlpha=a;
+    x.fillStyle='rgba(60,30,8,.25)';x.beginPath();x.roundRect(cx0+2,cy+3,cw,ch,12);x.fill();tgPlate(x,cx0,cy,cw,ch,'#fffaea','#c9963e',12);
+    const L=b.lost?['Hold to pour. Let go just','before the green line.']:['Press and hold to pour honey.','Let go when it reaches the green line.','Honey keeps dripping a little,','so let go just before!'];
+    L.forEach((s,i)=>{x.font=(i<2?'800 ':'600 ')+tgFit(x,s,15,cw-20)+'px system-ui,sans-serif';x.fillStyle=i<2?'#5a2e08':'#8a5a1c';x.textAlign='center';x.textBaseline='middle';x.fillText(s,W/2,cy+14+i*19)});
+    // a finger shows where to press
+    if(b.ph==='wait'){const p=(t*1.2)%1,fx=W*.5-j.w*.85,fy=hpBy(b)-j.h*.6;x.globalAlpha=.85;x.font='30px system-ui';x.fillText('👆',fx,fy+(p<.5?0:4));x.strokeStyle='rgba(255,255,255,'+(1-p)+')';x.lineWidth=2.5;x.beginPath();x.arc(fx-4,fy-14,6+p*14,0,7);x.stroke();tgt(x,'Hold',fx,fy+26,14,'#fff6c0')}
+    x.globalAlpha=1}
+  x.restore();
+}
+const HPGAME={id:'pour',t:'🍯 Honey Pour',tip:'Hold to pour. Let go just before the green line.',cls:'g-pour',
+  pics:['img/1c5cc6e774ac.webp','img/3d65eb5ec9ac.webp','img/ff6ddeeb839c.webp','img/7f4f9dbab9c0.webp','img/ae664e5431a5.webp','img/d7dd720bbc68.webp'],step:hpStep,draw:hpDraw,
+  init:b=>{b.drops=[];b.pud=[];b.need=0;b.drip=0;b.tut=1;hpRound(b);b.info=b=>'Jar '+Math.min(b.i+1,b.J.length)+' of '+b.J.length+' · '+tgHearts(b)+' · '+(hpPerf(b)?tgStars(hpStars(hpPerf(b)))+' '+hpPerf(b)+' perfect':'fill to the line!')},
+  down:b=>{},up:b=>{}
+};
+GI.pour='img/1c5cc6e774ac.webp';SG.pour={t:HPGAME.t,f:(k,t,o)=>tgOpen(HPGAME,k,t,o)};
+
 // ---- Book Two, chapter 2 side game: Rosa's oven. Bread goes from pale to golden to burnt; tap each one while it is golden ----
 // glow: the first breads are ringed with light when golden, log: seconds between fresh logs, which make everything bake faster for a moment
 // spot: oven places in rows from the back [x, y, size] in parts of the picture's width and height
@@ -4693,7 +5258,7 @@ GI.wheel='img/b9632a565d4c.webp';SG.wheel={t:'🌊 The water wheel',f:(k,t,b)=>o
 // per game: p story plays, r replays for fun, w wins, f failed tries, q quits before winning, s skips, t seconds, v last answer (1 liked / -1 not / 0 not sure), y, n and u how many thumbs up, thumbs down and not sure
 // FUNTEST: while the game is being tested, ask after every mini game. Set to false before release to ask only once per game
 const FUNTEST=true;
-const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Sack stack'],['wheel','Water wheel'],['oven','Rosa\'s oven'],['recipe','Smudged recipe'],['chores','Morning chores'],['hens','Hen roundup'],['fish','Pond fishing'],['box','Puzzle box'],['flies','Firefly jar'],['pins','Pull the pegs'],['dance','Barn dance'],['sling','Slingshot booth'],['pie','Who took the pie'],['derby','Donkey derby']]));
+const FUNK='mw-fun',FUNN=Object.fromEntries(ARCADE.map(a=>[a[0],a[2]]).concat([['sacks','Sack stack'],['wheel','Water wheel'],['oven','Rosa\'s oven'],['recipe','Smudged recipe'],['chores','Morning chores'],['hens','Hen roundup'],['frames','Bea\'s hive frames'],['pour','Honey pour'],['hpegs','Honey pegs'],['fish','Pond fishing'],['box','Puzzle box'],['flies','Firefly jar'],['pins','Pull the pegs'],['dance','Barn dance'],['sling','Slingshot booth'],['pie','Who took the pie'],['derby','Donkey derby']]));
 let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catch(e){}
 // the first sack game was replaced by Sack Stack, so its old answers no longer count
 if(!FUN._stack){delete FUN.sacks;FUN._stack=1}
