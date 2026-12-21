@@ -709,6 +709,22 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 @keyframes beeIn{from{transform:translate(-40%,-60%) scale(.5);opacity:0}to{transform:none;opacity:1}}
 @keyframes beeBuzz{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2%,-3%) rotate(3deg)}50%{transform:translate(-2%,1%) rotate(-2deg)}75%{transform:translate(1%,3%) rotate(2deg)}}
 
+/* Book Two winter: snow drifts, icicles and falling snow */
+.cell.snow{background:linear-gradient(160deg,#ffffff,#cfe5f7);box-shadow:0 0 0 2px #fff,0 0 12px 3px rgba(225,242,255,.9)}
+.cell.snow .p{filter:saturate(.55) brightness(1.1)}
+.cell.snow::after{content:"";position:absolute;left:-10%;right:-10%;top:-16%;height:78%;z-index:3;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23eef7ff'/%3E%3Cstop offset='1' stop-color='%23c4def5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-2 34 C2 22 8 14 16 16 C20 6 32 2 38 10 C44 4 56 8 58 18 C63 22 62 32 60 36 C56 42 50 38 46 42 C40 47 34 40 28 44 C22 48 16 41 10 44 C4 46 -3 42 -2 34Z' fill='url(%23a)' stroke='%23a9cbe8' stroke-width='1.2'/%3E%3Cpath d='M8 22 C12 17 17 17 20 19 M26 12 C30 8 36 9 38 12' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='44' cy='20' r='1.6'/%3E%3Ccircle cx='15' cy='30' r='1.2'/%3E%3Ccircle cx='33' cy='26' r='1'/%3E%3C/g%3E%3Cg fill='%23cfe6fa'%3E%3Ccircle cx='50' cy='32' r='1.3'/%3E%3Ccircle cx='22' cy='36' r='1.1'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px rgba(40,80,130,.35));animation:snowIn .5s ease-out}
+@keyframes snowIn{from{transform:translateY(-40%) scale(.6);opacity:0}to{transform:none;opacity:1}}
+.snowchip{display:inline-block;width:34px;height:34px;border-radius:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='.7' stop-color='%23eef7ff'/%3E%3Cstop offset='1' stop-color='%23c4def5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-2 34 C2 22 8 14 16 16 C20 6 32 2 38 10 C44 4 56 8 58 18 C63 22 62 32 60 36 C56 42 50 38 46 42 C40 47 34 40 28 44 C22 48 16 41 10 44 C4 46 -3 42 -2 34Z' fill='url(%23a)' stroke='%23a9cbe8' stroke-width='1.2'/%3E%3Cpath d='M8 22 C12 17 17 17 20 19 M26 12 C30 8 36 9 38 12' stroke='%23fff' stroke-width='2.4' fill='none' stroke-linecap='round'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='44' cy='20' r='1.6'/%3E%3Ccircle cx='15' cy='30' r='1.2'/%3E%3Ccircle cx='33' cy='26' r='1'/%3E%3C/g%3E%3Cg fill='%23cfe6fa'%3E%3Ccircle cx='50' cy='32' r='1.3'/%3E%3Ccircle cx='22' cy='36' r='1.1'/%3E%3C/g%3E%3C/svg%3E") center/112% 112% no-repeat,linear-gradient(160deg,#fff,#cfe5f7);box-shadow:inset 0 0 0 1.5px #fff}
+#first .snowchip,#first .iclchip{width:72px;height:72px;border-radius:16px}
+#board .icl{position:absolute;left:-42%;right:-42%;top:-78%;height:160%;z-index:6;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 100'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='1'%3E%3Cstop stop-color='%238ec6fb'/%3E%3Cstop offset='.35' stop-color='%23e9f6ff'/%3E%3Cstop offset='.5' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%235f9fe0'/%3E%3C/linearGradient%3E%3ClinearGradient id='c' x2='0' y2='1'%3E%3Cstop stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%23cfe6fa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg fill='url(%23b)' stroke='%235b93cf' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M3 8 L30 8 L17 62Z'/%3E%3Cpath d='M52 8 L78 8 L66 72Z'/%3E%3Cpath d='M20 8 L60 8 L41 99Z'/%3E%3C/g%3E%3Cpath d='M0 0 H80 V9 C72 15 64 11 58 14 C50 10 44 15 38 12 C30 16 22 10 14 14 C8 11 4 14 0 10Z' fill='url(%23c)' stroke='%23a9cdee' stroke-width='1'/%3E%3Cg stroke='%23fff' stroke-width='2.6' stroke-linecap='round' opacity='.9'%3E%3Cpath d='M36 18 L40 80'/%3E%3Cpath d='M12 17 L16 44'/%3E%3Cpath d='M61 17 L65 52'/%3E%3C/g%3E%3Ccircle cx='41' cy='96' r='2.4' fill='%23fff'/%3E%3C/svg%3E") center top/100% 100% no-repeat;filter:drop-shadow(0 3px 4px rgba(20,50,100,.5));font-style:normal;transform-origin:50% 0;animation:iclSway 3s ease-in-out infinite}
+#board .icl b{position:absolute;right:-2%;top:-6%;min-width:20px;height:20px;border-radius:10px;background:#1d4f8f;color:#fff;font:800 12px/20px system-ui,sans-serif;text-align:center;box-shadow:0 0 0 2px #fff,0 2px 4px rgba(0,0,0,.4)}#board .icl.soon{animation:iclShake .5s ease-in-out infinite}#board .icl.soon b{background:#d8321f}
+@keyframes iclSway{50%{transform:rotate(1.5deg)}}
+@keyframes iclShake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.iclchip{display:inline-block;width:34px;height:34px;border-radius:9px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 44'%3E%3Cdefs%3E%3ClinearGradient id='b' x2='1'%3E%3Cstop stop-color='%23b6dcff'/%3E%3Cstop offset='.45' stop-color='%23fff'/%3E%3Cstop offset='1' stop-color='%2386bdf0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 0 H60 V6 C58 9 56 8 55 9 L51 30 L47 9 C45 10 43 8 41 9 L37 42 L32 10 C30 11 28 9 26 10 L22 26 L18 9 C16 10 13 8 11 9 L7 20 L4 8 C2 8 0 7 0 6Z' fill='url(%23b)' stroke='%237fb2e0' stroke-width='1'/%3E%3Cpath d='M0 1 H60 V5 C40 8 20 8 0 5Z' fill='%23fff'/%3E%3Cpath d='M36 14 L37 34' stroke='%23fff' stroke-width='1.6' stroke-linecap='round' opacity='.9'/%3E%3C/svg%3E") center 10%/90% 70% no-repeat,linear-gradient(#2c4f86,#5d8ccc)}
+.wrap.winter::before{content:"";position:fixed;inset:0;z-index:20;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='2.2' opacity='.85'/%3E%3Ccircle cx='90' cy='12' r='1.5' opacity='.7'/%3E%3Ccircle cx='150' cy='60' r='2.6' opacity='.8'/%3E%3Ccircle cx='60' cy='110' r='1.7' opacity='.75'/%3E%3Ccircle cx='190' cy='140' r='2' opacity='.8'/%3E%3Ccircle cx='120' cy='170' r='1.4' opacity='.6'/%3E%3Ccircle cx='30' cy='190' r='2.4' opacity='.85'/%3E%3Ccircle cx='170' cy='205' r='1.3' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/220px 220px,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='20' cy='30' r='2.2' opacity='.85'/%3E%3Ccircle cx='90' cy='12' r='1.5' opacity='.7'/%3E%3Ccircle cx='150' cy='60' r='2.6' opacity='.8'/%3E%3Ccircle cx='60' cy='110' r='1.7' opacity='.75'/%3E%3Ccircle cx='190' cy='140' r='2' opacity='.8'/%3E%3Ccircle cx='120' cy='170' r='1.4' opacity='.6'/%3E%3Ccircle cx='30' cy='190' r='2.4' opacity='.85'/%3E%3Ccircle cx='170' cy='205' r='1.3' opacity='.6'/%3E%3C/g%3E%3C/svg%3E") 70px 90px/150px 150px;opacity:.6;animation:snowFall 14s linear infinite}
+@keyframes snowFall{to{background-position:40px 440px,30px 390px}}
+@media (prefers-reduced-motion:reduce){.wrap.winter::before,#board .icl{animation:none}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -933,7 +949,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='5a44699382';
+const VERSION='08858a07d1';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2270,7 +2286,7 @@ function shake(){quake(.35)}
 const DE=['⚙️','⚙️','🔩','🛢️','🧰','🔥','🪜','🧯','🔌','🔧'];let DECO=[];
 let K=Array(N).fill(0),ICE=Array(N).fill(0),TARGET=23,boost=null,gsel=null,bst={hammer:2,glove:2};
 function nbrs(a){const s=new Set(a);a.forEach(k=>{const x=k%W,y=(k/W)|0;[[x-1,y],[x+1,y],[x,y-1],[x,y+1]].forEach(([p,q])=>{if(p>=0&&q>=0&&p<W&&q<H)s.add(q*W+p)})});return [...s]}
-function clearIce(a,direct){const D=new Set(direct||[]);let n=0;a.forEach(k=>{if(ICE[k]===4){shoo(k);return}if(ICE[k]===3&&!D.has(k)){FX.stuck();return}if(ICE[k]){ICE[k]=D.has(k)?0:ICE[k]-1;if(ICE[k]===0){n++;burst(k,['#bfe6ff','#fff','#8cc8ff'],10);FX.ice();floatTxt(k,'🧊')}else{burst(k,['#fff','#bfe6ff'],5);FX.crack()}}});return n}
+function clearIce(a,direct){const D=new Set(direct||[]);let n=0;a.forEach(k=>{if(ICE[k]===4){shoo(k);return}if(ICE[k]===5){brush(k);return}if(ICE[k]===3&&!D.has(k)){FX.stuck();return}if(ICE[k]){ICE[k]=D.has(k)?0:ICE[k]-1;if(ICE[k]===0){n++;burst(k,['#bfe6ff','#fff','#8cc8ff'],10);FX.ice();floatTxt(k,'🧊')}else{burst(k,['#fff','#bfe6ff'],5);FX.crack()}}});return n}
 // ---- board maker: things in the way are scattered, never walls ----
 // hard (rocks, wells) and soft (weeds, barrels) counts climb slowly with the level
 // scenery per level: q 2x2, t 1x2, w 3x2 along the bottom
@@ -2323,7 +2339,7 @@ function loadBoard(){
   DECO=Array.from({length:N},()=>DE[Math.random()*DE.length|0]);
   const room=k=>nbrs([k]).filter(q=>q!==k&&K[q]===0).length,open=[...Array(N).keys()].filter(k=>K[k]===0&&room(k)>2).sort(()=>Math.random()-.5);
   let ic=0;for(const k of open){if(ic>=(L.ic||0)+(L.hi||0))break;ICE[k]=ic<(L.hi||0)?3:2;ic++}
-  beeStart(L,open);
+  beeStart(L,open);snowStart(L,open);
   L.o.forEach(o=>{if(o.k==='crates')o.n=cr;if(o.k==='ice')o.n=ic;if(o.k==='mud'||o.k==='wall')o.n=K.filter(v=>v===6).length;if(o.k==='vine')o.n=K.filter(v=>v===7).length;if(o.k==='lock')o.n=K.filter(v=>v===8).length});
   TARGET=K.filter(v=>v===0).length;
   sel=null;
@@ -2363,7 +2379,7 @@ function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.rem
 function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
-  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]===4?' bee':ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
+  cells.forEach((c,i)=>{c.className='cell'+(sel===i?' sel':'')+(hintSet.has(i)?' hint':'')+(K[i]>1?' blk':'')+(ICE[i]===4?' bee':ICE[i]===5?' snow':ICE[i]?' ice ice'+ICE[i]:'')+(K[i]===1?' deco':'');c.style.visibility='visible';const h_=g[i]>0?'<span class="p t'+g[i]+(isPU(g[i])?' pu':'')+'">'+ico(g[i])+'</span>':(K[i]===1?'<span class="dc'+(DECO[i]==='⚙️'?' gr':'')+'" style="animation-delay:-'+(i%5*.6)+'s">'+(DECO[i]||'')+'</span>':K[i]>1?(K[i]===3?'<span class="obs">'+CRATE+'</span>':K[i]===2?'':'<span class="thing"><img alt="" draggable="false" src="'+THING[KV[i]]+'"></span>'):'');const n_=c.firstElementChild;if(c._h!==h_||pop===i||off[i]>0){c.innerHTML=h_;c._h=h_}else if(n_&&K[i]!==1){if(n_._a){n_._a.cancel();n_._a=null}if(n_.hasAttribute('style'))n_.removeAttribute('style');if(g[i]>0)n_.className='p t'+g[i]+(isPU(g[i])?' pu':'')}if(i>=N-W&&K[i]===0&&exits)c.className+=' exit';if(i===grown)c.className+=' grew';if(K[i]===7)c.className+=' vine';if(K[i]===8)c.className+=' box';if(K[i]===6)c.className+=isWall(i)?' wall'+snapped(i):' mud';else if(dryNow.has(i))c.className+=' dry';
     if(pop===i&&g[i]>0)c.firstChild.classList.add('pop');if(off[i]>0&&g[i]>0){const e=c.firstChild;if(winds&&trail[i])followTrail(e,i,U);else{e.classList.add(spawned.has(i)&&K.some((v,q)=>v===1&&q%W===i%W&&q<i)?'fallsp':'fallp');e.style.setProperty('--fx',-offx[i]*U+'px');e.style.setProperty('--fy',-off[i]*U+'px');e.style.setProperty('--ft',FT(off[i])+'s')}}});
   document.getElementById('lvlname').innerHTML='Level '+lvlNo+(LEVELS[lvl].hard>1?'<span class="chal vh">Very Hard</span>':LEVELS[lvl].hard?'<span class="chal">Challenge</span>':'');document.getElementById('jst').textContent=J.stars;
   document.getElementById('goal').innerHTML=LEVELS[lvl].o.map((o,k)=>chip(o,prog[k]||0,LEVELS[lvl].o.length)).join('');document.getElementById('goal').className='g'+LEVELS[lvl].o.length;
@@ -2752,17 +2768,17 @@ const MORE={
  118:{name:'Honey on the Shelf',sh:['diamond','rooms'],tip:'🐝 Bees got into the store! Shoo them home.',m:14,x:[27],f:[28],sw:2,c:4,a:'',o:[{k:'bee',n:6},{k:'crates',n:4},{k:'collect',t:27,n:14}]},
  119:{name:'Full Shelves',sh:['hourglass','stairs'],hard:1,m:17,x:[24,28],f:[11],k:4,h:3,a:'',o:[{k:'lock',n:4},{k:'hay',n:3},{k:'collect',t:28,n:16}]},
  120:{name:'Closing Time',tip:'Last orders of the day!',m:26,x:[28,27],f:[26],a:'t',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:22}]},
- // chapter 5: the schoolhouse
- 121:{name:'First Day',tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
- 122:{name:'Overgrown Yard',sh:['u','wells'],tip:'🌿 Cut the vines in the school yard.',m:14,x:[29],f:[11],v:7,vg:2,a:'',o:[{k:'vine',n:7},{k:'collect',t:29,n:16}]},
- 123:{name:'Lunch Baskets',sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
- 124:{name:'The Long Wall',m:19,x:[29],f:[11],o:[{k:'collect',t:29,n:24},{k:'make',t:3,n:4}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
- 125:{name:'Desk Pile',sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
- 126:{name:'Puddle Jump',tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
- 127:{name:'Bees at Recess',sh:['wells','u'],tip:'🐝 Bees in the playground! Shoo them and bring the baskets down.',m:18,f:[29],sw:2,a:'',o:[{k:'bee',n:6},{k:'basket',n:2}]},
- 128:{name:'Snow Day',m:17,x:[29],f:[11],ic:6,o:[{k:'wall',n:0},{k:'ice',n:6},{k:'collect',t:29,n:16}],boards:BR},
- 129:{name:'Show and Tell',tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
- 130:{name:'The Final Exam',sh:['diamond','hourglass'],hard:2,m:10,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
+ // chapter 5: the schoolhouse, in winter. New: snow drifts and icicles. No bees in the winter chapters
+ 121:{name:'First Day',winter:1,tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
+ 122:{name:'Overgrown Yard',winter:1,sh:['u','wells'],tip:'🌿 Cut the vines in the school yard.',m:14,x:[29],f:[11],v:7,vg:2,a:'',o:[{k:'vine',n:7},{k:'collect',t:29,n:16}]},
+ 123:{name:'Lunch Baskets',winter:1,sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
+ 124:{name:'The Long Wall',winter:1,tip:'❄️ Snow on the wall! Match right beside it to brush it off.',m:19,x:[29],f:[11],sn:3,o:[{k:'snow',n:7},{k:'collect',t:29,n:20}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
+ 125:{name:'Desk Pile',winter:1,sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
+ 126:{name:'Puddle Jump',winter:1,tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
+ 127:{name:'Snowy Recess',winter:1,sh:['wells','u'],tip:'❄️ Snow in the playground! Brush it off and bring the baskets down.',m:18,f:[29],sn:3,a:'',o:[{k:'snow',n:6},{k:'basket',n:2}]},
+ 128:{name:'Snow Day',winter:1,tip:'🧊 Icicles! The number shows how many moves until one drips and freezes a piece.',m:17,x:[29],f:[11],sn:2,icl:2,o:[{k:'wall',n:0},{k:'snow',n:5},{k:'collect',t:29,n:16}],boards:BR},
+ 129:{name:'Show and Tell',winter:1,tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
+ 130:{name:'The Final Exam',winter:1,sh:['diamond','hourglass'],hard:2,m:10,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
  // chapter 6: the fishing pond and dock
  131:{name:'Early Bite',tip:'🐟 Match fish to collect them.',m:17,x:[30],f:[11],a:'q',o:[{k:'collect',t:30,n:26}]},
  132:{name:'Reeds',sh:['stairs','rooms'],tip:'🌿 Cut back the reeds before they spread.',m:13,x:[30],f:[11],v:7,vg:1,a:'',o:[{k:'vine',n:7},{k:'collect',t:30,n:16}]},
@@ -2774,18 +2790,18 @@ const MORE={
  138:{name:'Picnic on the Dock',tip:'Fish and fresh bread for a picnic!',m:26,x:[30,26],f:[27],a:'tt',o:[{k:'collect',t:30,n:22},{k:'collect',t:26,n:22}]},
  139:{name:'Deep Water',hard:1,m:13,x:[30],f:[11],hi:5,a:'',mud:MUD2,o:[{k:'mud',n:9},{k:'ice',n:5},{k:'collect',t:30,n:14}]},
  140:{name:'Sunset Catch',sh:['rooms','u'],tip:'🐝 Bees came down to the water. Shoo them home!',m:15,x:[30],f:[27],sw:2,a:'',o:[{k:'bee',n:7},{k:'collect',t:30,n:16}]},
- // chapter 7: the dairy
- 141:{name:'Milking Time',tip:'🥛 Match milk churns to collect them.',m:17,x:[31],f:[11],a:'q',o:[{k:'collect',t:31,n:26}]},
- 142:{name:'Hay Loft',sh:['diamond','stairs'],tip:'🌾 So much hay! Each stack takes 3 matches.',m:22,x:[31],f:[14],h:7,a:'',o:[{k:'hay',n:7},{k:'collect',t:31,n:14}]},
- 143:{name:'Clover Field',sh:['wells','hourglass'],tip:'🐝 The bees love the clover. Shoo them and fill the churns.',m:15,x:[31],f:[32],sw:2,a:'t',o:[{k:'bee',n:7},{k:'collect',t:31,n:16}]},
- 144:{name:'Barn Door',sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
- 145:{name:'Cream on Top',sh:['stairs','diamond'],tip:'Dark ice needs a match that uses its piece.',m:16,x:[31],f:[11],hi:6,a:'',o:[{k:'ice',n:6},{k:'collect',t:31,n:16}]},
- 146:{name:'Down to the Cellar',m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
- 147:{name:'Cow Path',tip:'Mud and hay on the cow path.',m:20,x:[31],f:[11],h:3,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'hay',n:3},{k:'collect',t:31,n:12}]},
- 148:{name:'Cheese and Bread',tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
- 149:{name:'The Cold Cellar',hard:1,m:19,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
+ // chapter 7: the dairy, in winter. Snow, icicles in the cellar, no bees
+ 141:{name:'Milking Time',winter:1,tip:'🥛 Match milk churns to collect them.',m:17,x:[31],f:[11],a:'q',o:[{k:'collect',t:31,n:26}]},
+ 142:{name:'Hay Loft',winter:1,sh:['diamond','stairs'],tip:'🌾 So much hay! Each stack takes 3 matches.',m:22,x:[31],f:[14],h:7,a:'',o:[{k:'hay',n:7},{k:'collect',t:31,n:14}]},
+ 143:{name:'Frosty Pasture',winter:1,sh:['wells','hourglass'],tip:'❄️ Snow on the pasture. Brush it off and fill the churns.',m:17,x:[31],f:[32],sn:3,a:'t',o:[{k:'snow',n:7},{k:'collect',t:31,n:16}]},
+ 144:{name:'Barn Door',winter:1,sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
+ 145:{name:'Cream on Top',winter:1,sh:['stairs','diamond'],tip:'Dark ice needs a match that uses its piece.',m:16,x:[31],f:[11],hi:6,a:'',o:[{k:'ice',n:6},{k:'collect',t:31,n:16}]},
+ 146:{name:'Down to the Cellar',winter:1,m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
+ 147:{name:'Cow Path',winter:1,tip:'Mud and snow on the cow path.',m:19,x:[31],f:[11],sn:3,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'snow',n:6},{k:'collect',t:31,n:12}]},
+ 148:{name:'Cheese and Bread',winter:1,tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
+ 149:{name:'The Cold Cellar',winter:1,hard:1,icl:2,m:19,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
   boards:[[2,3,3,7,0],[2,3,3,7,1],[3,3,3,7,0],[3,3,3,7,1],[2,4,2,7,0],[2,4,2,7,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))},
- 150:{name:'The Key Nobody Uses',sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
+ 150:{name:'The Key Nobody Uses',winter:1,sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
  // chapter 8: the blank patch
  151:{name:'The Old Gate',sh:['diamond','wells'],tip:'A locked gate, grown over with vines.',m:10,x:[24],f:[32],k:5,v:5,vg:2,a:'',o:[{k:'lock',n:5},{k:'vine',n:5}]},
  152:{name:'Through the Weeds',sh:['rooms','wells'],tip:'🌿 Vines everywhere! Cut them before they spread.',m:10,f:[32],v:10,vg:2,a:'',o:[{k:'vine',n:10},{k:'make',t:3,n:5}]},
@@ -2795,11 +2811,50 @@ const MORE={
  // chapter 9: Mae's flower farm
  156:{name:'Breaking Ground',tip:'🟤 Wash away the mud so the flowers can grow.',m:16,x:[32],f:[11],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:32,n:20}]},
  157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 The bees are back! Shoo them home and bring the baskets down.',m:17,f:[32],sw:2,a:'t',o:[{k:'bee',n:6},{k:'basket',n:2}]},
- 158:{name:'Last Frost',m:19,x:[32],f:[11],o:[{k:'wall',n:0},{k:'collect',t:32,n:22}],boards:BRB},
+ 158:{name:'Last Frost',m:18,x:[32],f:[11],o:[{k:'wall',n:0},{k:'collect',t:32,n:22}],boards:BRB},
  159:{name:'The Whole Valley Helps',sh:['wells','diamond'],hard:2,m:10,x:[32],f:[27],c:5,v:5,vg:2,sw:1,a:'',o:[{k:'crates',n:5},{k:'vine',n:5},{k:'bee',n:5},{k:'collect',t:32,n:20}]},
  160:{name:'Full Bloom',tip:'🎆 Flowers everywhere! Make power-ups for fireworks.',m:26,x:[32],f:[26,27],a:'',o:[{k:'collect',t:32,n:30},{k:'make',t:4,n:3}]}};
 Object.assign(TRIALS,MORE);
 Object.entries(MORE).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:[],c:0,ic:0,hi:0},L));
+
+// ---- Book Two winter tiles: snow drifts and icicles.
+// Snow (ICE 5) covers a piece so it cannot move. A match right beside it (or one that uses its piece) brushes it off.
+// Leave the snow alone for sg moves (default 2) and more snow settles next to it, until the 'snow' goal is met.
+// sn: snow drifts at the start. icl: icicles hanging over the board; every icd moves (default 4) each one drips and freezes the top piece of its column.
+let snOut=0,snQuiet=0,snLast=0,ICL=[];
+function snowGoal(){const L=LEVELS[lvl],i=L.o.findIndex(o=>o.k==='snow');return i<0?0:Math.max(0,L.o[i].n-(prog[i]||0))}
+const snowSpot=k=>K[k]===0&&g[k]>0&&g[k]!==BK&&!isPU(g[k])&&!ICE[k];
+const colTop=x=>{for(let y=0;y<H;y++){const k=y*W+x;if(K[k]===0)return k;if(K[k]>1)return -1}return -1};
+function snowStart(L,open){
+  snOut=0;snQuiet=0;snLast=moves;ICL=[];
+  if(L.sn){let n=0;for(const k of[...open].sort((a,b)=>(a/W|0)-(b/W|0)+Math.random()*6-3)){if(n>=L.sn)break;if(ICE[k]||side(k).some(q=>ICE[q]===4))continue;ICE[k]=5;n++}}
+  if(L.icl){const cols=mix([...Array(W).keys()].filter(x=>colTop(x)>=0&&colTop(x)<W*3));for(const x of cols){if(ICL.length>=L.icl)break;if(ICL.some(c=>Math.abs(c.x-x)<2))continue;ICL.push({x,t:(L.icd||4)+ICL.length})}}
+  const w=document.querySelector('.wrap');if(w)w.classList.toggle('winter',!!(L.sn||L.icl||L.winter));
+}
+function brush(k){
+  ICE[k]=0;const m=mid(k);spray(m.x,m.y,16,{k:'dot',cols:['#ffffff','#e4f3ff','#bfe0ff'],v:[60,220],up:120,s:[2,5],d:[.5,1],g:160});
+  FX.ice();buzz(15);floatTxt(k,'❄️');score+=40;bump('snow',1);snOut++;
+}
+// after every move: more snow if none was brushed off for a while; icicles count down and drip
+function snowTurn(){
+  const L=LEVELS[lvl];if(moves>=snLast){snLast=moves;return}snLast=moves;
+  if(L.sn){
+    if(snOut){snOut=0;snQuiet=0}
+    else if(++snQuiet>=(L.sg||2)&&snowGoal()>0){snQuiet=0;const on=ICE.filter(v=>v===5).length;
+      if(on<Math.min(L.sn+1,snowGoal())){const near=mix([...Array(N).keys()].filter(k=>snowSpot(k)&&side(k).some(q=>ICE[q]===5)));const top=mix([...Array(W*3).keys()].filter(snowSpot));const k=(near.length?near:top)[0];
+        if(k!==undefined){ICE[k]=5;msg.textContent='❄️ More snow fell!'}}}
+  }
+  for(const c of ICL){if(--c.t>0)continue;c.t=L.icd||4;
+    for(let y=0;y<H;y++){const k=y*W+c.x;if(K[k]>1)break;if(K[k]!==0)continue;if(!snowSpot(k))continue;ICE[k]=2;const m=mid(k);spray(m.x,m.y,12,{k:'shard',cols:['#ffffff','#bfe6ff','#8cc8ff'],v:[60,200],up:80,s:[3,6],d:[.4,.8],g:300});FX.crack();msg.textContent='🧊 An icicle dripped and froze a piece!';break}}
+  render();
+}
+// icicles hang from the first open square of their column; the number says how many moves until the next drip
+function iclDraw(){
+  if(!cells||!cells.length)return;document.querySelectorAll('#board .icl').forEach(e=>{if(!ICL.some(c=>colTop(c.x)===+e.dataset.k))e.remove()});
+  for(const c of ICL){const k=colTop(c.x);if(k<0)continue;let e=cells[k].querySelector('.icl');if(!e){e=document.createElement('i');e.className='icl';e.dataset.k=k;cells[k].appendChild(e)}
+    const n=String(c.t);if(e.textContent!==n){e.innerHTML='<b>'+n+'</b>';e.classList.toggle('soon',c.t<=1)}}
+}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);try{iclDraw()}catch(e){}return r}}
 
 // ---- level complete: the board itself celebrates ----
 let CEL=null;
@@ -2879,7 +2934,7 @@ function makes(a,b){if(isPU(g[a])||isPU(g[b]))return true;[g[a],g[b]]=[g[b],g[a]
 function tellNoMatch(){msg.textContent='No match there. A slide has to line up 3 of a kind.';FX.back();buzz(20)}
 function drop(a,b){
   if(a===b||over||busy||falling||moves<=0||g[a]<=0||g[b]<0)return;if(g[b]===0){tellDry();return}if(!adj(a,b)){msg.textContent='Parts move one square at a time.';buzz(30);FX.back();render();return}
-  if(ICE[a]>0||ICE[b]>0){msg.textContent='❄️ Frozen pieces cannot move. Bring 2 more like it next to it.';buzz(30);FX.stuck();render();return}
+  if(ICE[a]>0||ICE[b]>0){msg.textContent=ICE[a]===5||ICE[b]===5?'❄️ Snowed in! Make a match right beside it to brush the snow off.':'❄️ Frozen pieces cannot move. Bring 2 more like it next to it.';buzz(30);FX.stuck();render();return}
   const pa=isPU(g[a]),pb=isPU(g[b]);
   if(pa&&pb){moves--;combo=0;msg.textContent='Double power!';fire([a,b]);return}
   if((g[a]===9&&can(g[b]))||(g[b]===9&&can(g[a]))){const m=g[a]===9?a:b;moves--;combo=0;fire([m],g[m===a?b:a]);return}
@@ -2969,7 +3024,7 @@ function usual(skip){const c={};g.forEach(v=>{if(can(v)&&!skip.includes(v))c[v]=
 function henJobs(taken){
   const jobs=[],L=LEVELS[lvl].o.map((o,k)=>[o,k]).filter(([o,k])=>(prog[k]||0)<o.n).map(x=>x[0]),all=[...Array(N).keys()].sort(()=>Math.random()-.5);
   const get=f=>{const k=all.find(q=>!taken.has(q)&&f(q));if(k===undefined)return false;taken.add(k);jobs.push(k);return true};
-  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'||o.k==='wall'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0&&ICE[q]<4):o.k==='bee'?get(q=>ICE[q]===4):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
+  const want=o=>o.k==='crates'?get(q=>K[q]===3):o.k==='hay'?get(q=>K[q]===5):o.k==='mud'||o.k==='wall'?get(q=>K[q]===6):o.k==='vine'?get(q=>K[q]===7):o.k==='lock'?get(q=>K[q]===8):o.k==='basket'?!jobs.some(k=>g[k]===BK)&&get(q=>g[q]===BK):o.k==='ice'?get(q=>ICE[q]>0&&ICE[q]<4):o.k==='bee'?get(q=>ICE[q]===4):o.k==='snow'?get(q=>ICE[q]===5):o.k==='collect'?get(q=>g[q]===o.t):[...Array(Math.max(1,o.t-2)).keys()].map(x=>x+1).reverse().some(t=>get(q=>g[q]===t));
   for(let n=0;n<9&&jobs.length<3;n++)if(L.length)want(L[n%L.length]);
   while(jobs.length<3&&get(q=>g[q]===1));
   return jobs;
@@ -3030,6 +3085,7 @@ function land(hit,mags,jobs,seen,at,fix){
     else if(K[k]===8)clearLock(k);
     else if(g[k]===BK){g[k]=0;bump('basket',1);FX.earn();floatTxt(k,'🧺')}
     else if(ICE[k]===4)shoo(k);
+    else if(ICE[k]===5)brush(k);
     else if(ICE[k]>0){ICE[k]=1;iced.add(k)}
     else if(g[k]>10){collect(g[k],1);g[k]=0;c++}
     else if(g[k]>0&&g[k]<MAX-1){g[k]++;made(g[k],1);up++;floatTxt(k,'⬆')}
@@ -3051,6 +3107,7 @@ function afterMove(){setTimeout(()=>{
   if(over||busy||falling)return;if(deliver())return;
   if(moves<=0){over=true;dropLvl();sLose();msg.textContent='Out of moves! Score '+score.toLocaleString();showRestart();render();return}
   if(LEVELS[lvl].sw)beeTurn();
+  if(LEVELS[lvl].sn||LEVELS[lvl].icl)snowTurn();
   if(K.includes(7)){if(moves<vLast){if(vCut)quiet=0;else if(++quiet>=(LEVELS[lvl].vg||1)){quiet=0;growVine()}vLast=moves}vCut=false}
   if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the '+blockName()+'!','So you can reach the '+blockName());
   saveLvl();
@@ -3117,8 +3174,8 @@ function addSeed(D){
 const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks'],26:['loaf','loaves'],27:['honey jar','honey jars'],28:['tin','tins'],29:['school bell','school bells'],30:['fish','fish'],31:['milk churn','milk churns'],32:['flower bunch','flowers']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
-  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'||o.k==='bee'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':'🔁';
-  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='bee'?'Shoo '+o.n+' swarm'+(one?'s':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':'Merge '+o.n+' times';
+  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'||o.k==='bee'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':o.k==='snow'?'<span class="snowchip"></span>':'🔁';
+  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='bee'?'Shoo '+o.n+' swarm'+(one?'s':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':o.k==='snow'?'Clear '+o.n+' snow':'Merge '+o.n+' times';
   const verb=lb.split(' ')[0],txt=few>2?verb:few===2&&lb.length>14?verb:lb;
   return '<div class="chip'+(ok?' ok':'')+'"><span class="ci">'+ic+'</span><div><small>'+txt+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}
 const need=(n,m)=>Math.ceil(m*(n===3?2:1)/10),starsFor=(mv,m)=>mv>=need(3,m)?3:mv>=need(2,m)?2:1;
@@ -3150,7 +3207,7 @@ board.addEventListener('pointerdown',e=>{if(busy||falling||sliding)return;resetH
   if(sel!==null&&sel!==i&&adj(sel,i)){const s=sel;sel=null;cells[s].classList.remove('sel');swapTo(s,i);return}
   if(K[i]>1){tellThing(i);return}
   if(!(g[i]>0)){if(K[i]===0)tellDry();return}
-  if(ICE[i]>0&&!isPU(g[i])){msg.textContent=ICE[i]===3?'Dark ice! Bring 2 more like it next to it, or use a power-up.':'❄️ Frozen! Bring 2 more like it next to it to break the ice.';FX.stuck();buzz(20);return}drag={i,moved:false,x:e.clientX,y:e.clientY,to:null};cells[i].classList.add('lift');FX.pick();
+  if(ICE[i]>0&&!isPU(g[i])){msg.textContent=ICE[i]===5?'❄️ Snowed in! Make a match right beside it to brush the snow off.':ICE[i]===3?'Dark ice! Bring 2 more like it next to it, or use a power-up.':'❄️ Frozen! Bring 2 more like it next to it to break the ice.';FX.stuck();buzz(20);return}drag={i,moved:false,x:e.clientX,y:e.clientY,to:null};cells[i].classList.add('lift');FX.pick();
 });
 // drag: the tile follows the finger one square, its neighbor slides the other way
 const tileOf=k=>cells[k].firstElementChild&&cells[k].firstElementChild.classList.contains('p')?cells[k].firstElementChild:null;
@@ -3246,11 +3303,13 @@ const FIRST={
   vine:[()=>'<img alt="" src="'+THING.vine+'">','Vines','Make a match right beside a vine to cut it. Leave them alone and they spread!'],
   basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
   lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.'],
-  bee:[()=>'<img alt="" src="'+THING.bee+'">','New! Bee swarms','A swarm holds on to a piece, so it cannot move. Make a match right beside it to shoo the bees home. After every move they fly to a new piece!']
+  bee:[()=>'<img alt="" src="'+THING.bee+'">','New! Bee swarms','A swarm holds on to a piece, so it cannot move. Make a match right beside it to shoo the bees home. After every move they fly to a new piece!'],
+  snow:['<span class="snowchip"></span>','New! Snow drifts','Snow covers a piece so it cannot move. Make a match right beside it to brush the snow off. Leave it too long and more snow falls!'],
+  icl:['<span class="iclchip"></span>','New! Icicles','The number counts down your moves. At 0 the icicle drips and freezes the top piece below it. Match that piece with two more like it to free it.']
 };
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
-  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4)};
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5),icl:ICL.length>0};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
@@ -4250,7 +4309,7 @@ const FIGAME={id:'fish',t:'🎣 Pond Fishing',tip:'Tap the water near a shadow t
 GI.fish='img/0ebc9e6b3117.webp';SG.fish={t:FIGAME.t,f:(k,t,o)=>tgOpen(FIGAME,k,t,o)};
 
 // ---- on trial: Hen Roundup. Steer the dog so the hens run into the coop before dark. A fox comes by to scatter them ----
-const HNZ={n:12,T:52,fear:64,bark:112,dog:235,fast:138,star:[6,9,12]};
+const HNZ={n:12,T:48,fear:64,bark:112,dog:235,fast:138,star:[7,10,12]};
 const hnGate=b=>({x:b.W/2,y:92,w:34}),hnY0=112;
 function hnSpot(b){return[rnd(40,b.W-40),rnd(b.H*.45,b.H-40)]}
 function hnStep(b,dt){
@@ -4258,8 +4317,8 @@ function hnStep(b,dt){
   {const dx=D.tx-D.x,dy=D.ty-D.y,d=Math.hypot(dx,dy),v=Math.min(HNZ.dog*dt,d);if(d>1){D.x+=dx/d*v;D.y+=dy/d*v;if(Math.abs(dx)>3)D.f=dx<0;D.run=d>4?1:0}else D.run=0;D.x=clamp(D.x,8,b.W-8);D.y=clamp(D.y,hnY0-4,b.H+6)}
   // the fox slips in, heads for the nearest hen, and runs from the dog
   if(b.foxAt.length&&b.time>b.foxAt[0]){b.foxAt.shift();const s=Math.random()<.5?-1:1;b.fox={x:s<0?-24:b.W+24,y:rnd(b.H*.4,b.H*.9),s,life:11,gone:0};tgSay('🦊 A sly fox! Run at it to chase it off.');animalSound('fox')}
-  const F=b.fox;if(F){const run=F.gone||F.life<=0;F.life-=dt;let tx,ty,v=46;if(run){tx=F.x<b.W/2?-60:b.W+60;ty=F.y;v=190;if(F.x<-28||F.x>b.W+28)b.fox=null}else{let m=null,d0=1e9;for(const h of b.hens)if(!h.in){const d=Math.hypot(h.x-F.x,h.y-F.y);if(d<d0){d0=d;m=h}}if(m){tx=m.x;ty=m.y;if(d0<24&&F.wait<=0){F.wait=2.2;m.jump=1;const a=Math.random()*6.28;m.vx=Math.cos(a)*230;m.vy=Math.abs(Math.sin(a))*200;FX.hen();tgBits(b,m.x,m.y,10,['#fff','#f2e2c0'],150);tgPop(b,m.x,m.y-20,'Squawk!')}}else F.life=0}
-    F.wait=(F.wait||0)-dt;if(b.fox){const dx=tx-F.x,dy=ty-F.y,d=Math.hypot(dx,dy)||1;F.x+=dx/d*v*dt;F.y+=dy/d*v*dt;F.f=dx>0;if(!F.gone&&Math.hypot(D.x-F.x,D.y-F.y)<(b.barkT>0?92:54)){F.gone=1;animalSound('fox');tgPop(b,F.x,F.y-24,'Shoo!');tgSay('Good dog! The fox is gone.');b.foxes=(b.foxes||0)+1}}}
+  const F=b.fox;if(F){const run=F.gone||F.life<=0;F.life-=dt;let tx,ty,v=54;if(run){tx=F.x<b.W/2?-60:b.W+60;ty=F.y;v=190;if(F.x<-28||F.x>b.W+28)b.fox=null}else{let m=null,d0=1e9;for(const h of b.hens)if(!h.in){const d=Math.hypot(h.x-F.x,h.y-F.y);if(d<d0){d0=d;m=h}}if(m){tx=m.x;ty=m.y;if(d0<24&&F.wait<=0){F.wait=2.2;m.jump=1;const a=Math.random()*6.28;m.vx=Math.cos(a)*230;m.vy=Math.abs(Math.sin(a))*200;FX.hen();tgBits(b,m.x,m.y,10,['#fff','#f2e2c0'],150);tgPop(b,m.x,m.y-20,'Squawk!')}}else F.life=0}
+    F.wait=(F.wait||0)-dt;if(b.fox){const dx=tx-F.x,dy=ty-F.y,d=Math.hypot(dx,dy)||1,go=run||(d>16&&F.wait<1.2);if(go){const st=Math.min(v*dt,d);F.x+=dx/d*st;F.y+=dy/d*st;if(Math.abs(dx)>8)F.f=dx>0}F.still=!go;if(!F.gone&&Math.hypot(D.x-F.x,D.y-F.y)<(b.barkT>0?92:54)){F.gone=1;animalSound('fox');tgPop(b,F.x,F.y-24,'Shoo!');tgSay('Good dog! The fox is gone.');b.foxes=(b.foxes||0)+1}}}
   const R=b.barkT>0?HNZ.bark:HNZ.fear;let home=0;
   for(const h of b.hens){
     if(h.in){h.in+=dt;h.x+=(h.hx-h.x)*Math.min(1,dt*3);h.y+=(h.hy-h.y)*Math.min(1,dt*3);home++;continue}
@@ -4276,11 +4335,12 @@ function hnStep(b,dt){
     for(const o of b.rocks){const dx=h.x-o.x,dy=h.y-o.y,d=Math.hypot(dx,dy)||1,r=o.r+13;if(d<r){h.x=o.x+dx/d*r;h.y=o.y+dy/d*r}}
     const gx=Math.abs(h.x-G.x)<G.w;h.x=clamp(h.x,27,b.W-27);h.y=Math.min(h.y,b.H-27);if(h.y<hnY0){if(gx){if(h.y<G.y+6){h.in=.01;h.hx=G.x+rnd(-70,70);h.hy=rnd(52,72);FX.hen();buzz(12);const n=b.hens.filter(o=>o.in).length;tgPop(b,G.x,70,n+' home!');tgInfo()}}else{h.y=hnY0;h.vy=Math.max(0,h.vy)}}
   }
+  b.el=(b.el||0)+dt;if(!home){if(b.el>8&&!b.c1){b.c1=1;tgSay('Tip: move the dog BELOW a hen. It runs away from the dog, up toward the gate.')}if(b.el>18&&!b.c2){b.c2=1;tgSay('Tip: go slowly behind the hens and walk them up, like a sheepdog. Tap to bark if one won\'t budge.')}}
   if(home===b.hens.length){tgWin(b,3,'Every hen is safe and warm!','“Best sheepdog that never met a sheep.”');return}
   if(b.time>=1){const n=home;if(n>=HNZ.star[0])tgWin(b,n>=HNZ.star[1]?2:1,n+' of '+b.hens.length+' hens are home.','It got dark. The others will roost in the apple tree tonight.');else tgLose(b,'Only '+n+' hens made it. You need '+HNZ.star[0]+'. Try coming from behind them.')}
 }
-const HNGAME={id:'hens',t:'🐔 Hen Roundup',tip:'Drag the dog. Hens run away from it, so get behind them! Tap to bark.',cls:'g-field',pics:['img/cb900b97e8ea.webp','img/d6a28facc000.webp','img/bb65c907f676.webp','img/0cd736922b72.webp','img/f25251f316c3.webp','img/ae664e5431a5.webp','img/83aa409471a5.webp','img/0d1a481219a5.webp','img/7f48ef559e01.webp','img/5afc47f693ba.webp','img/843ff36f038b.webp'],step:hnStep,
-  init:b=>{b.time=0;b.barkT=b.cool=0;b.dog={x:b.W/2,y:b.H*.36,tx:b.W/2,ty:b.H*.36,f:0};b.foxAt=[rnd(.14,.2),rnd(.46,.56)];b.rocks=[];const S=mix([[.24,.5],[.76,.5],[.5,.62],[.22,.78],[.78,.78]]).slice(0,3);S.forEach(([p,q],i)=>b.rocks.push({x:b.W*p+rnd(-14,14),y:b.H*q+rnd(-10,10),r:21,s:['img/0d1a481219a5.webp','img/5afc47f693ba.webp','img/843ff36f038b.webp'][i]}));
+const HNGAME={id:'hens',t:'🐔 Hen Roundup',tip:'Get the hens into the coop at the top. Hens run AWAY from the dog, so drag the dog below a hen to push it up through the gate. Tap to bark!',cls:'g-field',pics:['img/cb900b97e8ea.webp','img/d6a28facc000.webp','img/bb65c907f676.webp','img/0cd736922b72.webp','img/f25251f316c3.webp','img/ae664e5431a5.webp','img/83aa409471a5.webp','img/0d1a481219a5.webp','img/7f48ef559e01.webp','img/5afc47f693ba.webp','img/843ff36f038b.webp'],step:hnStep,
+  init:b=>{b.time=0;b.barkT=b.cool=0;b.dog={x:b.W/2,y:b.H*.36,tx:b.W/2,ty:b.H*.36,f:0};b.foxAt=[rnd(.12,.17),rnd(.4,.47),rnd(.66,.73)];b.rocks=[];const S=mix([[.24,.5],[.76,.5],[.5,.62],[.22,.78],[.78,.78]]).slice(0,3);S.forEach(([p,q],i)=>b.rocks.push({x:b.W*p+rnd(-14,14),y:b.H*q+rnd(-10,10),r:21,s:['img/0d1a481219a5.webp','img/5afc47f693ba.webp','img/843ff36f038b.webp'][i]}));
     b.hens=Array.from({length:HNZ.n},(_,i)=>{let p;do p=hnSpot(b);while(b.rocks.some(o=>Math.hypot(o.x-p[0],o.y-p[1])<42));return{x:p[0],y:p[1],vx:0,vy:0,wx:0,wy:0,mind:rnd(0,2),f:Math.random()<.5,w:i%3===0,odd:rnd(-.75,.75),in:0}});b.info=b=>{const n=b.hens.filter(h=>h.in).length;return'Home: '+n+' of '+b.hens.length+' · '+(tgStars(HNZ.star.filter(s=>n>=s).length)||HNZ.star[0]+' for a star')}},
   down:(b,X,Y)=>{HNGAME.move(b,X,Y);if(b.cool<=0){b.barkT=.45;b.cool=1.6;animalSound('dog');b.ring=0}},move:(b,X,Y)=>{if(b.held){b.dog.tx=X;b.dog.ty=Y-(b.touch?26:0)}},
   draw:(b,x,dt)=>{
@@ -4291,8 +4351,12 @@ const HNGAME={id:'hens',t:'🐔 Hen Roundup',tip:'Drag the dog. Hens run away fr
     b.hens.filter(h=>h.in).sort((p,q)=>p.y-q.y).forEach(hen);
     const fw=G.x-G.w,f=tgi('img/83aa409471a5.webp');for(const s of[0,1]){const X0=s?G.x+G.w:0;if(tgok(f)){x.save();x.beginPath();x.rect(X0,60,fw,60);x.clip();x.drawImage(f,247,20,244,90,X0-4,78,fw+8,38);x.restore()}}for(const s of[-1,1])tgWood(x,G.x+s*G.w-4,74,8,42,.05);
     const all=[...b.hens.filter(h=>!h.in).map(h=>({y:h.y+16,d:()=>hen(h)})),...b.rocks.map(o=>({y:o.y+o.r,d:()=>{tgSh(x,o.x,o.y+o.r*.7,o.r*2.3);tgp(x,o.s,o.x,o.y+o.r,o.r*2.5,{up:1})}})),{y:b.dog.y+22,d:()=>{const D=b.dog,j=D.run?Math.abs(Math.sin(b.t*16))*6:0;if(b.barkT>0){const q=1-b.barkT/.45;x.strokeStyle='rgba(255,255,255,'+(1-q)+')';x.lineWidth=5*(1-q)+1;x.beginPath();x.ellipse(D.x,D.y+6,HNZ.bark*q,HNZ.bark*q*.8,0,0,7);x.stroke();tgt(x,'Woof!',clamp(D.x,34,W-34),D.y-44,17)}else if(D.run||b.held){x.setLineDash([5,7]);x.strokeStyle='rgba(255,255,255,.5)';x.lineWidth=2;x.beginPath();x.ellipse(D.x,D.y+8,HNZ.fear,HNZ.fear*.85,0,0,7);x.stroke();x.setLineDash([])}tgSh(x,D.x,D.y+20,44);tgp(x,'img/cb900b97e8ea.webp',D.x,D.y+24-j,58,{up:1,f:D.f,r:D.run?Math.sin(b.t*16)*.07:0})}}];
-    if(b.fox){const F=b.fox;all.push({y:F.y+20,d:()=>{tgSh(x,F.x,F.y+18,38);tgp(x,'img/0cd736922b72.webp',F.x,F.y+22-Math.abs(Math.sin(b.t*(F.gone?20:9)))*5,50,{up:1,f:F.f,r:F.gone?(F.f?.12:-.12):0});if(!F.gone)tgt(x,'!',F.x,F.y-38,22,'#ff6a4d','#fff')}})}
+    if(b.fox){const F=b.fox;all.push({y:F.y+20,d:()=>{tgSh(x,F.x,F.y+18,38);tgp(x,'img/0cd736922b72.webp',F.x,F.y+22-(F.still?0:Math.abs(Math.sin(b.t*(F.gone?14:8)))*4),50,{up:1,f:F.f,r:F.gone?(F.f?.12:-.12):0});if(!F.gone)tgt(x,'!',F.x,F.y-38,22,'#ff6a4d','#fff')}})}
     all.sort((p,q)=>p.y-q.y).forEach(o=>o.d());
+    // help until the first hen is home: an arrow at the gate, and a ghost dog showing where to stand behind the nearest hen
+    if(!b.hens.some(h=>h.in)){const p=.5+.5*Math.sin(b.t*5);x.save();x.globalAlpha=.65+.35*p;x.fillStyle='#ffe066';x.strokeStyle='#7a4a00';x.lineWidth=3;x.beginPath();const ay=G.y+30+p*6;x.moveTo(G.x,ay-18);x.lineTo(G.x-16,ay+2);x.lineTo(G.x-7,ay+2);x.lineTo(G.x-7,ay+18);x.lineTo(G.x+7,ay+18);x.lineTo(G.x+7,ay+2);x.lineTo(G.x+16,ay+2);x.closePath();x.stroke();x.fill();x.restore();tgt(x,'Bring hens here',G.x,G.y+62,15,'#fff3b0');
+      const D=b.dog;let m=null,d0=1e9;for(const h of b.hens)if(!h.in){const d=Math.hypot(h.x-D.x,h.y-D.y);if(d<d0){d0=d;m=h}}
+      if(m){const ux=G.x-m.x,uy=G.y-m.y,ul=Math.hypot(ux,uy)||1,gx=m.x-ux/ul*58,gy=m.y-uy/ul*58;if(Math.hypot(D.x-gx,D.y-gy)>30){x.save();x.globalAlpha=.4+.2*p;tgp(x,'img/cb900b97e8ea.webp',gx,gy+20,44,{up:1});x.restore();x.save();x.strokeStyle='rgba(255,255,255,.85)';x.lineWidth=3;x.setLineDash([6,6]);x.lineDashOffset=-b.t*30;x.beginPath();x.moveTo(gx+ux/ul*14,gy+uy/ul*14);x.lineTo(m.x+ux/ul*40,m.y+uy/ul*40);x.stroke();x.setLineDash([]);x.restore();tgt(x,'Dog here',gx,gy+38,12,'#fff')}}}
     // evening comes: the light goes gold, then blue
     x.fillStyle='rgba(255,140,40,'+.2*Math.sin(Math.min(1,n*1.1)*3.1)+')';x.fillRect(0,0,W,H);x.fillStyle='rgba(18,26,84,'+.5*Math.max(0,(n-.55)/.45)+')';x.fillRect(0,0,W,H);
     tgBar(x,30,9,W-42,9,1-n,n>.75?'#ff6a4d':'#ffd84a');tgp(x,'img/ffab1cc36aec.webp',16,13,26,{r:b.t*.5});x.restore()}
