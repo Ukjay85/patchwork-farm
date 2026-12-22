@@ -1007,7 +1007,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='4740f3a172';
+const VERSION='f71dfb2530';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -8015,9 +8015,20 @@ const BXS=[['img/3cc94a2a5eb6.webp','apple'],['img/ffab1cc36aec.webp','sunflower
 function bxBurn(s){if(BXT[s])return BXT[s];const i=tgi(s);if(!tgok(i))return null;const c=document.createElement('canvas'),k=110/Math.max(i.naturalWidth,i.naturalHeight),w=i.naturalWidth*k,h=i.naturalHeight*k;c.width=c.height=110;const x=c.getContext('2d');x.drawImage(i,55-w/2,55-h/2,w,h);x.globalCompositeOperation='source-atop';x.fillStyle='rgba(58,24,4,.78)';x.fillRect(0,0,110,110);return BXT[s]=c}
 const bxR=b=>{const s=Math.min(b.W*.84,b.H*.7);return{x:(b.W-s)/2,y:b.H*.45-s*.4,w:s,h:s*.8}};
 const bxDial=(b,i)=>{const r=bxR(b);return[r.x+r.w*(.2+.3*i),r.y+r.h*.48,r.w*.125]},bxBell=(b,i)=>{const r=bxR(b);return[r.x+r.w*(.17+.22*i),r.y+r.h*.36,r.w*.1]},bxCrank=b=>{const r=bxR(b);return[r.x+r.w*.5,r.y+r.h*.72,r.w*.12]},bxHole=b=>{const r=bxR(b);return[r.x+r.w*.5,r.y+r.h*.41,r.w*.13]};
-function bxTurn(b,d){if(b.turn||b.ph==='open')return;b.turn={d,t:0};FX.slide()}
+// the note at the top always says what to do next: [while on another side, on the right side]
+const BXSIDE=[2,1,0,3];
+function bxGoal(b){const on=b.face===BXSIDE[b.st];
+  return b.st===0?(on?'Rub the dust off with your finger':'Tap the arrows. Find the dusty side!'):b.st===1?(on?'Tap each dial to match these:':'Now find the side with 3 dials'):b.st===2?(on?'Tap the keyhole to use the key':'You have a key! Go to the front'):
+    !on?(b.tuned?'Go back to the bells':'You have a crank! Find the bells'):!b.tuned?'Drag the crank around and around':b.song||b.again>0?'Watch which bells move…':'Your turn! Tap the bells in order'}
+function bxNote(b,x){
+  if(b.ph==='open')return;const{W}=b,clue=b.st===1,h=clue?66:38,w=W-20;x.save();tgPlate(x,10,7,w,h,'#fff6dc','#8a5a24',10);
+  x.fillStyle='#4a2409';x.textAlign='center';x.textBaseline='middle';let f=16;do x.font='800 '+f+'px "Segoe UI",system-ui,sans-serif';while(x.measureText(bxGoal(b)).width>w-18&&--f>11);x.fillText(bxGoal(b),W/2,26.5);
+  // the three pictures stay in sight, with a tick for each dial that is right
+  if(clue)for(let i=0;i<3;i++){const X=W/2+(i-1)*58,ok=b.dial[i]===b.code[i];tgp(x,BXS[b.code[i]][0],X-(ok?7:0),54,27);if(ok&&b.face===1){x.strokeStyle='#2f8f3a';x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(X+9,54);x.lineTo(X+14,59);x.lineTo(X+22,48);x.stroke()}}
+  x.restore()}
+function bxTurn(b,d){b.idle=b.arrow=0;if(b.turn||b.ph==='open')return;b.turn={d,t:0};FX.slide()}
 function bxPlay(b){b.song=b.tune.slice(0,b.need);b.si=-1;b.sw=.35;b.heard=[]}
-function bxNext(b,t){b.st++;FX.find(b.st*2);buzz([20,30,40]);tgSay(t);tgInfo();const r=bxR(b);tgBits(b,b.W/2,r.y+r.h*.5,24,['#ffd84a','#fff3c4','#e0a04e'],210)}
+function bxNext(b,t){b.st++;b.idle=0;FX.find(b.st*2);buzz([20,30,40]);tgSay(t);tgInfo();const r=bxR(b);tgBits(b,b.W/2,r.y+r.h*.5,24,['#ffd84a','#fff3c4','#e0a04e'],210)}
 function bxCheck(b){if(b.st===1&&b.dial.every((v,i)=>v===b.code[i])){b.key=.01;bxNext(b,'Click! A little key dropped out of the side.')}}
 function bxHint(){
   const b=M.b;if(b.ph==='open')return;hintSpent();b.hints++;tgInfo();const f=[2,1,0,3][b.st];if(b.face!==f){b.arrow=3;tgSay('Try the '+BXF[f].toLowerCase()+' of the box.');return}b.glow=3.5;
@@ -8033,17 +8044,19 @@ const BXTAP=[
     for(let i=0;i<4;i++)if(near(bxBell(b,i),1.2)){if(!b.tuned){FX.poor();tgSay('The bells are stuck. Wind the box up first.');return}if(b.song||b.again)return;
       b.ring[i]=1;tgNote(BXN[i]+12,0,1.1,.3,'box');buzz(10);b.heard.push(i);const n=b.heard.length-1;if(b.heard[n]!==b.tune[n]){b.heard=[];b.again=.8;FX.stuck();tgSay('Not quite. Listen once more…')}
       else if(b.heard.length===b.need){if(!b.round){b.round=1;b.need=5;b.again=1;b.heard=[];FX.find(4);tgSay('That\'s it! Once more, one note longer.')}else{bxNext(b,'The whole lid is moving…');b.ph='open';b.op=0}}return}}];
-const BXGAME={id:'box',t:'🎁 Grandpa\'s Puzzle Box',tip:'Grandpa\'s old box has secrets on every side. Turn it with the arrows.',cls:'g-attic',quiet:1,hint:'Hint',hintf:bxHint,pics:BXS.map(s=>s[0]).concat('img/595d5c98d92f.webp','img/30ba55f3b6db.webp','img/b51e8d350def.webp','img/d7dd720bbc68.webp','img/bd6d88f7cf35.webp'),
-  init:b=>{b.face=0;b.st=0;b.hints=0;b.ph='play';b.code=mix([0,1,2,3,4,5]).slice(0,3);b.dial=b.code.map(c=>{let v;do v=Math.random()*6|0;while(v===c);return v});b.spin=[0,0,0];b.dust=Array.from({length:60},(_,i)=>({x:.12+.76*(i%10)/9+rnd(-.03,.03),y:.16+.66*(i/10|0)/5+rnd(-.03,.03),r:rnd(.06,.085),a:1}));b.tune=[];while(b.tune.length<5){const v=Math.random()*4|0;if(v!==b.tune[b.tune.length-1])b.tune.push(v)}b.need=4;b.round=0;b.cr=0;b.ca=0;b.ring=[0,0,0,0];b.heard=[];b.info=b=>'Secrets found: '+b.st+' of 4 · '+tgStars(Math.max(1,3-b.hints))},
-  down:(b,X,Y)=>{b.l=[X,Y];if(b.turn||b.ph==='open')return;const r=bxR(b);if(Y>b.H*.83||X<r.x-2||X>r.x+r.w+2){bxTurn(b,X<b.W/2?-1:1);return}BXTAP[b.face](b,X,Y,r,([p,q,s],k)=>Math.hypot(X-p,Y-q)<s*(k||1.35))},
+const BXGAME={id:'box',t:'🎁 Grandpa\'s Puzzle Box',tip:'Open the box! Each side hides a secret.',cls:'g-attic',quiet:1,hint:'Hint',hintf:bxHint,pics:BXS.map(s=>s[0]).concat('img/595d5c98d92f.webp','img/30ba55f3b6db.webp','img/b51e8d350def.webp','img/d7dd720bbc68.webp','img/bd6d88f7cf35.webp'),
+  init:b=>{b.face=0;b.st=0;b.idle=0;b.arrow=4;b.hints=0;b.ph='play';b.code=mix([0,1,2,3,4,5]).slice(0,3);b.dial=b.code.map(c=>{let v;do v=Math.random()*6|0;while(v===c);return v});b.spin=[0,0,0];b.dust=Array.from({length:60},(_,i)=>({x:.12+.76*(i%10)/9+rnd(-.03,.03),y:.16+.66*(i/10|0)/5+rnd(-.03,.03),r:rnd(.06,.085),a:1}));b.tune=[];while(b.tune.length<5){const v=Math.random()*4|0;if(v!==b.tune[b.tune.length-1])b.tune.push(v)}b.need=4;b.round=0;b.cr=0;b.ca=0;b.ring=[0,0,0,0];b.heard=[];b.info=b=>'Secrets found: '+b.st+' of 4 · '+tgStars(Math.max(1,3-b.hints))},
+  down:(b,X,Y)=>{b.l=[X,Y];b.idle=0;if(b.turn||b.ph==='open')return;const r=bxR(b);if(Y>b.H*.83||X<r.x-2||X>r.x+r.w+2){bxTurn(b,X<b.W/2?-1:1);return}BXTAP[b.face](b,X,Y,r,([p,q,s],k)=>Math.hypot(X-p,Y-q)<s*(k||1.35))},
   move:(b,X,Y)=>{
-    if(!b.held||!b.l)return;const r=bxR(b),d=Math.hypot(X-b.l[0],Y-b.l[1]);b.l=[X,Y];
-    if(b.face===2&&b.st===0&&!b.turn){let n=0;for(const o of b.dust)if(o.a>0&&Math.hypot(r.x+o.x*r.w-X,r.y+o.y*r.h-Y)<r.w*.12){o.a=Math.max(0,o.a-d*.02);n++}b.rs=(b.rs||0)+d;if(n&&b.rs>45){b.rs=0;FX.grass();tgBits(b,X,Y,4,['#cfc0a4','#a89878'],70,{g:60})}if(b.dust.reduce((s,o)=>s+o.a,0)<16)bxNext(b,'Three pictures, burnt into the wood. Remember their order!')}
+    if(!b.held||!b.l)return;b.idle=0;const r=bxR(b),d=Math.hypot(X-b.l[0],Y-b.l[1]);b.l=[X,Y];
+    if(b.face===2&&b.st===0&&!b.turn){let n=0;for(const o of b.dust)if(o.a>0&&Math.hypot(r.x+o.x*r.w-X,r.y+o.y*r.h-Y)<r.w*.12){o.a=Math.max(0,o.a-d*.02);n++}b.rs=(b.rs||0)+d;if(n&&b.rs>45){b.rs=0;FX.grass();tgBits(b,X,Y,4,['#cfc0a4','#a89878'],70,{g:60})}if(b.dust.reduce((s,o)=>s+o.a,0)<16)bxNext(b,'Three pictures! They must belong to the dials.')}
     if(b.cg&&b.face===3&&!b.tuned){const c=bxCrank(b),a=Math.atan2(Y-c[1],X-c[0]),q=angTo(b.ang,a);b.ang=a;if(Math.abs(q)<1.6){b.ca+=q;b.cr+=Math.abs(q);b.cs=(b.cs||0)+Math.abs(q);if(b.cs>.7){b.cs=0;FX.tap();buzz(5)}}if(b.cr>14){b.tuned=1;b.cg=0;FX.box();tgSay('It plays! Watch the bells, then play it back.');b.again=.5}}},
   up:b=>{b.cg=0;b.l=null},
   step:(b,dt)=>{
     if(b.turn){b.turn.t+=dt*3.4;if(b.turn.t>=.5&&!b.turn.s){b.turn.s=1;b.face=(b.face+b.turn.d+4)%4}if(b.turn.t>=1)b.turn=null}
-    for(const k of['glow','arrow'])if(b[k]>0)b[k]-=dt;b.spin=b.spin.map(v=>Math.max(0,v-dt*5));b.ring=b.ring.map(v=>Math.max(0,v-dt*1.8));if(b.key<1)b.key=Math.min(1,b.key+dt*1.6);if(b.draw<1)b.draw=Math.min(1,b.draw+dt*1.8);if(b.st>0)b.dust.forEach(o=>o.a=Math.max(0,o.a-dt*1.5));
+    for(const k of['glow','arrow'])if(b[k]>0)b[k]-=dt;
+    // nothing done for a while: the arrows, or the thing to touch, light up by themselves
+    if(b.ph!=='open'&&!b.song&&!(b.again>0)&&(b.idle+=dt)>5){b.idle=0;if(b.face!==BXSIDE[b.st])b.arrow=3;else if(!b.tuned)b.glow=3}b.spin=b.spin.map(v=>Math.max(0,v-dt*5));b.ring=b.ring.map(v=>Math.max(0,v-dt*1.8));if(b.key<1)b.key=Math.min(1,b.key+dt*1.6);if(b.draw<1)b.draw=Math.min(1,b.draw+dt*1.8);if(b.st>0)b.dust.forEach(o=>o.a=Math.max(0,o.a-dt*1.5));
     if(b.again>0){b.again-=dt;if(b.again<=0){b.again=0;bxPlay(b)}}
     if(b.song&&b.face===3){b.sw-=dt;if(b.sw<=0){b.si++;if(b.si>=b.song.length){b.song=null;tgSay('Your turn! Play it back.')}else{b.ring[b.song[b.si]]=1;tgNote(BXN[b.song[b.si]]+12,0,1.1,.3,'box');b.sw=.62}}}
     if(b.ph==='open'){b.op+=dt;if(b.op>.3&&!b.o1){b.o1=1;FX.crate();[0,4,7,12,16].forEach((n,i)=>tgNote(n+12,i*.13,1.4,.22,'box'))}if(b.op>2.4)tgWin(b,3-b.hints,'The box is open!','“To M. Keep it wound, and think of me. G.” Who is M?')}},
@@ -8071,7 +8084,7 @@ const BXGAME={id:'box',t:'🎁 Grandpa\'s Puzzle Box',tip:'Grandpa\'s old box ha
     // arrows, and the name of this side
     const ay=H*.915;for(const s of[-1,1]){const on=b.arrow>0,k=on?1.1+.08*Math.sin(t*10):1;x.save();x.translate(W/2+s*W*.36,ay);x.scale(k,k);tgPlate(x,-29,-18,58,36,on?'#ffe14a':'#f4c25a','#5a3210',14);x.fillStyle='#5a2a08';x.beginPath();x.moveTo(s*12,0);x.lineTo(-s*8,-11);x.lineTo(-s*8,11);x.fill();x.restore()}tgt(x,BXF[b.face],W/2,ay-5,19);for(let i=0;i<4;i++){x.fillStyle=i===b.face?'#ffd84a':'rgba(255,255,255,.35)';x.beginPath();x.arc(W/2-21+i*14,ay+14,3.5,0,7);x.fill()}
     // what Rusty is carrying
-    if(b.st===2&&b.face!==0&&!(b.key<1))tgp(x,'img/30ba55f3b6db.webp',W-32,28,42,{r:Math.sin(t*3)*.1});if(b.st===3&&b.face!==3)bxCr(x,W-44,26,17,Math.sin(t*3)*.3);x.restore()}
+    if(b.st===2&&b.face!==0&&!(b.key<1))tgp(x,'img/30ba55f3b6db.webp',W-32,66,42,{r:Math.sin(t*3)*.1});if(b.st===3&&b.face!==3)bxCr(x,W-44,64,17,Math.sin(t*3)*.3);bxNote(b,x);x.restore()}
 };
 // the box itself: planks in a frame with brass corners
 function bxCase(x,r){
