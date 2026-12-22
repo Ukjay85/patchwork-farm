@@ -1007,7 +1007,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='857d2f6232';
+const VERSION='4740f3a172';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1163,9 +1163,9 @@ const LGAME={
  133:['fish',0,'Old Gus: Count the pond fish for me. They all go back in after!'],
  136:['pdock',0,'Old Gus: My dock has more holes than planks.'],
  140:['cdock',0,'Old Gus: There is a carving on these old planks. Help me see it.'],
- 142:['mrun',0,'The Olsen twins: The milk has to be home before dark!'],
- 146:['cellar',0,'The Olsen twins: We lost a few things in the cellar. Mind the candle.'],
- 150:['cowlock',0,'The Olsen twins: This old lock has not opened in years. The cows know!'],
+ 142:['mrun',0,'The Clover twins: The milk has to be home before dark!'],
+ 146:['cellar',0,'The Clover twins: We lost a few things in the cellar. Mind the candle.'],
+ 150:['cowlock',0,'The Clover twins: This old lock has not opened in years. The cows know!'],
  152:['sled',0,'Grandpa: The fastest way to the old gate is by sled.'],
  154:['journal',0,'Grandpa: This was her journal. The flowers are the key.'],
  155:['cocoa',0,'Grandpa: Sit down, Rusty. First some cocoa, then a story.'],
@@ -1784,7 +1784,7 @@ function openBooth(k,test,bonus){
 let qValley=false;
 // Book Two sews a second quilt. Its middle square stays plain cloth: once the flour sacks are stacked and the old one turns up, it shows the M
 // chapter: [square, class, picture, two cloth colors, what it says]. The middle square is the last one
-const VSQ={9:[0,'vmill'],10:[1,'vbake',0,0,0,'A loaf of bread, from Baker Rosa!'],11:[2,0,'img/1c5cc6e774ac.webp','#ffe6a0','#ffd873','A honey jar, from Old Bea!'],12:[3,0,'img/9afce97bedde.webp','#cfe6c0','#b5d8a2','A shop tin, from Mr. Ford!'],13:[5,0,'img/b497a78b4d52.webp','#bcdcf2','#a0cbe9','The school bell, from Miss Lin!'],14:[6,0,'img/2522b2696f17.webp','#b9e6de','#98d6cb','A pond fish, from Old Gus!'],15:[7,0,'img/d6429ad1f852.webp','#f6cfae','#efb98d','A milk churn, from the Olsen twins!'],16:[8,0,'img/5e4ae70637d1.webp','#dcd3f0','#c8bbe6','Our own farmhouse, from Grandpa!'],17:[4,0,'img/ff6ddeeb839c.webp','#ffd3de','#ffbccd']};
+const VSQ={9:[0,'vmill'],10:[1,'vbake',0,0,0,'A loaf of bread, from Baker Rosa!'],11:[2,0,'img/1c5cc6e774ac.webp','#ffe6a0','#ffd873','A honey jar, from Old Bea!'],12:[3,0,'img/9afce97bedde.webp','#cfe6c0','#b5d8a2','A shop tin, from Mr. Ford!'],13:[5,0,'img/b497a78b4d52.webp','#bcdcf2','#a0cbe9','The school bell, from Miss Lin!'],14:[6,0,'img/2522b2696f17.webp','#b9e6de','#98d6cb','A pond fish, from Old Gus!'],15:[7,0,'img/d6429ad1f852.webp','#f6cfae','#efb98d','A milk churn, from the Clover twins!'],16:[8,0,'img/5e4ae70637d1.webp','#dcd3f0','#c8bbe6','Our own farmhouse, from Grandpa!'],17:[4,0,'img/ff6ddeeb839c.webp','#ffd3de','#ffbccd']};
 function valleyQuilt(n){
   const c=Object.keys(VSQ).filter(k=>chDone(+k)).length,m=((J.pz||{})[9]||0)>0,at={};for(const k in VSQ)if(chDone(+k))at[VSQ[k][0]]=+k;
   $h('qgrid').innerHTML=[...Array(9).keys()].map(i=>at[i]?'<div class="qp '+(VSQ[at[i]][1]||'vsq')+(n===at[i]?' new':'')+'"'+(VSQ[at[i]][2]?' style="--p:url('+VSQ[at[i]][2]+');--a:'+VSQ[at[i]][3]+';--b:'+VSQ[at[i]][4]+'"':'')+'></div>':i===4&&m?'<div class="qp plain"><b>M</b></div>':'<div class="qp no"></div>').join('');
@@ -1856,7 +1856,7 @@ const TALE=[`Every summer, Rusty couldn't wait to get to Grandpa's farm.`,`But t
   `Next on the map: the general store.<q>A storekeeper with no store! Help me open up, and I'll deliver to the whole valley.<i>Mr. Ford</i></q>`,`Open for business!<br>In the old order book, one line comes back every spring: flower seed, signed M.<q>Seeds? Can't say I remember.<i>Grandpa</i></q>`,
   `Then a note came from the schoolhouse.<q>The roof leaks, and the bell has not rung in years. Could you help before school starts?<i>Miss Lin</i></q>`,`The bell rings again!<br>In an old class photo, Grandpa stands next to a girl holding flowers. Her name was Mae.`,
   `Down at the pond, the old dock is falling apart.<q>Best sunsets in the valley, once. Bring a hammer.<i>Old Gus</i></q>`,`The lanterns are lit, and the water is clear.<br>Someone carved a heart in the old planks: G + M.<q>That old dock? I may have carved a thing or two.<i>Grandpa</i></q>`,
-  `Leaves are falling, and the dairy needs a dry barn.<q>The cows are cold, and so are we!<i>The Olsen twins</i></q>`,`Milk and cheese for everyone!<br>And the lock nobody could open had a key inside. The tag says: M's garden.`,
+  `Leaves are falling, and the dairy needs a dry barn.<q>The cows are cold, and so are we!<i>The Clover twins</i></q>`,`Milk and cheese for everyone!<br>And the lock nobody could open had a key inside. The tag says: M's garden.`,
   `Rusty held up the key. Grandpa was quiet for a long time.<q>I know that gate. Get your coat. I'll show you.<i>Grandpa</i></q>`,`"This was Mae's flower farm," said Grandpa. "Your grandma's. I covered her patch because I missed her too much."<br>Rusty took Grandpa's hand. "Spring is coming."`,
   `The snow melted, and the whole valley came with seeds and shovels.<q>Let's bring back her flowers.<i>Grandpa</i></q>`,`Mae's flowers are blooming again.<br>Grandpa sewed the last patch in the middle, and the valley quilt was whole.`,
   `And tucked in Mae's journal was one more surprise: a ticket for the old valley railroad.<q>We always meant to take that train.<i>Grandpa</i></q>`];
@@ -3057,7 +3057,7 @@ parts:[
 {n:'Rowboat',c:4,x:252,y:160,z:1,s:MIMG('img/063f3d78660d.webp',197.5,129.17,99.83,56.17)}
 ]};
 const DAIRY={name:'Fix Up the Dairy',scene:14,pic:'img/656ba952525e.webp',pic0:'img/f310dbe021aa.webp',icon:'🥛',photo:1,still:1,alive:vAlive,
-story:'The barn leaks and the cheese cellar is empty. The Olsen twins and the cows need a good dry barn!',done:'🧀 Fresh milk and cheese for everyone!',
+story:'The barn leaks and the cheese cellar is empty. The Clover twins and the cows need a good dry barn!',done:'🧀 Fresh milk and cheese for everyone!',
 bg:MIMG('img/a81f32fc7be6.webp',-5,0,330,220),
 fg:`<defs><radialGradient id='vgl'><stop offset='0' stop-color='#ffd36a' stop-opacity='.6'/><stop offset='1' stop-color='#ffb03a' stop-opacity='0'/></radialGradient></defs><g class='fin'><g class='vcow' style='animation-delay:-0s'><image href='img/24a1fbeda979.webp' x='116' y='122' width='46' height='46'/></g><circle class='vleaf' cx='12' cy='-6' r='1.6' fill='#e8791e' style='animation-delay:-0.00s'/><circle class='vleaf' cx='85' cy='-11' r='2.1' fill='#d9541e' style='animation-delay:-1.37s'/><circle class='vleaf' cx='158' cy='-16' r='2.6' fill='#f0a02e' style='animation-delay:-2.74s'/><circle class='vleaf' cx='231' cy='-6' r='1.6' fill='#e8791e' style='animation-delay:-4.11s'/><circle class='vleaf' cx='304' cy='-11' r='2.1' fill='#d9541e' style='animation-delay:-5.48s'/><circle class='vleaf' cx='47' cy='-16' r='2.6' fill='#f0a02e' style='animation-delay:-6.85s'/><circle class='vleaf' cx='120' cy='-6' r='1.6' fill='#e8791e' style='animation-delay:-8.22s'/><circle class='vleaf' cx='193' cy='-11' r='2.1' fill='#d9541e' style='animation-delay:-0.59s'/><circle class='vleaf' cx='266' cy='-16' r='2.6' fill='#f0a02e' style='animation-delay:-1.96s'/></g>`,
 parts:[
