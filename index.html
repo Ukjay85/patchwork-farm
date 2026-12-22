@@ -758,6 +758,18 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 #wmroad .trl{position:absolute;translate:-50% -50%;pointer-events:none;z-index:1}#wmroad .trl img{display:block;width:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.4))}
 #wmroad .trl.tb{width:70px}#wmroad .trl.tl{width:62px}#wmroad .trl.tl.s{width:48px}
 @media (prefers-reduced-motion:reduce){#wmroad .bkg path{animation:none}}
+/* the arrow that points at the ? button, the first time Play is pressed */
+#askt{position:fixed;inset:0;z-index:19;display:none;overflow:hidden}#askt.show{display:block;animation:asktin .35s ease-out}@keyframes asktin{from{opacity:0}}
+#askring{position:absolute;border-radius:50%;border:4px solid #ffe27a;box-shadow:0 0 0 200vmax rgba(24,8,10,.76),0 0 22px 6px rgba(255,226,122,.8);cursor:pointer}
+#askt #askcard{position:absolute;width:min(calc(100vw - 24px),340px);margin:0;padding:16px 16px 14px;text-align:center}#askcard p{font-size:18px;font-weight:700;line-height:1.35;margin:8px 4px 12px;color:#fff3df}
+.askq{display:inline-block;width:26px;height:26px;border-radius:50%;border:2px solid #ffe27a;background:rgba(0,0,0,.35);color:#fff;font:800 16px/22px system-ui,sans-serif;text-align:center}
+#askarr{position:absolute;width:40px;height:64px;pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.5));animation:askbob .8s ease-in-out infinite alternate}#askarr path{fill:#ffd75e;stroke:#7a3d12;stroke-width:3;stroke-linejoin:round}
+@keyframes askbob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#askarr{animation:none}}
+/* story pages and the main menu fade in and out over half a second */
+#story,#home{opacity:0;pointer-events:none;transition:opacity .5s ease,display .5s allow-discrete}
+#story.show,#home.show{opacity:1;pointer-events:auto}
+@starting-style{#story.show,#home.show{opacity:0}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -783,6 +795,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 <div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
 <div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/3fff87ecb971.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a83446cdb9db.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/68a4d3b1362d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/a7165f66655d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
+<div id="askt"><div id="askring" role="button" aria-label="How to play"></div><div id="askcard" class="bbox"><div class="pt">See here for instructions</div><p>Tap the <b class="askq">?</b> any time. It explains the rules, the power-ups and how to clear what is in your way.</p><div class="prow"><div id="askshow" class="bpbtn half">Show me</div><div id="askok" class="bpbtn half">Got it</div></div></div><svg id="askarr" viewBox="0 0 40 64" aria-hidden="true"><path d="M14 3h12v32h11L20 61 3 35h11z"/></svg></div>
 <div id="help"><div class="bbox"><div class="pt">How to Play</div><div id="hlist"></div><div id="hok" class="bpbtn">Got it</div></div></div>
 <div id="hunt"><div class="bbox"><div class="pt" id="htitle"></div><div id="htip"></div><div id="hwrap"><div id="hpic"><img loading="lazy" alt="" draggable="false" src="img/1cef485ae2f4.webp"><canvas id="hgrass"></canvas><div id="hdark"></div><div id="hmarks"></div></div></div><div id="hlst"></div><div id="hinfo"></div><div class="prow"><div id="hhint" class="bpbtn half"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hint</div><div id="hgo" class="bpbtn half"></div></div></div></div>
 <div id="ham"><div class="bbox"><div class="pt">🔨 Hammer Time</div><div id="mtip"></div><div id="mstage"><canvas id="mcv"></canvas></div><div id="minfo"></div><div class="prow"><div id="mtry" class="bpbtn half">Try again</div><div id="mgo" class="bpbtn half"></div></div></div></div>
@@ -983,7 +996,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='f27b84220c';
+const VERSION='565e617bb7';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1814,7 +1827,7 @@ function turnPage(){if(page<book.length-1){FX.page();showPage(page+1)}else endSt
 function endStory(){if(chEnd){const c=J.due;chEnd=false;J.due=null;saveJ();document.getElementById('story').classList.remove('show');FX.page();openQuilt(c);return}if(book.length===1&&ASKS[book[0]]){document.getElementById('story').classList.remove('show');FX.page();return}J.story=1;saveJ();document.getElementById('story').classList.remove('show');openHome()}
 function startPlay(){document.getElementById('home').classList.remove('show');mood();resetHint();
   // closed the game right after a win: carry on from the repair screen
-  if(J.won===lvlNo&&!busy&&!over){busy=true;openBuild()}else firstCard()}
+  if(J.won===lvlNo&&!busy&&!over){busy=true;openBuild()}else if(!askTip())firstCard()}
 function openHome(){
   document.getElementById('hplay').innerHTML='PLAY<small>Level '+lvlNo+'</small>';document.getElementById('hstars').innerHTML=UI('star')+J.stars;document.getElementById('home').classList.add('show');mood();
 }
@@ -3419,12 +3432,28 @@ const FIRST={
   icl:['<span class="iclchip"></span>','New! Icicles','The number counts down your moves. At 0 the icicle drips and freezes the top piece below it. Match that piece with two more like it to free it.']
 };
 function firstCard(){
-  if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
+  if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show')||$h('askt').classList.contains('show'))return;
   const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',hedge:blockName()==='hedge',river:!!(LEVELS[lvl].rv&&RIV.length),wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5)&&!LEVELS[lvl].fall,leaf:ICE.includes(5)&&!!LEVELS[lvl].fall,icl:ICL.length>0};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
 $h('fok').onclick=()=>{$h('first').classList.remove('show');FX.pick();resetHint();setTimeout(firstCard,250)};
+// the first time Play is pressed, the board goes dim and an arrow points at the ? button
+let askHelp=false;
+function askPlace(){
+  const r=$h('ask').getBoundingClientRect(),x=r.left+r.width/2,d=r.width+14,ring=$h('askring').style,arr=$h('askarr').style,card=$h('askcard').style,w=document.documentElement.clientWidth;
+  ring.width=ring.height=d+'px';ring.left=x-d/2+'px';ring.top=r.top+r.height/2-d/2+'px';
+  arr.left=x-20+'px';arr.top=r.top-82+'px';card.bottom=innerHeight-r.top+90+'px';card.right=Math.max(12,Math.min(w-x-40,w-352))+'px';
+}
+function askTip(){
+  if(J.askTip||busy||over||BT||$h('home').classList.contains('show'))return false;
+  J.askTip=1;saveJ();$h('ask').scrollIntoView({block:'nearest'});$h('askt').classList.add('show');askPlace();FX.hint();return true;
+}
+function askShut(){$h('askt').classList.remove('show');FX.pick();resetHint()}
+$h('askok').onclick=()=>{askShut();setTimeout(firstCard,250)};
+$h('askshow').onclick=$h('askring').onclick=()=>{askShut();askHelp=true;openHelp()};
+$h('hok').addEventListener('click',()=>{if(askHelp){askHelp=false;resetHint();setTimeout(firstCard,250)}});
+addEventListener('resize',()=>{if($h('askt').classList.contains('show'))askPlace()});
 // players who are already past a level have seen what was on it
 (()=>{if(J.seen||lvlNo<2)return;J.seen={};[[2,'ice'],[3,'rock'],[4,'crate'],[12,'dark'],[22,'hay'],[31,'mud'],[41,'vine'],[51,'basket'],[61,'lock']].forEach(([n,k])=>{if(lvlNo>n)J.seen[k]=1})})();
 
@@ -6307,8 +6336,9 @@ $h('lback').onclick=()=>{initAudio();leaveLevel()};
 $h('lmap').onclick=()=>{if(RP){FX.back();endReplay(true)}else leaveLevel()};
 // windows from front to back, and the button that closes each one
 const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
-  ['hunt','hgo'],['pipe','pgo'],['sort','sback'],['ham','mgo'],['slide','lgo'],['mg','gr'],['first','fok'],['games','gback']];
-const seen=i=>{const e=$h(i);return e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'};
+  ['hunt','hgo'],['pipe','pgo'],['sort','sback'],['ham','mgo'],['slide','lgo'],['mg','gr'],['askt','askok'],['first','fok'],['games','gback']];
+// a story page that is fading away no longer counts
+const seen=i=>{const e=$h(i);return (i!=='story'||e.classList.contains('show'))&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'};
 // goes back one screen; false when there is nowhere left to go (the main menu)
 function goBack(){
   const f=document.querySelector('.funb');if(f){f.remove();return true}
