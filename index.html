@@ -782,6 +782,37 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 .vrip{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;opacity:0}#bsvg.run .vrip{animation:vrip 3s ease-in-out infinite}@keyframes vrip{0%,100%{opacity:0;transform:translateX(-4px)}50%{opacity:.6;transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){#bsvg.run .vfly,#bsvg.run .vcow,#bsvg.run .vring,#bsvg.run .vrip,#bsvg.run .vleaf,#bsvg.run .vsnow{animation:none}}
 
+/* daily gifts: the present to open, the big basket, and Grandpa's postcards */
+#dcards{display:block;margin-top:12px;cursor:pointer;text-align:center;white-space:normal}.dg.big{background:#ffe2a0}.dg.big .tico{transform:scale(1.25)}
+body.dbl2 #jst:after{content:" ×2";color:#ffd23c;font-weight:900}
+#dopen,#pcards,#pcbig{position:fixed;inset:0;z-index:27;display:none;align-items:center;justify-content:center;background:rgba(30,6,14,.86);padding:14px}#dopen.show,#pcards.show,#pcbig.show{display:flex}#pcbig{z-index:28;cursor:pointer;flex-direction:column;gap:14px}#dopen{background:rgba(24,5,11,.95)}#pcbig small{font:700 14px system-ui,sans-serif;color:rgba(255,233,184,.75)}
+#dobox{width:min(100%,340px);max-height:100%;overflow-y:auto;text-align:center;color:#fff3df;padding:6px}
+#dopic{width:150px;height:150px;cursor:pointer;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5));animation:dshake 1.6s ease-in-out infinite}#dopen.big #dopic{width:200px;height:200px;filter:drop-shadow(0 0 20px #ffd23c) drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+@keyframes dshake{0%,56%,100%{transform:rotate(0) scale(1)}64%{transform:rotate(-10deg) scale(1.08)}72%{transform:rotate(9deg) scale(1.08)}80%{transform:rotate(-6deg) scale(1.04)}90%{transform:rotate(3deg)}}
+#dotap{margin-top:16px;font:900 24px/1.15 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8;animation:dgn 1.2s ease-in-out infinite}
+#dowin,#dook{display:none}#dopen.open #dopic,#dopen.open #dotap{display:none}#dopen.open #dowin{display:block}#dopen.open #dook{display:block;margin-top:16px}
+.dhead{font:900 27px/1.1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8;margin-bottom:12px;animation:bpop .35s cubic-bezier(.2,1.4,.4,1) both}
+.dchip{display:flex;align-items:center;gap:8px;margin:8px auto 0;padding:7px 14px;border-radius:14px;background:#fff6e0;color:#5b2a12;font:800 17px/1.2 system-ui,sans-serif;text-align:left;box-shadow:0 4px 10px rgba(0,0,0,.4);animation:bpop .4s cubic-bezier(.2,1.4,.4,1) .12s both}.dchip+.dchip{animation-delay:.26s}.dchip+.dchip+.dchip{animation-delay:.4s}
+.dchip s{flex:none;width:34px;text-align:center;text-decoration:none;font-size:30px;line-height:34px;color:#f5b400;text-shadow:0 1px 0 #a85d00}.dchip .tico{flex:none;width:34px;height:34px}.dchip b{flex:1}
+.dnew{margin:16px 0 9px;font:900 18px/1.2 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8;animation:bpop .4s ease-out .5s both}
+.pcard{position:relative;min-width:0;padding:4px 4px 3px;border-radius:4px;background:#fbf3df;color:#4a2a12;box-shadow:0 3px 8px rgba(0,0,0,.45);cursor:pointer}.pcard img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 40%;border-radius:2px;filter:sepia(.2) saturate(.94)}
+.pcard b{display:block;margin-top:3px;font:italic 700 10px/1.15 Georgia,serif}.pcrow .pcard b{min-height:23px}.pcard p{margin:7px 4px 3px;font:italic 600 16px/1.35 Georgia,serif;text-align:left}.pcard p i{display:block;text-align:right;font-weight:700;margin-top:2px}
+.pcard.no{background:rgba(255,243,223,.1);box-shadow:inset 0 0 0 2px rgba(255,227,160,.28);cursor:default}.pcard.no span{display:flex;align-items:center;justify-content:center;aspect-ratio:3/2;padding-bottom:26px;box-sizing:content-box;font:900 22px system-ui,sans-serif;color:rgba(255,233,184,.5)}
+#dowin .pcard,#pcbig .pcard{width:min(100%,270px);margin:0 auto;padding:9px 9px 8px;transform:rotate(-1.5deg);cursor:inherit;animation:bpop .45s cubic-bezier(.2,1.4,.4,1) .6s both}#pcbig .pcard{width:min(100%,320px);animation-delay:0s}#dowin .pcard b,#pcbig .pcard b{font-size:17px;margin-top:7px;white-space:normal}
+#pcards .bbox{max-height:100%;overflow-y:auto}#pcmsg{font-size:15px;font-weight:700;line-height:1.35;color:#fff3df}#pclist h4{margin:14px 0 7px;font:900 16px/1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8;text-align:left}.pcrow{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}#pcclose{display:block;margin-top:14px;cursor:pointer}
+@media (max-height:700px){.dhead{font-size:24px;margin-bottom:8px}.dchip{padding:4px 12px;margin-top:6px;font-size:16px}.dchip s,.dchip .tico{width:30px;height:30px;line-height:30px;font-size:26px}.dnew{margin:10px 0 7px;font-size:17px}#dowin .pcard{width:min(100%,222px);padding:7px 7px 5px}#dowin .pcard p{font-size:14.5px;margin-top:4px}#dowin .pcard b{font-size:15px;margin-top:5px}#dopen.open #dook{margin-top:10px}}
+@media (max-height:600px){#dopic{width:120px;height:120px}#dowin .pcard{width:min(100%,220px)}.pcard p{font-size:14px}}
+
+/* the sticker book */
+#hstick{position:relative}#hstick i{display:none;position:absolute;right:-4px;top:-5px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff}#hstick.new i{display:block}
+#home .hrow{gap:6px}#home .hrow .hpill{padding:11px 10px}@media (max-width:380px){#home .hrow{gap:4px!important}#home .hrow .hpill{padding:10px 7px;font-size:13.5px}#home .hrow .hpill .ui{width:19px;height:19px}}
+.stkwin{top:26%;border-color:#e0a030}
+#pclist h4 i{float:right;font:700 13px/16px system-ui,sans-serif;color:rgba(255,233,184,.75);font-style:normal}#pclist h3{margin:22px 0 0;padding-top:14px;border-top:2px solid rgba(255,207,138,.3);font:900 20px/1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8}
+.stk{min-width:0;padding:5px 2px 4px;border-radius:10px;background:rgba(255,243,223,.1);cursor:pointer}.stk img{display:block;width:78%;aspect-ratio:1;object-fit:contain;margin:0 auto;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 3px rgba(0,0,0,.45))}
+.stk b{display:block;margin-top:4px;font:700 11px/1.1 system-ui,sans-serif;color:#fff3df}.stk.no{cursor:default;box-shadow:inset 0 0 0 2px rgba(255,227,160,.16);background:none}.stk.no img{filter:brightness(0) opacity(.3)}.stk.no b{color:rgba(255,233,184,.45)}
+.stbon{margin-top:9px;font:700 14px/1.3 system-ui,sans-serif;color:rgba(255,233,184,.8)}.stbon.ok{color:#cfe8a8}.stbon .dok{width:20px;height:20px;font-size:13px;line-height:20px}.bpbtn.stbon{color:#fff;font-size:17px;animation:dgn 1.2s ease-in-out infinite}
+.stbig{text-align:center;animation:bpop .4s cubic-bezier(.2,1.4,.4,1) both}.stbig img{display:block;width:min(62vw,230px);margin:0 auto 14px;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.5))}.stbig b{display:block;font:900 28px/1.1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8}.stbig i{display:block;margin-top:5px;font:700 15px system-ui,sans-serif;color:rgba(255,233,184,.75);font-style:normal}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -796,7 +827,7 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 <body>
 <div id="build"><div class="bbox"><div id="bt"></div><div id="bhead"><div id="bs"></div><div id="bprog"></div></div><svg id="bsvg" viewBox="0 0 320 220"></svg><div id="blist"></div><div id="bmsg"></div><div id="bofr"><div class="ot"></div><div class="ol">Win up to 3 ⭐ and a free tool.</div><div class="prow"><div id="bact" class="bpbtn half">Play</div><div id="blat" class="bpbtn half">Later</div></div><div class="os">Skip anytime. Levels earn stars too.</div></div><div id="bnext" class="bpbtn">Next level ▶</div></div></div>
 <div id="pipe"><div class="bbox"><div class="pt" id="ptitle"></div><div id="ptip"></div><div id="pgrid"></div><div id="pinfo"></div><div class="prow"><div id="phint" class="bpbtn half"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hint</div><div id="pgo" class="bpbtn half"></div></div></div></div>
-<div id="home"><div id="hstars"></div><button id="hgear" aria-label="Settings"><img class="ui" alt="" draggable="false" src="img/a8ba78f73818.webp"></button><button id="hdaily" aria-label="Daily gift and puzzle"><img class="ui" alt="" draggable="false" src="img/12541b7e3e28.webp"><i></i></button><div><div class="hlogo">Patchwork<br>Farm</div><div class="htag" style="text-align:center">Bring the old farm back to life</div></div><div class="hbtn"><button id="hplay">PLAY</button><div class="hrow2"><button id="hgames"><img class="ui" alt="" draggable="false" src="img/935e7010e4b4.webp">Games</button><button id="hmap"><img class="ui" alt="" draggable="false" src="img/cdc016a3b45e.webp">Map</button></div><div class="hrow"><button id="hstory" class="hpill"><img class="ui" alt="" draggable="false" src="img/6f6a9be88b44.webp">Story</button><button id="hquilt" class="hpill"><img class="ui" alt="" draggable="false" src="img/eff2d8f03859.webp">Quilt</button><button id="hhow" class="hpill"><img class="ui" alt="" draggable="false" src="img/c8d134fb8ac8.webp">Help</button></div></div></div>
+<div id="home"><div id="hstars"></div><button id="hgear" aria-label="Settings"><img class="ui" alt="" draggable="false" src="img/a8ba78f73818.webp"></button><button id="hdaily" aria-label="Daily gift and puzzle"><img class="ui" alt="" draggable="false" src="img/12541b7e3e28.webp"><i></i></button><div><div class="hlogo">Patchwork<br>Farm</div><div class="htag" style="text-align:center">Bring the old farm back to life</div></div><div class="hbtn"><button id="hplay">PLAY</button><div class="hrow2"><button id="hgames"><img class="ui" alt="" draggable="false" src="img/935e7010e4b4.webp">Games</button><button id="hmap"><img class="ui" alt="" draggable="false" src="img/cdc016a3b45e.webp">Map</button></div><div class="hrow"><button id="hstory" class="hpill"><img class="ui" alt="" draggable="false" src="img/6f6a9be88b44.webp">Story</button><button id="hquilt" class="hpill"><img class="ui" alt="" draggable="false" src="img/eff2d8f03859.webp">Quilt</button><button id="hstick" class="hpill"><img class="ui" alt="" draggable="false" src="img/fc22021df225.webp">Stickers<i></i></button><button id="hhow" class="hpill"><img class="ui" alt="" draggable="false" src="img/c8d134fb8ac8.webp">Help</button></div></div></div>
 <div id="set"><div class="bbox"><div class="pt">Settings</div>
 <div class="srow vol"><span class="sn"><img class="ui" alt="" draggable="false" src="img/29327f00a6b2.webp">Sound effects</span><span class="sv" id="vfx"></span><input type="range" id="rfx" min="0" max="100" step="5" aria-label="Sound effects volume"></div>
 <div class="srow vol"><span class="sn"><img class="ui" alt="" draggable="false" src="img/f41c7acb5dcd.webp">Music</span><span class="sv" id="vmusic"></span><input type="range" id="rmusic" min="0" max="100" step="5" aria-label="Music volume"></div>
@@ -837,7 +868,10 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 </div>
 <div id="wmap"><div id="wmtop"><button id="wmback" class="hpill">‹ Back</button><div id="wmtitle">Farm Map</div><div id="wmstars"></div></div><div id="wmscroll"><div id="wmroad"></div></div><div id="wmgo" class="bpbtn"></div><div id="wmcard"><div class="bbox"><div class="pt" id="wct"></div><div id="wcs"></div><div id="wcm"></div><div id="wcgo" class="bpbtn">Play again</div><div id="wcno" class="hpill">Close</div></div></div></div>
 <div id="install"><div class="bbox"><div class="pt">Keep the farm handy</div><img id="inspic" alt="" src="icons/icon-192.png"><div id="instxt"></div><div id="insgo" class="bpbtn"></div><div id="insno" class="hpill">Not now</div></div></div>
-<div id="daily"><div class="bbox"><div class="pt">Today on the farm</div><div class="dsec"><b>Daily gift</b><div id="dgifts"></div><div id="dmsg"></div><div id="dgo" class="bpbtn">Open today's gift</div></div><div class="dsec"><b>Daily puzzle</b><div id="dpz"></div><div id="dplay" class="bpbtn">Play today's puzzle</div></div><div id="dclose" class="hpill">Close</div></div></div>
+<div id="daily"><div class="bbox"><div class="pt">Today on the farm</div><div class="dsec"><b>Daily gift</b><div id="dgifts"></div><div id="dmsg"></div><div id="dgo" class="bpbtn">Open today's gift</div><div id="dcards" class="hpill"></div></div><div class="dsec"><b>Daily puzzle</b><div id="dpz"></div><div id="dplay" class="bpbtn">Play today's puzzle</div></div><div id="dclose" class="hpill">Close</div></div></div>
+<div id="dopen"><div id="dobox"><img id="dopic" alt="Today's gift" draggable="false" src="img/12541b7e3e28.webp"><div id="dotap">Tap to open!</div><div id="dowin"></div><div id="dook" class="bpbtn">Lovely!</div></div></div>
+<div id="pcards"><div class="bbox"><div class="pt">Sticker book</div><div id="pcmsg"></div><div id="pclist"></div><div id="pcclose" class="hpill">Back</div></div></div>
+<div id="pcbig"></div>
 <div id="first"><div class="bbox"><div class="fnew">New!</div><div id="fpic"></div><div class="pt" id="fname"></div><div id="ftxt"></div><div id="fok" class="bpbtn">Got it</div></div></div>
 <div id="upd">✨ Update ready<b>Tap to get it</b></div>
 <div id="cele"><div id="cpan"><div id="clv"></div><div id="cti">Complete!</div><div id="cst"></div><div id="cinfo"></div><div id="cgo" class="bpbtn">Continue</div></div></div>
@@ -1007,7 +1041,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='4a59540027';
+const VERSION='491c8f53cd';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2674,8 +2708,8 @@ function noteMerge(t,nb,ni){
   if(L.o.every((o,k)=>prog[k]>=o.n)){if(!RP)J.gift=null;
     const bonus=lvlNo*100+moves*20;score+=bonus;
     const earn=starsFor(starMoves(),L.m);if(RP){replayWon(bonus,earn);return}
-    J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);J.stars+=earn;J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
-    celebrate(lvlNo,bonus,earn);
+    J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);const dbl=J.dbl?earn:0;J.dbl=null;J.stars+=earn+dbl;J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
+    celebrate(lvlNo,bonus,earn,earn+dbl,dbl?'Double stars! +'+(earn+dbl)+' ⭐':undefined);paintDbl();
   }
 }
 // board shapes for Book Two (sh on a level): squares left out of the board. Pieces drop in from above any gap, like the top edge
@@ -3784,9 +3818,26 @@ function endReplay(toMap){
 {const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');b.style.display=RP?'block':'none';b.textContent=RP&&RP.trial?'Back to the test list':RP&&RP.daily?'Back to the main menu':'Back to the map';document.querySelector('#lose .bbox').appendChild(b)}}
 $h('lmap').onclick=()=>{FX.back();endReplay(true)};
 
-// ---- every day: a small gift, and one puzzle that pays a tool ----
-// the gifts go round a week; missing a day never loses your place
-const DGIFT=[['star',1],['star',1],['broom',1],['star',1],['star',2],['lunch',1],['star',3]];
+// ---- every day: a present to open, a postcard from Grandpa's box, and one puzzle that pays a tool ----
+// the gifts go round a week; missing a day never loses your place. Day 7 is the big basket
+// star: stars. broom, lunch: tools you keep. head: one more hammer and glove on your level. dbl: your next level win pays double
+const DGIFT=[[['star',2]],[['broom',1]],[['head',1]],[['lunch',1]],[['dbl',1]],[['star',3]],[['star',5],['broom',1],['lunch',1]]];
+// Grandpa's postcards, one with every gift until the box is empty: picture, name, and what he wrote on the back
+const DSET=['Around the farm','Around the valley'],DCARD=[
+['img/2695c7ca57d4.jpg','The Tractor','She coughs on cold mornings. Talk nicely to her and she starts.'],
+['img/e3c6e444f374.jpg','The Windmill Pump','When the wheel squeaks, rain is on the way. It has never been wrong.'],
+['img/e2f7a6b3d178.jpg','The Harvester','Wheat is ready when it whispers in the wind. Listen before you cut.'],
+['img/274a818a14e2.jpg','The Barn','The rooster on the roof sees everything. I trust him with my secrets.'],
+['img/155a0a8e3ec8.jpg','The Old Bridge','Every plank was laid by a neighbor. That is why it holds.'],
+['img/5b6e3e37a8a0.jpg','The Pumpkin Patch','The scarecrow gets a new hat every fall. It keeps him cheerful.'],
+['img/155bfa8bac24.jpg','The Orchard','We carved a heart on one tree. The sweetest apples grow there.'],
+['img/a83446cdb9db.webp','The Old Mill','The wheel sings when the river runs high. Stop and listen.'],
+['img/a7165f66655d.webp','The Bakery','Warm bread at sunrise. Worth the walk every single time.'],
+['img/202f7871cbf4.webp','The Honey Cottage','The bees know who is kind. Walk slowly and hum a little.'],
+['img/7e0bf5420fb9.webp','The General Store','If the store does not have it, you do not need it.'],
+['img/5a4196792b78.webp','The Schoolhouse','I learned my letters here. That bell still makes me sit up straight.'],
+['img/2498259b9b85.webp','The Dock','At sunset the water turns to gold. Bring someone you love.'],
+['img/656ba952525e.webp','The Dairy','The cows come home at four. You can set your watch by them.']];
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const DAY=()=>(J.day=J.day||{n:0});
 const giftReady=()=>DAY().d!==today();
@@ -3798,12 +3849,20 @@ function puzzleLevel(){
   const top=Math.min(lvlNo-1,MAPN),low=Math.max(1,top-39);let h=7;for(const c of t)h=(h*31+c.charCodeAt(0))%100003;
   const n=low+h%(top-low+1);D.pl=[t,n];saveJ();return n;
 }
-const giftPic=(g,big)=>g[0]==='star'?'<s class="on">★</s>':tico(g[0]);
-const giftName=g=>g[0]==='star'?g[1]+' star'+(g[1]>1?'s':''):'a '+TL[g[0]].n.toLowerCase();
+const gico1=g=>g[0]==='star'||g[0]==='dbl'?'<s class="on">★</s>':g[0]==='head'?tico('hammer'):tico(g[0]);
+const giftPic=k=>k===6?'<img class="tico" alt="" draggable="false" src="img/5c02119f2965.webp">':gico1(DGIFT[k][0]);
+const giftTag=k=>{const g=DGIFT[k][0];return k===6?'':g[0]==='star'?g[1]:g[0]==='dbl'?'×2':''};
+const giftName=k=>{const g=DGIFT[k][0];return k===6?'the big basket':g[0]==='star'?g[1]+' stars':g[0]==='head'?'a head start':g[0]==='dbl'?'double stars':'a '+TL[g[0]].n.toLowerCase()};
+// what each thing in a gift says when it is opened
+const giftSays=g=>g[0]==='star'?'+'+g[1]+' star'+(g[1]>1?'s':''):g[0]==='broom'?'A broom to sweep a row':g[0]==='lunch'?'A lunch break: 5 more moves':g[0]==='head'?'Head start: 1 more hammer and glove':'Double stars on your next level win';
+const cardsGot=()=>Math.min(DCARD.length,DAY().c||0);
+const pcHtml=(i,note)=>'<div class="pcard" data-c="'+i+'"><img alt="" draggable="false" src="'+DCARD[i][0]+'"><b>'+DCARD[i][1]+'</b>'+(note?'<p>“'+DCARD[i][2]+'”<i>G.</i></p>':'')+'</div>';
+const paintDbl=()=>document.body.classList.toggle('dbl2',!!J.dbl);
 function paintDaily(){
   const D=DAY(),ready=giftReady(),at=D.n%7,doneN=!ready&&at===0&&D.n>0?7:at;
-  $h('dgifts').innerHTML=DGIFT.map((g,i)=>'<div class="dg'+(i<doneN?' got':'')+(ready&&i===at?' now':'')+'"><small>Day '+(i+1)+'</small>'+giftPic(g)+'<b>'+(g[0]==='star'?g[1]:'')+'</b></div>').join('');
-  $h('dgo').style.display=ready?'':'none';$h('dmsg').textContent=ready?'':'Come back tomorrow for '+giftName(DGIFT[D.n%7])+'.';
+  $h('dgifts').innerHTML=DGIFT.map((g,i)=>'<div class="dg'+(i===6?' big':'')+(i<doneN?' got':'')+(ready&&i===at?' now':'')+'"><small>Day '+(i+1)+'</small>'+giftPic(i)+'<b>'+giftTag(i)+'</b></div>').join('');
+  $h('dgo').style.display=ready?'':'none';$h('dmsg').textContent=ready?'':'Come back tomorrow for '+giftName(D.n%7)+'.';
+  $h('dcards').textContent='Grandpa\'s postcards: '+cardsGot()+' of '+DCARD.length;
   const p=$h('dpz'),b=$h('dplay');
   if(!puzzleOpen()){p.textContent='Reach level '+DPZ0+' to unlock the daily puzzle.';b.style.display='none'}
   else if(puzzleDone()){p.innerHTML='<span class="dok">✔</span> Done! A new puzzle arrives tomorrow.';b.style.display='none'}
@@ -3814,20 +3873,75 @@ function paintDot(){$h('hdaily').classList.toggle('new',giftReady()||(puzzleOpen
 function openDaily(){paintDaily();$h('daily').classList.add('show')}
 function closeDaily(){$h('daily').classList.remove('show')}
 $h('hdaily').onclick=()=>{initAudio();FX.page();openDaily()};$h('dclose').onclick=()=>{FX.back();closeDaily()};$h('daily').onclick=e=>{if(e.target.id==='daily')closeDaily()};
-$h('dgo').onclick=()=>{
-  if(!giftReady())return;initAudio();const D=DAY(),g=DGIFT[D.n%7];
-  if(g[0]==='star')J.stars+=g[1];else J.inv[g[0]]+=g[1];D.d=today();D.n++;saveJ();
-  FX.earn();buzz([40,30,80]);$h('hstars').innerHTML=UI('star')+J.stars;$h('jst').textContent=J.stars;paintDaily();
-  $h('dmsg').textContent='You got '+giftName(g)+'! '+$h('dmsg').textContent;
-  const e=$h('dgifts').children[(D.n-1)%7];try{e.animate([{transform:'scale(1)'},{transform:'scale(1.35) rotate(-6deg)'},{transform:'scale(1)'}],{duration:420,easing:'ease-out'})}catch(_){}
+// the present comes up big. Nothing is paid until it is tapped open
+$h('dgo').onclick=()=>{if(!giftReady())return;initAudio();FX.page();const big=DAY().n%7===6;$h('dopic').src=big?'img/5c02119f2965.webp':'img/12541b7e3e28.webp';$h('dotap').textContent=big?'The big basket! Tap to open':'Tap to open!';$h('dowin').innerHTML='';$h('dopen').className='show'+(big?' big':'')};
+// pays today's gift, and says what was in it
+function takeGift(){
+  const D=DAY(),k=D.n%7,G=DGIFT[k].map(g=>g.slice());let card=null;
+  if(cardsGot()<DCARD.length){card=cardsGot();D.c=card+1}else{const s=G.find(g=>g[0]==='star');if(s)s[1]++;else G.push(['star',1])} // the box is empty: a star in its place
+  for(const[t,n]of G){if(t==='star')J.stars+=n;else if(t==='dbl')J.dbl=1;else if(t==='head'){J.gift=(J.gift||0)+1;if(!RP&&bst){bst.hammer++;bst.glove++;render();saveLvl()}}else J.inv[t]+=n}
+  D.d=today();D.n++;saveJ();paintDbl();return{k,G,card}}
+$h('dopic').onclick=()=>{
+  const o=$h('dopen');if(!giftReady()||!o.classList.contains('show')||o.classList.contains('open'))return;initAudio();const r=takeGift(),c=r.card,full=c!==null&&(c+1)%7===0;
+  $h('dowin').innerHTML='<div class="dhead">'+(r.k===6?'The big basket!':'Day '+(r.k+1)+' gift')+'</div>'+r.G.map(g=>'<div class="dchip">'+gico1(g)+(g[0]==='head'?tico('glove'):'')+'<b>'+giftSays(g)+'</b></div>').join('')+(c===null?'':'<div class="dnew">'+(full?'You finished “'+DSET[(c/7)|0]+'”!':'A new postcard from Grandpa\'s box')+'</div>'+pcHtml(c,true));
+  o.classList.add('open');FX.earn();buzz([40,30,80]);if(r.k===6)setTimeout(()=>FX.stars(3),350);$h('hstars').innerHTML=UI('star')+J.stars;$h('jst').textContent=J.stars;paintDaily();
 };
+function closeGift(){$h('dopen').className=''}
+$h('dook').onclick=()=>{FX.pick();closeGift()};$h('dopen').onclick=e=>{if(e.target.id==='dopen'&&!$h('dopen').classList.contains('open'))closeGift()};
+// the postcard album: tap one to read it
+let openCards=function(){
+  const n=cardsGot();$h('pcmsg').textContent=n===DCARD.length?'You have every postcard. Tap one to read it.':n?'Every daily gift brings a new one. Tap a postcard to read it.':'Every daily gift brings one of Grandpa\'s old postcards.';
+  $h('pclist').innerHTML=DSET.map((t,s)=>'<h4>'+t+'</h4><div class="pcrow">'+DCARD.slice(s*7,s*7+7).map((_,j)=>s*7+j<n?pcHtml(s*7+j):'<div class="pcard no"><span>?</span></div>').join('')+'</div>').join('');$h('pcards').classList.add('show')};
+$h('dcards').onclick=()=>{initAudio();FX.page();openCards()};$h('pcclose').onclick=()=>{FX.back();$h('pcards').classList.remove('show')};$h('pcards').onclick=e=>{if(e.target.id==='pcards')$h('pcclose').onclick()};
+$h('pclist').onclick=e=>{const c=e.target.closest('[data-c]');if(!c)return;FX.page();$h('pcbig').innerHTML=pcHtml(+c.dataset.c,true)+'<small>Tap to close</small>';$h('pcbig').classList.add('show')};
+$h('pcbig').onclick=()=>{FX.back();$h('pcbig').classList.remove('show')};
 $h('dplay').onclick=()=>{if(!puzzleOpen()||puzzleDone())return;initAudio();FX.pick();closeDaily();startReplay(puzzleLevel(),{daily:true,msg:'Daily puzzle! Win it to earn a tool.',after:openDaily})};
 // the first win of the day pays a tool (the one you have fewer of)
 function dailyWon(){if(puzzleDone())return false;DAY().pz=today();prize();saveJ();return true}
 // the main menu shows a dot while something is waiting, and opens the gift once a day by itself
 let dailySeen='';
 {const oh=openHome;openHome=function(){oh();paintDot();if(giftReady()&&J.story&&dailySeen!==today()&&!$h('story').classList.contains('show')){dailySeen=today();setTimeout(()=>{if($h('home').classList.contains('show')&&!document.querySelector('#set.show,#story.show,#games.show,#wmap.show,#help.show,#quilt.show'))openDaily()},600)}}}
-if($h('home').classList.contains('show'))openHome();
+paintDbl();if($h('home').classList.contains('show'))openHome();
+
+// ---- the sticker book: win a mini game, find a sticker. Sets of 8, never a double, and a bonus for each full set ----
+// J.stk: the stickers found (set*8 + place). J.stkb: sets whose bonus was collected. J.stkd: the day of the last sticker from the Games menu
+const STICK=[
+['Barnyard friends',[['img/24a1fbeda979.webp','Cow'],['img/251bf44e6682.webp','Pig'],['img/6665d682e503.webp','Sheep'],['img/b3d26535bb2e.webp','Horse'],['img/4b7fcefc48bc.webp','Goat'],['img/328144c594ce.webp','Donkey'],['img/d6a28facc000.webp','Hen'],['img/18f52439b345.webp','Rooster']]],
+['Little friends',[['img/31dcd64234e0.webp','Cat'],['img/cb900b97e8ea.webp','Dog'],['img/a4ea3fe035dc.webp','Duck'],['img/4ec9febcd018.webp','Goose'],['img/fc22021df225.webp','Chicks'],['img/bd30e73ac77e.webp','Rabbit'],['img/0cd736922b72.webp','Fox'],['img/2554665eaccc.webp','Turtle']]],
+['In bloom',[['img/be151ce84576.webp','Daffodil'],['img/d1db9953f9ee.webp','Daisy'],['img/9910559734e8.webp','Iris'],['img/0ee8d5cfb454.webp','Peony'],['img/1e4399503454.webp','Poppy'],['img/962714485597.webp','Tulip'],['img/ffab1cc36aec.webp','Sunflower'],['img/3f36bcb6a761.webp','Water lily']]],
+['From the oven',[['img/21ced4991b58.webp','Loaf'],['img/f5b188c52f57.webp','Sweet bun'],['img/0e87eba1bd5c.webp','Roll'],['img/0ae4d9eb451f.webp','Pretzel'],['img/c8a238c22dab.webp','Cookies'],['img/e70a0e6e338b.webp','Cake'],['img/d4f5cb56ccec.webp','Honey bread'],['img/05c0014f89fc.webp','Apple pie']]],
+['Harvest time',[['img/3cc94a2a5eb6.webp','Apple'],['img/6af61bc4f488.webp','Pumpkin'],['img/85a97d158c3a.webp','Wheat'],['img/1c5cc6e774ac.webp','Honey'],['img/8adf3c9c1192.webp','Cheese'],['img/d6429ad1f852.webp','Milk churn'],['img/51aa43d42296.webp','Flour'],['img/5c02119f2965.webp','Apple basket']]],
+['In the workshop',[['img/67420812b845.webp','Wrench'],['img/89174606c691.webp','Tire'],['img/f7e96616944c.webp','Wheel'],['img/34c5f667d074.webp','Engine'],['img/0dc37b50f2ae.webp','Fuel can'],['img/2041ba2443ca.webp','Spark plug'],['img/4bdbe6250bc9.webp','Lantern'],['img/30ba55f3b6db.webp','Key']]],
+['Around the yard',[['img/90fc0fbcf7bd.webp','Vase'],['img/edd2e5934eee.webp','Mug'],['img/1b9068d8878e.webp','Bottle'],['img/c8323dbc563b.webp','Bucket'],['img/dc437f7b1a7c.webp','Scarecrow'],['img/c8fdff723c47.webp','Well'],['img/7f4f9dbab9c0.webp','Beehive'],['img/dba3158c609c.webp','Wheelbarrow']]]];
+const STKN=STICK.length*8,STKBON=5,stkId=(s,i)=>s*8+i,stkOf=i=>STICK[i>>3][1][i&7],stkHas=()=>new Set(J.stk||[]),stkIn=s=>{const h=stkHas();return STICK[s][1].filter((_,i)=>h.has(stkId(s,i))).length};
+const stkReady=()=>STICK.some((_,s)=>stkIn(s)===8&&!(J.stkb||{})[s]),stkDot=()=>$h('hstick').classList.toggle('new',stkReady());
+// the next one: mostly from the first set that is not full, so a set fills up before the next begins
+function stkNext(){
+  const h=stkHas(),miss=s=>STICK[s][1].map((_,i)=>stkId(s,i)).filter(i=>!h.has(i)),S=STICK.map((_,s)=>s).filter(s=>miss(s).length),pick=a=>a[Math.random()*a.length|0];
+  return S.length?pick(miss(S.length>1&&Math.random()<.25?pick(S.slice(1)):S[0])):null}
+function giveSticker(quiet){
+  const i=stkNext();if(i===null)return null;(J.stk=J.stk||[]).push(i);saveJ();stkDot();if(quiet)return i;
+  const full=stkIn(i>>3)===8;setTimeout(()=>{const e=document.createElement('div');e.className='toolwin stkwin';e.innerHTML='<img class="tico" alt="" draggable="false" src="'+stkOf(i)[0]+'"> '+(full?'Set complete: '+STICK[i>>3][0]+'!':'New sticker: '+stkOf(i)[1]+'!');document.body.appendChild(e);setTimeout(()=>e.remove(),2700)},1000);return i}
+// every story mini game and daily puzzle already pays a tool through prize(): the sticker rides along
+const stkPrize0=prize;prize=function(){stkPrize0();giveSticker()};
+// a win in the Games menu finds one too, once a day
+function stkReplayWin(){if(J.stkd===today())return null;const i=giveSticker();if(i!==null){J.stkd=today();saveJ()}return i}
+// someone who already played gets one for each mini game they won before the book existed
+if(!J.stk){J.stk=[];const n=Math.min(STKN,Object.values(J.pz||{}).reduce((a,b)=>a+(+b||0),0)+(J.bn||0));for(let k=0;k<n;k++)giveSticker(true);saveJ()}
+// the book: stickers first, then Grandpa's postcards
+const stkHtml=(i,have)=>'<div class="stk'+(have?'':' no')+'"'+(have?' data-s="'+i+'"':'')+'><img alt="" draggable="false" src="'+stkOf(i)[0]+'"><b>'+(have?stkOf(i)[1]:'?')+'</b></div>';
+function paintBook(){
+  const h=stkHas(),n=cardsGot(),B=J.stkb||{};$h('pcmsg').textContent='Win mini games to find stickers. Every daily gift brings a postcard. Fill a page for a bonus!';
+  $h('pclist').innerHTML=STICK.map(([t,L],s)=>{const got=stkIn(s);return'<h4>'+t+'<i>'+got+' of 8</i></h4><div class="pcrow">'+L.map((_,i)=>stkHtml(stkId(s,i),h.has(stkId(s,i)))).join('')+'</div>'+(B[s]?'<div class="stbon ok"><span class="dok">✔</span> Bonus collected</div>':got===8?'<div class="bpbtn stbon" data-b="'+s+'">Collect '+STKBON+' stars and a tool</div>':'<div class="stbon">Fill this page for '+STKBON+' stars and a tool</div>')}).join('')+
+    '<h3 id="pchead">Grandpa\'s postcards</h3>'+DSET.map((t,s)=>'<h4>'+t+'<i>'+Math.max(0,Math.min(7,n-s*7))+' of 7</i></h4><div class="pcrow">'+DCARD.slice(s*7,s*7+7).map((_,j)=>s*7+j<n?pcHtml(s*7+j):'<div class="pcard no"><span>?</span></div>').join('')+'</div>').join('');stkDot()}
+function openBook(cards){paintBook();$h('pcards').classList.add('show');const b=$h('pcards').firstElementChild;b.scrollTop=cards?$h('pchead').offsetTop-b.offsetTop-10:0}
+openCards=()=>openBook(true);
+$h('hstick').onclick=()=>{initAudio();FX.page();openBook()};
+$h('pclist').addEventListener('click',e=>{
+  const b=e.target.closest('[data-b]'),t=e.target.closest('[data-s]');
+  if(b){const s=+b.dataset.b;if(stkIn(s)<8||(J.stkb||{})[s])return;(J.stkb=J.stkb||{})[s]=1;J.stars+=STKBON;stkPrize0();saveJ();FX.stars(3);buzz([40,30,80]);$h('hstars').innerHTML=UI('star')+J.stars;$h('jst').textContent=J.stars;const y=$h('pcards').firstElementChild.scrollTop;paintBook();$h('pcards').firstElementChild.scrollTop=y}
+  else if(t){FX.page();const o=stkOf(+t.dataset.s);$h('pcbig').innerHTML='<div class="stbig"><img alt="" draggable="false" src="'+o[0]+'"><b>'+o[1]+'</b><i>'+STICK[+t.dataset.s>>3][0]+'</i></div><small>Tap to close</small>';$h('pcbig').classList.add('show')}});
+{const oh=openHome;openHome=function(){oh();stkDot()}}stkDot();
 
 // ---- a living map: animals answer a tap, butterflies wander, birds and cloud shadows pass over ----
 // butterflies are scattered up the whole road, away from the level buttons
@@ -8845,12 +8959,12 @@ let FUN={},FG=null;try{FUN=JSON.parse(localStorage.getItem(FUNK)||'{}')||{}}catc
 if(!FUN._stack){delete FUN.sacks;FUN._stack=1}
 const funAdd=(k,f,n)=>{if(!FUNN[k])return;const o=FUN[k]=FUN[k]||{};o[f]=(o[f]||0)+(n||1);funSave()},funSave=()=>{try{localStorage.setItem(FUNK,JSON.stringify(FUN))}catch(e){}};
 // every game starts through SG. Plays from the tester menu are not counted, but can still get a thumb
-Object.keys(SG).forEach(k=>{const f=SG[k].f;if(!f)return;SG[k].f=function(n,test,bonus){FG=null;const own=!test||ARC;if(FUNN[k]&&(own||FUNTEST)){FG={k,at:Date.now(),f:0,own};if(own)funAdd(k,test?'r':'p')}return f.call(this,n,test,bonus)}});
+Object.keys(SG).forEach(k=>{const f=SG[k].f;if(!f)return;SG[k].f=function(n,test,bonus){FG=null;const own=!test||ARC;if(FUNN[k]&&(own||FUNTEST)){FG={k,at:Date.now(),f:0,own,rep:!!test&&ARC};if(own)funAdd(k,test?'r':'p')}return f.call(this,n,test,bonus)}});
 {const l=sLose;sLose=function(){if(FG){FG.f++;if(FG.own)funAdd(FG.k,'f')}return l.apply(this,arguments)}}
 const funWon=k=>{const s=({pipe:()=>Z,hammer:()=>T_,slide:()=>P,hunt:()=>Q,sort:()=>S}[k]||(()=>M))();return !!(s&&s.done&&!s.jam)};
 document.addEventListener('click',e=>{
   const b=e.target.closest&&e.target.closest('#pgo,#hgo,#mgo,#lgo,#sback,#gr');if(!b||!FG)return;
-  const g=FG,won=funWon(g.k);setTimeout(()=>{if(FG!==g||b.getClientRects().length)return;FG=null;const sec=Math.min(900,Math.max(1,Math.round((Date.now()-g.at)/1000)));if(g.own){funAdd(g.k,won?'w':'q');funAdd(g.k,'t',sec)}
+  const g=FG,won=funWon(g.k);setTimeout(()=>{if(FG!==g||b.getClientRects().length)return;FG=null;const sec=Math.min(900,Math.max(1,Math.round((Date.now()-g.at)/1000)));if(g.own){funAdd(g.k,won?'w':'q');funAdd(g.k,'t',sec)}if(won&&g.rep)stkReplayWin();
     // asked after winning or giving up; opening a game and leaving straight away is never asked about
     if(FUNTEST?won||g.f||sec>=5:(FUN[g.k]||{}).v===undefined&&(won||g.f))funAsk(g.k)},30)},true);
 {const ol=offerLater,b=$h('blat');b.onclick=()=>{const a=actNow();if(a&&J.later!==offerKey())funAdd(a[0],'s');ol()}}
@@ -8882,7 +8996,7 @@ $h('lback').onclick=()=>{initAudio();leaveLevel()};
 {const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');if(!RP){b.style.display='block';b.textContent='Main menu'}}}
 $h('lmap').onclick=()=>{if(RP){FX.back();endReplay(true)}else leaveLevel()};
 // windows from front to back, and the button that closes each one
-const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
+const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['pcbig',()=>$h('pcbig').onclick()],['pcards','pcclose'],['dopen',()=>{if($h('dopen').classList.contains('open'))$h('dook').onclick();else{FX.back();closeGift()}}],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
   ['hunt','hgo'],['pipe','pgo'],['sort','sback'],['ham','mgo'],['slide','lgo'],['mg','gr'],['askt','askok'],['first','fok'],['games','gback']];
 // a story page that is fading away no longer counts
 const seen=i=>{const e=$h(i);return (i!=='story'||e.classList.contains('show'))&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'};
