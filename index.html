@@ -739,6 +739,16 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 @media (prefers-reduced-motion:reduce){.wrap.fall::before{animation:none}}
 /* Book Two hedges fill their square like a hedge row */
 .cell.mud.hedge .thing{inset:-16% -14% -8% -14%}.cell.mud.hedge .thing img{object-fit:contain;filter:drop-shadow(0 2px 2px rgba(30,40,10,.45))}
+/* Book Two pond: a river runs across a row and carries pieces downstream after every move */
+#board .river{position:relative;z-index:0;margin:-3px -6px;border-radius:14px;pointer-events:none;background:linear-gradient(180deg,#2f8fd0,#1f6fb4 55%,#2a86c8);box-shadow:inset 0 3px 0 rgba(255,255,255,.25),inset 0 -3px 0 rgba(0,30,70,.3),0 0 0 3px #b9925a,0 0 0 6px #6f8f3a,0 4px 10px rgba(0,0,0,.35);overflow:hidden}
+#board .river i{position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40'%3E%3Cg fill='none' stroke='%23ffffff' stroke-linecap='round' stroke-width='2.2' opacity='.55'%3E%3Cpath d='M6 12 q8 -5 16 0 t16 0'/%3E%3Cpath d='M62 28 q8 -5 16 0 t16 0'/%3E%3Cpath d='M88 10 q6 -4 12 0'/%3E%3Cpath d='M30 32 q6 -4 12 0'/%3E%3C/g%3E%3Cg fill='%23ffffff' opacity='.5'%3E%3Ccircle cx='50' cy='16' r='1.4'/%3E%3Ccircle cx='104' cy='30' r='1.2'/%3E%3Ccircle cx='14' cy='26' r='1'/%3E%3C/g%3E%3C/svg%3E") 0 0/120px 100%,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M24 12 L34 20 L24 28' fill='none' stroke='%23dff4ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.55'/%3E%3C/svg%3E") 0 0/60px 100%;animation:rivR 3.2s linear infinite}
+#board .river.l i{animation-name:rivL}
+@keyframes rivR{to{background-position:120px 0,60px 0}}@keyframes rivL{to{background-position:-120px 0,-60px 0}}
+#board .cell.onriv{background:rgba(255,255,255,.08);box-shadow:none;z-index:1}
+#board .cell.onriv .p{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px) rotate(1.5deg)}}
+.rivchip{display:inline-block;width:72px;height:40px;border-radius:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='40'%3E%3Cpath d='M24 12 L34 20 L24 28' fill='none' stroke='%23dff4ff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round' opacity='.55'/%3E%3C/svg%3E") center/40px 100% no-repeat,linear-gradient(180deg,#2f8fd0,#1f6fb4);box-shadow:0 0 0 3px #b9925a}
+@media (prefers-reduced-motion:reduce){#board .river i,#board .cell.onriv .p{animation:none}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -964,7 +974,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='c8e32c0708';
+const VERSION='28bb61298f';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2826,14 +2836,14 @@ const MORE={
  129:{name:'Show and Tell',tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
  130:{name:'The Final Exam',sh:['diamond','hourglass'],hard:2,m:10,x:[24,29],f:[11],v:4,vg:2,k:4,a:'',o:[{k:'vine',n:4},{k:'lock',n:4},{k:'collect',t:29,n:14}]},
  // chapter 6: the fishing pond and dock, in summer
- 131:{name:'Early Bite',tip:'🐟 Match fish to collect them.',m:17,x:[30],f:[11],a:'q',o:[{k:'collect',t:30,n:26}]},
+ 131:{name:'Early Bite',tip:'🌊 The river carries pieces downstream after every move. Match fish to collect them!',rv:[[5,1]],m:14,x:[30],f:[11],a:'',o:[{k:'collect',t:30,n:26}]},
  132:{name:'Reeds',sh:['stairs','rooms'],tip:'🌿 Cut back the reeds before they spread.',m:13,x:[30],f:[11],v:7,vg:1,a:'',o:[{k:'vine',n:7},{k:'collect',t:30,n:16}]},
- 133:{name:'Muddy Bank',tip:'🟤 Match beside the mud to wash it away.',m:16,x:[30],f:[14],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:30,n:20}]},
+ 133:{name:'Muddy Bank',tip:'🌊 Wash the mud off the bank, and watch the river!',rv:[[2,-1]],m:14,x:[30],f:[14],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:30,n:20}]},
  134:{name:'Rocky Shore',tip:'🪨 Squeeze the pieces through the gap in the rocks!',m:18,x:[30],f:[11],o:[{k:'collect',t:30,n:24},{k:'make',t:3,n:4}],boards:FNL},
  135:{name:'Tackle Box',sh:['u','diamond'],tip:'🗝️ Match 3 keys anywhere to open a locked box.',m:16,x:[24,30],f:[11],k:5,a:'',o:[{k:'lock',n:5},{k:'collect',t:30,n:14}]},
  136:{name:'Crab Pots',sh:['hourglass','wells'],tip:'🧺 Bring the pots down and break the crates.',m:21,f:[30],c:5,a:'',o:[{k:'basket',n:3},{k:'crates',n:5}]},
  137:{name:'The Old Culvert',tip:'🧊 Break the ice plug and the pieces pour down the tunnel!',m:19,x:[30],f:[11],o:[{k:'wall',n:0},{k:'collect',t:30,n:22}],boards:TUN},
- 138:{name:'Picnic on the Dock',tip:'Fish and fresh bread for a picnic!',m:26,x:[30,26],f:[27],a:'tt',o:[{k:'collect',t:30,n:22},{k:'collect',t:26,n:22}]},
+ 138:{name:'Picnic on the Dock',tip:'🌊 Two streams meet by the dock. They flow opposite ways!',rv:[[3,1],[6,-1]],m:18,x:[30,26],f:[27],a:'',o:[{k:'collect',t:30,n:22},{k:'collect',t:26,n:22}]},
  139:{name:'Deep Water',hard:1,m:13,x:[30],f:[11],hi:5,a:'',mud:MUD2,o:[{k:'mud',n:9},{k:'ice',n:5},{k:'collect',t:30,n:14}]},
  140:{name:'Sunset Catch',sh:['rooms','u'],tip:'🐝 Bees came down to the water. Shoo them home!',m:15,x:[30],f:[27],sw:2,a:'',o:[{k:'bee',n:7},{k:'collect',t:30,n:16}]},
  // chapter 7: the dairy, in fall. fall:1 = falling leaves and pumpkins; sn with fall = leaf piles (snow rules, leafy look)
@@ -3327,6 +3337,39 @@ document.getElementById('blist').onclick=e=>{const b=e.target.closest('.br');if(
 document.getElementById('bsvg').onclick=e=>{const s=e.target.closest('.slot');if(s)buyPart(+s.dataset.i)};
 $h('cele').onclick=endCele;document.querySelectorAll('.bb').forEach(e=>e.querySelector('span').innerHTML=tico(e.dataset.b));$h('sbuy').onclick=()=>{initAudio();shopBuy()};$h('sno').onclick=()=>{$h('shop').classList.remove('show')};$h('lbreak').onclick=()=>{initAudio();loseLunch()};
 document.querySelectorAll('.bb').forEach(e=>e.onclick=()=>{initAudio();if(over||busy||falling)return;const k=e.dataset.b;if(TL[k]&&(k==='lunch'||J.inv[k]<=0)){if(boost)setBoost(null);openShop(k);return}if(bst[k]<=0){msg.textContent='No '+k+'s left this level.';return}setBoost(boost===k?null:k)});
+// ---- Book Two, the pond chapter: rivers ----
+// rv:[[row,dir],...] - a river runs across that row (dir 1 flows right, -1 left).
+// After every move, the pieces on the river drift one square downstream; the one at the end comes round to the start.
+// If the drift lines up a match, it is made, just like a falling cascade.
+let RIV=[],rvAt={l:null,m:0};
+const onRiver=k=>RIV.some(r=>r.ks.includes(k));
+function riverStart(L){
+  RIV=[];rvAt={l:lvl,m:moves};if(!L.rv)return;
+  for(const[y,d]of L.rv){const ks=[];for(let x=0;x<W;x++){const k=y*W+x;if(K[k]===0){ks.push(k);ICE[k]=0}}if(ks.length>2)RIV.push({y,d,ks})}
+}
+function riverDrift(){
+  let any=false;
+  for(const r of RIV){const ks=r.d>0?r.ks:[...r.ks].reverse(),v=ks.map(k=>g[k]),ic=ks.map(k=>ICE[k]);if(v.some(t=>t<=0))continue;
+    ks.forEach((k,i)=>{const j=(i-1+ks.length)%ks.length;g[k]=v[j];ICE[k]=ic[j]});any=true;r.moved=ks}
+  if(!any)return false;
+  render();
+  for(const r of RIV){if(!r.moved)continue;const ks=r.moved;ks.forEach((k,i)=>{const e=cells[k]&&cells[k].firstElementChild;if(!e||!e.animate)return;
+    if(i===0)e.animate([{transform:'scale(.4)',opacity:0},{transform:'none',opacity:1}],{duration:320,easing:'ease-out'});
+    else{const a=cells[ks[i-1]].getBoundingClientRect(),b=cells[k].getBoundingClientRect();e.animate([{transform:'translateX('+(a.left-b.left)+'px)'},{transform:'none'}],{duration:320,easing:'ease-in-out'})}});r.moved=null}
+  FX.pick();return true;
+}
+function riverDraw(){
+  if(!cells||!cells.length)return;board.querySelectorAll('.river').forEach(e=>{if(!RIV.some(r=>r.el===e))e.remove()});
+  for(const r of RIV){if(!r.el||!r.el.isConnected){const e=document.createElement('div');e.className='river '+(r.d>0?'r':'l');e.style.gridArea=(r.y+1)+'/1/span 1/span '+W;e.innerHTML='<i></i>';board.insertBefore(e,board.firstChild);r.el=e}}
+  cells.forEach((c,i)=>c.classList.toggle('onriv',onRiver(i)));
+}
+{const l0=loadBoard;loadBoard=function(){const r=l0.apply(this,arguments);try{riverStart(LEVELS[lvl])}catch(e){}return r}}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);try{riverDraw()}catch(e){}return r}}
+{const a0=afterMove;afterMove=function(){
+  if(rvAt.l!==lvl){rvAt={l:lvl,m:moves};if(LEVELS[lvl].rv&&!RIV.length)riverStart(LEVELS[lvl])}
+  if(RIV.length&&moves<rvAt.m&&!over){rvAt.m=moves;setTimeout(()=>{if(over||busy||falling){a0();return}if(riverDrift()){msg.textContent=msg.textContent||'🌊 The river carried the pieces along.';setTimeout(finishFall,340)}else a0()},420);return}
+  return a0.apply(this,arguments)}}
+
 // ---- settings ----
 function paintSet(){
   ['fx','music'].forEach(k=>{const v=Math.round(SET[k]*100);$h('r'+k).value=v;$h('r'+k).style.setProperty('--v',v+'%');$h('v'+k).textContent=v?v+'%':'Off'});
@@ -3360,6 +3403,7 @@ const FIRST={
   basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
   lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.'],
   bee:[()=>'<img alt="" src="'+THING.bee+'">','New! Bee swarms','A swarm holds on to a piece, so it cannot move. Make a match right beside it to shoo the bees home. After every move they fly to a new piece!'],
+  river:['<span class="rivchip"></span>','New! The river','After every move the river carries its pieces one square downstream. Watch the current: it can line up matches for you!'],
   hedge:[()=>'<img alt="" src="'+THING['hd2'+season(LEVELS[lvl])]+'">','New! Hedges','Pieces cannot fall past a hedge. Make a match right beside it to trim it, and again to clear it away.'],
   leaf:['<span class="leafchip"></span>','New! Leaf piles','Fall leaves cover a piece so it cannot move. Make a match right beside it to rake them off. Leave them too long and more leaves blow in!'],
   snow:['<span class="snowchip"></span>','New! Snow drifts','Snow covers a piece so it cannot move. Make a match right beside it to brush the snow off. Leave it too long and more snow falls!'],
@@ -3367,7 +3411,7 @@ const FIRST={
 };
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
-  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',hedge:blockName()==='hedge',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5)&&!LEVELS[lvl].fall,leaf:ICE.includes(5)&&!!LEVELS[lvl].fall,icl:ICL.length>0};
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',hedge:blockName()==='hedge',river:!!(LEVELS[lvl].rv&&RIV.length),wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5)&&!LEVELS[lvl].fall,leaf:ICE.includes(5)&&!!LEVELS[lvl].fall,icl:ICL.length>0};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
