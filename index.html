@@ -737,6 +737,8 @@ g.bgt.l1 circle{fill:#2f9e3f}g.bgt.l2 circle{fill:#1c78c8}g.bgt.l3 circle{fill:#
 #board .pkc{position:absolute;bottom:-38%;width:120%;height:auto;z-index:4;pointer-events:none;filter:drop-shadow(0 3px 3px rgba(60,30,10,.45))}
 #board .pkc.l{left:-62%}#board .pkc.r{right:-62%;transform:scaleX(-1)}
 @media (prefers-reduced-motion:reduce){.wrap.fall::before{animation:none}}
+/* Book Two hedges fill their square like a hedge row */
+.cell.mud.hedge .thing{inset:-16% -14% -8% -14%}.cell.mud.hedge .thing img{object-fit:contain;filter:drop-shadow(0 2px 2px rgba(30,40,10,.45))}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -962,7 +964,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='6ee3b5d4cc';
+const VERSION='c8e32c0708';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2330,6 +2332,7 @@ function layout(L,loose){
   const fed=Array(N).fill(false);for(let n=0;n<N;n++){if(K[n])continue;const u=n-W,x=n%W;fed[n]=u<0||K[u]===1||fed[u]||(K[u]===2&&((x>0&&fed[u-1])||(x<W-1&&fed[u+1])));if(!fed[n])return null}
   if(L.mud){const fl=Math.random()<.5;L.mud[R(L.mud.length)].forEach(h=>{for(let x=0;x<W;x++)if(h[x])for(let y=h[x];y<=Math.max(h[x],h[x-1]||0,h[x+1]||0);y++){ // steps are doubled up, or pieces would slip past the corner
     const k=(y+H-9)*W+(fl?W-1-x:x);/* mud rows were drawn for a board 9 tall: keep them the same distance from the bottom */if(K[k]===0){K[k]=6;KV[k]='mud'+(1+R(4))}}})}
+  if(L.hgs){const fl=Math.random()<.5;L.hgs[R(L.hgs.length)].forEach((row,y)=>[...row].forEach((c,x)=>{const k=y*W+(fl?W-1-x:x);if(c==='#'&&K[k]===0){K[k]=6;KV[k]='mud1'}}))} // hedge layouts: little maps, '#' is a hedge
   const cr=put(L.c||0,k=>(k/W|0)>0&&side(k).filter(q=>K[q]===3).length<2&&!side(k).some(q=>K[q]===2),k=>{K[k]=3});
   const hy=put(L.h||0,k=>(k/W|0)>0&&side(k).filter(q=>K[q]>1).length<2&&!side(k).some(q=>K[q]===5),k=>{K[k]=5;KV[k]='hay3'});if(hy<(L.h||0))return null;
   const vn=put(L.v||0,k=>(k/W|0)>1&&side(k).filter(q=>K[q]>1).length<2,k=>{K[k]=7;KV[k]='vine'});if(vn<(L.v||0))return null;
@@ -2337,7 +2340,7 @@ function layout(L,loose){
   if(cr<(L.c||0))return null;
   // ---- checks ----
   const open=[...K.keys()].filter(k=>K[k]===0),on=K.filter(v=>v!==1).length;if(open.length<on*(loose?.62:.66))return null;
-  if(L.mud){const F=fedBy(K,1);if(open.some(k=>!F[k]))return null}const way=k=>K[k]===0||K[k]===6;
+  if(L.mud||L.hgs){const F=fedBy(K,1);if(open.some(k=>!F[k]))return null}const way=k=>K[k]===0||K[k]===6;
   const seen=new Set([open[0]]),q=[open[0]];while(q.length)side(q.pop()).forEach(n=>{if(way(n)&&!seen.has(n)){seen.add(n);q.push(n)}});if(open.some(k=>!seen.has(k)))return null; // one playing area, all joined up
   if(open.some(k=>side(k).filter(n=>way(n)||(loose&&K[n]>2)).length<2))return null;                         // no dead ends
   if([...K.keys()].some(k=>K[k]>2&&side(k).filter(n=>K[n]===0).length<(loose>1||K[k]===6?1:2)))return null;        // everything breakable can be reached
@@ -2387,8 +2390,8 @@ function openHelp(){
 }
 // used by the very first drawing of the board, so these must load before it (file 24 starts the game)
 const BOULDER={tall:'img/9374f75e8bd1.webp',b5:'img/69e6388274c0.webp',b4:'img/2e12bcf99136.webp',b3:'img/042e51cd7758.webp'};
-const isWall=q=>K[q]===6&&KV[q][0]==='w',blockName=()=>KV.some(v=>v&&v.startsWith('wall'))?'ice':'mud';
-function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k+(BOULDER[a.k]?' bould':'');e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+(BOULDER[a.k]||SCENE[a.k])+'">';if(BOULDER[a.k]){const m=a.k==='tall'?[.125,.25/7]:[.25/a.k[1],.25/a.k[1]],t=a.full/a.h,i=e.firstChild.style;i.left=-m[0]*100+'%';i.width=(1+2*m[0])*100+'%';i.top=-m[1]*t*100+'%';i.height=(1+2*m[1])*t*100+'%';if(a.f)i.transform='scaleX(-1)';if(a.full>a.h)e.classList.add('cut')}a.e=e;board.appendChild(e)})}
+const isWall=q=>K[q]===6&&KV[q][0]==='w',blockName=()=>KV.some(v=>v&&v.startsWith('hd'))?'hedge':KV.some(v=>v&&v.startsWith('wall'))?'ice':'mud';
+function drawAreas(){drawnAR=AR;board.querySelectorAll('.area').forEach(e=>e.remove());AR.forEach(a=>{const e=document.createElement('div');e.className='area a-'+a.k+(BOULDER[a.k]?' bould':'');e.style.gridArea=(a.y+1)+'/'+(a.x+1)+'/span '+a.h+'/span '+a.w;e.innerHTML='<img alt="" draggable="false" src="'+((LEVELS[lvl].winter&&typeof BOULDER_SNOW!=='undefined'&&BOULDER_SNOW[a.k])||BOULDER[a.k]||SCENE[a.k])+'">';if(BOULDER[a.k]){const m=a.k==='tall'?[.125,.25/7]:[.25/a.k[1],.25/a.k[1]],t=a.full/a.h,i=e.firstChild.style;i.left=-m[0]*100+'%';i.width=(1+2*m[0])*100+'%';i.top=-m[1]*t*100+'%';i.height=(1+2*m[1])*t*100+'%';if(a.f)i.transform='scaleX(-1)';if(a.full>a.h)e.classList.add('cut')}a.e=e;board.appendChild(e)})}
 function render(pop){
   const U=off.some(v=>v>0)?STEP():0;
   if(AR!==drawnAR)drawAreas();const dryNow=dryCells(),exits=LEVELS[lvl].o.some(o=>o.k==='basket');
@@ -2633,6 +2636,36 @@ function beeTurn(){
   if(beeOut){beeOut=0}render();
 }
 
+// ---- Book Two: flowering hedges, and snowy boulders in winter ----
+// A hedge sits where mud would (level field hg:1 with a mud set). Pieces cannot fall past it.
+// The first match beside it trims it, the second clears it. It counts toward the level's 'mud' goal.
+// Its look follows the season: purple blossoms in spring and summer, turning leaves in fall, snow in winter.
+Object.assign(THING,{hd2p:'img/5d2c4945e456.webp',hd1p:'img/9c8346a6d40d.webp',hd2f:'img/2ef48bd9c7b0.webp',hd1f:'img/1a52115a2db9.webp',hd2w:'img/7f5ea405415e.webp',hd1w:'img/c0f1fe90f472.webp'});
+const BOULDER_SNOW={tall:'img/3f2f4295df71.webp',b5:'img/cad77bd9113b.webp',b4:'img/e15808156395.webp',b3:'img/47cf5600c5c5.webp'};
+const season=L=>L.fall?'f':L.winter?'w':'p';
+const isHedge=q=>K[q]===6&&KV[q]&&KV[q].startsWith('hd');
+function hedgeStart(L){if(!L.hg)return;const s=season(L);for(let k=0;k<N;k++)if(K[k]===6&&KV[k].startsWith('mud'))KV[k]='hd2'+s}
+function hitHedge(q,all){
+  const m=mid(q),s=KV[q][3],cols=s==='f'?['#c9431f','#e8762b','#8a5a2b','#3f7a2a']:s==='w'?['#ffffff','#e4f3ff','#3f7a2a','#2c5e22']:['#9b7fe0','#c8b6f5','#4fa03a','#2f7a26'];
+  const trim=KV[q][2]==='2'&&!all;
+  spray(m.x,m.y,trim?12:24,{k:'dot',cols,v:[70,trim?240:380],up:140,s:[3,trim?6:9],d:[.5,1],g:700});FX.pick();buzz(trim?12:25);
+  if(trim){KV[q]='hd1'+s;score+=15;floatTxt(q,'Snip!');return}
+  fxAdd({k:'ring',x:m.x,y:m.y,s:m.w*.8,w:7,c:cols[1],d:.4});floatTxt(q,'+50');score+=50;K[q]=0;g[q]=0;KV[q]='';
+  LEVELS[lvl].o.forEach((o,k)=>{if(o.k==='mud')prog[k]=(prog[k]||0)+1});
+}
+{const c0=clearMud;clearMud=function(q,all){if(isHedge(q)){hitHedge(q,all);return}return c0.apply(this,arguments)}}
+{const l0=loadBoard;loadBoard=function(){const r=l0.apply(this,arguments);try{hedgeStart(LEVELS[lvl])}catch(e){}return r}}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);try{if(cells&&cells.length)cells.forEach((c,i)=>c.classList.toggle('hedge',isHedge(i)))}catch(e){}return r}}
+// hedge layouts, rows top to bottom; a level with hgs picks one each play (mirrored half the time)
+const HEDGES={
+ beds:['.........','.........','.........','.........','.##...##.','.##...##.','.##...##.','.........','.........','.........'],
+ gate:['.........','.........','.........','.........','....#....','....#....','###.#.###','.........','.........','.........'],
+ maze:['.........','.........','.........','.###.....','...#.....','...#..###','......#..','......#..','.........','.........'],
+ bushes:['.........','.........','.........','.#..#..#.','.........','...#..#..','.........','.#..#..#.','.........','.........'],
+ arch:['.........','.........','.........','.........','.#######.','.#.....#.','.#.....#.','.........','.........','.........'],
+ terrace:['.........','.........','.........','.........','##.......','.##......','..##..##.','.......##','.........','.........']};
+const HGL=(...k)=>k.map(n=>HEDGES[n]);
+
 // ---- Book Two, chapters 1 and 2 (levels 81 to 100). Part of the story when B2 is on; always in the tester menu ----
 // levels without a boards list use the normal board maker, so their obstacles land in new places every time
 // Every level has a list of boards. A play picks one, never the same twice in a row, and half the time it is mirrored.
@@ -2787,7 +2820,7 @@ const MORE={
  123:{name:'Lunch Baskets',sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
  124:{name:'The Long Wall',m:18,x:[29],f:[11],o:[{k:'collect',t:29,n:24},{k:'make',t:3,n:4}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
  125:{name:'Desk Pile',sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
- 126:{name:'Puddle Jump',tip:'🟤 Match beside the mud to let pieces fall through.',m:16,x:[29],f:[28],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
+ 126:{name:'The Lilac Hedge',tip:'🌸 Match beside a hedge to trim it, and again to clear it.',m:22,x:[29],f:[28],a:'',hg:1,hgs:HGL('beds','arch','bushes','gate'),o:[{k:'mud',n:9},{k:'collect',t:29,n:20}]},
  127:{name:'Bees at Recess',sh:['wells','u'],tip:'🐝 Bees in the playground! Shoo them and bring the baskets down.',m:16,f:[29],sw:2,a:'',o:[{k:'bee',n:6},{k:'basket',n:2}]},
  128:{name:'Hailstorm',tip:'🧊 A summer hailstorm froze the path! Match a frozen piece to break its ice.',m:17,x:[29],f:[11],ic:6,o:[{k:'wall',n:0},{k:'ice',n:6},{k:'collect',t:29,n:16}],boards:BR},
  129:{name:'Show and Tell',tip:'Everyone brought something to show!',m:26,x:[29,28],f:[27],a:'tt',o:[{k:'collect',t:29,n:22},{k:'collect',t:28,n:20}]},
@@ -2810,13 +2843,13 @@ const MORE={
  144:{name:'Barn Door',fall:1,sh:['u','rooms'],tip:'Crates and vines block the barn door.',m:12,f:[31],c:6,v:4,vg:2,a:'',o:[{k:'crates',n:6},{k:'vine',n:4},{k:'make',t:3,n:5}]},
  145:{name:'Falling Leaves',fall:1,sh:['stairs','diamond'],tip:'🍂 Leaf piles everywhere! Rake them off and fill the churns.',m:13,x:[31],f:[11],sn:3,a:'',o:[{k:'snow',n:7},{k:'collect',t:31,n:16}]},
  146:{name:'Down to the Cellar',fall:1,m:19,f:[31],o:[{k:'basket',n:3},{k:'make',t:3,n:4}],boards:BOTH},
- 147:{name:'Cow Path',fall:1,tip:'Mud and leaves on the cow path.',m:17,x:[31],f:[11],sn:2,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'snow',n:5},{k:'collect',t:31,n:12}]},
+ 147:{name:'Hedgerow',fall:1,tip:'🍂 The old hedgerow is turning. Trim it back so the cows can get through.',hg:1,m:22,x:[31],f:[11],sn:2,a:'',hgs:HGL('maze','terrace','gate','arch'),o:[{k:'mud',n:9},{k:'snow',n:5},{k:'collect',t:31,n:12}]},
  148:{name:'Cheese and Bread',fall:1,tip:'Milk and bread for the whole valley!',m:25,x:[31,26],f:[27],a:'tt',o:[{k:'collect',t:31,n:22},{k:'collect',t:26,n:22}]},
  149:{name:'The Cold Cellar',fall:1,hard:1,m:19,x:[31],f:[11],h:2,o:[{k:'wall',n:0},{k:'hay',n:2},{k:'collect',t:31,n:16}],
   boards:[[2,3,3,7,0],[2,3,3,7,1],[3,3,3,7,0],[3,3,3,7,1],[2,4,2,7,0],[2,4,2,7,1]].map(([y,a,c,y2,r])=>join(bridge(y,a,c),{b:[[r,y2,4]],ice:[r?[y2,0,4]:[y2,4,8]]}))},
  150:{name:'The Key Nobody Uses',fall:1,sh:['hourglass','rooms'],tip:'🗝️ Six locked boxes. Match 3 keys to open the nearest one.',m:13,x:[24],f:[31],k:6,a:'',o:[{k:'lock',n:6},{k:'make',t:3,n:4}]},
  // chapter 8: the blank patch, in winter. New: snow drifts and icicles. No bees in winter
- 151:{name:'The Old Gate',winter:1,sh:['diamond','wells'],tip:'A locked gate, deep in snow.',m:11,x:[24],f:[28],k:5,sn:2,a:'',o:[{k:'lock',n:5},{k:'snow',n:5}]},
+ 151:{name:'The Old Gate',winter:1,tip:'A locked gate in a snowy hedge. Trim the hedge, then find the keys.',m:21,x:[24],f:[28],k:4,a:'',hg:1,hgs:HGL('gate','maze','beds','terrace'),o:[{k:'lock',n:4},{k:'mud',n:9}]},
  152:{name:'Snowed Under',winter:1,sh:['rooms','wells'],tip:'❄️ Snow on the blank patch! Match right beside it to brush it off.',m:12,f:[28],sn:3,a:'',o:[{k:'snow',n:8},{k:'make',t:3,n:5}]},
  153:{name:'Stone Wall',winter:1,tip:'🧊 Icicles! The number shows how many moves until one drips and freezes a piece.',m:12,f:[28],icl:2,c:4,o:[{k:'crates',n:4},{k:'make',t:3,n:6}],boards:BOTH},
  154:{name:"Mae's Journal",winter:1,hard:1,sh:['u','stairs'],tip:'❄️ The old boxes are snowed in. Brush off the snow, then find the keys.',m:10,x:[24],f:[28],k:5,sn:3,a:'',o:[{k:'lock',n:5},{k:'snow',n:9}]},
@@ -3135,7 +3168,7 @@ function afterMove(){setTimeout(()=>{
   if(!canMove())bigShuffle();else if(!mudMove())bigShuffle('Shuffled so you can reach the '+blockName()+'!','So you can reach the '+blockName());
   saveLvl();
 },700)}
-const tellDry=()=>{msg.textContent=(blockName()==='ice'?'Break the ice':'Clear the mud')+' above and pieces will fall in here.'};
+const tellDry=()=>{msg.textContent=(blockName()==='ice'?'Break the ice':blockName()==='hedge'?'Trim the hedge':'Clear the mud')+' above and pieces will fall in here.'};
 function mudMove(){
   if(!K.includes(6)||g.some(v=>isPU(v)))return true;const by=k=>side(k).some(q=>K[q]===6);
   for(let i=0;i<N;i++)for(const j of[i%W<W-1?i+1:-1,i+W<N?i+W:-1]){if(j<0||g[i]<1||g[j]<1||g[i]===g[j]||ICE[i]||ICE[j])continue;
@@ -3197,8 +3230,8 @@ function addSeed(D){
 const NM={1:['wrench','wrenches'],2:['tire','tires'],3:['wheel','wheels'],4:['engine','engines'],5:['tractor','tractors'],11:['seedling','seedlings'],12:['fuel can','fuel cans'],13:['spark plug','spark plugs'],14:['wheat bundle','wheat'],15:['board','boards'],16:['nail','nails'],17:['stone','stones'],18:['rope','ropes'],19:['pumpkin','pumpkins'],20:['apple','apples'],21:['pie','pies'],22:['lantern','lanterns'],23:['blanket','blankets'],24:['key','keys'],25:['flour sack','flour sacks'],26:['loaf','loaves'],27:['honey jar','honey jars'],28:['tin','tins'],29:['school bell','school bells'],30:['fish','fish'],31:['milk churn','milk churns'],32:['flower bunch','flowers']};
 function chip(o,p,few){
   const d=Math.min(p,o.n),ok=d>=o.n,one=o.n===1?0:1;
-  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'||o.k==='bee'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?'mud1':o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':o.k==='snow'?'<span class="'+(LEVELS[lvl].fall?'leafchip':'snowchip')+'"></span>':'🔁';
-  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?'Clear '+o.n+' mud':o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='bee'?'Shoo '+o.n+' swarm'+(one?'s':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':o.k==='snow'?(LEVELS[lvl].fall?'Rake '+o.n+' leaf pile'+(one?'s':''):'Clear '+o.n+' snow'):'Merge '+o.n+' times';
+  const ic=o.t?ITEMS[o.t]:o.k==='wall'?'<span class="cratechip"><img alt="" src="'+THING.wall2c+'"></span>':o.k==='mud'||o.k==='vine'||o.k==='lock'||o.k==='bee'?'<span class="cratechip"><img alt="" src="'+THING[o.k==='mud'?(LEVELS[lvl].hg?'hd2'+season(LEVELS[lvl]):'mud1'):o.k]+'"></span>':o.k==='basket'?ITEMS[BK]:o.k==='hay'?'<span class="cratechip"><img alt="" src="'+THING.hay3+'"></span>':o.k==='crates'?'<span class="cratechip">'+CRATE+'</span>':o.k==='ice'?'<span class="'+(LEVELS[lvl].ic?'icechip':'deepchip')+'"></span>':o.k==='snow'?'<span class="'+(LEVELS[lvl].fall?'leafchip':'snowchip')+'"></span>':'🔁';
+  const lb=o.k==='wall'?'Break '+o.n+' ice':o.k==='mud'?(LEVELS[lvl].hg?'Trim '+o.n+' hedge'+(one?'s':''):'Clear '+o.n+' mud'):o.k==='vine'?'Cut '+o.n+' vine'+(one?'s':''):o.k==='lock'?'Open '+o.n+' box'+(one?'es':''):o.k==='bee'?'Shoo '+o.n+' swarm'+(one?'s':''):o.k==='basket'?'Deliver '+o.n:o.k==='hay'?'Clear '+o.n+' hay stack'+(one?'s':''):o.k==='make'?'Make '+o.n+' '+NM[o.t][one]:o.k==='collect'?'Collect '+o.n+' '+NM[o.t][1]:o.k==='crates'?'Break '+o.n+' crate'+(one?'s':''):o.k==='ice'?'Break '+o.n+' ice':o.k==='snow'?(LEVELS[lvl].fall?'Rake '+o.n+' leaf pile'+(one?'s':''):'Clear '+o.n+' snow'):'Merge '+o.n+' times';
   const verb=lb.split(' ')[0],txt=few>2?verb:few===2&&lb.length>14?verb:lb;
   return '<div class="chip'+(ok?' ok':'')+'"><span class="ci">'+ic+'</span><div><small>'+txt+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}
 const need=(n,m)=>Math.ceil(m*(n===3?2:1)/10),starsFor=(mv,m)=>mv>=need(3,m)?3:mv>=need(2,m)?2:1;
@@ -3327,13 +3360,14 @@ const FIRST={
   basket:[()=>tile(BK),'Apple baskets','Clear the pieces under a basket so it drops to the glowing bottom row.'],
   lock:[()=>'<img alt="" src="'+THING.lock+'">','Locked boxes','Match 3 keys anywhere on the board to open the nearest box.'],
   bee:[()=>'<img alt="" src="'+THING.bee+'">','New! Bee swarms','A swarm holds on to a piece, so it cannot move. Make a match right beside it to shoo the bees home. After every move they fly to a new piece!'],
+  hedge:[()=>'<img alt="" src="'+THING['hd2'+season(LEVELS[lvl])]+'">','New! Hedges','Pieces cannot fall past a hedge. Make a match right beside it to trim it, and again to clear it away.'],
   leaf:['<span class="leafchip"></span>','New! Leaf piles','Fall leaves cover a piece so it cannot move. Make a match right beside it to rake them off. Leave them too long and more leaves blow in!'],
   snow:['<span class="snowchip"></span>','New! Snow drifts','Snow covers a piece so it cannot move. Make a match right beside it to brush the snow off. Leave it too long and more snow falls!'],
   icl:['<span class="iclchip"></span>','New! Icicles','The number counts down your moves. At 0 the icicle drips and freezes the top piece below it. Match that piece with two more like it to free it.']
 };
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show'))return;
-  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5)&&!LEVELS[lvl].fall,leaf:ICE.includes(5)&&!!LEVELS[lvl].fall,icl:ICL.length>0};
+  const has={ice:ICE.includes(2),rock:K.includes(2),crate:K.includes(3),dark:ICE.includes(3),hay:K.includes(5),mud:K.includes(6)&&blockName()==='mud',hedge:blockName()==='hedge',wall:blockName()==='ice',vine:K.includes(7),basket:g.includes(BK)||BQ>0,lock:K.includes(8),bee:ICE.includes(4),snow:ICE.includes(5)&&!LEVELS[lvl].fall,leaf:ICE.includes(5)&&!!LEVELS[lvl].fall,icl:ICL.length>0};
   J.seen=J.seen||{};const k=Object.keys(FIRST).find(k=>has[k]&&!J.seen[k]);if(!k)return;
   const c=FIRST[k];J.seen[k]=1;saveJ();$h('fpic').innerHTML=typeof c[0]==='function'?c[0]():c[0];$h('fname').textContent=c[1];$h('ftxt').textContent=c[2];$h('first').classList.add('show');FX.hint();
 }
