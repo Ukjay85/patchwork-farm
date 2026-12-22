@@ -1058,7 +1058,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='9e251202dc';
+const VERSION='a73017df7b';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3618,7 +3618,10 @@ $h('shome').onclick=()=>{closeSet();openHome()};
 $h('sredo').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to restart';return}closeSet();if(!over&&!busy&&!falling)$h('restart').onclick()};
 $h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem('mw-fun');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
 // phones only allow sound after a tap, and it should stop when the game is put away
-document.addEventListener('click',initAudio,true);
+// a swipe on the board is not a click, so lifting a finger anywhere counts too: otherwise a game that opens straight into a level stays silent
+['click','pointerup','touchend','keydown'].forEach(k=>document.addEventListener(k,initAudio,true));
+// some phones and the installed app allow sound before any touch: try once when the game opens, and if it is not allowed wait for the first touch as usual
+try{const C=window.AudioContext||window.webkitAudioContext,t=new C();setTimeout(()=>{if(t.state==='running'&&!AC){AC=t;initAudio()}else{try{t.close()}catch(e){}}},500)}catch(e){}
 document.addEventListener('visibilitychange',()=>{if(!AC)return;try{document.hidden?AC.suspend():AC.resume()}catch(e){}});
 // ---- comfort: first-time cards, and updates that arrive by themselves ----
 // the first time something new is on the board, a card shows how it works
@@ -3705,8 +3708,9 @@ const MD={hen:'img/d6a28facc000.webp',rooster:'img/18f52439b345.webp',chicks:'im
   tractor:'img/3fd6358e6f4d.webp',tires:'img/cd9cc4d8f445.webp',mill:'img/1ed107cb2107.webp',wheat:'img/396d119e1707.webp',scare:'img/dc437f7b1a7c.webp',barrow:'img/dba3158c609c.webp',pond:'img/0ebc9e6b3117.webp',bridge:'img/1b8a606b0b54.webp',pumpkins:'img/e4577e3904a0.webp',tree:'img/7f0274488139.webp',basket:'img/5c02119f2965.webp',sunflowers:'img/0fb0d9f9412c.webp',well:'img/c8fdff723c47.webp',bunting:'img/0e18642dd11c.webp',hive:'img/7f4f9dbab9c0.webp'};
 const MDAN='hen,chicks,cow,sheep,pig,duck,horse,goat,cat,dog,rabbit,goose,donkey,fox';
 const MDSZ={tree:86,mill:86,tractor:80,pond:80,well:76,bunting:80,scare:72,bridge:72,sunflowers:70,pumpkins:66,cow:64,horse:64,donkey:62,barrow:64,tires:58,hive:58,wheat:60,basket:54,chicks:50,rabbit:48,hen:50,duck:50,cat:50,fox:50};
-// no dog among the scenery: the dog on the trail is always your own, walking from level to level
-const MDSET=[['tractor','hen','tires','pig','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','goat','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey'],['basket','cat','wheat','well','hen','barrow','rabbit','sunflowers'],['hive','rabbit','tree','chicks','sunflowers','hive','goat'],['barrow','cat','basket','horse','well','sheep'],['tree','rabbit','bunting','goose','sunflowers','hen','cat'],['pond','duck','goose','bridge','pond','fox'],['cow','barrow','pumpkins','cow','goat','tree','cat'],['tree','rabbit','well','sheep','barrow','fox']];
+// your own animal (the farm buddy, who also walks the trail) never shows up as scenery too: another animal takes its place
+const MDSWAP={dog:'pig',cat:'rabbit',pig:'sheep',hen:'goose',chicks:'duck',cow:'horse',sheep:'goat',duck:'goose',horse:'cow',goat:'sheep',rabbit:'hen',goose:'duck',donkey:'horse',fox:'rabbit'},mapMine=()=>typeof BUD!=='undefined'&&BUD.who||'dog';
+const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey'],['basket','cat','wheat','well','hen','barrow','dog','sunflowers'],['hive','rabbit','tree','chicks','sunflowers','hive','goat'],['barrow','cat','basket','horse','well','dog'],['tree','rabbit','bunting','dog','sunflowers','hen','cat'],['pond','duck','goose','bridge','pond','fox'],['cow','barrow','pumpkins','cow','goat','tree','cat'],['tree','rabbit','well','sheep','barrow','fox']];
 // things on the road itself: a fallen log the dog hops over, or a brook with a little bridge (segment j runs from level j+1 to j+2)
 const TRAIL=(()=>{const t={};for(let j=0;j<MAPN-1;j++){if(j%10===9)continue;const r=j%10;if(r===2||(r===7&&(j/10|0)%2))t[j]=r===2&&(j/10|0)%2?'log2':'log';else if(r===5)t[j]='brook'}return t})();
 // a brook: wobbly banks, sand, deep water at the edges, glints and ripples, reeds and stones
@@ -3733,7 +3737,7 @@ function mapDeco(Wd,px){
   let h='',last='';const used={};
   for(let i=0;i<MAPN;i++){
     const x=mapX(i);if(Math.abs(x-50)<12)continue;
-    const b=i/10|0,set=MDSET[b];let k=set[(used[b]=(used[b]||0)+1)%set.length];if(i>=MAPN-3)k='bunting';if(k===last)continue;
+    const b=i/10|0,set=MDSET[b];let k=set[(used[b]=(used[b]||0)+1)%set.length];if(i>=MAPN-3)k='bunting';if(k===mapMine())k=MDSWAP[k]||'sheep';if(k===last)continue;
     const sz=MDSZ[k]||56,cx=Math.max(sz/2+9,Math.min(Wd-sz/2-9,(x>50?10+mapRnd(i)*9:81+mapRnd(i)*9)*Wd/100)),cy=mapY(i)+(mapRnd(i+200)-.5)*34;
     // never on a level button, the road, or a place banner
     let ok=cy-sz/2>MPT-50;
