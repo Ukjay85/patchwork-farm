@@ -1058,7 +1058,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='425aae4327';
+const VERSION='9e251202dc';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3705,7 +3705,8 @@ const MD={hen:'img/d6a28facc000.webp',rooster:'img/18f52439b345.webp',chicks:'im
   tractor:'img/3fd6358e6f4d.webp',tires:'img/cd9cc4d8f445.webp',mill:'img/1ed107cb2107.webp',wheat:'img/396d119e1707.webp',scare:'img/dc437f7b1a7c.webp',barrow:'img/dba3158c609c.webp',pond:'img/0ebc9e6b3117.webp',bridge:'img/1b8a606b0b54.webp',pumpkins:'img/e4577e3904a0.webp',tree:'img/7f0274488139.webp',basket:'img/5c02119f2965.webp',sunflowers:'img/0fb0d9f9412c.webp',well:'img/c8fdff723c47.webp',bunting:'img/0e18642dd11c.webp',hive:'img/7f4f9dbab9c0.webp'};
 const MDAN='hen,chicks,cow,sheep,pig,duck,horse,goat,cat,dog,rabbit,goose,donkey,fox';
 const MDSZ={tree:86,mill:86,tractor:80,pond:80,well:76,bunting:80,scare:72,bridge:72,sunflowers:70,pumpkins:66,cow:64,horse:64,donkey:62,barrow:64,tires:58,hive:58,wheat:60,basket:54,chicks:50,rabbit:48,hen:50,duck:50,cat:50,fox:50};
-const MDSET=[['tractor','hen','tires','dog','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','dog','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey'],['basket','cat','wheat','well','hen','barrow','dog','sunflowers'],['hive','rabbit','tree','chicks','sunflowers','hive','goat'],['barrow','cat','basket','horse','well','dog'],['tree','rabbit','bunting','dog','sunflowers','hen','cat'],['pond','duck','goose','bridge','pond','fox'],['cow','barrow','pumpkins','cow','goat','tree','cat'],['tree','rabbit','well','sheep','barrow','fox']];
+// no dog among the scenery: the dog on the trail is always your own, walking from level to level
+const MDSET=[['tractor','hen','tires','pig','chicks','cat','barrow'],['mill','goat','sunflowers','sheep','goose','well'],['wheat','rabbit','scare','chicks','wheat','donkey'],['cow','barrow','pig','horse','hen','cat','sheep'],['pond','duck','bridge','goose','fox','pond'],['pumpkins','rabbit','scare','pumpkins','donkey','sunflowers'],['tree','basket','hive','sheep','tree','fox'],['well','cat','goat','chicks','bunting','hen','sunflowers'],['mill','goose','pond','duck','wheat','sheep','donkey'],['basket','cat','wheat','well','hen','barrow','rabbit','sunflowers'],['hive','rabbit','tree','chicks','sunflowers','hive','goat'],['barrow','cat','basket','horse','well','sheep'],['tree','rabbit','bunting','goose','sunflowers','hen','cat'],['pond','duck','goose','bridge','pond','fox'],['cow','barrow','pumpkins','cow','goat','tree','cat'],['tree','rabbit','well','sheep','barrow','fox']];
 // things on the road itself: a fallen log the dog hops over, or a brook with a little bridge (segment j runs from level j+1 to j+2)
 const TRAIL=(()=>{const t={};for(let j=0;j<MAPN-1;j++){if(j%10===9)continue;const r=j%10;if(r===2||(r===7&&(j/10|0)%2))t[j]=r===2&&(j/10|0)%2?'log2':'log';else if(r===5)t[j]='brook'}return t})();
 // a brook: wobbly banks, sand, deep water at the edges, glints and ripples, reeds and stones
@@ -3996,9 +3997,12 @@ function budDraw(now){
   budPut(x,BUD.st,f,fr&&p<1?p:1);x.globalAlpha=1;BUD.f=f;
 }
 // the move that fits the moment: dancing after a win, worried when moves run low, resting otherwise
-function budWant(){return BUD.won?'dance':(over||(moves>0&&moves<=3))?'worry':'idle'}
-function budMood(){if(BUD.st==='cheer'&&!BUD.won)return;budSet(budWant())}
-function budCheer(){if(!SET.bud||BUD.won||BUD.st==='cheer'||budWant()!=='idle')return;budSet('cheer')}
+function budWant(){return BUD.won?'dance':(over||moves<=3)?'worry':'idle'}
+// a cheer is allowed to finish, but never over a lost level
+function budMood(){if(BUD.st==='cheer'&&!BUD.won&&!over)return;budSet(budWant())}
+function budCheer(tap){if(!SET.bud||BUD.won||BUD.st==='cheer'||budWant()!=='idle')return;budSet('cheer');budBark(tap?0:20000)}
+// a happy bark: always when you tap the buddy, now and then when it cheers by itself
+function budBark(gap){const t=performance.now();if(t-(BUD.bark||-1e9)<gap)return;BUD.bark=t;try{animalSound(BUD.who)}catch(e){}}
 const budShown=()=>SET.bud&&!document.hidden&&!$h('home').classList.contains('show');
 function budLoop(now){requestAnimationFrame(budLoop);if(budShown())budDraw(now)}
 // on the win screen the buddy steps in front of everything, so the win panel never covers it
@@ -4009,12 +4013,12 @@ function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
   document.querySelector('.boosts').prepend(b);budOn();budImg('idle');
   // the other moves load a moment later, so the first screen is not slowed down
   setTimeout(()=>{budImg('cheer');budImg('worry')},1500);setTimeout(()=>budImg('dance'),4000);
-  b.onclick=()=>budCheer();
+  b.onclick=()=>budCheer(1);
   // the level's own code says what is happening
   const r0=render;render=function(p){r0(p);budMood()};
   const m0=sMerge;sMerge=function(t,c,n,k){m0(t,c,n,k);if((n||3)>3||c>=2)budCheer()};
   // the win screen opening starts the dance, and closing it ends it
-  new MutationObserver(()=>{const w=$h('cele').classList.contains('show');if(w===BUD.won)return;BUD.won=w;budFront(w&&!!SET.bud);document.body.classList.toggle('budwin',w&&!!SET.bud);if(w&&SET.bud)msg.textContent=['We did it!','We did it! Two stars!','We did it! Three stars!'][(BUD.earn||1)-1]||'We did it!';budSet(budWant())}).observe($h('cele'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{const w=$h('cele').classList.contains('show');if(w===BUD.won)return;BUD.won=w;budFront(w&&!!SET.bud);document.body.classList.toggle('budwin',w&&!!SET.bud);if(w&&SET.bud)msg.textContent=['We did it!','We did it! Two stars!','We did it! Three stars!'][(BUD.earn||1)-1]||'We did it!';budSet(budWant());if(w&&SET.bud)budBark(0)}).observe($h('cele'),{attributes:true,attributeFilter:['class']});
   const c0=celebrate;celebrate=function(n,bonus,earn,got,note){BUD.earn=earn;c0(n,bonus,earn,got,note)};
   const p0=paintSet;paintSet=function(){p0();budOn()};
   requestAnimationFrame(budLoop);
