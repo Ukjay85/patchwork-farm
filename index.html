@@ -42,10 +42,10 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 .cell.ice::before{content:"";position:absolute;inset:1px;border-radius:12px;z-index:4;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) 220% 0/260% 100% no-repeat;animation:glint 3.6s ease-in-out infinite}
 @keyframes glint{0%,55%{background-position:220% 0}85%,100%{background-position:-120% 0}}
 .cell.ice3{background:linear-gradient(145deg,#8db4f5,#2b57b8);box-shadow:0 0 0 2px #1d3f92,0 0 12px 3px rgba(70,120,235,.9)}
-.cell.ice3 .p{filter:saturate(.85) brightness(1.08)}
+.cell.ice3 .p{filter:none}
 /* dark ice: the piece inside gets a crisp white line with a dark edge around it, so its shape reads through the ice */
 .cell.ice3 .ic{filter:brightness(1.15) drop-shadow(1.8px 0 0 #fff) drop-shadow(-1.8px 0 0 #fff) drop-shadow(0 1.8px 0 #fff) drop-shadow(0 -1.8px 0 #fff) drop-shadow(0 0 1px #071648) drop-shadow(0 0 1px #071648) drop-shadow(0 0 1.5px #071648)}
-.cell.ice3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.35' stop-color='%234f86dc' stop-opacity='.22'/%3E%3Cstop offset='.7' stop-color='%232a55b4' stop-opacity='.26'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='2'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.85'/%3E%3Cpath d='M13 35L27 19M20 42L41 18' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E")}
+.cell.ice3::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.3' stop-color='%234f86dc' stop-opacity='.04'/%3E%3Cstop offset='.72' stop-color='%232a55b4' stop-opacity='.05'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='1.500' opacity='.75'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.38'/%3E%3Cpath d='M9 18L16 10M10 25L13 21' stroke='%23fff' stroke-width='2.200' stroke-linecap='round' opacity='.55'/%3E%3C/svg%3E")}
 .cell.ice3.held{animation:nudge .35s ease}
 .deepchip{display:block;width:32px;height:34px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23b9d8ff' stop-opacity='.92'/%3E%3Cstop offset='.35' stop-color='%234f86dc' stop-opacity='.60'/%3E%3Cstop offset='.7' stop-color='%232a55b4' stop-opacity='.62'/%3E%3Cstop offset='1' stop-color='%237fa9f2' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 64L14 52L19 61L23 52H36L40 65L44 52L49 59L53 50Z' fill='%23a9c8ff' stroke='%231d3f92' stroke-width='1.400' stroke-linejoin='round'/%3E%3Crect x='1.500' y='1.500' width='57' height='54' rx='12' fill='url(%23a)' stroke='%231d3f92' stroke-width='3.500'/%3E%3Crect x='5' y='5' width='50' height='47' rx='9' fill='none' stroke='%23cfe2ff' stroke-width='2'/%3E%3Cpath d='M5 20Q7 6 21 5H32Q25 12 16 14Q10 17 5 27ZM55 36Q54 51 41 52H29Q37 47 44 45Q51 42 55 31Z' fill='%23e4efff' opacity='.85'/%3E%3Cpath d='M13 35L27 19M20 42L41 18' stroke='%23fff' stroke-width='3' stroke-linecap='round' opacity='.6'/%3E%3Cg transform='translate(47.500 12)'%3E%3Ccircle r='10.500' fill='%23152f74' stroke='%23fff' stroke-width='2.200'/%3E%3Cpath d='M0 -6.500V6.500M-5.600 -3.200L5.600 3.200M-5.600 3.200L5.600 -3.200' stroke='%23fff' stroke-width='2.600' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .icechip{display:block;width:32px;height:34px;margin:0 auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 65'%3E%3Cdefs%3E%3ClinearGradient id='a' x2='1' y2='1'%3E%3Cstop stop-color='%23fff' stop-opacity='.95'/%3E%3Cstop offset='.35' stop-color='%23cdeeff' stop-opacity='.62'/%3E%3Cstop offset='.7' stop-color='%238fd0fa' stop-opacity='.55'/%3E%3Cstop offset='1' stop-color='%23e8f8ff' stop-opacity='.9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M7 50L10 63L14 52L19 60L23 52H36L40 64L44 52L49 58L53 50Z' fill='%23dff5ff' stroke='%237cc3f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3Crect x='1.5' y='1.5' width='57' height='54' rx='12' fill='url(%23a)' stroke='%23fff' stroke-width='3'/%3E%3Crect x='3.6' y='3.6' width='52.8' height='49.8' rx='10' fill='none' stroke='%236fbdf0' stroke-width='1.5'/%3E%3Cpath d='M3 17Q5 4 19 3H31Q24 10 15 12Q8 15 3 25ZM57 38Q56 53 42 54H28Q37 49 45 47Q53 44 57 32Z' fill='%23fff' opacity='.93'/%3E%3Cpath d='M12 34L26 18M18 41L39 17' stroke='%23fff' stroke-width='3.4' stroke-linecap='round' opacity='.75'/%3E%3Cg transform='translate(48.5 11.5)'%3E%3Ccircle r='9.5' fill='%231f7fd1' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M0 -6V6M-5.2 -3L5.2 3M-5.2 3L5.2 -3M-2 -5L0 -3L2 -5M-2 5L0 3L2 5' stroke='%23fff' stroke-width='1.7' stroke-linecap='round' fill='none'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat,linear-gradient(145deg,#8cc0ff,#2f6fd6) center 1px/28px 28px no-repeat;border-radius:9px}
@@ -606,7 +606,7 @@ img.emo{width:1.3em;height:1.3em;vertical-align:-.3em;margin:0 .06em;object-fit:
 /* board is 9 wide by 10 tall: on a short screen it narrows a little so everything still fits without scrolling */
 #board{align-self:center;width:min(calc(100% + 20px),calc((100dvh - 410px)*.9));margin-left:0;margin-right:0}
 @media (max-height:720px){#board{width:min(calc(100% + 20px),calc((100dvh - 260px)*.9))}}
-@media (max-height:640px){#board{width:min(calc(100% + 20px),calc((100dvh - 226px)*.9))}}
+@media (max-height:640px){#board{width:min(calc(100% + 20px),calc((100dvh - 256px)*.9))}}
 
 /* a tapped animal: its head is a second copy of the picture, laid exactly over the first */
 .mhead{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:50% 92%;pointer-events:none}
@@ -813,6 +813,22 @@ body.dbl2 #jst:after{content:" ×2";color:#ffd23c;font-weight:900}
 .stbon{margin-top:9px;font:700 14px/1.3 system-ui,sans-serif;color:rgba(255,233,184,.8)}.stbon.ok{color:#cfe8a8}.stbon .dok{width:20px;height:20px;font-size:13px;line-height:20px}.bpbtn.stbon{color:#fff;font-size:17px;animation:dgn 1.2s ease-in-out infinite}
 .stbig{text-align:center;animation:bpop .4s cubic-bezier(.2,1.4,.4,1) both}.stbig img{display:block;width:min(62vw,230px);margin:0 auto 14px;filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px rgba(0,0,0,.5))}.stbig b{display:block;font:900 28px/1.1 "Arial Rounded MT Bold",ui-rounded,"Baloo 2",system-ui,sans-serif;color:#ffe9b8}.stbig i{display:block;margin-top:5px;font:700 15px system-ui,sans-serif;color:rgba(255,233,184,.75);font-style:normal}
 
+/* ---- the farm buddy: sits left of the tools, and the hint becomes its speech bubble ---- */
+#bud{display:none}
+body.bud #bud{display:block;flex:none;position:relative;width:60px;height:62px;margin:0 2px 0 -8px;align-self:flex-end;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
+#budc{display:none}body.bud #budc{display:block;position:absolute;left:50%;bottom:-4px;height:122px;aspect-ratio:var(--ar,.69);transform:translateX(-50%);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));pointer-events:none}
+body.bud .boosts{gap:9px;align-items:flex-end}
+body.bud .boosts .bb{width:54px;height:54px;font-size:30px}
+body.bud .boosts .bb,body.bud #ask,body.bud #tiers{transition:opacity .4s}
+body.bud #msg{align-self:flex-start;position:relative;margin:8px 0 0 60px;max-width:calc(100% - 74px);min-height:0;box-sizing:border-box;background:#fff6e0;color:#5a3418;text-shadow:none;border-radius:14px;padding:7px 12px;font-size:14px;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+body.bud #msg:empty{visibility:hidden;min-height:34px}
+body.bud #msg::after{content:"";position:absolute;left:-2px;bottom:-9px;border:9px solid transparent;border-top-color:#fff6e0;border-left-color:#fff6e0;border-radius:3px;transform:rotate(-8deg)}
+body.bud #budc.front{position:fixed;z-index:15}body.budwin #budc{transform:translateX(-38%) scale(1.75)}
+body.budwin .boosts .bb,body.budwin #ask,body.budwin #tiers{opacity:.22}
+body.budwin #msg{margin-left:138px;max-width:calc(100% - 146px)}
+@media (max-height:720px){body.bud #bud{width:52px;height:50px}body.bud #budc{height:100px}body.bud .boosts .bb{width:48px;height:48px;font-size:26px}body.bud #msg{font-size:12.5px;padding:4px 10px;margin:3px 0 0 50px;line-height:1.2}body.bud #msg:empty{min-height:24px}body.budwin #msg{margin-left:118px}}
+@media (max-width:340px){body.bud .boosts{gap:6px}body.bud #bud{width:44px}body.bud .boosts .bb{width:44px;height:44px;font-size:24px}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -833,6 +849,7 @@ body.dbl2 #jst:after{content:" ×2";color:#ffd23c;font-weight:900}
 <div class="srow vol"><span class="sn"><img class="ui" alt="" draggable="false" src="img/f41c7acb5dcd.webp">Music</span><span class="sv" id="vmusic"></span><input type="range" id="rmusic" min="0" max="100" step="5" aria-label="Music volume"></div>
 <div class="srow" id="rowvib"><span class="sn">📳 Vibration</span><button class="tog" role="switch" data-s="vib" aria-label="Vibration"></button></div>
 <div class="srow"><span class="sn"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hints<small>Pulse a match when you pause</small></span><button class="tog" role="switch" data-s="hints" aria-label="Hints"></button></div>
+<div class="srow"><span class="sn"><img class="ui" alt="" draggable="false" src="img/cb900b97e8ea.webp">Farm buddy<small>A friend beside the board</small></span><button class="tog" role="switch" data-s="bud" aria-label="Farm buddy"></button></div>
 <div class="srow"><span class="sn">💥 Screen shake</span><button class="tog" role="switch" data-s="shake" aria-label="Screen shake"></button></div>
 <div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
@@ -1041,7 +1058,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='491c8f53cd';
+const VERSION='425aae4327';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3942,6 +3959,66 @@ $h('pclist').addEventListener('click',e=>{
   if(b){const s=+b.dataset.b;if(stkIn(s)<8||(J.stkb||{})[s])return;(J.stkb=J.stkb||{})[s]=1;J.stars+=STKBON;stkPrize0();saveJ();FX.stars(3);buzz([40,30,80]);$h('hstars').innerHTML=UI('star')+J.stars;$h('jst').textContent=J.stars;const y=$h('pcards').firstElementChild.scrollTop;paintBook();$h('pcards').firstElementChild.scrollTop=y}
   else if(t){FX.page();const o=stkOf(+t.dataset.s);$h('pcbig').innerHTML='<div class="stbig"><img alt="" draggable="false" src="'+o[0]+'"><b>'+o[1]+'</b><i>'+STICK[+t.dataset.s>>3][0]+'</i></div><small>Tap to close</small>';$h('pcbig').classList.add('show')}});
 {const oh=openHome;openHome=function(){oh();stkDot()}}stkDot();
+
+// ---- the farm buddy: an animal that sits beside the tools, gives the hints and reacts to how the level is going ----
+// Each move is a sheet of frames (12 across) played at 24 a second. Every move starts and ends in the same sitting pose.
+const BUDFPS=24,BUDCOLS=12,BUDS={dog:{idle:['img/4c27de92164a.webp',96,1],cheer:['img/fee1762b7e63.webp',72,0],worry:['img/1f84d9bcc7bf.webp',96,1],dance:['img/5141de66cdea.webp',120,1],calm:['img/1f84d9bcc7bf.webp',96,0]}};
+// the worried move: it starts happy, turns worried, and ends happy again, so while moves stay low only the worried middle plays, back and forth
+const BUDW=[30,66,68];
+const BUD={who:'dog',st:'idle',t0:0,f:-1,img:{},from:null,box:null,cv:null,won:false};
+if(SET.bud===undefined)SET.bud=1;
+function budImg(k){const B=BUD.img;if(!B[k]){const i=B[k]=new Image();i.onload=()=>{i.ok=1;if(k==='idle'){budSize();budDraw(performance.now())}};i.src=BUDS[BUD.who][k][0]}return B[k]}
+function budSize(){const i=BUD.img.idle,n=BUDS[BUD.who].idle[1];if(!i||!i.ok)return;BUD.box.style.setProperty('--ar',(i.naturalWidth/BUDCOLS)/(i.naturalHeight/Math.ceil(n/BUDCOLS)))}
+// which frame of a move is showing at a given time; a move that plays once reports when it is over
+function budFrame(k,now){const n=BUDS[BUD.who][k][1];let f=Math.floor((now-BUD.t0)*BUDFPS/1000);
+  if(k==='worry'){const a=BUDW[0],b=BUDW[1],d=b-a;if(f<b)return f;const m=(f-b)%(2*d);return m<d?b-m:a+m-d}
+  if(k==='calm')f+=BUDW[2];
+  return BUDS[BUD.who][k][2]?f%n:f>=n?-1:f}
+function budSet(k,now){
+  if(BUD.st===k)return;now=now||performance.now();
+  // worry ends by playing its own way back to the happy pose
+  if(BUD.st==='worry'&&k==='idle')k='calm';if(BUD.st==='calm'&&k==='idle')return;
+  // a soft blend over the change, so a move never snaps into the next one
+  if(BUD.f>=0)BUD.from={k:BUD.st,f:BUD.f,t:now};
+  BUD.st=k;BUD.t0=now;BUD.f=-1;budImg(k);
+}
+function budPut(x,k,f,a){const i=BUD.img[k];if(!i||!i.ok)return false;const n=BUDS[BUD.who][k][1],w=i.naturalWidth/BUDCOLS,h=i.naturalHeight/Math.ceil(n/BUDCOLS),c=BUD.cv;x.globalAlpha=a;x.drawImage(i,(f%BUDCOLS)*w,(f/BUDCOLS|0)*h,w,h,0,0,c.width,c.height);return true}
+function budDraw(now){
+  let f=budFrame(BUD.st,now);
+  if(f<0){BUD.st=budWant();BUD.t0=now;BUD.from=null;budImg(BUD.st);f=0}
+  const fr=BUD.from,p=fr?Math.min(1,(now-fr.t)/160):1;if(fr&&p>=1)BUD.from=null;
+  if(f===BUD.f&&!fr)return;
+  const i=BUD.img[BUD.st];if(!i||!i.ok){return}
+  const c=BUD.cv,n=BUDS[BUD.who][BUD.st][1],w=Math.round(i.naturalWidth/BUDCOLS),h=Math.round(i.naturalHeight/Math.ceil(n/BUDCOLS));
+  if(c.width!==w||c.height!==h){c.width=w;c.height=h}
+  const x=c.getContext('2d');x.clearRect(0,0,w,h);
+  if(fr&&p<1)budPut(x,fr.k,fr.f,1-p);
+  budPut(x,BUD.st,f,fr&&p<1?p:1);x.globalAlpha=1;BUD.f=f;
+}
+// the move that fits the moment: dancing after a win, worried when moves run low, resting otherwise
+function budWant(){return BUD.won?'dance':(over||(moves>0&&moves<=3))?'worry':'idle'}
+function budMood(){if(BUD.st==='cheer'&&!BUD.won)return;budSet(budWant())}
+function budCheer(){if(!SET.bud||BUD.won||BUD.st==='cheer'||budWant()!=='idle')return;budSet('cheer')}
+const budShown=()=>SET.bud&&!document.hidden&&!$h('home').classList.contains('show');
+function budLoop(now){requestAnimationFrame(budLoop);if(budShown())budDraw(now)}
+// on the win screen the buddy steps in front of everything, so the win panel never covers it
+function budFront(on){const c=BUD.cv,b=BUD.box;if(on){const r=b.getBoundingClientRect();c.style.left=r.left+r.width/2+'px';c.style.bottom=innerHeight-r.bottom-4+'px';c.classList.add('front');document.body.appendChild(c);c.getBoundingClientRect()}else if(c.parentNode!==b){c.classList.remove('front');c.style.left=c.style.bottom='';b.appendChild(c)}}
+function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
+(()=>{
+  const b=BUD.box=document.createElement('div');b.id='bud';b.setAttribute('aria-hidden','true');const c=BUD.cv=document.createElement('canvas');c.id='budc';c.width=c.height=2;b.appendChild(c);
+  document.querySelector('.boosts').prepend(b);budOn();budImg('idle');
+  // the other moves load a moment later, so the first screen is not slowed down
+  setTimeout(()=>{budImg('cheer');budImg('worry')},1500);setTimeout(()=>budImg('dance'),4000);
+  b.onclick=()=>budCheer();
+  // the level's own code says what is happening
+  const r0=render;render=function(p){r0(p);budMood()};
+  const m0=sMerge;sMerge=function(t,c,n,k){m0(t,c,n,k);if((n||3)>3||c>=2)budCheer()};
+  // the win screen opening starts the dance, and closing it ends it
+  new MutationObserver(()=>{const w=$h('cele').classList.contains('show');if(w===BUD.won)return;BUD.won=w;budFront(w&&!!SET.bud);document.body.classList.toggle('budwin',w&&!!SET.bud);if(w&&SET.bud)msg.textContent=['We did it!','We did it! Two stars!','We did it! Three stars!'][(BUD.earn||1)-1]||'We did it!';budSet(budWant())}).observe($h('cele'),{attributes:true,attributeFilter:['class']});
+  const c0=celebrate;celebrate=function(n,bonus,earn,got,note){BUD.earn=earn;c0(n,bonus,earn,got,note)};
+  const p0=paintSet;paintSet=function(){p0();budOn()};
+  requestAnimationFrame(budLoop);
+})();
 
 // ---- a living map: animals answer a tap, butterflies wander, birds and cloud shadows pass over ----
 // butterflies are scattered up the whole road, away from the level buttons
