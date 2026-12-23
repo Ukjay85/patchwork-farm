@@ -816,17 +816,17 @@ body.dbl2 #jst:after{content:" ×2";color:#ffd23c;font-weight:900}
 /* ---- the farm buddy: sits left of the tools, and the hint becomes its speech bubble ---- */
 #bud{display:none}
 body.bud #bud{display:block;flex:none;position:relative;width:60px;height:62px;margin:0 2px 0 -8px;align-self:flex-end;cursor:pointer;z-index:2;-webkit-tap-highlight-color:transparent}
-#budc{display:none}body.bud #budc{display:block;position:absolute;left:50%;bottom:-4px;height:122px;aspect-ratio:var(--ar,.69);transform:translateX(-50%);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));pointer-events:none}
+#budc{display:none}body.bud #budc{display:block;position:absolute;left:50%;bottom:-4px;height:calc(122px*var(--bs,1));aspect-ratio:var(--ar,.69);transform:translateX(calc(-50% + var(--bx,0px)));transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.4,.5,1);filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));pointer-events:none}
 body.bud .boosts{gap:9px;align-items:flex-end}
 body.bud .boosts .bb{width:54px;height:54px;font-size:30px}
 body.bud .boosts .bb,body.bud #ask,body.bud #tiers{transition:opacity .4s}
 body.bud #msg{align-self:flex-start;position:relative;margin:8px 0 0 60px;max-width:calc(100% - 74px);min-height:0;box-sizing:border-box;background:#fff6e0;color:#5a3418;text-shadow:none;border-radius:14px;padding:7px 12px;font-size:14px;text-align:left;box-shadow:0 3px 8px rgba(0,0,0,.4)}
 body.bud #msg:empty{visibility:hidden;min-height:34px}
 body.bud #msg::after{content:"";position:absolute;left:-2px;bottom:-9px;border:9px solid transparent;border-top-color:#fff6e0;border-left-color:#fff6e0;border-radius:3px;transform:rotate(-8deg)}
-body.bud #budc.front{position:fixed;z-index:15}body.budwin #budc{transform:translateX(-38%) scale(1.75)}
+body.bud #budc.front{position:fixed;z-index:15}body.budwin #budc{transform:translateX(calc(-38% + var(--bx,0px))) scale(1.75)}
 body.budwin .boosts .bb,body.budwin #ask,body.budwin #tiers{opacity:.22}
 body.budwin #msg{margin-left:138px;max-width:calc(100% - 146px)}
-@media (max-height:720px){body.bud #bud{width:52px;height:50px}body.bud #budc{height:100px}body.bud .boosts .bb{width:48px;height:48px;font-size:26px}body.bud #msg{font-size:12.5px;padding:4px 10px;margin:3px 0 0 50px;line-height:1.2}body.bud #msg:empty{min-height:24px}body.budwin #msg{margin-left:118px}}
+@media (max-height:720px){body.bud #bud{width:52px;height:50px}body.bud #budc{height:calc(100px*var(--bs,1))}body.bud .boosts .bb{width:48px;height:48px;font-size:26px}body.bud #msg{font-size:12.5px;padding:4px 10px;margin:3px 0 0 50px;line-height:1.2}body.bud #msg:empty{min-height:24px}body.budwin #msg{margin-left:118px}}
 @media (max-width:340px){body.bud .boosts{gap:6px}body.bud #bud{width:44px}body.bud .boosts .bb{width:44px;height:44px;font-size:24px}}
 
 </style>
@@ -1058,7 +1058,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='a73017df7b';
+const VERSION='5be77f2fa0';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1891,7 +1891,7 @@ function skipToBakery(){CH.slice(0,10).forEach((c,a)=>c.parts.forEach((_,k)=>J.b
 const VSKIP=[100,110,120,130,140,150,155];
 function skipToValley(k){const c=11+k;CH.forEach((C,a)=>C.parts.forEach((_,i)=>{if(a<c)J.built[a+'-'+i]=1;else delete J.built[a+'-'+i]}));J.due=null;J.hal=J.rosa=1;J.met={};for(let i=11;i<c;i++)J.met[i]=1;J.pz=J.pz||{};J.pz[9]=J.pz[10]=4;J.ch=c;J.bonus=VSKIP[k];goLevel(VSKIP[k]);J.won=VSKIP[k];saveJ();busy=true;openBuild()}
 function openTester(){
-  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery],...VALLEY.map((C,k)=>[C.icon+' Book Two: skip to level '+(VSKIP[k]+1)+', '+C.name,()=>skipToValley(k)])]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],...Object.keys(LGAME).filter(n=>SG[LGAME[n][0]]).map(n=>['🎮 Book Two after level '+n+': '+LGN[LGAME[n][0]][1],()=>SG[LGAME[n][0]].f(LGAME[n][1],true)]),['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100,...Object.keys(LGAME).map(Number)]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
+  const L=[...['chores','hens','fish','box','flies','pins','dance','sling','pie','derby'].map((k,i)=>['🆕 '+(i+1)+'. '+SG[k].t,()=>SG[k].f(0,true)]),...(B2?[['📗 Go back to my Book One game',()=>bookTwo(false)],['📘 Book Two: skip to level 81 and the mill',skipToMill],['📙 Book Two: skip to level 91 and the bakery',skipToBakery],...VALLEY.map((C,k)=>[C.icon+' Book Two: skip to level '+(VSKIP[k]+1)+', '+C.name,()=>skipToValley(k)])]:[['📘 Play Book Two as a story (Book One is kept safe)',()=>bookTwo(true)]]),...[1,2,3].map(n=>['Level complete: '+n+' star'+(n>1?'s':''),()=>{if(!busy){J.stars+=n;celebrate(lvlNo,0,n)}}]),...Object.keys(BUDS).map(k=>['🐾 Farm buddy: '+BUDNAME[k]+(BUD.who===k?' (now)':''),()=>budPick(k)]),['Give me 5 of each tool',()=>{J.inv.broom+=5;J.inv.lunch+=5;saveJ();render()}],['Next day: daily gift and puzzle again',()=>{J.day={n:(J.day||{}).n||0};saveJ();openHome();openDaily()}],['Give me 20 stars',()=>{J.stars+=20;saveJ();render();if(document.getElementById('build').classList.contains('show'))renderBuild()}],...Object.keys(TRIALS).map(n=>[(TRIALS[n].boards?'🧊':'🌾')+' Book Two level '+n+': '+TRIALS[n].name,()=>playTrial(+n)]),['🌊 Book Two: fix the old mill',()=>openMill()],['🥖 Book Two: fix the bakery (new)',()=>openTry(BAKERY)],['📜 Book Two: the flour sack stamp',()=>SG.sacks.f(0,true)],...[0,1].map(k=>['🥖 Book Two: '+(k?'the big oven':'Rosa\'s little oven'),()=>SG.oven.f(k,true)]),['📜 Book Two: the smudged recipe',()=>SG.recipe.f(0,true)],...Object.keys(LGAME).filter(n=>SG[LGAME[n][0]]).map(n=>['🎮 Book Two after level '+n+': '+LGN[LGAME[n][0]][1],()=>SG[LGAME[n][0]].f(LGAME[n][1],true)]),['🥨 Book Two: the bakery counter',()=>SG.orders.f(2,true)],...[0,1].map(k=>['🌊 Book Two: the water wheel '+(k+1)+(k?' (harder)':''),()=>SG.wheel.f(k,true)]),['Play the whole story',()=>{chEnd=false;book=TALE.map((_,i)=>i);showPage(0)}],['Open the repair screen',()=>{busy=true;openBuild()}],...CH.map((c,k)=>['Jump to: '+c.name,()=>jumpTo(k)]),...[1,11,21,31,35,40,41,45,50,51,55,60,61,65,70,71,75,80,...(B2?[81,83,85,88,90,91,95,99,100,...Object.keys(LGAME).map(Number)]:[])].map(n=>['Go to level '+n,()=>goLevel(n)]),['Next level',()=>goLevel(lvlNo+1)],...[['bridge',0],['bridge',1],['bridge',2],['hammer',3],['map',0],['plant',0],['plant',1],['plant',2],['pipe',4],['code',0],['catch',0],['catch',1],['lock',0],['hunt',5],['chest',0],['orders',0],['orders',1],['booth',0],['booth',1]].map(([a,k])=>['Try: '+(SG[a+k]||SG[a]).t+(SG[a+k]?'':' '+(k+1)),()=>SG[a].f(k,true)]),['See the festival ending',()=>{chEnd=false;book=[12,13];showPage(0)}],['See the quilt',()=>openQuilt()],...[['Wrench','match',1,0,3],['Tire','match',2,0,3],['Wheel','match',3,0,3],['Engine','match',4,0,3],['Seedling','match',11,0,3],['Fuel can','match',12,0,3],['Spark plug','match',13,0,3],['Wheat','match',14,0,3],['Swap','slide'],['Toolbox','box'],['Hay bale','roll'],['Tractor','tractor'],['Magnet','magnet'],['Hen','hen'],['Crate','crate'],['Barrel','barrel'],['Weeds','weeds'],['Ice','ice'],['Goal done','earn'],['3 stars','stars',3],['Big match','match',1,0,5],['Chain','match',2,3,3],['Boulder','rumble'],['Win','win'],['Lose','lose'],['Repair','build'],['Found a part','find'],['Sort a crop','toss'],['Turn a pipe','pipe'],['Water','water',3],['Hint','hint']].map(([n,k,...a])=>['🔊 '+n,()=>{initAudio();FX[k](...a);openTester()}]),...SZ.map((_,k)=>['Try grain sorter '+(k+1),()=>openSort(k,true)]),...HZ.map((_,k)=>[k===3?'Try tall grass hunt':k===4?'Try dark loft hunt':'Try parts hunt '+(k+1),()=>openHunt(k,true)]),...NZ.map((_,k)=>['Try hammer time '+(k+1),()=>openHammer(k,true)]),...SP.map((_,k)=>['Try photo puzzle '+(k+1),()=>openSlide(k,true)]),...PZ.map((_,k)=>[k===3?'Try leaky pipes':'Try pipe puzzle '+(k+1),()=>openPipes(k,true)]),['Close',()=>{}]];
   const t=document.getElementById('tlist');t.innerHTML=L.map((x,k)=>'<div data-t="'+k+'">'+x[0]+'</div>').join('');
   t.onclick=e=>{const k=e.target.dataset.t;if(k===undefined)return;document.getElementById('tester').classList.remove('show');L[+k][1]()};
   document.getElementById('tester').classList.add('show');
@@ -3761,7 +3761,7 @@ function drawMap(){
     h+='<div class="wmb'+(open?'':' shut')+'" style="top:'+(y-52)+'px;background-image:url('+mapPic(CH[b<8?b:b+1])+')"><div><b>'+MPLACE[b]+'</b><small>Levels '+(b*10+1)+' to '+(b*10+10)+(open?' · <s class="on">★</s> '+st+'/30':' · locked')+'</small></div></div>'}
   h+='<div class="wmb wfin" style="top:'+(MPT-178)+'px;background-image:url('+(B2?'img/5d46125e8317.webp':mapPic(CH[8]))+')"><div><b>'+(B2?'More of the Valley':'The Harvest Festival')+'</b><small>'+(lvlNo>MAPN?'You made it! Level '+lvlNo+' is next.':'The road ends here... for now')+'</small></div></div>';
   for(let i=0;i<MAPN;i++){const n=i+1,k=n<lvlNo?'done':n===lvlNo?'cur':'lock';tot+=bestOf(n);
-    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><span class="wme'+(mapX(i)>55?' lf':'')+'"><img src="'+MD.dog+'" data-k="dog" alt=""></span>':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
+    h+='<button class="wn '+k+'" data-n="'+n+'" style="left:'+mapX(i)+'%;top:'+mapY(i)+'px" aria-label="Level '+n+'">'+(k==='cur'?'<em>'+(J.won===n?'NEXT':'PLAY')+'</em><span class="wme'+(mapX(i)>55?' lf':'')+'"><img src="'+MD[mapMine()]+'" data-k="'+mapMine()+'" alt=""></span>':'')+'<b>'+(k==='lock'?UI('lock'):n)+'</b>'+(k==='done'?'<i>'+starRow(bestOf(n))+'</i>':'')+'</button>'}
   R.style.height=mapH+'px';R.innerHTML=h;$h('wmstars').innerHTML='<s class="on">★</s> '+tot+'/'+MAPN*3;
 }
 function openMap(n){
@@ -3773,7 +3773,7 @@ function openMap(n){
 let mapWalkEnd=null,mapWalkHold=0;
 function mapWalk(from){
   const R=$h('wmroad'),S=$h('wmscroll'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100,a=from-1,b=lvlNo-1,dur=Math.min(2600,1100*(b-a));
-  const w=document.createElement('span');w.className='wmwalk';w.innerHTML='<img src="'+MD.dog+'" data-k="dog" alt="">';mapWalkHold=0;R.appendChild(w);R.classList.add('walking');
+  const w=document.createElement('span');w.className='wmwalk';w.innerHTML='<img src="'+MD[mapMine()]+'" data-k="'+mapMine()+'" alt="">';mapWalkHold=0;R.appendChild(w);R.classList.add('walking');
   const s0=mapY(a)-S.clientHeight*.55,s1=mapY(b)-S.clientHeight*.55,side=mapX(b)>55?-1:1;let t0=performance.now(),was=t0,done=false,lx=px(a);
   const end=()=>{if(done)return;done=true;mapWalkEnd=null;w.remove();R.classList.remove('walking');S.scrollTop=s1;const c=R.querySelector('.wn.cur');try{if(c)c.animate([{scale:1},{scale:1.2},{scale:1}],{duration:380})}catch(_){}};
   const step=now=>{if(done)return;/* petted: he stops for a moment, then walks on */if(now<mapWalkHold)t0+=Math.max(0,now-was);was=now;w.classList.toggle('stay',now<mapWalkHold);const f=Math.max(0,Math.min(1,(now-t0)/dur)),p=a+(b-a)*f,j=Math.min(b-1,p|0),t=p-j,u=1-t,w0=u*u*u+3*u*u*t,k=f>.8?(f-.8)/.2:0;
@@ -3789,8 +3789,8 @@ $h('wmap').addEventListener('pointerdown',e=>{if(!mapWalkEnd)return;
 // your dog answers a tap: a hop, a tilt of the head and a bark
 let petAt=0;
 function petDog(d){
-  petAt=Date.now();if(d.dataset.busy)return;d.dataset.busy=1;initAudio();buzz(12);animalSound('dog');
-  const ms=moveHead(d,'dog')||900;if(d.className==='wmwalk')mapWalkHold=performance.now()+ms;
+  petAt=Date.now();if(d.dataset.busy)return;d.dataset.busy=1;initAudio();buzz(12);animalSound(mapMine());
+  const ms=moveHead(d,mapMine())||900;if(d.className==='wmwalk')mapWalkHold=performance.now()+ms;
   try{d.animate([{transform:'translateY(0)'},{transform:'translateY(-13px)'},{transform:'translateY(0)'},{transform:'translateY(-6px)'},{transform:'translateY(0)'}],{duration:520,easing:'ease-out'})}catch(_){}
   setTimeout(()=>{delete d.dataset.busy},ms);
 }
@@ -3967,17 +3967,21 @@ $h('pclist').addEventListener('click',e=>{
 
 // ---- the farm buddy: an animal that sits beside the tools, gives the hints and reacts to how the level is going ----
 // Each move is a sheet of frames (12 across) played at 24 a second. Every move starts and ends in the same sitting pose.
-const BUDFPS=24,BUDCOLS=12,BUDS={dog:{idle:['img/4c27de92164a.webp',96,1],cheer:['img/fee1762b7e63.webp',72,0],worry:['img/1f84d9bcc7bf.webp',96,1],dance:['img/5141de66cdea.webp',120,1],calm:['img/1f84d9bcc7bf.webp',96,0]}};
-// the worried move: it starts happy, turns worried, and ends happy again, so while moves stay low only the worried middle plays, back and forth
-const BUDW=[30,66,68];
-const BUD={who:'dog',st:'idle',t0:0,f:-1,img:{},from:null,box:null,cv:null,won:false};
+const BUDFPS=24,BUDCOLS=12,BUDS={
+  dog:{idle:['img/4c27de92164a.webp',96,1],cheer:['img/fee1762b7e63.webp',72,0],worry:['img/1f84d9bcc7bf.webp',96,1],dance:['img/5141de66cdea.webp',120,1],calm:['img/1f84d9bcc7bf.webp',96,0],w:[30,66,68],s:1},
+  cat:{idle:['img/ba57efa33177.webp',96,1],cheer:['img/8e0d86e99e5c.webp',72,0],worry:['img/a0c3a9c89e9c.webp',96,1],dance:['img/f4341e1535e2.webp',120,1],calm:['img/a0c3a9c89e9c.webp',96,0],w:[30,70,72],s:1,x:9},
+  pig:{idle:['img/bd2c279886ec.webp',96,1],cheer:['img/f20f3d18b3db.webp',72,0],worry:['img/33ac860271b6.webp',96,1],dance:['img/b17fe4f8761a.webp',120,1],calm:['img/33ac860271b6.webp',96,0],w:[28,74,76],s:1.04}};
+const BUDNAME={dog:'Dog',cat:'Cat',pig:'Pig'},BUDMOVES=['idle','cheer','worry','dance','calm'];
+// the worried move starts happy, turns worried, and ends happy again, so while moves stay low only the worried middle plays, back and forth.
+// w = [first worried frame, last worried frame, where the way back to happy starts]; s = size, so every buddy sits about as tall; x = a nudge to the right for a buddy with a long tail
+const BUD={who:J.bud&&BUDS[J.bud]?J.bud:'dog',st:'idle',t0:0,f:-1,img:{},from:null,box:null,cv:null,won:false};
 if(SET.bud===undefined)SET.bud=1;
 function budImg(k){const B=BUD.img;if(!B[k]){const i=B[k]=new Image();i.onload=()=>{i.ok=1;if(k==='idle'){budSize();budDraw(performance.now())}};i.src=BUDS[BUD.who][k][0]}return B[k]}
-function budSize(){const i=BUD.img.idle,n=BUDS[BUD.who].idle[1];if(!i||!i.ok)return;BUD.box.style.setProperty('--ar',(i.naturalWidth/BUDCOLS)/(i.naturalHeight/Math.ceil(n/BUDCOLS)))}
+function budSize(){const i=BUD.img.idle,n=BUDS[BUD.who].idle[1];if(!i||!i.ok)return;BUD.cv.style.setProperty('--bs',BUDS[BUD.who].s||1);BUD.cv.style.setProperty('--bx',(BUDS[BUD.who].x||0)+'px');BUD.cv.style.setProperty('--ar',(i.naturalWidth/BUDCOLS)/(i.naturalHeight/Math.ceil(n/BUDCOLS)))}
 // which frame of a move is showing at a given time; a move that plays once reports when it is over
 function budFrame(k,now){const n=BUDS[BUD.who][k][1];let f=Math.floor((now-BUD.t0)*BUDFPS/1000);
-  if(k==='worry'){const a=BUDW[0],b=BUDW[1],d=b-a;if(f<b)return f;const m=(f-b)%(2*d);return m<d?b-m:a+m-d}
-  if(k==='calm')f+=BUDW[2];
+  if(k==='worry'){const W=BUDS[BUD.who].w,a=W[0],b=W[1],d=b-a;if(f<b)return f;const m=(f-b)%(2*d);return m<d?b-m:a+m-d}
+  if(k==='calm')f+=BUDS[BUD.who].w[2];
   return BUDS[BUD.who][k][2]?f%n:f>=n?-1:f}
 function budSet(k,now){
   if(BUD.st===k)return;now=now||performance.now();
@@ -4011,6 +4015,8 @@ const budShown=()=>SET.bud&&!document.hidden&&!$h('home').classList.contains('sh
 function budLoop(now){requestAnimationFrame(budLoop);if(budShown())budDraw(now)}
 // on the win screen the buddy steps in front of everything, so the win panel never covers it
 function budFront(on){const c=BUD.cv,b=BUD.box;if(on){const r=b.getBoundingClientRect();c.style.left=r.left+r.width/2+'px';c.style.bottom=innerHeight-r.bottom-4+'px';c.classList.add('front');document.body.appendChild(c);c.getBoundingClientRect()}else if(c.parentNode!==b){c.classList.remove('front');c.style.left=c.style.bottom='';b.appendChild(c)}}
+// change which animal is your buddy (it is remembered, and the trail follows it)
+function budPick(k){if(!BUDS[k]||k===BUD.who)return;J.bud=k;saveJ();BUD.who=k;BUD.img={};BUD.st=budWant();BUD.from=null;BUD.f=-1;BUD.t0=performance.now();BUDMOVES.forEach(budImg);if($h('wmap').classList.contains('show'))drawMap()}
 function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
 (()=>{
   const b=BUD.box=document.createElement('div');b.id='bud';b.setAttribute('aria-hidden','true');const c=BUD.cv=document.createElement('canvas');c.id='budc';c.width=c.height=2;b.appendChild(c);
