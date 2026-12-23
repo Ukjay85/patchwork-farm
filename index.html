@@ -1161,7 +1161,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='4ee62a44f2';
+const VERSION='e541065591';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2638,7 +2638,7 @@ function openHelp(){
   const row=(pic,b,t)=>'<div class="hr"><div class="hp">'+pic+'</div><div><b>'+b+'</b> '+t+'</div></div>',thing=k=>'<img alt="" src="'+THING[k]+'">';
   document.getElementById('hlist').innerHTML=
     '<h3>Match 3 to make the next part</h3><div class="hch">'+[1,2,3,4,5].map(tile).join('<i>▸</i>')+'</div>'+
-    '<h3>Bigger matches earn power-ups</h3>'+row(tile(6),'4 in a row:','hay bale clears a whole row or column')+row(tile(10),'Square:','hen helps with 3 things your goal needs')+row(tile(8),'L or T shape:','toolbox upgrades the parts around it')+row(tile(9),'5 in a row:','magnet pulls in 6 of the same piece')+
+    '<h3>Bigger matches earn power-ups</h3>'+row(tile(6),'4 in a row:','hay bale clears a row or column, but parts you merged stay')+row(tile(10),'Square:','hen helps with 3 things your goal needs')+row(tile(8),'L or T shape:','toolbox upgrades the parts around it')+row(tile(9),'5 in a row:','magnet pulls in 6 of the same piece')+
     '<h3>In the way</h3>'+row('<span class="cratechip">'+CRATE+'</span>','Crates:','match beside them to break them')+row(thing('hay3')+thing('hay1'),'Hay stacks:','match beside them 3 times')+row(thing('mud1'),'Mud:','pieces cannot fall past it. Match beside it to wash it away')+row(thing('wall2c'),'Ice bridge:','pieces cannot fall past it. Match beside it once to crack it, again to break it')+row(thing('vine'),'Vines:','match beside them to cut them. They spread if you leave them alone')+row(thing('lock'),'Locked boxes:','match 3 keys anywhere to open the nearest one')+row(tile(BK),'Apple baskets:','clear the pieces below to bring them down to the bottom row')+row('<img alt="" src="'+SCENE.rock+'"><img alt="" src="'+SCENE.lav+'">','Big rocks and plants:','part of the farm. Nothing breaks them, so play around them')+row('<span class="icechip"></span>','Ice:','match the frozen piece to break it. A match beside it only cracks it')+row('<span class="deepchip"></span>','Dark ice:','only a match with the piece inside, a power-up or the hammer breaks it')+
     '<h3>Tools</h3>'+row(tico('hammer'),'Hammer:','smash one thing')+row(tico('glove'),'Glove:','swap any two pieces')+row(tico('broom'),'Broom:','sweep a whole row')+row(tico('lunch'),'Lunch break:','5 more moves')+'<p style="margin:8px 0 4px;font-size:14px">You keep brooms and lunch breaks until you use them. Win them in side games, or buy them for 3 ⭐.</p>';
   document.getElementById('help').classList.add('show');J.helped=1;saveJ();document.getElementById('ask').classList.remove('new');
@@ -3495,7 +3495,7 @@ function land(hit,mags,jobs,seen,at,fix){
     else if(K[k]===6)clearMud(k);
     else if(K[k]===7)clearVine(k);
     else if(K[k]===8)FX.stuck();
-    else if(K[k]===0&&g[k]>0){if(g[k]===MAX-1||g[k]===BK)return; // engines are too valuable to blow up
+    else if(K[k]===0&&g[k]>0){if((g[k]>1&&g[k]<MAX)||g[k]===BK)return; // anything already merged stays: a blast only sweeps away the smallest parts
       burst(k,[TC[g[k]]||'#ffd75e','#fff'],7);if(g[k]>10)collect(g[k],1);g[k]=0;c++}
   });
   jobs.forEach(k=>{
