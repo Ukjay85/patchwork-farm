@@ -846,6 +846,43 @@ body.budwin #msg{margin-left:138px;max-width:calc(100% - 146px)}
 .csi button{display:inline-flex;align-items:center;gap:5px;margin:0;padding:8px 14px;font-size:15px}.csi button.poor{opacity:.6}.csi button.bpbtn{border:0;padding:9px 10px;font-size:14px;cursor:pointer}.csi .cson{font-style:normal;font-weight:800;font-size:14px;color:#bfe88a;padding:8px 0}
 #csnote{margin-top:11px;font-size:13px;line-height:1.35;color:#e9cdb6}#csclose{display:block;margin-top:11px;cursor:pointer}
 
+/* coin shop sections and the looks they sell */
+#cstabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 0}
+#cstabs button{width:auto;min-width:0;margin:0;border:2px solid rgba(255,227,160,.3);background:rgba(255,236,200,.1);color:#ffe9d6;font:800 13.5px/1 inherit;font-family:inherit;padding:9px 2px;border-radius:999px;cursor:pointer;white-space:nowrap}#cstabs button.on{background:#ffd66b;border-color:#ffd66b;color:#4a2408}
+#csmsg{min-height:2.7em;margin-top:4px}
+.csi>img{transform:none}.csi>img.flip{transform:scaleX(-1)}
+.csi .pvbub,.csi .pvpin,.csi .pvbrd,.csi .pvwin{height:76px;display:flex;align-items:center;justify-content:center}
+.csi svg.pvwin{width:120px;height:76px}
+.pvbub{position:relative;height:auto!important;margin:18px 0 22px;padding:7px 12px;border-radius:14px;font-size:14px;font-weight:600;background:#fff6e0;color:#5a3418;box-shadow:0 3px 8px rgba(0,0,0,.4)}
+.pvbub::after{content:"";position:absolute;left:-2px;bottom:-9px;border:9px solid transparent;border-top-color:#fff6e0;border-left-color:#fff6e0;border-radius:3px;transform:rotate(-8deg)}
+body.bud[data-bub=chalk] #msg,.pvbub[data-bub=chalk]{background:#2e3d37;color:#f6f2e4;border:2.5px solid #9a6a36;font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",cursive,sans-serif}
+body.bud[data-bub=chalk] #msg::after,.pvbub[data-bub=chalk]::after{border-top-color:#9a6a36;border-left-color:#9a6a36}
+body.bud[data-bub=wood] #msg,.pvbub[data-bub=wood]{background:repeating-linear-gradient(180deg,#c48a4c 0 9px,#b97f43 9px 10px,#c9925a 10px 19px,#b0783d 19px 20px);color:#3b1d06;border:2px solid #77481f;text-shadow:0 1px 0 rgba(255,225,170,.45);font-weight:700}
+body.bud[data-bub=wood] #msg::after,.pvbub[data-bub=wood]::after{border-top-color:#77481f;border-left-color:#77481f}
+body.bud[data-bub=quilt] #msg,.pvbub[data-bub=quilt]{background:#fbe1e8;color:#6b2140;outline:2px dashed #cf6d8f;outline-offset:-5px;padding-left:14px;padding-right:14px}
+body.bud[data-bub=quilt] #msg::after,.pvbub[data-bub=quilt]::after{border-top-color:#fbe1e8;border-left-color:#fbe1e8}
+/* map pins: the marker on your level */
+.wn.cur,.pvpin{--p1:#a6e05a;--p2:#3f8a1d;--p3:#27590f;--p4:#3f6f14}
+[data-pin=sun] .wn.cur,.pvpin[data-pin=sun]{--p1:#ffe680;--p2:#e39a12;--p3:#8f5a06;--p4:#8a5200}
+[data-pin=barn] .wn.cur,.pvpin[data-pin=barn]{--p1:#ff9478;--p2:#bb3420;--p3:#70190d;--p4:#8f2414}
+[data-pin=sky] .wn.cur,.pvpin[data-pin=sky]{--p1:#9fd8ff;--p2:#2f7acb;--p3:#17467f;--p4:#1d5596}
+.wn.cur{background:linear-gradient(180deg,var(--p1),var(--p2));box-shadow:0 5px 0 var(--p3),0 9px 14px rgba(0,0,0,.4),0 0 0 6px rgba(255,255,255,.35),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 var(--p3)}
+@keyframes wnb{50%{box-shadow:0 5px 0 var(--p3),0 9px 14px rgba(0,0,0,.4),0 0 0 13px rgba(255,255,255,.12),inset 0 2px 0 rgba(255,255,255,.5)}}
+.wn.cur em{color:var(--p4)}
+.csi .pvpin{width:58px;height:58px;margin:9px 0;border-radius:50%;color:#fff;font:900 23px/1 system-ui,sans-serif;background:linear-gradient(180deg,var(--p1),var(--p2));box-shadow:0 4px 0 var(--p3),0 0 0 5px rgba(255,255,255,.3),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 var(--p3)}
+/* board looks: a painted cloth or wood under the pieces */
+body:not([data-brd=none]) #board{border:4px solid transparent;border-radius:15px;background:var(--brd) center/cover border-box;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.16)}
+body[data-brd=wood] #board .cell{background-color:rgba(34,17,6,.46)}body[data-brd=picnic] #board .cell{background-color:rgba(64,18,18,.52)}body[data-brd=quilt] #board .cell{background-color:rgba(14,12,34,.5)}
+.csi .pvbrd{width:92px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px;box-sizing:border-box;border-radius:12px;background:rgba(120,170,90,.35) center/cover;box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.18)}
+.pvbrd i{border-radius:7px;background:rgba(30,22,40,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
+/* valley projects on the farm map */
+.vp{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.vp img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(20,40,0,.4))}
+.vp:before{content:"";position:absolute;left:6%;right:6%;bottom:0;height:20%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(15,45,0,.5) 0,rgba(15,45,0,.26) 45%,rgba(15,45,0,0) 72%)}
+.vp-balloon:before{bottom:-34%;left:22%;right:22%;height:12%;opacity:.7}.vp-balloon img{animation:vpfl 5.5s ease-in-out infinite}
+@keyframes vpfl{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+@media (prefers-reduced-motion:reduce){.vp-balloon img{animation:none}}
+.vp-balloon{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}.vp-balloon.up{animation:vpup 1.5s ease-out}@keyframes vpup{0%{translate:0 0}35%{translate:0 -16px;scale:1.05}100%{translate:0 0}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#5a3322">
@@ -1075,7 +1112,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='b7fa526df4';
+const VERSION='86a536cf36';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2371,7 +2408,7 @@ const FX={
 ['pick','slide','earn','crate','barrel','weeds','crack','ice','stuck','box','roll','tractor','magnet','hen','win','lose','build','pipe','hint','page','grass','rumble'].forEach(k=>FX[k]=()=>play(k));
 function tone(f,d,type,v,delay){play('stuck',.6,f<200?.85:1.1,delay)}
 const buzz=ms=>{if(SET.vib)try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
-function sMerge(t,c,n,k){FX.match(k||t-1,c-1,n||3)}
+function sMerge(t,c,n,k){if(typeof FXQ!=='undefined'&&FXQ){const q=k||t-1;play(MSND[q]||'m'+q,.45,1+Math.min(6,c-1)*.05,Math.min(.3,.06*FXQ));return}FX.match(k||t-1,c-1,n||3)}
 function sThud(){FX.crate()}
 function sWin(){FX.win()}
 function sLose(){FX.lose()}
@@ -2400,7 +2437,10 @@ function fxTick(now){
     else if(p.k==='bolt'){fx.globalAlpha=o;fx.strokeStyle=p.c;fx.lineWidth=3*o+1;fx.shadowColor=p.c;fx.shadowBlur=10;fx.beginPath();fx.moveTo(p.x,p.y);for(let i=1;i<7;i++){const m=i/7,j=10*Math.sin(m*3.14);fx.lineTo(p.x+(p.x2-p.x)*m+(Math.random()-.5)*2*j,p.y+(p.y2-p.y)*m+(Math.random()-.5)*2*j)}fx.lineTo(p.x2,p.y2);fx.stroke()}
     else{
       fx.globalAlpha=Math.min(1,o*2.2);fx.translate(p.x,p.y);fx.rotate(p.r||0);const z=p.s*(p.k==='dot'?o:1);fx.fillStyle=p.c;
-      if(p.k==='dot'){fx.beginPath();fx.arc(0,0,z,0,6.3);fx.fill()}
+      if(p.k==='balloon'){fx.strokeStyle='rgba(255,246,224,.8)';fx.lineWidth=1.2;fx.beginPath();fx.moveTo(0,z*1.1);fx.quadraticCurveTo(z*.35,z*1.9,0,z*2.7);fx.stroke();fx.beginPath();fx.ellipse(0,0,z*.82,z,0,0,6.3);fx.fill();fx.beginPath();fx.moveTo(-z*.16,z*.96);fx.lineTo(z*.16,z*.96);fx.lineTo(0,z*1.2);fx.fill();fx.fillStyle='rgba(0,0,0,.13)';fx.beginPath();fx.ellipse(z*.22,z*.18,z*.55,z*.78,0,0,6.3);fx.fill();fx.fillStyle='rgba(255,255,255,.55)';fx.beginPath();fx.ellipse(-z*.32,-z*.42,z*.17,z*.3,-.4,0,6.3);fx.fill()}
+      else if(p.k==='lantern'){const G=fx.createRadialGradient(0,0,0,0,0,z*2.6);G.addColorStop(0,'rgba(255,200,110,.5)');G.addColorStop(1,'rgba(255,170,60,0)');fx.fillStyle=G;fx.beginPath();fx.arc(0,0,z*2.6,0,6.3);fx.fill();const B=fx.createLinearGradient(0,-z,0,z);B.addColorStop(0,'#fff0b8');B.addColorStop(.5,p.c);B.addColorStop(1,'#e8771c');fx.fillStyle=B;fx.beginPath();fx.ellipse(0,0,z*.72,z,0,0,6.3);fx.fill();fx.strokeStyle='rgba(150,70,10,.35)';fx.lineWidth=1;[-.36,0,.36].forEach(q=>{fx.beginPath();fx.ellipse(0,0,Math.abs(q)*z+z*.02,z,0,0,6.3);fx.stroke()});fx.fillStyle='#7a3f18';fx.fillRect(-z*.34,-z*1.12,z*.68,z*.2);fx.fillRect(-z*.3,z*.92,z*.6,z*.18);fx.fillStyle='#e0482a';fx.fillRect(-1,z*1.1,2,z*.55)}
+      else if(p.k==='sunf'){const g=Math.min(1,q*6);fx.scale(g,g);fx.fillStyle='#ffc93c';for(let i=0;i<14;i++){fx.rotate(6.283/14);fx.beginPath();fx.ellipse(0,-z*.78,z*.2,z*.42,0,0,6.3);fx.fill()}fx.fillStyle='#ffe680';for(let i=0;i<14;i++){fx.rotate(6.283/14);fx.beginPath();fx.ellipse(z*.1,-z*.6,z*.1,z*.3,.2,0,6.3);fx.fill()}fx.fillStyle='#6b3a12';fx.beginPath();fx.arc(0,0,z*.46,0,6.3);fx.fill();fx.fillStyle='#8a5420';fx.beginPath();fx.arc(-z*.06,-z*.06,z*.3,0,6.3);fx.fill()}
+      else if(p.k==='dot'){fx.beginPath();fx.arc(0,0,z,0,6.3);fx.fill()}
       else if(p.k==='leaf'){fx.beginPath();fx.ellipse(0,0,z,z*.42,0,0,6.3);fx.fill();fx.fillStyle='rgba(255,255,255,.25)';fx.fillRect(-z*.8,-.6,z*1.6,1.2)}
       else if(p.k==='shard'){fx.globalAlpha*=.85;fx.beginPath();fx.moveTo(-z,z*.5);fx.lineTo(z*.2,-z);fx.lineTo(z,z*.7);fx.fill();fx.fillStyle='rgba(255,255,255,.65)';fx.beginPath();fx.moveTo(-z*.4,z*.2);fx.lineTo(z*.15,-z*.7);fx.lineTo(z*.2,z*.3);fx.fill()}
       else{const h=p.k==='plank'?z*.34:p.k==='straw'?1.8:z*.8,l=p.k==='plank'?z*1.5:p.k==='straw'?z:z*.8;fx.fillRect(-l,-h,l*2,h*2);if(p.k!=='straw'){fx.fillStyle='rgba(255,255,255,.3)';fx.fillRect(-l,-h,l*2,h*.7);fx.fillStyle='rgba(0,0,0,.22)';fx.fillRect(-l,h*.4,l*2,h*.6)}}
@@ -2675,9 +2715,15 @@ function fallTick(){
   const moved=settleAll();if(moved)calm();board.classList.toggle('fallin',moved);render();off.fill(0);
   if(moved)setTimeout(fallTick,fallMs);else finishFall();
 }
+// every match on the board bursts in the same beat, not one after another. The later ones play a softer note a hair apart, so it sounds like a ripple and not a wall.
+let FXQ=0;
+function mergeAll(){
+  const A=[],seen=new Set();for(let k=0;k<N;k++)if(!seen.has(k)&&can(g[k])){const gr=group(k);if(gr.size>=3){A.push(k);gr.forEach(x=>seen.add(x))}}
+  let n=0;A.forEach(k=>{FXQ=n;if(tryMerge(k))n++});FXQ=0;return n>0;
+}
 function finishFall(){
   falling=false;if(deliver())return;
-  for(let k=0;k<N;k++)if(can(g[k])&&group(k).size>=3){if(tryMerge(k))return}
+  if(mergeAll())return;
   resetHint();afterMove();
 }
 const BIT={weeds:['#7ba63a','#b46be0','#3c6420','#d3e88a'],barrel:['#d4934e','#8a5526','#5e3616','#c3ccd3']};
@@ -3472,7 +3518,7 @@ function findHint(){
   return any;
 }
 const adj=(a,b)=>Math.abs(a%W-b%W)+Math.abs(((a/W)|0)-((b/W)|0))===1;
-function settle(){for(let k=0;k<N;k++){if(can(g[k])&&group(k).size>=3){tryMerge(k);return}}}
+function settle(){mergeAll()}
 function refill(){const D=dryCells();while(g.some((v,k)=>v===0&&!D.has(k)))addSeed(D)}
 function addSeed(D){
   const e=g.map((v,i)=>v||(D&&D.has(i))?-1:i).filter(i=>i>=0);if(!e.length)return;
@@ -4053,11 +4099,11 @@ function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
 })();
 
 // ---- coins: earned by playing, spent only on looks (never on moves, tools, stars or repairs) ----
-const COINSRC='img/57365481ac60.webp',COIN={lvl:[15,20,25],mg:[10,15,20],daily:15,chapter:50,page:100,back:15,replay:5},BUDCOST={dog:0,cat:999,pig:999,rabbit:999};
+const COINSRC='img/57365481ac60.webp',COIN={start:250,lvl:[15,20,25],mg:[10,15,20],daily:15,chapter:50,page:100,back:15,replay:5},BUDCOST={dog:0,cat:999,pig:999,rabbit:999};
 let COINGOT=0;
 const coinPic=()=>'<img class="ui coini" alt="" draggable="false" src="'+COINSRC+'">',coinTag=()=>'<span class="coinc">'+coinPic()+'<b>'+J.coins+'</b></span>';
 // a save from before coins gets 15 for every level already won, once; the dog is always yours
-function coinInit(){if(J.coins===undefined){J.coins=COIN.back*(J.won||0);J.cpaid=J.ch||0}if(!J.own)J.own={dog:1}}
+function coinInit(){if(J.coins===undefined){J.coins=COIN.back*(J.won||0);J.cpaid=J.ch||0}if(!J.cgift){J.cgift=1;J.coins+=COIN.start}if(!J.own)J.own={dog:1};if(!J.look)J.look={}}
 // the stars-and-coins pill, the same on every screen
 function paintPurse(){coinInit();$h('hstars').innerHTML=UI('star')+'<span>'+J.stars+'</span>'+coinTag();$h('jst').textContent=J.stars;const w=document.querySelector('.top .wal'),c=w.querySelector('.coinc');if(c)c.outerHTML=coinTag();else w.insertAdjacentHTML('beforeend',coinTag());$h('wmstars').innerHTML=UI('star')+'<span>'+J.stars+'</span>'+coinTag()}
 function coinPay(n){coinInit();n=n|0;if(n<=0)return;J.coins+=n;COINGOT+=n;saveJ();paintPurse();document.querySelectorAll('.coinc').forEach(e=>{try{e.animate([{transform:'scale(1)'},{transform:'scale(1.28)'},{transform:'scale(1)'}],{duration:320})}catch(_){}})}
@@ -4065,21 +4111,67 @@ function coinPay(n){coinInit();n=n|0;if(n<=0)return;J.coins+=n;COINGOT+=n;saveJ(
 const coinReplay=(earn,old)=>COIN.replay+Math.max(0,COIN.lvl[earn-1]-(COIN.lvl[old-1]||0));
 // a finished chapter pays once, however it was finished
 {const f0=fixCh;fixCh=function(){const r=f0.apply(this,arguments);coinInit();if(J.ch>J.cpaid){const n=(J.ch-J.cpaid)*COIN.chapter;J.cpaid=J.ch;coinPay(n)}return r}}
-// ---- the coin shop: farm buddies for now ----
-let coinAsk=null;
-function paintCoinShop(){coinInit();const L=Object.keys(BUDS);$h('cslist').innerHTML=L.map(k=>{const own=J.own[k],on=BUD.who===k,p=BUDCOST[k]||0;
-  return '<div class="csi'+(on?' on':'')+'"><img alt="" draggable="false" src="'+MD[k]+'"><b>'+BUDNAME[k]+'</b>'+(on?'<i class="cson">With you now</i>':own?'<button class="hpill" data-use="'+k+'">Choose</button>':coinAsk===k?'<button class="bpbtn" data-buy="'+k+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<p?' poor':'')+'" data-ask="'+k+'">'+coinPic()+p.toLocaleString('en-US')+'</button>')+'</div>'}).join('');
-  $h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent=SET.bud?'A farm buddy sits beside the board and cheers you on.':'Farm buddy is switched off in Settings, so you will not see it in levels.'}
-function openCoinShop(){coinAsk=null;paintCoinShop();$h('cshop').classList.add('show')}
+// ---- looks you can buy: speech bubbles, win shows, map pins, board looks, and valley projects that stay on the farm map ----
+const LOOKS={
+  bub:{t:'Bubbles',d:'How your buddy\'s hints look.',free:'cream',items:{cream:['Cream',0],chalk:['Chalkboard',199],wood:['Wooden sign',249],quilt:['Quilted patch',299]}},
+  win:{t:'Win shows',d:'What fills the air when you win a level.',free:'fw',items:{fw:['Fireworks',0],balloon:['Balloons',399],leaves:['Falling leaves',399],lantern:['Lanterns',499],sunf:['Sunflower burst',599]}},
+  pin:{t:'Map pins',d:'The marker for your level on the farm map.',free:'green',items:{green:['Meadow green',0],sun:['Sunflower',199],barn:['Barn red',199],sky:['Blue ribbon',249]}},
+  brd:{t:'Boards',d:'What your pieces sit on.',free:'none',items:{none:['Open air',0],wood:['Barn wood',499],picnic:['Picnic cloth',599],quilt:['Quilt',799]}}};
+const BRDPIC={wood:'img/4ebf0b34616f.jpg',picnic:'img/0fb61eafb177.jpg',quilt:'img/74cddf6fa0a8.jpg'};
+// valley projects: [name, price, picture, the level it stands beside, width on the map]
+const VALLEY_P={garden:['Flower garden',799,'img/dc8ad1274753.webp',4,92],tree:['Treehouse',999,'img/e511163d512d.webp',8,104],gazebo:['Gazebo',1199,'img/42a00da269f7.webp',14,98],balloon:['Hot-air balloon',1499,'img/16a8c5f8c858.webp',18,84]};
+const SHOPTABS=[['bud','Buddies'],['bub','Bubbles'],['win','Win shows'],['pin','Map pins'],['brd','Boards'],['vp','Valley']];
+const lookOf=g=>{const k=J.look&&J.look[g];return k&&LOOKS[g].items[k]&&(J.own||{})[g+':'+k]?k:LOOKS[g].free};
+function applyLooks(){const b=document.body;['bub','win','pin','brd'].forEach(g=>b.dataset[g]=lookOf(g));const k=lookOf('brd');b.style.setProperty('--brd',BRDPIC[k]?'url('+BRDPIC[k]+')':'none')}
+// one shop item is "kind:key", like bud:cat or win:balloon
+const itemOf=id=>{const[g,k]=id.split(':');if(g==='bud')return{g,k,n:BUDNAME[k],p:BUDCOST[k]||0,own:!!J.own[k],on:BUD.who===k};if(g==='vp'){const v=VALLEY_P[k];return{g,k,n:v[0],p:v[1],own:!!J.own[id],on:!!J.own[id]}}const L=LOOKS[g],v=L.items[k];return{g,k,n:v[0],p:v[1],own:!v[1]||!!J.own[id],on:lookOf(g)===k}};
+const WINPV={fw:'<circle cx="24" cy="22" r="3" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="2.4" stroke-linecap="round"><path d="M24 8v6M24 30v6M10 22h6M32 22h6M14 12l4 4M30 28l4 4M34 12l-4 4M18 28l-4 4"/></g><g stroke="#ff8fd0" stroke-width="2" stroke-linecap="round"><path d="M56 12v5M56 29v5M45 23h5M62 23h5M48 15l3 3M61 28l3 3M64 15l-3 3M51 28l-3 3"/></g>',
+  balloon:'<g stroke="#f6e9d0" stroke-width="1.2" fill="none"><path d="M20 30q3 6 0 13M42 24q-3 8 1 18M60 32q3 5 0 11"/></g><ellipse cx="20" cy="18" rx="10" ry="12" fill="#ff6b6b"/><ellipse cx="42" cy="13" rx="10" ry="12" fill="#ffd75e"/><ellipse cx="60" cy="20" rx="10" ry="12" fill="#6fd3ff"/><g fill="rgba(255,255,255,.5)"><ellipse cx="16" cy="13" rx="2.5" ry="4"/><ellipse cx="38" cy="8" rx="2.5" ry="4"/><ellipse cx="56" cy="15" rx="2.5" ry="4"/></g>',
+  leaves:'<g><ellipse cx="14" cy="12" rx="8" ry="3.6" fill="#e8963c" transform="rotate(30 14 12)"/><ellipse cx="36" cy="20" rx="8" ry="3.6" fill="#c8562e" transform="rotate(-25 36 20)"/><ellipse cx="60" cy="10" rx="8" ry="3.6" fill="#f2c94c" transform="rotate(50 60 10)"/><ellipse cx="22" cy="34" rx="8" ry="3.6" fill="#f2c94c" transform="rotate(-40 22 34)"/><ellipse cx="54" cy="34" rx="8" ry="3.6" fill="#e8963c" transform="rotate(15 54 34)"/></g>',
+  lantern:'<g><circle cx="20" cy="24" r="15" fill="rgba(255,190,90,.28)"/><rect x="13" y="14" width="14" height="19" rx="5" fill="#ffb347"/><rect x="15" y="11" width="10" height="4" rx="1.5" fill="#8a4a1c"/><circle cx="54" cy="18" r="15" fill="rgba(255,190,90,.28)"/><rect x="47" y="8" width="14" height="19" rx="5" fill="#ffcf6b"/><rect x="49" y="5" width="10" height="4" rx="1.5" fill="#8a4a1c"/></g>',
+  sunf:'<g transform="translate(38 22)"><g fill="#ffc93c">'+Array.from({length:12},(_,i)=>'<ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate('+i*30+')"/>').join('')+'</g><circle r="8" fill="#6b3a12"/><circle r="5" fill="#8a5420"/></g>'};
+const itemPic=I=>I.g==='bud'?'<img class="flip" alt="" draggable="false" src="'+MD[I.k]+'">':I.g==='vp'?'<img alt="" draggable="false" src="'+VALLEY_P[I.k][2]+'">':I.g==='bub'?'<div class="pvbub" data-bub="'+I.k+'">Nice match!</div>':I.g==='pin'?'<div class="pvpin" data-pin="'+I.k+'">12</div>':I.g==='brd'?'<div class="pvbrd"'+(BRDPIC[I.k]?' style="background-image:url('+BRDPIC[I.k]+')"':'')+'><i></i><i></i><i></i><i></i></div>':'<svg class="pvwin" viewBox="0 0 76 44">'+WINPV[I.k]+'</svg>';
+const SHOPSAY={bud:'A farm buddy sits beside the board and cheers you on.',vp:'Build something new in the valley. It stays on your farm map for good.'};
+// ---- the coin shop ----
+let coinAsk=null,coinTab='bud';
+function paintCoinShop(){coinInit();const ids=coinTab==='bud'?Object.keys(BUDS).map(k=>'bud:'+k):coinTab==='vp'?Object.keys(VALLEY_P).map(k=>'vp:'+k):Object.keys(LOOKS[coinTab].items).map(k=>coinTab+':'+k),keep=coinTab==='vp';
+  $h('cstabs').innerHTML=SHOPTABS.map(t=>'<button class="'+(t[0]===coinTab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+  $h('cslist').innerHTML=ids.map(id=>{const I=itemOf(id);
+    return '<div class="csi'+(I.on?' on':'')+'">'+itemPic(I)+'<b>'+I.n+'</b>'+(I.on?'<i class="cson">'+(I.g==='bud'?'With you now':keep?'Built':'In use')+'</i>':I.own?'<button class="hpill" data-use="'+id+'">Choose</button>':coinAsk===id?'<button class="bpbtn" data-buy="'+id+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<I.p?' poor':'')+'" data-ask="'+id+'">'+coinPic()+I.p.toLocaleString('en-US')+'</button>')+'</div>'}).join('');
+  $h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent=coinTab==='bud'&&!SET.bud?'Farm buddy is switched off in Settings, so you will not see it in levels.':coinTab==='bub'&&!SET.bud?'Bubbles show when Farm buddy is switched on in Settings.':SHOPSAY[coinTab]||LOOKS[coinTab].d}
+function itemUse(id){const[g,k]=id.split(':');if(g==='bud')budPick(k);else if(g!=='vp'){J.look=J.look||{};J.look[g]=k;saveJ();applyLooks()}if($h('wmap').classList.contains('show'))drawMap()}
+function openCoinShop(tab){coinAsk=null;if(tab)coinTab=tab;paintCoinShop();$h('cshop').classList.add('show')}
 function closeCoinShop(){$h('cshop').classList.remove('show')}
-{const d=document.createElement('div');d.id='cshop';d.innerHTML='<div class="bbox"><div class="pt">Coin shop</div><div id="cshave"></div><div id="csmsg"></div><div id="cslist"></div><div id="csnote">Coins come from winning levels, mini games, daily gifts and finished chapters. More to buy is on the way.</div><div id="csclose" class="hpill">Close</div></div>';document.body.appendChild(d);
-  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b)return;initAudio();const u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;
-    if(u){FX.pick();budPick(u);coinAsk=null}
-    else if(a){if(J.coins<BUDCOST[a]){FX.back();$h('csmsg').textContent='You need '+(BUDCOST[a]-J.coins).toLocaleString('en-US')+' more coins for the '+BUDNAME[a].toLowerCase()+'.';try{b.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:240})}catch(_){}return}FX.pick();coinAsk=a}
-    else if(y&&J.coins>=BUDCOST[y]&&!J.own[y]){J.coins-=BUDCOST[y];J.own[y]=1;coinAsk=null;saveJ();FX.earn();FX.stars(3);buzz([40,30,80]);budPick(y);paintPurse()}
+{const d=document.createElement('div');d.id='cshop';d.innerHTML='<div class="bbox"><div class="pt">Coin shop</div><div id="cshave"></div><div id="cstabs"></div><div id="csmsg"></div><div id="cslist"></div><div id="csnote">Coins come from winning levels, mini games, daily gifts and finished chapters.</div><div id="csclose" class="hpill">Close</div></div>';document.body.appendChild(d);
+  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b)return;initAudio();const t=b.dataset.tab,u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;
+    if(t){FX.page();coinTab=t;coinAsk=null;paintCoinShop();$h('cslist').scrollTop=0;return}
+    if(u){FX.pick();itemUse(u);coinAsk=null}
+    else if(a){const I=itemOf(a);if(J.coins<I.p){FX.back();coinAsk=null;paintCoinShop();$h('csmsg').textContent='You need '+(I.p-J.coins).toLocaleString('en-US')+' more coins for '+(I.g==='bud'?'the '+I.n.toLowerCase():I.n)+'.';return}FX.pick();coinAsk=a}
+    else if(y){const I=itemOf(y);if(J.coins<I.p||I.own)return;J.coins-=I.p;J.own[I.g==='bud'?I.k:y]=1;coinAsk=null;saveJ();FX.earn();FX.stars(3);buzz([40,30,80]);itemUse(y);paintPurse();if(y==='vp:balloon')play('burner',.8,1,.25)}
     paintCoinShop()};
   ['hstars','wmstars'].forEach(i=>$h(i).onclick=()=>{initAudio();FX.page();openCoinShop()});document.querySelector('.top .wal').onclick=()=>{if(busy||over)return;initAudio();FX.page();openCoinShop()};
-  paintPurse()}
+  coinInit();applyLooks();paintPurse()}
+// ---- win shows: the chosen one plays wherever the fireworks would ----
+const WINC=['#ff6b6b','#ffd75e','#6fd3ff','#8ff07a','#ff8fd0','#c79bff'],LEAFC=['#e8963c','#c8562e','#f2c94c','#d9762b','#a8482a'];
+function winShow(k,R,big){const u=R.width,x=R.left+u*R_(.1,.9);
+  if(k==='balloon')for(let i=0;i<(big?6:4);i++)fxAdd({k:'balloon',x:R.left+u*R_(.04,.96),y:R.bottom+R_(10,90),vx:R_(-22,22),vy:-R_(170,290),g:-14,drag:.9,s:R_(16,25),c:WINC[(fwN++)%WINC.length],d:R_(3,4.2),r:R_(-.12,.12),vr:R_(-.1,.1),wait:i*.18});
+  else if(k==='lantern')fxAdd({k:'lantern',x,y:R.bottom-R_(0,R.height*.25),vx:R_(-10,10),vy:-R_(55,95),g:-4,drag:.95,s:R_(11,16),c:fwN++%2?'#ffb347':'#ffcf6b',d:R_(4.5,6),r:R_(-.08,.08),vr:R_(-.04,.04)});
+  else if(k==='leaves')for(let i=0;i<(big?22:14);i++)fxAdd({k:'leaf',x:R.left+u*R_(-.05,1.05),y:R.top-R_(10,90),vx:R_(-60,60),vy:R_(60,150),g:55,drag:.7,s:R_(8,14),c:LEAFC[i%LEAFC.length],d:R_(2.6,4),r:R_(0,6.28),vr:R_(-5,5),wait:R_(0,.5)});
+  else{const y=R.top+R.height*R_(.06,.45),v=u*(big?.8:.6);for(let i=0;i<22;i++){const a=i/22*6.283;fxAdd({k:'leaf',x,y,vx:Math.cos(a)*v*R_(.5,1),vy:Math.sin(a)*v*R_(.5,1),g:160,drag:.12,s:R_(5,8),c:i%3?'#ffc93c':'#ffe680',d:R_(.9,1.4),r:a,vr:R_(-3,3)})}fxAdd({k:'flash',x,y,s:u*.18,d:.25,a:.5,glow:1});fxAdd({k:'sunf',x,y,vx:0,vy:6,g:18,s:big?26:19,d:1.6,r:R_(0,1),vr:R_(-.5,.5)})}}
+// soft sounds for the gentle shows, made here like the firework ones: a bloop, a little bell, a rustle, a two-note pluck. Nothing bangs.
+const WINSND={balloon:'wsbloop',lantern:'wschime',leaves:'wsrustle',sunf:'wspluck'};
+function winSounds(){
+  if(!AC||BUF.wsbloop)return;const S=22050,T=6.28318,make=(k,len,f,vol)=>{const n=len*S|0,d=AC.createBuffer(1,n,S),x=d.getChannelData(0);f(x,n);let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(x[i]));for(let i=0;i<n;i++)x[i]*=vol/(pk||1)*Math.min(1,i/60,(n-i)/300);BUF[k]={d,o:0}};
+  make('wsbloop',.3,(x,n)=>{let p=0;for(let i=0;i<n;i++){const t=i/S,u=i/n;p+=T*(300+380*Math.pow(u,.6))/S;x[i]=(Math.sin(p)+.25*Math.sin(2*p))*Math.min(1,t*60)*Math.exp(-t*11)}},.5);
+  make('wschime',1.5,(x,n)=>{for(let i=0;i<n;i++){const t=i/S;x[i]=Math.sin(T*880*t)*Math.exp(-t*3.2)+.45*Math.sin(T*880*2.76*t)*Math.exp(-t*5.5)+.2*Math.sin(T*880*5.4*t)*Math.exp(-t*9)}},.42);
+  make('wsrustle',.8,(x,n)=>{let a=0,b=0;for(let i=0;i<n;i++){const u=i/n,z=Math.random()*2-1;a+=(z-a)*.5;b+=(a-b)*.12;x[i]=(a-b)*Math.pow(Math.sin(u*3.1416),2)*(.7+.3*Math.sin(u*38))}},.3);
+  make('wspluck',.6,(x,n)=>{for(let i=0;i<n;i++){const t=i/S,t2=t-.11,nt=(f,q)=>q<0?0:(Math.sin(T*f*q)+.3*Math.sin(T*f*3*q)*Math.exp(-q*30))*Math.exp(-q*9);x[i]=nt(660,t)+nt(990,t2)}},.45)}
+{const f0=firework;firework=function(R,later,big,loud){const k=lookOf('win');if(k==='fw')return f0.apply(this,arguments);winShow(k,R,big);if(loud){winSounds();if(BUF[WINSND[k]])play(WINSND[k],loud*(k==='leaves'?.8:.55),R_(.82,1.22))}}}
+// ---- valley projects on the farm map: each stands beside its level, and nearby scenery makes room ----
+{const d0=drawMap;drawMap=function(){const r=d0.apply(this,arguments);coinInit();const R=$h('wmroad'),Wd=R.clientWidth||innerWidth;
+  for(const k in VALLEY_P){if(!J.own['vp:'+k])continue;const v=VALLEY_P[k],i=v[3]-1;if(i>=MAPN)continue;const left=mapX(i)>50,x=(left?.17:.83)*Wd,y=mapY(i)-(k==='balloon'?46:6),e=document.createElement('div');e.className='vp vp-'+k;e.style.cssText='left:'+x+'px;top:'+y+'px;width:'+v[4]+'px';e.innerHTML='<img alt="" draggable="false" src="'+v[2]+'">';R.appendChild(e);if(k==='balloon')e.onclick=()=>{initAudio();play('burner',.8);e.classList.remove('up');void e.offsetWidth;e.classList.add('up')};
+    R.querySelectorAll('.md').forEach(m=>{const a=parseFloat(m.style.left),b=parseFloat(m.style.top);if(Math.abs((m.style.left.includes('%')?a*Wd/100:a)-x)<v[4]*(k==='balloon'?1:.75)&&Math.abs(b-y)<v[4]*(k==='balloon'?1.25:.8))m.style.display='none'})}
+  return r}}
 // the pill is fresh whenever a level starts
 {const s0=startLevel;startLevel=function(){const r=s0.apply(this,arguments);paintPurse();return r}}
 
@@ -9158,7 +9250,7 @@ addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armB
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/1c5cc6e774ac.webp", "img/9afce97bedde.webp", "img/b497a78b4d52.webp", "img/2522b2696f17.webp", "img/d6429ad1f852.webp", "img/ff6ddeeb839c.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
-<script async src="img/aeb39ecbd074.js"></script>
+<script async src="img/eb495ff1834e.js"></script>
 <script>
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').then(watchUpdates).catch(()=>{}));
 // keep the phone from zooming on a pinch (the game's touch-action rules already stop double-tap zoom)
