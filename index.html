@@ -872,8 +872,8 @@ body.bud[data-bub=quilt] #msg::after,.pvbub[data-bub=quilt]::after{border-top-co
 .csi .pvpin{width:58px;height:58px;margin:9px 0;border-radius:50%;color:#fff;font:900 23px/1 system-ui,sans-serif;background:linear-gradient(180deg,var(--p1),var(--p2));box-shadow:0 4px 0 var(--p3),0 0 0 5px rgba(255,255,255,.3),inset 0 2px 0 rgba(255,255,255,.5);text-shadow:0 2px 0 var(--p3)}
 /* board looks: a painted cloth or wood under the pieces */
 body:not([data-brd=none]) #board{border:4px solid transparent;border-radius:15px;background:var(--brd) center/cover border-box;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.16)}
-body[data-brd=wood] #board .cell{background-color:rgba(34,17,6,.46)}body[data-brd=picnic] #board .cell{background-color:rgba(64,18,18,.52)}body[data-brd=quilt] #board .cell{background-color:rgba(14,12,34,.5)}
-.csi .pvbrd{width:92px;display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:7px;box-sizing:border-box;border-radius:12px;background:rgba(120,170,90,.35) center/cover;box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.18)}
+body[data-brd=wood] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){background-color:rgba(34,17,6,.46)}body[data-brd=picnic] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){background-color:rgba(64,18,18,.52)}body[data-brd=quilt] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){background-color:rgba(14,12,34,.5)}
+.csi .pvbrd{width:92px;display:grid;align-items:stretch;justify-content:stretch;grid-template:1fr 1fr/1fr 1fr;gap:4px;padding:7px;box-sizing:border-box;border-radius:12px;background:rgba(120,170,90,.35) center/cover;box-shadow:0 3px 6px rgba(0,0,0,.4),inset 0 0 0 2px rgba(255,255,255,.18)}
 .pvbrd i{border-radius:7px;background:rgba(30,22,40,.5);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12)}
 /* valley projects on the farm map */
 .vp{position:absolute;transform:translate(-50%,-50%);pointer-events:none}.vp img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 3px 3px rgba(20,40,0,.4))}
@@ -886,6 +886,9 @@ body[data-brd=wood] #board .cell{background-color:rgba(34,17,6,.46)}body[data-br
 /* score goal chip */
 .chip .scoreic{width:34px;height:34px;display:block}#goal.g3 .scoreic{width:27px;height:27px}.chip.schip>div{min-width:0}
 .chip .sbar{display:block;height:5px;margin-top:3px;border-radius:3px;background:rgba(90,52,24,.22);overflow:hidden}.chip .sbar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#4f9be8,#2f6fc0);transition:width .35s ease}.chip.ok .sbar i{background:#5aa62a}
+/* small phones: the whole first row of How to Play fits; Start over matches the other buttons */
+@media (max-width:380px){.hch{gap:4px}.hch .p{width:35px;height:35px;border-radius:10px}}
+#lose #restart{background:linear-gradient(#ffb347,#e8590c);box-shadow:0 4px 0 #9a3a05;font-family:inherit;font-weight:800;cursor:pointer}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1116,7 +1119,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='affcdf6b07';
+const VERSION='f68deed4d5';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2230,7 +2233,7 @@ function huntTap(e){
   FX.find(Q.got.size-1);buzz(25);
   const c=document.querySelector('.hi[data-h="'+i+'"]'),B=c.getBoundingClientRect(),im=document.createElement('img');im.src=HI[i].d;im.className='hfly';im.style.cssText='left:'+(e.clientX-30)+'px;top:'+(e.clientY-30)+'px;height:60px';document.body.appendChild(im);
   try{im.animate([{transform:'scale(1.3)'},{transform:'translate('+(B.left+B.width/2-e.clientX)+'px,'+(B.top+B.height/2-e.clientY)+'px) scale(.6)'}],{duration:480,easing:'ease-in',fill:'forwards'})}catch(_){}
-  setTimeout(()=>{im.remove();c.classList.add('got');if(c.querySelector('img[alt=shadow]'))c.innerHTML='<div class="pic"><img alt="" src="'+HI[i].d+'"></div><small>'+HI[i].n+'</small>'},470);
+  setTimeout(()=>{im.remove();c.classList.add('got');if(c.querySelector('img[alt=shadow]'))c.innerHTML='<div class="pic"><img alt="" src="'+HI[i].d+'"></div><small>'+HI[i].n+'</small>';const t=c.querySelector('small');if(t&&t.offsetWidth>c.clientWidth)t.style.fontSize=Math.max(8,11*c.clientWidth/t.offsetWidth-.3)+'px'},470);
   if(Q.got.size<Q.want.length){huntInfo();return}
   Q.done=true;const n=huntStars();$h('hinfo').textContent='You found them all! '+ern()+'⭐'.repeat(n);$h('hhint').style.display='none';$h('hgo').textContent=Q.test?'Close':'Collect '+n+' ⭐';
   if(!Q.test){prize();J.stars+=n;coinPay(COIN.mg[Math.max(1,Math.min(3,n))-1]);J.pz=J.pz||{};J.pz[J.ch]=pzDone()+1;saveJ()}setTimeout(sWin,300);buzz([40,40,90]);
@@ -2795,7 +2798,7 @@ function noteMerge(t,nb,ni){
   if(L.o.every((o,k)=>prog[k]>=o.n)){if(!RP)J.gift=null;
     const bonus=lvlNo*100+moves*20;score+=bonus;
     const earn=starsFor(starMoves(),L.m);if(RP){replayWon(bonus,earn);return}
-    J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);const dbl=J.dbl?earn:0;J.dbl=null;J.stars+=earn+dbl;coinPay(COIN.lvl[earn-1]);J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
+    J.best=J.best||{};J.best[lvlNo]=Math.max(J.best[lvlNo]||0,earn);const dbl=J.dbl?earn:0;J.dbl=null;J.stars+=earn+dbl;COINGOT=0;coinPay(COIN.lvl[earn-1]);J.won=lvlNo;dropLvl();J.wins=J.wins||{};J.wins[J.ch]=(J.wins[J.ch]||0)+1;saveJ();
     celebrate(lvlNo,bonus,earn,earn+dbl,dbl?'Double stars! +'+(earn+dbl)+' ⭐':undefined);paintDbl();
   }
 }
@@ -3287,7 +3290,12 @@ function firework(R,later,big,loud){
 addEventListener('resize',()=>{if(!fxOn)return;const d=Math.min(2,devicePixelRatio||1);fxc.width=innerWidth*d;fxc.height=innerHeight*d;fx.setTransform(d,0,0,d,0,0);if(CEL&&$h('cele').className){const R=board.getBoundingClientRect(),p=$h('cpan');p.style.left=R.left+'px';p.style.top=R.top+'px';p.style.width=R.width+'px';p.style.minHeight=R.height+'px'}});
 function endCele(){const c=CEL;if(!c||!c.ready)return;c.T.forEach(clearTimeout);CEL=null;document.querySelectorAll('.cfly').forEach(e=>e.remove());$h('jst').textContent=J.stars;$h('cele').className='';FX.pick();if(RP)endReplay(true);else openBuild()}
 function levelTip(){const L=LEVELS[lvl],ice='❄️ Match a frozen piece to break its ice.';if(typeof lvl==='string')return b2Tip(+lvl.slice(1));if(L.hard)return L.hard>1?'💜 Very hard! This one may take a few tries. Retries are free.':'🔥 Challenge level! This one is extra tough. Retries are free.';return lvlNo===1?'':lvlNo===2?ice:lvlNo===3&&K.includes(2)?'🪨 Big rocks and plants are part of the farm. Play around them!':lvlNo===11?'🌾 Harvest time! Match wheat to collect it.':lvlNo===21?'🪵 The barn needs wood! Match boards to collect them.':lvlNo===22?'Match beside a hay stack 3 times to clear it.':lvlNo===23?'🔩 Match nails to collect them.':lvlNo===41?'Vines! Match beside them to cut them before they spread.':lvlNo===51?'🧺 Bring the apple baskets down to the glowing bottom row!':lvlNo===61?'🗝️ Match 3 keys anywhere to open a locked box.':L.mud?(lvlNo===MUD0+1?'Mud! Nothing falls past it. Match beside it to wash it away.':'Match beside the mud to let pieces fall through.'):L.v?'Cut the vines by matching beside them.':L.k?'Match keys to open the boxes.':L.o.some(o=>o.k==='basket')?'Clear the pieces under the baskets to bring them down.':L.h?'Hay stacks take 3 matches to clear.':L.hi?'Match the piece inside dark ice to break it.':L.ic?ice:'Level '+lvlNo+': go!'}
+// only a level that was won leads on, and only once
+let nextAt=-9e9;
 function nextLevel(){
+  if(performance.now()-nextAt<1100)return;
+  if(J.won!==lvlNo){document.getElementById('build').classList.remove('show');if(!CEL)busy=false;return}
+  nextAt=performance.now();
   document.getElementById('build').classList.remove('show');
   board.classList.add('out');
   setTimeout(()=>{
@@ -3336,7 +3344,7 @@ function shopBuy(){
   if(J.stars<PRICE)return;J.stars-=PRICE;J.inv[t]++;saveJ();FX.earn();setBoost(t);
 }
 function eatLunch(){
-  moves+=5;xtra+=5;vLast=moves;FX.earn();buzz(30);msg.textContent='Back to work! 5 more moves.';render();resetHint();
+  moves+=5;xtra+=5;vLast=moves;FX.earn();buzz(30);msg.textContent='Back to work! 5 more moves.';render();resetHint();saveLvl();
   const e=document.getElementById('moves');try{e.animate([{transform:'scale(1)'},{transform:'scale(1.7)'},{transform:'scale(1)'}],{duration:520})}catch(_){}
 }
 function loseLunch(){if(!over||!payTool('lunch'))return;over=false;document.getElementById('lose').classList.remove('show');document.getElementById('restart').style.display='none';eatLunch();afterMove()}
@@ -3427,7 +3435,8 @@ function fire(list,kind,extra){
   if(boxes.length)FX.box();
   if(hens.length)FX.hen();
   if(mags.length)FX.magnet();
-  setTimeout(()=>land(hit,mags,jobs,seen,extra?extra[extra.length>>1]:list[0],fix),wait);
+  // the blast belongs to this board: if the player has moved to another one meanwhile, it is dropped
+  const G=g;setTimeout(()=>{if(g===G)land(hit,mags,jobs,seen,extra?extra[extra.length>>1]:list[0],fix)},wait);
 }
 const dist=(a,b)=>Math.abs(a%W-b%W)+Math.abs(((a/W)|0)-((b/W)|0));
 function land(hit,mags,jobs,seen,at,fix){
@@ -3895,12 +3904,15 @@ function startReplay(n,why){
 }
 function replayWon(bonus,earn){
   if(RP.trial){celebrate(lvlNo,bonus,earn,0,'Trial level: just for testing, no stars paid');return}
-  const n=lvlNo,old=bestOf(n),got=Math.max(0,earn-old);J.best=J.best||{};J.best[n]=Math.max(old,earn);J.stars+=got;coinPay(coinReplay(earn,old));saveJ();
+  const n=lvlNo,old=bestOf(n),got=Math.max(0,earn-old);J.best=J.best||{};J.best[n]=Math.max(old,earn);J.stars+=got;COINGOT=0;coinPay(coinReplay(earn,old));saveJ();
   const first=RP.daily&&dailyWon();
   celebrate(n,bonus,earn,got,first?'Daily puzzle done!'+(got?' +'+got+' ⭐':''):got?'New best! +'+got+' ⭐':earn<old?'Your best is still '+old+' stars':'You matched your best!');
 }
 function endReplay(toMap){
-  if(!RP)return;const n=lvlNo,r=RP;lvlNo=r.home;lvl=lvlIdx(lvlNo);RP=null;
+  if(!RP)return;
+  // leaving in the middle of the celebration ends it here, or it would carry on over the story level
+  if(CEL){CEL.T.forEach(clearTimeout);CEL=null;$h('cele').className='';document.querySelectorAll('.cfly').forEach(e=>e.remove())}
+  const n=lvlNo,r=RP;lvlNo=r.home;lvl=lvlIdx(lvlNo);RP=null;
   $h('lose').classList.remove('show');$h('restart').style.display='none';falling=false;over=false;busy=false;sel=null;
   let s=null;try{s=JSON.parse(localStorage.getItem(LVK)||'null')}catch(e){}
   g=Array(N).fill(0);score=0;startLevel();msg.textContent=levelTip();
@@ -4102,7 +4114,9 @@ function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
   const r0=render;render=function(p){r0(p);budMood()};
   const m0=sMerge;sMerge=function(t,c,n,k){m0(t,c,n,k);if((n||3)>3||c>=2)budCheer()};
   // the win screen opening starts the dance, and closing it ends it
-  new MutationObserver(()=>{const w=$h('cele').classList.contains('show');if(w===BUD.won)return;BUD.won=w;budFront(w&&!!SET.bud);document.body.classList.toggle('budwin',w&&!!SET.bud);if(w&&SET.bud)msg.textContent=['We did it!','We did it! Two stars!','We did it! Three stars!'][(BUD.earn||1)-1]||'We did it!';budSet(budWant());if(w&&SET.bud)budBark(0)}).observe($h('cele'),{attributes:true,attributeFilter:['class']});
+  new MutationObserver(()=>{const w=$h('cele').classList.contains('show');if(w===BUD.won)return;BUD.won=w;budFront(w&&!!SET.bud);document.body.classList.toggle('budwin',w&&!!SET.bud);if(w&&SET.bud)msg.textContent=['We did it!','We did it! Two stars!','We did it! Three stars!'][(BUD.earn||1)-1]||'We did it!';
+    // the shorter bubble can move the board: keep the win panel exactly over it
+    if(w){const R=board.getBoundingClientRect(),p=$h('cpan').style;p.left=R.left+'px';p.top=R.top+'px';p.width=R.width+'px';p.minHeight=R.height+'px'}budSet(budWant());if(w&&SET.bud)budBark(0)}).observe($h('cele'),{attributes:true,attributeFilter:['class']});
   const c0=celebrate;celebrate=function(n,bonus,earn,got,note){BUD.earn=earn;c0(n,bonus,earn,got,note)};
   const p0=paintSet;paintSet=function(){p0();budOn()};
   requestAnimationFrame(budLoop);
@@ -4111,7 +4125,7 @@ function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
 // ---- coins: earned by playing, spent only on looks (never on moves, tools, stars or repairs) ----
 const BUDCOST={dog:0,cat:999,pig:999,rabbit:999};
 let COINGOT=0;
-function coinPic(){return '<img class="ui coini" alt="" draggable="false" src="'+COINSRC+'">'}function coinTag(){return '<span class="coinc">'+coinPic()+'<b>'+J.coins+'</b></span>'}
+function coinPic(){return '<img class="ui coini" alt="" draggable="false" src="'+COINSRC+'">'}function coinTag(){return '<span class="coinc">'+coinPic()+'<b>'+J.coins.toLocaleString('en-US')+'</b></span>'}
 // a save from before coins gets 15 for every level already won, once; the dog is always yours
 function coinInit(){if(J.coins===undefined){J.coins=COIN.back*(J.won||0);J.cpaid=J.ch||0}if(!J.cgift){J.cgift=1;J.coins+=COIN.start}if(!J.own)J.own={dog:1};if(!J.look)J.look={}}
 // the stars-and-coins pill, the same on every screen
@@ -4144,19 +4158,21 @@ const itemPic=I=>I.g==='bud'?'<img class="flip" alt="" draggable="false" src="'+
 const SHOPSAY={bud:'A farm buddy sits beside the board and cheers you on.',vp:'Build something new in the valley. It stays on your farm map for good.'};
 // ---- the coin shop ----
 let coinAsk=null,coinTab='bud';
+// the item just tapped without enough coins says so on its own button; a double tap must not buy, so Buy wakes up a moment after it appears
+let coinShort=null,coinAskAt=0;
 function paintCoinShop(){coinInit();const ids=coinTab==='bud'?Object.keys(BUDS).map(k=>'bud:'+k):coinTab==='vp'?Object.keys(VALLEY_P).map(k=>'vp:'+k):Object.keys(LOOKS[coinTab].items).map(k=>coinTab+':'+k),keep=coinTab==='vp';
   $h('cstabs').innerHTML=SHOPTABS.map(t=>'<button class="'+(t[0]===coinTab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
   $h('cslist').innerHTML=ids.map(id=>{const I=itemOf(id);
-    return '<div class="csi'+(I.on?' on':'')+'">'+itemPic(I)+'<b>'+I.n+'</b>'+(I.on?'<i class="cson">'+(I.g==='bud'?'With you now':keep?'Built':'In use')+'</i>':I.own?'<button class="hpill" data-use="'+id+'">Choose</button>':coinAsk===id?'<button class="bpbtn" data-buy="'+id+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<I.p?' poor':'')+'" data-ask="'+id+'">'+coinPic()+I.p.toLocaleString('en-US')+'</button>')+'</div>'}).join('');
+    return '<div class="csi'+(I.on?' on':'')+'">'+itemPic(I)+'<b>'+I.n+'</b>'+(I.on?'<i class="cson">'+(I.g==='bud'?'With you now':keep?'Built':'In use')+'</i>':I.own?'<button class="hpill" data-use="'+id+'">Choose</button>':coinAsk===id?'<button class="bpbtn" data-buy="'+id+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<I.p?' poor':'')+'" data-ask="'+id+'">'+(coinShort===id?'Need '+(I.p-J.coins).toLocaleString('en-US')+' more':coinPic()+I.p.toLocaleString('en-US'))+'</button>')+'</div>'}).join('');
   $h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent=coinTab==='bud'&&!SET.bud?'Farm buddy is switched off in Settings, so you will not see it in levels.':coinTab==='bub'&&!SET.bud?'Bubbles show when Farm buddy is switched on in Settings.':SHOPSAY[coinTab]||LOOKS[coinTab].d}
 function itemUse(id){const[g,k]=id.split(':');if(g==='bud')budPick(k);else if(g!=='vp'){J.look=J.look||{};J.look[g]=k;saveJ();applyLooks()}if($h('wmap').classList.contains('show'))drawMap()}
-function openCoinShop(tab){coinAsk=null;if(tab)coinTab=tab;paintCoinShop();$h('cshop').classList.add('show')}
+function openCoinShop(tab){coinAsk=coinShort=null;if(tab)coinTab=tab;paintCoinShop();$h('cshop').classList.add('show')}
 function closeCoinShop(){$h('cshop').classList.remove('show')}
 {const d=document.createElement('div');d.id='cshop';d.innerHTML='<div class="bbox"><div class="pt">Coin shop</div><div id="cshave"></div><div id="cstabs"></div><div id="csmsg"></div><div id="cslist"></div><div id="csnote">Coins come from winning levels, mini games, daily gifts and finished chapters.</div><div id="csclose" class="hpill">Close</div></div>';document.body.appendChild(d);
-  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b)return;initAudio();const t=b.dataset.tab,u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;
+  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b)return;initAudio();const t=b.dataset.tab,u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;if(y&&performance.now()-coinAskAt<450)return;coinShort=null;
     if(t){FX.page();coinTab=t;coinAsk=null;paintCoinShop();$h('cslist').scrollTop=0;return}
     if(u){FX.pick();itemUse(u);coinAsk=null}
-    else if(a){const I=itemOf(a);if(J.coins<I.p){FX.back();coinAsk=null;paintCoinShop();$h('csmsg').textContent='You need '+(I.p-J.coins).toLocaleString('en-US')+' more coins for '+(I.g==='bud'?'the '+I.n.toLowerCase():I.n)+'.';return}FX.pick();coinAsk=a}
+    else if(a){const I=itemOf(a);if(J.coins<I.p){FX.back();coinAsk=null;coinShort=a;paintCoinShop();$h('csmsg').textContent='You need '+(I.p-J.coins).toLocaleString('en-US')+' more coin'+(I.p-J.coins===1?'':'s')+' for '+(I.g==='bud'?'the '+I.n.toLowerCase():I.n)+'.';return}FX.pick();coinAsk=a;coinAskAt=performance.now()}
     else if(y){const I=itemOf(y);if(J.coins<I.p||I.own)return;J.coins-=I.p;J.own[I.g==='bud'?I.k:y]=1;coinAsk=null;saveJ();FX.earn();FX.stars(3);buzz([40,30,80]);itemUse(y);paintPurse();if(y==='vp:balloon')play('burner',.8,1,.25)}
     paintCoinShop()};
   ['hstars','wmstars'].forEach(i=>$h(i).onclick=()=>{initAudio();FX.page();openCoinShop()});document.querySelector('.top .wal').onclick=()=>{if(busy||over)return;initAudio();FX.page();openCoinShop()};
@@ -9238,7 +9254,7 @@ $h('lback').onclick=()=>{initAudio();leaveLevel()};
 {const sr=showRestart;showRestart=function(){sr();const b=$h('lmap');if(!RP){b.style.display='block';b.textContent='Main menu'}}}
 $h('lmap').onclick=()=>{if(RP){FX.back();endReplay(true)}else leaveLevel()};
 // windows from front to back, and the button that closes each one
-const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['pcbig',()=>$h('pcbig').onclick()],['pcards','pcclose'],['dopen',()=>{if($h('dopen').classList.contains('open'))$h('dook').onclick();else{FX.back();closeGift()}}],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
+const BACKS=[['cele',''],['tester',()=>$h('tester').classList.remove('show')],['story',()=>{FX.page();if(page>0)showPage(page-1);else $h('sskip').click()}],['set',()=>{FX.back();closeSet()}],['cshop',()=>{FX.back();closeCoinShop()}],['wmcard','wcno'],['wmap','wmback'],['install','insno'],['pcbig',()=>$h('pcbig').onclick()],['pcards','pcclose'],['dopen',()=>{if($h('dopen').classList.contains('open'))$h('dook').onclick();else{FX.back();closeGift()}}],['daily','dclose'],['help','hok'],['quilt','qok'],['shop','sno'],
   ['hunt','hgo'],['pipe','pgo'],['sort','sback'],['ham','mgo'],['slide','lgo'],['mg','gr'],['askt','askok'],['first','fok'],['games','gback']];
 // a story page that is fading away no longer counts
 const seen=i=>{const e=$h(i);return (i!=='story'||e.classList.contains('show'))&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden'};
@@ -9270,12 +9286,12 @@ function winIfDone(){if(over||busy||CEL||J.won===lvlNo||!goalsDone()||$h('home')
   setTimeout(()=>{if(CEL!==c||o.classList.contains('show'))return;try{const R=board.getBoundingClientRect(),p=$h('cpan');p.style.left=R.left+'px';p.style.top=R.top+'px';p.style.width=R.width+'px';p.style.minHeight=R.height+'px';$h('clv').textContent='Level '+n;$h('cst').innerHTML=[0,1,2].map(k=>'<i'+(k<earn?' class="in"':'')+'><b>★</b></i>').join('');if(!$h('cinfo').textContent)$h('cinfo').textContent='+'+earn+' ⭐'}catch(e){}
     o.className='show';['cinfo','cgo'].forEach(i=>$h(i).classList.add('in'));c.ready=true},bad?200:3200)}}
 // 3. the back arrow during a celebration acts like Continue, so the win is never left half finished
-{const l0=leaveLevel;leaveLevel=function(){if(CEL&&!RP){CEL.ready=true;endCele();return}return l0.apply(this,arguments)}}
+{const l0=leaveLevel;leaveLevel=function(){if(CEL){CEL.ready=true;endCele();return}return l0.apply(this,arguments)}}
 // 4. a level that opens with its goals already met (an old save) celebrates after a moment
 setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},1500);
 {const s0=startPlay;startPlay=function(){
   // a lock left over from an unfinished celebration must not keep the board frozen
-  if(busy&&!CEL&&!document.querySelector('#build.show,#cele.show')&&typeof RSG!=='undefined'&&!RSG)busy=false;
+  if(busy&&!CEL&&performance.now()-nextAt>1100&&!document.querySelector('#build.show,#cele.show')&&typeof RSG!=='undefined'&&!RSG)busy=false;
   const r=s0.apply(this,arguments);setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},900);return r}}
 
 </script>
