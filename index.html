@@ -1215,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='a09955bd55';
+const VERSION='56d48cf255';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2985,6 +2985,8 @@ function growPic(k){const G=GROWS[k];return'<span class="cratechip">'+(G&&G.img?
 {const c0=chip;chip=function(o,p,few){if(o.k!=='mow')return c0.apply(this,arguments);const n=MOW?mowLeft():Math.max(0,o.n-p),GR=GROWS[MKIND]||GROWS.grass;
   return'<div class="chip'+(n?'':' ok')+'"><span class="ci">'+growPic(MKIND)+'</span><div><small>'+(few>1?GR.t.replace('Growing grass','Grass'):GR.go)+'</small><b>'+(n?n+' left':'✔ Done')+'</b></div></div>'}}
 {const r0=render;render=function(){const r=r0.apply(this,arguments);board.classList.toggle('mowing',!!MOW);if(MOW)cells.forEach((c,i)=>{if(MOW[i]&&K[i]===0)c.classList.add('grown','mow'+MOW[i])});growDraw();return r}}
+// every growing level opens with the warning in the speech bubble (the user asked for it). Book Two tips carry it as {grow}; Challenge levels keep their own line
+{const t0=levelTip;levelTip=function(){const t=t0.apply(this,arguments),L=LEVELS[lvl];if(!L.mow||!MKIND||L.hard||t.includes(GROWS[MKIND].tip))return t;return(lvlNo===21?'🪵 Match boards for the barn. ':'')+'🌱 '+GROWS[MKIND].tip}}
 // ---- growing together (the user's rule): neighbors share one patch of ground, and the plants stand on the borders between squares, never one per box.
 // Two drawings lie over the whole board: the ground under the pieces (with the bramble strands that tie vines together) and the plants in front of them.
 const BLADE='<path d="M0 40V16Q3 8 4 3Q8 12 8 24Q9 10 14 0Q16 12 15 26Q18 12 24 6Q24 16 22 27Q27 10 33 2Q33 14 30 27Q35 14 41 7Q41 17 38 27Q43 10 49 1Q50 14 47 26Q52 14 57 5Q59 12 60 18V40z" fill="#3d8420"/><path d="M0 40V24Q4 18 6 11Q9 20 9 30Q13 16 19 11Q19 22 17 31Q23 18 28 12Q28 24 26 32Q32 18 37 13Q37 24 35 31Q41 18 45 12Q46 23 44 31Q50 20 54 13Q57 20 60 28V40z" fill="#74c23a"/>';
