@@ -1121,9 +1121,17 @@ let b2New=false;if(B2&&!J.b2){J.b2=1;if(J.lvlNo>80){J.lvlNo=81;J.won=null;J.mapA
 // the same when the bakery chapter was added: anyone testing past level 91 goes back to 91
 if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=true}Object.keys(J.best||{}).forEach(n=>{if(n>90)delete J.best[n]})}
 if(!B2&&J.ch>8)J.ch=8;
-const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
+// the purse: coins, everything bought, and what is chosen. One for the whole game, not one per book: every book, and any book
+// added later, reads this same purse, and erasing a book's progress leaves it alone. What a player buys stays theirs.
+const PURSE='mw-purse',PURSEK=['coins','own','look','bud','cgift'];
+const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.coins!==undefined){const p={};PURSEK.forEach(k=>{if(J[k]!==undefined)p[k]=J[k]});localStorage.setItem(PURSE,JSON.stringify(p))}}catch(e){}};
+{const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}},p=read(PURSE);
+  if(p&&p.coins>=0){PURSEK.forEach(k=>{if(p[k]!==undefined)J[k]=p[k];else delete J[k]});if(J.cpaid===undefined)J.cpaid=J.ch||0}
+  else{ // first time: put the books' separate purses together. Everything bought in any of them, and the larger pile of coins
+    const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
+    if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='9abd7c0f7d';
+const VERSION='0c24dc6bc0';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -3076,7 +3084,7 @@ const MORE={
  151:{name:'The Old Gate',winter:1,tip:'A locked gate in a snowy hedge. Trim the hedge, then find the keys.',m:21,x:[24],f:[28],k:4,a:'',hg:1,hgs:HGL('gate','maze','beds','terrace'),o:[{k:'lock',n:4},{k:'mud',n:9}]},
  152:{name:'Snowed Under',winter:1,sh:['rooms','wells'],tip:'❄️ Snow on the blank patch! Match right beside it to brush it off.',m:12,f:[28],sn:3,a:'',o:[{k:'snow',n:8},{k:'make',t:3,n:5}]},
  153:{name:'Stone Wall',winter:1,tip:'🧊 Icicles! The number shows how many moves until one drips and freezes a piece.',m:12,f:[28],icl:2,c:4,o:[{k:'crates',n:4},{k:'make',t:3,n:6}],boards:BOTH},
- 154:{name:"Mae's Journal",winter:1,hard:1,sh:['u','stairs'],tip:'❄️ The old boxes are snowed in. Brush off the snow, then find the keys.',m:10,x:[24],f:[28],k:5,sn:3,a:'',o:[{k:'lock',n:5},{k:'snow',n:9}]},
+ 154:{name:"Mae's Journal",winter:1,hard:1,sh:['u','stairs'],tip:'❄️ The old boxes are snowed in. Brush off the snow, then find the keys.',m:12,x:[24],f:[28],k:5,sn:3,a:'',o:[{k:'lock',n:5},{k:'snow',n:10}]},
  155:{name:"Grandpa's Story",winter:1,tip:'☕ A warm story by the stove. Match tins to collect them.',m:17,x:[28],f:[11],a:'q',o:[{k:'collect',t:28,n:26},{k:'score',n:2500}]},
  // chapter 9: Mae's flower farm, in spring again: the year comes full circle
  156:{name:'Breaking Ground',tip:'🟤 Wash away the mud so the flowers can grow.',m:16,x:[32],f:[11],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:32,n:20}]},
@@ -3716,7 +3724,7 @@ $h('gear').onclick=$h('hgear').onclick=openSet;$h('sdone').onclick=closeSet;
 $h('set').onclick=e=>{if(e.target.id==='set')closeSet()};
 $h('shome').onclick=()=>{closeSet();openHome()};
 $h('sredo').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to restart';return}closeSet();if(!over&&!busy&&!falling)$h('restart').onclick()};
-$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase everything';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem('mw-fun');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
+$h('swipe').onclick=e=>{const b=e.currentTarget;if(!b.classList.contains('sure')){b.classList.add('sure');b.textContent='Tap again to erase. Your coins and items stay.';return}try{localStorage.removeItem('mw-journey');localStorage.removeItem('mw-fun');localStorage.removeItem(LVK)}catch(_){}location.hash='';location.reload()};
 // phones only allow sound after a tap, and it should stop when the game is put away
 // a swipe on the board is not a click, so lifting a finger anywhere counts too: otherwise a game that opens straight into a level stays silent
 ['click','pointerup','touchend','keydown'].forEach(k=>document.addEventListener(k,initAudio,true));
