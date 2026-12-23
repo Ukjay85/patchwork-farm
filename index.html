@@ -943,7 +943,7 @@ body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradie
 #board .hole{z-index:2}#board .hole svg{position:absolute;left:-24%;top:-26%;width:148%;height:148%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.hv{animation:hvd 1.3s ease-in-out infinite}@keyframes hvd{50%{transform:translateY(7px)}}
 #board .gusts{z-index:3;margin:-1.5px;overflow:hidden}#board.wl .gusts{transform:scaleX(-1)}.gust{opacity:0;stroke-dasharray:90 400;animation:gust 2.6s linear infinite}@keyframes gust{0%{stroke-dashoffset:90;opacity:0}25%{opacity:.6}70%{opacity:.5}100%{stroke-dashoffset:-260;opacity:0;transform:translateX(110px)}}
 #board .wsign{z-index:4}#board .wsign>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);display:flex;align-items:center;gap:5px;height:34px;padding:0 8px 0 4px;border-radius:11px;background:linear-gradient(#a8703a,#7d4a1f);box-shadow:inset 0 0 0 2px #5c3412,0 3px 6px rgba(0,0,0,.4);color:#fff3d6;white-space:nowrap}#board .wsign img{height:36px;width:36px;margin-top:-8px}.wsign b{font-size:24px;line-height:1}.wsign i{font-style:normal;font-weight:800;font-size:14px;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;background:#fff3d6;color:#5c3412}
-#board .cell.soil,#board .cell.grass{box-shadow:none;border-radius:5px}#board.mowing .cell.grass .p,#board.field .cell.soil .p,#board.field .cell.grass .p{width:80%;height:80%}
+#board .cell.soil,#board .cell.grass{box-shadow:none;border-radius:5px}#board.field .cell.soil .p,#board.field .cell.grass .p{width:80%;height:80%}
 #board .cell.soil,.soilc{background:repeating-linear-gradient(8deg,rgba(50,24,8,.45) 0 2px,transparent 2px 7px),#8a5a34}
 #board .cell.grass,.grasschip{background:radial-gradient(circle at 12% 88%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 90% 10%,#ffe27a 0 1.7px,transparent 2.2px),repeating-linear-gradient(80deg,rgba(30,90,10,.35) 0 2px,transparent 2px 6px),#6fbe35}
 #board .cell.grass::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:26%;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12V6l2 3 2-7 2 7 3-4 1 4 3-8 2 8 3-3 2 3 2-6 2 6 3-5 2 5 3-7 2 7 2-4 2 4 2-6 2 8v3z' fill='%234f9a24'/%3E%3C/svg%3E") center/100% 100%}
@@ -953,16 +953,13 @@ body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradie
 .area.wagon b{position:absolute;right:2%;bottom:4%;z-index:3;min-width:25px;height:25px;line-height:25px;border-radius:13px;text-align:center;font-size:16px;font-weight:800;color:#5a2d00;background:#ffd75e;box-shadow:0 0 0 2px #fff3cf,0 2px 4px rgba(0,0,0,.5)}.area.wagon.flip b{right:auto;left:2%}.area.wagon.rolling{z-index:5}.area.wagon.rolling b{display:none}
 .mvpic{display:flex;gap:10px}.mvpic svg{width:84px;height:84px}.beltpic{gap:0;padding:0 8px;border-radius:12px;background:repeating-linear-gradient(90deg,#4b4745 0 4px,#33302f 4px 16px);box-shadow:0 0 0 5px #a9713a,0 0 0 7px #4d2c12}.beltpic i{font-style:normal;font-size:34px;line-height:58px;color:#ffd35a;padding:0 8px}
 @media (prefers-reduced-motion:reduce){.btread,.bar,.hv,.gust{animation:none}.gust{opacity:.45;stroke-dasharray:none}}
-/* growing grass */
-#board .cell.mow2::after{height:62%;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V16Q3 8 4 3Q8 12 8 24Q9 10 14 0Q16 12 15 26Q18 12 24 6Q24 16 22 27Q27 10 33 2Q33 14 30 27Q35 14 41 7Q41 17 38 27Q43 10 49 1Q50 14 47 26Q52 14 57 5Q59 12 60 18V40z' fill='%233d8420'/%3E%3Cpath d='M0 40V24Q4 18 6 11Q9 20 9 30Q13 16 19 11Q19 22 17 31Q23 18 28 12Q28 24 26 32Q32 18 37 13Q37 24 35 31Q41 18 45 12Q46 23 44 31Q50 20 54 13Q57 20 60 28V40z' fill='%2374c23a'/%3E%3C/svg%3E")}
-#board .cell.sprout::after{animation:sprout .6s cubic-bezier(.3,1.5,.5,1) both;transform-origin:50% 100%}
-@keyframes sprout{0%{transform:scaleY(.1)}100%{transform:none}}
+/* things that grow: one patch of ground for neighbors, plants on the borders (drawn by growDraw) */
 .mowchip{position:relative}.mowchip::after{content:"";position:absolute;inset:22% 0 0;border-radius:0 0 7px 7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V16Q3 8 4 3Q8 12 8 24Q9 10 14 0Q16 12 15 26Q18 12 24 6Q24 16 22 27Q27 10 33 2Q33 14 30 27Q35 14 41 7Q41 17 38 27Q43 10 49 1Q50 14 47 26Q52 14 57 5Q59 12 60 18V40z' fill='%233d8420'/%3E%3Cpath d='M0 40V24Q4 18 6 11Q9 20 9 30Q13 16 19 11Q19 22 17 31Q23 18 28 12Q28 24 26 32Q32 18 37 13Q37 24 35 31Q41 18 45 12Q46 23 44 31Q50 20 54 13Q57 20 60 28V40z' fill='%2374c23a'/%3E%3C/svg%3E") center/100% 100%}
-#board.gpic .cell.grass{background:radial-gradient(circle at 20% 85%,rgba(255,255,255,.18),transparent 40%),linear-gradient(#7cc443,#58a02c)}
-#board.gpic .cell.mow1::after{height:64%;background:var(--gr) 104% 100%/auto 100% no-repeat}
-#board.gpic .cell.mow2::after{height:84%;background:var(--gr) -8% 100%/auto 78% no-repeat,var(--gr) 108% 100%/auto 100% no-repeat}
-#board.gpic.gwide .cell.mow1::after{height:50%}
-#board.gpic.gwide .cell.mow2::after{height:64%;background:var(--gr) -8% 100%/auto 84% no-repeat,var(--gr) 108% 100%/auto 100% no-repeat}
+#board .cell.grown,#board .cell.vine{background:none!important;box-shadow:none!important}#board .cell.sel.grown{box-shadow:0 0 0 3px #1f2a33,0 0 14px 4px rgba(255,255,255,.8)!important}
+#board.mowing .cell.grown .p{width:80%;height:80%}
+.grw{position:relative;pointer-events:none;min-width:0;min-height:0;margin:-1.5px}.grw svg{display:block;width:100%;height:100%;overflow:visible}#board .grw0{z-index:0}#board .grw1{z-index:3;filter:drop-shadow(0 2px 2px rgba(0,0,0,.3))}
+.grw .gsp{animation:sprout .6s cubic-bezier(.3,1.5,.5,1) both;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sprout{0%{transform:scale(.6,.05)}100%{transform:none}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1218,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='bc39138740';
+const VERSION='a09955bd55';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2972,8 +2969,8 @@ function growMow(){
     const lo=all.filter(k=>MOW[k]===1&&K[k]===0&&!up.includes(k)),nx=mowLeft()<L.mow+6?all.filter(k=>K[k]===0&&!MOW[k]&&(GR.far?!ICE[k]&&k>=W:side(k).some(q=>MOW[q]&&K[q]===0))):[];
     const k=pick(nx.length&&(!lo.length||Math.random()<GR.sp)?nx:lo);if(k===undefined)break;MOW[k]++;up.push(k)}
   if(!up.length)return false;
-  mowGoal();FX.grass();render();msg.textContent=GR.img?'🌱 '+(GR.wide&&MKIND==='lavender'?'The lavender grew':'More '+GR.t.toLowerCase())+'! Match on them to '+GR.few.toLowerCase()+' them.':'🌱 The grass grew! Match on it to mow it.';
-  up.forEach(k=>{const e=cells[k];if(e&&e.classList){e.classList.add('sprout');setTimeout(()=>e.classList.remove('sprout'),700)}});return true;
+  mowGoal();FX.grass();growNew=up;render();growNew=[];msg.textContent=GR.img?'🌱 '+(GR.wide&&MKIND==='lavender'?'The lavender grew':'More '+GR.t.toLowerCase())+'! Match on them to '+GR.few.toLowerCase()+' them.':'🌱 The grass grew! Match on it to mow it.';
+  return true;
 }
 {const l0=loadBoard;loadBoard=function(){const L=LEVELS[lvl];MOW=null;MKIND='';mown=false;if(!L.mow)return l0.apply(this,arguments);
   growKind(L,growPick(L));let r=l0.apply(this,arguments);
@@ -2987,7 +2984,38 @@ function growMow(){
 function growPic(k){const G=GROWS[k];return'<span class="cratechip">'+(G&&G.img?'<img alt="" src="'+G.img+'">':'<i class="grasschip mowchip"></i>')+'</span>'}
 {const c0=chip;chip=function(o,p,few){if(o.k!=='mow')return c0.apply(this,arguments);const n=MOW?mowLeft():Math.max(0,o.n-p),GR=GROWS[MKIND]||GROWS.grass;
   return'<div class="chip'+(n?'':' ok')+'"><span class="ci">'+growPic(MKIND)+'</span><div><small>'+(few>1?GR.t.replace('Growing grass','Grass'):GR.go)+'</small><b>'+(n?n+' left':'✔ Done')+'</b></div></div>'}}
-{const r0=render;render=function(){const r=r0.apply(this,arguments);board.classList.toggle('mowing',!!MOW);if(MOW){const GR=GROWS[MKIND]||GROWS.grass;board.classList.toggle('gpic',!!GR.img);board.classList.toggle('gwide',!!GR.wide);if(GR.img)board.style.setProperty('--gr','url("'+GR.img+'")')}if(MOW)cells.forEach((c,i)=>{if(MOW[i]&&K[i]===0)c.classList.add('grass','mow'+MOW[i])});return r}}
+{const r0=render;render=function(){const r=r0.apply(this,arguments);board.classList.toggle('mowing',!!MOW);if(MOW)cells.forEach((c,i)=>{if(MOW[i]&&K[i]===0)c.classList.add('grown','mow'+MOW[i])});growDraw();return r}}
+// ---- growing together (the user's rule): neighbors share one patch of ground, and the plants stand on the borders between squares, never one per box.
+// Two drawings lie over the whole board: the ground under the pieces (with the bramble strands that tie vines together) and the plants in front of them.
+const BLADE='<path d="M0 40V16Q3 8 4 3Q8 12 8 24Q9 10 14 0Q16 12 15 26Q18 12 24 6Q24 16 22 27Q27 10 33 2Q33 14 30 27Q35 14 41 7Q41 17 38 27Q43 10 49 1Q50 14 47 26Q52 14 57 5Q59 12 60 18V40z" fill="#3d8420"/><path d="M0 40V24Q4 18 6 11Q9 20 9 30Q13 16 19 11Q19 22 17 31Q23 18 28 12Q28 24 26 32Q32 18 37 13Q37 24 35 31Q41 18 45 12Q46 23 44 31Q50 20 54 13Q57 20 60 28V40z" fill="#74c23a"/>';
+let growKey='',growNew=[];
+const gRnd=(k,n)=>{const v=Math.sin(k*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)};
+// one bramble from a to b, bent to one side, with two thorns
+function bramble(ax,ay,bx,by,bend){
+  const mx=(ax+bx)/2,my=(ay+by)/2,dx=bx-ax,dy=by-ay,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,cx=mx+nx*bend,cy=my+ny*bend,d='M'+ax+' '+ay+'Q'+cx.toFixed(1)+' '+cy.toFixed(1)+' '+bx+' '+by;let th='';
+  for(const t of[.3,.68]){const u=1-t,px=u*u*ax+2*u*t*cx+t*t*bx,py=u*u*ay+2*u*t*cy+t*t*by,s=bend>0?1:-1,q=(a,b)=>(px+a*dx/l+b*nx*s).toFixed(1)+' '+(py+a*dy/l+b*ny*s).toFixed(1);th+='<path d="M'+q(-4,2)+'L'+q(0,15)+'L'+q(4,2)+'Z" fill="#4a2f33"/>'}
+  return th+'<path d="'+d+'" stroke="#2e1c1f" stroke-width="13"/><path d="'+d+'" stroke="#6a474c" stroke-width="8.5"/><path d="'+d+'" stroke="#9a7577" stroke-width="2.4" opacity=".7" transform="translate(-1 -2)"/>';
+}
+function growDraw(){
+  const vine=!MOW&&K.includes(7),any=vine||!!(MOW&&mowLeft()),on=k=>vine?K[k]===7:!!(MOW[k]&&K[k]===0),key=any?MKIND+'|'+(vine?K.map(v=>v===7?1:0):MOW.map((v,k)=>K[k]===0?v:0)).join(''):'';
+  const old=board.querySelectorAll('.grw');if(key===growKey&&old.length===(any?2:0))return;growKey=key;old.forEach(e=>e.remove());if(!any)return;
+  const GR=vine?GROWS.vine:GROWS[MKIND]||GROWS.grass,ks=[...Array(N).keys()].filter(on),nb=(k,dx,dy)=>{const x=k%W+dx,q=k+dy*W+dx;return x>=0&&x<W&&q>=0&&q<N&&on(q)};
+  let rc='',mid_='',top='';const P={};
+  ks.forEach(k=>{const x=k%W*100,y=(k/W|0)*100,L=nb(k,-1,0),R=nb(k,1,0),D=nb(k,0,1),s=vine?1:MOW[k],nw=growNew.includes(k);
+    rc+='<rect x="'+x+'" y="'+y+'" width="100" height="100" rx="22"/>';if(R)rc+='<rect x="'+(x+50)+'" y="'+y+'" width="100" height="100"/>';if(D)rc+='<rect x="'+x+'" y="'+(y+50)+'" width="100" height="100"/>';
+    if(vine){const j=gRnd(k,5)*8-4;if(R){mid_+=bramble(x+66,y+36+j,x+136,y+66,-10)+bramble(x+64,y+68,x+134,y+40-j,9)}if(D){mid_+=bramble(x+30+j,y+66,x+68,y+136,11)+bramble(x+70,y+64,x+34-j,y+134,-10)}return}
+    if(!GR.img){const h=s>1?62:32;top+='<svg'+(nw?' class="gsp"':'')+' x="'+x+'" y="'+(y+100-h+(D?6:0))+'" width="100" height="'+h+'" viewBox="0 0 60 40" preserveAspectRatio="none">'+BLADE+'</svg>';return}
+    const put=(px,py,sc)=>{const id=px+','+py,o=P[id];if(!o)P[id]={px,py,sc,k,nw};else{o.sc=Math.max(o.sc,sc);o.nw=o.nw&&nw}},by=y+100+(D?7:0);
+    put(L?x:x+17,by,s);put(R?x+100:x+83,by,s);if(s>1){put(L?x:x+13,y+54,1);put(R?x+100:x+87,y+54,1)}});
+  Object.values(P).sort((a,b)=>a.py-b.py||a.px-b.px).forEach(o=>{const h=(GR.wide?[48,64]:[66,86])[o.sc-1]*(.9+gRnd(o.px+o.py*7,1)*.2),jx=(gRnd(o.px*3+o.py,2)-.5)*8;
+    top+='<image'+(o.nw?' class="gsp"':'')+' href="'+GR.img+'" x="'+(o.px-h/2+jx).toFixed(1)+'" y="'+(o.py-h).toFixed(1)+'" width="'+h.toFixed(1)+'" height="'+h.toFixed(1)+'" preserveAspectRatio="xMidYMax meet"/>'});
+  const C=vine?['#5f8a2a','#a9cf5c']:['#3f7d1c','#6fbe35'],box='viewBox="0 0 '+W*100+' '+H*100+'" preserveAspectRatio="none"',
+    add=(cls,h,first)=>{const e=document.createElement('div');e.className='grw '+cls;e.style.gridArea='1/1/span '+H+'/span '+W;e.innerHTML='<svg '+box+'>'+h+'</svg>';first?board.insertBefore(e,board.firstChild):board.appendChild(e)};
+  // the patch is softened like a puddle, so a bite taken out by a match leaves a rounded edge, never a sharp notch
+  const all='x="-50" y="-50" width="'+(W*100+100)+'" height="'+(H*100+100)+'"',goo=(id,m)=>'<filter id="'+id+'" filterUnits="userSpaceOnUse" '+all+'><feGaussianBlur stdDeviation="10"/><feColorMatrix values="'+m+' 0 0 0 22 -10"/></filter>';
+  add('grw0','<defs><pattern id="gtx" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(80)"><rect width="3" height="13" fill="rgba(30,90,10,.2)"/></pattern>'+goo('goo','1 0 0 0 0 0 1 0 0 0 0 0 1 0 0')+goo('goow','0 0 0 0 1 0 0 0 0 1 0 0 0 0 1')+'<mask id="gmk" maskUnits="userSpaceOnUse" '+all+'><g filter="url(#goow)" fill="#fff">'+rc+'</g></mask></defs><g filter="url(#goo)" fill="'+C[0]+'" stroke="'+C[0]+'" stroke-width="9" stroke-linejoin="round">'+rc+'</g><g mask="url(#gmk)"><rect '+all+' fill="'+C[1]+'"/><rect '+all+' fill="url(#gtx)"/></g><g fill="none" stroke-linecap="round">'+mid_+'</g>',1);
+  add('grw1',top);
+}
 
 // ---- Book Two, chapter 2: the bakery. Part of the story when B2 is on (23_book_two_mill.js adds it); the tester menu can also open it with stars of its own ----
 // pictures are cut by tools/art/cut_bakery.py; every box below is printed by that script
