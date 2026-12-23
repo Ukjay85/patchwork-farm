@@ -906,6 +906,36 @@ body.packs #hstars .coinc::before,body.packs .top .wal .coinc::before,body.packs
 #cstabs button.getc{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 2px;font-size:16px;border-color:#8fcf9c;background:linear-gradient(#4ba45d,#28703f);color:#fff}#cstabs button.getc.on{background:linear-gradient(#5fbd72,#328a4d);border-color:#fff8e6;color:#fff}.getc i{font-style:normal;font-size:15px;margin:0}
 .csi.cpk{position:relative;gap:3px;padding-top:16px}.cpk .pkart{position:relative;width:120px;height:78px}.cpk .pkart img{position:absolute;height:auto;max-width:none;transform:none}.cpk .pkart .pkb{left:50%;bottom:0;height:78px;width:auto;transform:translateX(-50%)}.cpk b{font-size:21px;margin-top:4px}.cpk small{font-size:13px;color:#e9cdb6;margin-bottom:4px}.cpk button.bpbtn{width:86%;justify-content:center;font-size:17px}
 .cpk em{position:absolute;z-index:2;top:-7px;right:-4px;padding:4px 9px;border-radius:999px;background:#d8402f;box-shadow:0 0 0 2px #fff3df;color:#fff;font-size:12.5px;line-height:1;font-weight:800;font-style:normal;transform:rotate(4deg)}
+/* more shop shelves */
+#cstabs{display:block}#cstabs .cscat,#cstabs .csshelf{display:grid;gap:5px}#cstabs .cscat{grid-template-columns:repeat(4,1fr)}#cstabs .csshelf{grid-template-columns:repeat(4,1fr);margin-top:7px;padding:6px;border-radius:15px;background:rgba(0,0,0,.24)}
+#cstabs .cscat button{font-size:13.5px;border-radius:12px;padding:10px 1px}#cstabs .csshelf button{border-color:transparent;font-size:12.5px;padding:8px 1px}#cstabs button.getc{width:100%;margin-bottom:7px}
+@media (max-width:370px){#cstabs .cscat button{font-size:12.5px}#cstabs .csshelf button{font-size:11.5px;letter-spacing:-.2px}}
+.csi b{text-align:center;line-height:1.15}.csi.later{opacity:.75}
+.btag{position:absolute;z-index:2;left:50%;bottom:-9px;transform:translateX(-50%);max-width:78px;overflow:hidden;white-space:nowrap;padding:3px 8px 4px;border-radius:7px;font-size:11px;line-height:1;font-weight:800;pointer-events:none}.btag[hidden]{display:none}
+.btag[data-tag=wood]{color:#fff3d6;background:repeating-linear-gradient(178deg,rgba(60,28,8,.22) 0 1px,transparent 1px 4px),linear-gradient(#a8703a,#7d4a1f);box-shadow:inset 0 0 0 1.5px #5c3412,0 2px 3px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(50,20,0,.7)}
+.btag[data-tag=heart]{color:#fff;background:linear-gradient(#e2504f,#b3282f);border-radius:3px;padding:3px 13px 4px;clip-path:polygon(0 0,100% 0,93% 50%,100% 100%,0 100%,7% 50%)}
+.btag[data-tag=gold]{color:#5a3300;background:linear-gradient(160deg,#fff1a8,#f0bd3a 45%,#d99a1c 60%,#ffe48a);border-radius:999px;box-shadow:inset 0 0 0 1.5px #a86f10,0 2px 3px rgba(0,0,0,.45)}
+.bbed{position:absolute;z-index:-1;left:50%;bottom:-13px;width:84px;transform:translateX(-50%);pointer-events:none}.bbed svg{display:block;width:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.btag,.bbed{transition:opacity .3s}body.budwin .btag,body.budwin .bbed{opacity:0}body:not(.bud) .btag,body:not(.bud) .bbed{display:none}
+.csi .pvtag,.csi .pvbed,.csi .pvpcs,.csi .pvmenu,.csi .pvq,.csi .pvset{height:76px;display:flex;align-items:center;justify-content:center}.csi .pvtag .btag{position:static;transform:none;font-size:16px;max-width:120px;padding:7px 14px 8px}.csi .pvtag .btag[data-tag=heart]{padding:7px 22px 8px}.csi .pvtag img,.csi .pvbed img{height:70px}
+.csi .pvbed{position:relative;align-items:flex-end}.csi .pvbed svg{position:absolute;left:50%;bottom:-4px;width:104px;transform:translateX(-50%)}.csi .pvbed img{position:relative;height:66px;margin-bottom:9px}
+.csi .pvpcs{gap:3px}.csi .pvpcs .p{width:31px;height:31px;border-radius:9px;flex:none}.csi .pvpcs .p img{height:auto;width:82%;filter:none}
+body[data-pcs=stitch] #board .p,.csi .pvpcs[data-pcs=stitch] .p{outline:1.6px dashed rgba(255,255,255,.88);outline-offset:-4px}
+body[data-pcs=wood] #board .p,.csi .pvpcs[data-pcs=wood] .p{box-shadow:inset 0 0 0 3px #a0642f,inset 0 0 0 4px rgba(50,22,4,.6),inset 0 4px 0 1px #c98a50,0 0 0 1px rgba(50,22,4,.65),0 3px 5px rgba(0,0,0,.35)}
+body[data-pcs=round] #board .p,.csi .pvpcs[data-pcs=round] .p{border-radius:50%}
+.csi svg.pvtr{height:76px;width:120px;border-radius:10px}.csi .pvmenu{width:120px;border-radius:10px;background:var(--front) center 60%/cover;align-items:flex-start;overflow:hidden}.csi .pvmenu svg{width:120px;height:40px}
+.csi .pvq{width:76px;display:grid;align-items:stretch;justify-content:stretch;grid-template:1fr 1fr/1fr 1fr;gap:6px;padding:8px;box-sizing:border-box;border-radius:9px;background:#efe3c8;box-shadow:0 3px 6px rgba(0,0,0,.4)}.pvq i{border-radius:4px;background:#e9a23b}.pvq i:nth-child(2){background:#5b9bd0}.pvq i:nth-child(3){background:#74ad4e}.pvq i:nth-child(4){background:#d9534f}
+.csi .pvset{width:124px;flex-wrap:wrap;align-content:center;gap:4px 3px}.csi .pvset img{width:28px;height:34px;object-fit:contain}
+body[data-quilt=ging] #qgrid,.csi .pvq[data-quilt=ging]{background:repeating-linear-gradient(0deg,rgba(200,45,45,.55) 0 6px,transparent 6px 12px),repeating-linear-gradient(90deg,rgba(200,45,45,.55) 0 6px,transparent 6px 12px),#fff4e4}
+body[data-quilt=blue] #qgrid,.csi .pvq[data-quilt=blue]{background:radial-gradient(circle,#fff 0 1.7px,transparent 2.1px) 0 0/10px 10px,radial-gradient(circle,#fff 0 1.7px,transparent 2.1px) 5px 5px/10px 10px,#3f73ab}
+body[data-quilt=plaid] #qgrid,.csi .pvq[data-quilt=plaid]{background:repeating-linear-gradient(0deg,rgba(120,40,16,.6) 0 5px,transparent 5px 9px,rgba(255,220,120,.75) 9px 10.5px,transparent 10.5px 18px),repeating-linear-gradient(90deg,rgba(120,40,16,.6) 0 5px,transparent 5px 9px,rgba(255,220,120,.75) 9px 10.5px,transparent 10.5px 18px),#cf7a34}
+body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradient(circle,#fff6c8 0 1.5px,transparent 2px) 2px 4px/17px 19px,radial-gradient(circle,#ffe28a 0 1.1px,transparent 1.6px) 10px 13px/23px 17px,linear-gradient(#2b3568,#1c2148)}
+.csname{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;gap:7px 8px;padding:10px;border-radius:14px;background:rgba(0,0,0,.24);text-align:left}.csname label{grid-column:1/-1;font-size:14px;font-weight:700;color:#ffe9b8}.csname input{min-width:0;box-sizing:border-box;padding:9px 12px;border:2px solid #ffcf8a;border-radius:11px;background:#fff8ea;color:#3a1c10;font-size:17px;font-weight:700;font-family:inherit;user-select:text;-webkit-user-select:text}.csname button.bpbtn{width:auto;margin:0;border:0;padding:9px 18px;font-size:15px}
+#hdeco{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}#hdeco svg{position:absolute;left:0;top:calc(63px + env(safe-area-inset-top,0px));width:100%;max-height:92px;filter:drop-shadow(0 2px 2px rgba(40,20,0,.35))}#home>:not(#hdeco){z-index:1}#home>div:not(#hdeco):not(#hstars){position:relative}
+#hdeco i{position:absolute;top:-20px;width:11px;height:8px;border-radius:80% 20% 80% 20%;opacity:.9;animation:hfall 11s linear infinite}@keyframes hfall{0%{transform:translate(0,-10px) rotate(0)}25%{transform:translate(26px,26vh) rotate(140deg)}50%{transform:translate(-8px,52vh) rotate(250deg)}75%{transform:translate(24px,78vh) rotate(390deg)}100%{transform:translate(0,106vh) rotate(540deg)}}
+.mbulb{animation:mglow 3s ease-in-out infinite}@keyframes mglow{50%{opacity:.72}}@media (prefers-reduced-motion:reduce){#hdeco i{display:none}.mbulb{animation:none}}
+.wmgift{position:absolute;right:9px;top:8px;width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 2px rgba(0,0,0,.55))}
+.gfn{padding:4px 4px 12px;text-align:center}.gfn img{height:96px;max-width:70%;object-fit:contain;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4))}.gfn p{margin:10px 4px 6px;font-size:18px;line-height:1.4;color:#fff3df}.gfn i{color:#ffe08a;font-size:17px;font-weight:700}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1153,7 +1183,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 // the purse: coins, everything bought, and what is chosen. One for the whole game, not one per book: every book, and any book
 // added later, reads this same purse, and erasing a book's progress leaves it alone. What a player buys stays theirs.
-const PURSE='mw-purse',PURSEK=['coins','own','look','bud','cgift'];
+const PURSE='mw-purse',PURSEK=['coins','own','look','bud','cgift','names'];
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.coins!==undefined){const p={};PURSEK.forEach(k=>{if(J[k]!==undefined)p[k]=J[k]});localStorage.setItem(PURSE,JSON.stringify(p))}}catch(e){}};
 {const read=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'null');return v&&typeof v==='object'?v:null}catch(e){return null}},p=read(PURSE);
   if(p&&p.coins>=0){PURSEK.forEach(k=>{if(p[k]!==undefined)J[k]=p[k];else delete J[k]});if(J.cpaid===undefined)J.cpaid=J.ch||0}
@@ -1161,7 +1191,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='e541065591';
+const VERSION='aec029237b';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -4196,36 +4226,48 @@ const LOOKS={
   bub:{t:'Bubbles',d:'How your buddy\'s hints look.',free:'cream',items:{cream:['Cream',0],chalk:['Chalkboard',199],wood:['Wooden sign',249],quilt:['Quilted patch',299]}},
   win:{t:'Win shows',d:'What fills the air when you win a level.',free:'fw',items:{fw:['Fireworks',0],balloon:['Balloons',399],leaves:['Falling leaves',399],lantern:['Lanterns',499],sunf:['Sunflower burst',599]}},
   pin:{t:'Map pins',d:'The marker for your level on the farm map.',free:'green',items:{green:['Meadow green',0],sun:['Sunflower',199],barn:['Barn red',199],sky:['Blue ribbon',249]}},
-  brd:{t:'Boards',d:'What your pieces sit on.',free:'none',items:{none:['Open air',0],wood:['Barn wood',499],picnic:['Picnic cloth',599],quilt:['Quilt',799]}}};
+  brd:{t:'Boards',d:'What your pieces sit on.',free:'none',items:{none:['Open air',0],wood:['Barn wood',499],picnic:['Picnic cloth',599],quilt:['Quilt',799]}},
+  tag:{t:'Name tags',d:'Give your buddy a name. The tag shows it in every level.',free:'none',items:{none:['No tag',0],wood:['Wooden tag',199],heart:['Red ribbon',249],gold:['Gold plate',349]}},
+  bed:{t:'Beds',d:'A cozy spot for your buddy beside the board.',free:'none',items:{none:['On the grass',0],hay:['Hay bed',249],cush:['Red cushion',299],quilt:['Patchwork bed',399]}},
+  pcs:{t:'Pieces',d:'A new edge for the pieces. The pictures and colors stay the same.',free:'plain',items:{plain:['Plain',0],stitch:['Stitched',499],wood:['Wood frame',599],round:['Round buttons',699]}},
+  trail:{t:'Trail',d:'Trim both sides of the road on your farm map.',free:'none',items:{none:['Plain road',0],stone:['Stone edge',199],flower:['Flower border',299],fence:['White fence',399],lights:['String lights',499]}},
+  menu:{t:'Front page',d:'Dress up the first screen of the game.',free:'none',items:{none:['Just the farm',0],bunting:['Bunting',299],lights:['Party lights',399],spring:['Spring blossoms',499],harvest:['Harvest time',499]}},
+  quilt:{t:'Quilt cloth',d:'The cloth around the squares of your quilts.',free:'cream',items:{cream:['Cream',0],ging:['Red gingham',199],blue:['Blue dots',199],plaid:['Autumn plaid',249],star:['Starry night',299]}}};
 const BRDPIC={wood:'img/4ebf0b34616f.jpg',picnic:'img/0fb61eafb177.jpg',quilt:'img/74cddf6fa0a8.jpg'};
 // valley projects: [name, price, picture, the level it stands beside, width on the map]
 const VALLEY_P={garden:['Flower garden',799,'img/dc8ad1274753.webp',4,92],tree:['Treehouse',999,'img/e511163d512d.webp',8,104],gazebo:['Gazebo',1199,'img/42a00da269f7.webp',14,98],balloon:['Hot-air balloon',1499,'img/16a8c5f8c858.webp',18,84]};
-const SHOPTABS=[['bud','Buddies'],['bub','Bubbles'],['win','Win shows'],['pin','Map pins'],['brd','Boards'],['vp','Valley']];
+// things bought once and kept: [name, price, picture]. More shelves of these are added in 29_shop_more.js
+const KEEPS={vp:VALLEY_P},KEPT={vp:'Built'};
+const SHOPTABS=[['bud','Buddies'],['bub','Bubbles'],['tag','Name tags'],['bed','Beds'],['brd','Boards'],['pcs','Pieces'],['win','Win shows'],['vp','Valley'],['trail','Trail'],['pin','Map pins'],['menu','Front page'],['quilt','Quilt'],['stk','Stickers'],['pcd','Postcards'],['gft','Gifts']];
+// the shelves stand in four groups; a group's button opens its first shelf
+const SHOPCATS=[['Buddy',['bud','bub','tag','bed']],['Levels',['brd','pcs','win']],['Farm',['vp','trail','pin','menu']],['Keepsakes',['quilt','stk','pcd','gft']]];
+const shelfOpen=t=>t!=='gft'||B2; // the neighbors come in Book Two
+const shopTabs=()=>{const c=SHOPCATS.find(c=>c[1].includes(coinTab));return '<div class="cscat">'+SHOPCATS.map(q=>'<button class="'+(q===c?'on':'')+'" data-tab="'+q[1][0]+'">'+q[0]+'</button>').join('')+'</div>'+(c?'<div class="csshelf">'+c[1].filter(shelfOpen).map(t=>'<button class="'+(t===coinTab?'on':'')+'" data-tab="'+t+'">'+SHOPTABS.find(x=>x[0]===t)[1]+'</button>').join('')+'</div>':'')};
 const lookOf=g=>{const k=J.look&&J.look[g];return k&&LOOKS[g].items[k]&&(J.own||{})[g+':'+k]?k:LOOKS[g].free};
-function applyLooks(){const b=document.body;['bub','win','pin','brd'].forEach(g=>b.dataset[g]=lookOf(g));const k=lookOf('brd');b.style.setProperty('--brd',BRDPIC[k]?'url('+BRDPIC[k]+')':'none')}
+function applyLooks(){const b=document.body;for(const g in LOOKS)b.dataset[g]=lookOf(g);const k=lookOf('brd');b.style.setProperty('--brd',BRDPIC[k]?'url('+BRDPIC[k]+')':'none')}
 // one shop item is "kind:key", like bud:cat or win:balloon
-const itemOf=id=>{const[g,k]=id.split(':');if(g==='bud')return{g,k,n:BUDNAME[k],p:BUDCOST[k]||0,own:!!J.own[k],on:BUD.who===k};if(g==='vp'){const v=VALLEY_P[k];return{g,k,n:v[0],p:v[1],own:!!J.own[id],on:!!J.own[id]}}const L=LOOKS[g],v=L.items[k];return{g,k,n:v[0],p:v[1],own:!v[1]||!!J.own[id],on:lookOf(g)===k}};
+const itemOf=id=>{const[g,k]=id.split(':');if(g==='bud')return{g,k,n:BUDNAME[k],p:BUDCOST[k]||0,own:!!J.own[k],on:BUD.who===k};if(KEEPS[g]){const v=KEEPS[g][k];return{g,k,n:v[0],p:v[1],own:!!J.own[id],on:!!J.own[id]}}const L=LOOKS[g],v=L.items[k];return{g,k,n:v[0],p:v[1],own:!v[1]||!!J.own[id],on:lookOf(g)===k}};
 const WINPV={fw:'<circle cx="24" cy="22" r="3" fill="#ffd75e"/><g stroke="#ffd75e" stroke-width="2.4" stroke-linecap="round"><path d="M24 8v6M24 30v6M10 22h6M32 22h6M14 12l4 4M30 28l4 4M34 12l-4 4M18 28l-4 4"/></g><g stroke="#ff8fd0" stroke-width="2" stroke-linecap="round"><path d="M56 12v5M56 29v5M45 23h5M62 23h5M48 15l3 3M61 28l3 3M64 15l-3 3M51 28l-3 3"/></g>',
   balloon:'<g stroke="#f6e9d0" stroke-width="1.2" fill="none"><path d="M20 30q3 6 0 13M42 24q-3 8 1 18M60 32q3 5 0 11"/></g><ellipse cx="20" cy="18" rx="10" ry="12" fill="#ff6b6b"/><ellipse cx="42" cy="13" rx="10" ry="12" fill="#ffd75e"/><ellipse cx="60" cy="20" rx="10" ry="12" fill="#6fd3ff"/><g fill="rgba(255,255,255,.5)"><ellipse cx="16" cy="13" rx="2.5" ry="4"/><ellipse cx="38" cy="8" rx="2.5" ry="4"/><ellipse cx="56" cy="15" rx="2.5" ry="4"/></g>',
   leaves:'<g><ellipse cx="14" cy="12" rx="8" ry="3.6" fill="#e8963c" transform="rotate(30 14 12)"/><ellipse cx="36" cy="20" rx="8" ry="3.6" fill="#c8562e" transform="rotate(-25 36 20)"/><ellipse cx="60" cy="10" rx="8" ry="3.6" fill="#f2c94c" transform="rotate(50 60 10)"/><ellipse cx="22" cy="34" rx="8" ry="3.6" fill="#f2c94c" transform="rotate(-40 22 34)"/><ellipse cx="54" cy="34" rx="8" ry="3.6" fill="#e8963c" transform="rotate(15 54 34)"/></g>',
   lantern:'<g><circle cx="20" cy="24" r="15" fill="rgba(255,190,90,.28)"/><rect x="13" y="14" width="14" height="19" rx="5" fill="#ffb347"/><rect x="15" y="11" width="10" height="4" rx="1.5" fill="#8a4a1c"/><circle cx="54" cy="18" r="15" fill="rgba(255,190,90,.28)"/><rect x="47" y="8" width="14" height="19" rx="5" fill="#ffcf6b"/><rect x="49" y="5" width="10" height="4" rx="1.5" fill="#8a4a1c"/></g>',
   sunf:'<g transform="translate(38 22)"><g fill="#ffc93c">'+Array.from({length:12},(_,i)=>'<ellipse cx="0" cy="-13" rx="4" ry="8" transform="rotate('+i*30+')"/>').join('')+'</g><circle r="8" fill="#6b3a12"/><circle r="5" fill="#8a5420"/></g>'};
-const itemPic=I=>I.g==='bud'?'<img class="flip" alt="" draggable="false" src="'+MD[I.k]+'">':I.g==='vp'?'<img alt="" draggable="false" src="'+VALLEY_P[I.k][2]+'">':I.g==='bub'?'<div class="pvbub" data-bub="'+I.k+'">Nice match!</div>':I.g==='pin'?'<div class="pvpin" data-pin="'+I.k+'">12</div>':I.g==='brd'?'<div class="pvbrd"'+(BRDPIC[I.k]?' style="background-image:url('+BRDPIC[I.k]+')"':'')+'><i></i><i></i><i></i><i></i></div>':'<svg class="pvwin" viewBox="0 0 76 44">'+WINPV[I.k]+'</svg>';
+const itemPic=I=>I.g==='bud'?'<img class="flip" alt="" draggable="false" src="'+MD[I.k]+'">':KEEPS[I.g]?(Array.isArray(KEEPS[I.g][I.k][2])?'<div class="pvset">'+KEEPS[I.g][I.k][2].map(s=>'<img alt="" draggable="false" src="'+s+'">').join('')+'</div>':'<img alt="" draggable="false" src="'+KEEPS[I.g][I.k][2]+'">'):MOREPV[I.g]?MOREPV[I.g](I.k):I.g==='bub'?'<div class="pvbub" data-bub="'+I.k+'">Nice match!</div>':I.g==='pin'?'<div class="pvpin" data-pin="'+I.k+'">12</div>':I.g==='brd'?'<div class="pvbrd"'+(BRDPIC[I.k]?' style="background-image:url('+BRDPIC[I.k]+')"':'')+'><i></i><i></i><i></i><i></i></div>':'<svg class="pvwin" viewBox="0 0 76 44">'+WINPV[I.k]+'</svg>';
 const SHOPSAY={bud:'A farm buddy sits beside the board and cheers you on.',vp:'Build something new in the valley. It stays on your farm map for good.'};
 // ---- the coin shop ----
 let coinAsk=null,coinTab='bud';
 // the item just tapped without enough coins says so on its own button; a double tap must not buy, so Buy wakes up a moment after it appears
 let coinShort=null,coinAskAt=0;
-function paintCoinShop(){coinInit();const ids=coinTab==='bud'?Object.keys(BUDS).map(k=>'bud:'+k):coinTab==='vp'?Object.keys(VALLEY_P).map(k=>'vp:'+k):Object.keys(LOOKS[coinTab].items).map(k=>coinTab+':'+k),keep=coinTab==='vp';
-  $h('cstabs').innerHTML=SHOPTABS.map(t=>'<button class="'+(t[0]===coinTab?'on':'')+'" data-tab="'+t[0]+'">'+t[1]+'</button>').join('');
+function paintCoinShop(){coinInit();const ids=coinTab==='bud'?Object.keys(BUDS).map(k=>'bud:'+k):KEEPS[coinTab]?Object.keys(KEEPS[coinTab]).map(k=>coinTab+':'+k):Object.keys(LOOKS[coinTab].items).map(k=>coinTab+':'+k),keep=KEPT[coinTab];
+  $h('cstabs').innerHTML=shopTabs();
   $h('cslist').innerHTML=ids.map(id=>{const I=itemOf(id);
-    return '<div class="csi'+(I.on?' on':'')+'">'+itemPic(I)+'<b>'+I.n+'</b>'+(I.on?'<i class="cson">'+(I.g==='bud'?'With you now':keep?'Built':'In use')+'</i>':I.own?'<button class="hpill" data-use="'+id+'">Choose</button>':coinAsk===id?'<button class="bpbtn" data-buy="'+id+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<I.p?' poor':'')+'" data-ask="'+id+'">'+(coinShort===id?'Need '+(I.p-J.coins).toLocaleString('en-US')+' more':coinPic()+I.p.toLocaleString('en-US'))+'</button>')+'</div>'}).join('');
+    return '<div class="csi'+(I.on?' on':'')+'">'+itemPic(I)+'<b>'+I.n+'</b>'+(I.on?'<i class="cson">'+(I.g==='bud'?'With you now':keep||'In use')+'</i>':I.own?'<button class="hpill" data-use="'+id+'">Choose</button>':coinAsk===id?'<button class="bpbtn" data-buy="'+id+'">Tap again to buy</button>':'<button class="hpill'+(J.coins<I.p?' poor':'')+'" data-ask="'+id+'">'+(coinShort===id?'Need '+(I.p-J.coins).toLocaleString('en-US')+' more':coinPic()+I.p.toLocaleString('en-US'))+'</button>')+'</div>'}).join('');
   $h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent=coinTab==='bud'&&!SET.bud?'Farm buddy is switched off in Settings, so you will not see it in levels.':coinTab==='bub'&&!SET.bud?'Bubbles show when Farm buddy is switched on in Settings.':SHOPSAY[coinTab]||LOOKS[coinTab].d}
-function itemUse(id){const[g,k]=id.split(':');if(g==='bud')budPick(k);else if(g!=='vp'){J.look=J.look||{};J.look[g]=k;saveJ();applyLooks()}if($h('wmap').classList.contains('show'))drawMap()}
+function itemUse(id){const[g,k]=id.split(':');if(g==='bud')budPick(k);else if(!KEEPS[g]){J.look=J.look||{};J.look[g]=k;saveJ();applyLooks()}if($h('wmap').classList.contains('show'))drawMap()}
 function openCoinShop(tab){coinAsk=coinShort=null;if(tab)coinTab=tab;paintCoinShop();$h('cshop').classList.add('show')}
 function closeCoinShop(){$h('cshop').classList.remove('show')}
 {const d=document.createElement('div');d.id='cshop';d.innerHTML='<div class="bbox"><div class="pt">Coin shop</div><div id="cshave"></div><div id="cstabs"></div><div id="csmsg"></div><div id="cslist"></div><div id="csnote">Coins come from winning levels, mini games, daily gifts and finished chapters.</div><div id="csclose" class="hpill">Close</div></div>';document.body.appendChild(d);
-  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b)return;initAudio();const t=b.dataset.tab,u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;if(y&&performance.now()-coinAskAt<450)return;coinShort=null;
+  d.onclick=e=>{if(e.target===d||e.target.id==='csclose'){FX.back();closeCoinShop();return}const b=e.target.closest('button');if(!b||shopMore(b))return;initAudio();const t=b.dataset.tab,u=b.dataset.use,a=b.dataset.ask,y=b.dataset.buy;if(y&&performance.now()-coinAskAt<450)return;coinShort=null;
     if(t){FX.page();coinTab=t;coinAsk=null;paintCoinShop();$h('cslist').scrollTop=0;return}
     if(u){FX.pick();itemUse(u);coinAsk=null}
     else if(a){const I=itemOf(a);if(J.coins<I.p){FX.back();coinAsk=null;coinShort=a;paintCoinShop();$h('csmsg').textContent='You need '+(I.p-J.coins).toLocaleString('en-US')+' more coin'+(I.p-J.coins===1?'':'s')+' for '+(I.g==='bud'?'the '+I.n.toLowerCase():I.n)+'.';return}FX.pick();coinAsk=a;coinAskAt=performance.now()}
@@ -4271,7 +4313,7 @@ const PACKPILE=[[[24,30,40],[56,30,40],[40,12,40]],[[8,38,36],[40,40,36],[74,38,
 const packPic=i=>{const p=PACKS[i],a=PACKPILE[i].map(q=>'<img class="pkc" alt="" draggable="false" src="'+COINSRC+'" style="left:'+q[0]+'px;top:'+q[1]+'px;width:'+q[2]+'px">').join(''),b=p.pic?'<img class="pkb" alt="" draggable="false" src="'+p.pic+'">':'';return '<div class="pkart">'+b+a+'</div>'};
 function packsMode(){document.body.classList.toggle('packs',packsOn());if(!packsOn()&&coinTab==='get')coinTab='bud'}
 {const p0=paintCoinShop,note=$h('csnote'),was=note.textContent;paintCoinShop=function(){packsMode();const get=coinTab==='get';
-  if(get){coinInit();$h('cstabs').innerHTML=SHOPTABS.map(t=>'<button data-tab="'+t[0]+'">'+t[1]+'</button>').join('');$h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent='Coins buy buddies, looks and valley projects. They are yours in every book.';
+  if(get){coinInit();$h('cstabs').innerHTML=shopTabs();$h('cshave').innerHTML='You have '+coinTag();$h('csmsg').textContent='Coins buy buddies, looks and valley projects. They are yours in every book.';
     $h('cslist').innerHTML=PACKS.map((p,i)=>'<div class="csi cpk">'+(packExtra(p)>0?'<em>'+packExtra(p)+'% extra</em>':'')+packPic(i)+'<b>'+p.c.toLocaleString('en-US')+'</b><small>'+p.n+'</small><button class="bpbtn" data-pack="'+p.id+'">$'+p.usd.toFixed(2)+'</button></div>').join('')}
   else p0.apply(this,arguments);
   if(packsOn())$h('cstabs').insertAdjacentHTML('afterbegin','<button class="getc'+(get?' on':'')+'" data-tab="get"><i>+</i>Get coins</button>');
@@ -4304,6 +4346,92 @@ $h('wmap').insertAdjacentHTML('beforeend','<div id="wmsky"><u class="cl c1"></u>
   else{FX.pick();try{d.animate([{rotate:'0deg'},{rotate:'-7deg'},{rotate:'6deg'},{rotate:'-3deg'},{rotate:'0deg'}],{duration:dur,easing:'ease-out'})}catch(_){}}
   setTimeout(()=>{delete d.dataset.busy},dur);
 };$h('wmroad').onclick=mapTap}
+
+// ---- more shop shelves, all drawn here or made from art the game already has ----
+// name tags and beds beside the board, edges for the pieces, trims for the map road, the front page, quilt cloth, and things to keep.
+// Coins buy looks only: the shop's sticker pages and postcards are their own, and never pay the bonus the ones you win do.
+Object.assign(KEEPS,{
+  stk:{road:['Farm road page',299,['img/3fd6358e6f4d.webp','img/1ed107cb2107.webp','img/e4577e3904a0.webp','img/0fb0d9f9412c.webp']],find:['Valley finds page',299,['img/b497a78b4d52.webp','img/c4a52de032ae.webp','img/c604625de60b.webp','img/ff6ddeeb839c.webp']]},
+  pcd:{old:['The valley long ago',399,['img/3fff87ecb971.webp','img/68a4d3b1362d.webp','img/a8afd78ff066.webp','img/da0bd9915fc0.webp']]},
+  gft:{9:['A warm mug for Miller Hal',99,'img/edd2e5934eee.webp'],10:['Honey for Baker Rosa',99,'img/1c5cc6e774ac.webp'],11:['Daisies for Old Bea',99,'img/d1db9953f9ee.webp'],12:['Apples for Mr. Ford',149,'img/5c02119f2965.webp'],13:['Tulips for Miss Lin',149,'img/962714485597.webp'],14:['A lantern for Old Gus',149,'img/4bdbe6250bc9.webp'],15:['Cookies for the Clover twins',149,'img/c8a238c22dab.webp']}});
+Object.assign(KEPT,{stk:'In your book',pcd:'In your book',gft:'Given'});
+Object.assign(SHOPSAY,{stk:'A whole page of 8 for your sticker book. You see everything you get.',pcd:'Seven of Grandpa\'s oldest postcards, for your sticker book.',gft:'A small present for a neighbor. Each one writes back.'});
+const SHOPSTK={road:[['img/3fd6358e6f4d.webp','Tractor'],['img/1ed107cb2107.webp','Windmill'],['img/e4577e3904a0.webp','Pumpkins'],['img/0fb0d9f9412c.webp','Sunflowers'],['img/0ebc9e6b3117.webp','Duck pond'],['img/1b8a606b0b54.webp','Little bridge'],['img/0e18642dd11c.webp','Bunting'],['img/7f0274488139.webp','Apple tree']],
+  find:[['img/b497a78b4d52.webp','School bell'],['img/c4a52de032ae.webp','Rowboat'],['img/c604625de60b.webp','Sled'],['img/ff6ddeeb839c.webp','Wild flowers'],['img/2522b2696f17.webp','Pond fish'],['img/9afce97bedde.webp','Shop tin'],['img/16eeeac21f3a.webp','Old chest'],['img/16a8c5f8c858.webp','Balloon']]};
+const SHOPPCD={old:[['img/3fff87ecb971.webp','The Mill, asleep','The river never stopped. It was only waiting for somebody handy.'],['img/68a4d3b1362d.webp','The Cold Oven','Even cold, that kitchen smelled a little of cinnamon.'],['img/2c205cb3b634.webp','Old Bea\'s Place','She kept the kettle on for anyone who came by. She still does.'],['img/a8afd78ff066.webp','The Shut-up Store','I bought my first pocket knife here. I lost it by supper.'],['img/a063013810b8.webp','The Quiet School','Funny how loud a schoolyard is, until it isn\'t.'],['img/da0bd9915fc0.webp','The Old Dock','Mind the third plank. I have been saying so for forty years.'],['img/f310dbe021aa.webp','The Dairy in the Rain','The cows did not mind the leaks as much as we did.']]};
+const GFTSAY={9:'You remembered I like the big mug! It sits by the millstone now. Hal',10:'Honey buns tomorrow, dear, and the first one is yours. Rosa',11:'Daisies! The bees and I had a long talk about you. All good. Bea',12:'Sold out by noon, but I kept the reddest one. Mr. Ford',13:'They are on my desk. The whole class asked who sent them. Miss Lin',14:'Now I can find my boots AND my boat. Much obliged. Gus',15:'We shared them fairly. Mostly. Thank you! The Clover twins'};
+for(const k in SHOPSTK)KEEPS.stk[k][2]=SHOPSTK[k].map(s=>s[0]);KEEPS.pcd.old[2]=SHOPPCD.old.map(s=>s[0]);
+const gftMet=k=>!!metN(+k)||chDone(+k);
+// ---- pictures for the shelves ----
+const BEDART={none:'',hay:'<ellipse cx="50" cy="27" rx="46" ry="12" fill="#b9812a"/><ellipse cx="50" cy="22" rx="45" ry="13" fill="#e6b64a"/><ellipse cx="50" cy="19" rx="34" ry="8" fill="#f4d27c"/><g stroke="#c9922f" stroke-width="1.6" stroke-linecap="round" fill="none"><path d="M10 25l14-4M20 31l16-3M44 33l15-1M70 31l14-5M78 22l14 2M30 20l12-4M56 16l13 4M8 21l-5-4M92 20l5-4M24 12l-4-5M76 12l5-4"/></g><g stroke="#fff0b8" stroke-width="1.3" stroke-linecap="round"><path d="M16 19l12-3M48 26l14-1M66 22l12-2M36 28l9-1"/></g>',
+  cush:'<ellipse cx="50" cy="28" rx="46" ry="11" fill="#7d1c22"/><path d="M5 22Q4 11 20 11H80Q96 11 95 22Q95 34 80 34H20Q5 34 5 22Z" fill="#c8353b"/><ellipse cx="50" cy="19" rx="37" ry="8" fill="#e0595a"/><path d="M14 16Q50 5 86 16" stroke="#f49a92" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M7 25Q50 40 93 25" stroke="#f2c05a" stroke-width="2.4" fill="none" stroke-dasharray="4 3"/><g fill="#f2c05a"><circle cx="6" cy="24" r="3.4"/><circle cx="94" cy="24" r="3.4"/></g>',
+  quilt:'<defs><clipPath id="bqc"><path d="M5 22Q4 11 20 11H80Q96 11 95 22Q95 34 80 34H20Q5 34 5 22Z"/></clipPath></defs><ellipse cx="50" cy="29" rx="46" ry="10" fill="#4c3a5c"/><g clip-path="url(#bqc)"><rect x="4" y="10" width="92" height="26" fill="#f0e0bd"/><g><rect x="4" y="10" width="15" height="12" fill="#d9534f"/><rect x="34" y="10" width="15" height="12" fill="#4f8fc4"/><rect x="64" y="10" width="15" height="12" fill="#6fa64a"/><rect x="19" y="22" width="15" height="13" fill="#eab23f"/><rect x="49" y="22" width="15" height="13" fill="#b0689f"/><rect x="79" y="22" width="16" height="13" fill="#d9534f"/></g><g stroke="#fff8e6" stroke-width="1.1" stroke-dasharray="3 2.4"><path d="M4 22H96M19 10V35M34 10V35M49 10V35M64 10V35M79 10V35"/></g></g><path d="M5 22Q4 11 20 11H80Q96 11 95 22Q95 34 80 34H20Q5 34 5 22Z" fill="none" stroke="#a8743c" stroke-width="2"/>'};
+const bedSvg=k=>'<svg viewBox="0 0 100 40" aria-hidden="true">'+BEDART[k]+'</svg>';
+// a garland across a strip w wide: ropes hang between the hooks, and put(x,y,i) draws what hangs from them
+const swag=(w,hooks,sag,n,put,rope,rw)=>{let p='',g='',c=0;for(let j=0;j<hooks;j++){const a=j*w/hooks,b=(j+1)*w/hooks;p+='M'+a+' 4Q'+(a+b)/2+' '+(4+sag*2)+' '+b+' 4';for(let i=0;i<n;i++){const t=(i+.5)/n,y=4+sag*4*t*(1-t);g+=put(a+(b-a)*t,y,c++,Math.atan2(sag*4*(1-2*t),b-a)*57.3)}}return'<path d="'+p+'" fill="none" stroke="'+rope+'" stroke-width="'+(rw||2.4)+'" stroke-linecap="round"/>'+g};
+const FLAGC=['#d9534f','#f0b840','#5b9bd0','#74ad4e','#c583b8','#f6ead0'],BULBC=['#ffd35a','#ff7f6b','#8fdc7a','#7cc4ff'];
+const pic1=(s,x,y,z,r)=>'<image href="'+s+'" x="'+(x-z/2).toFixed(1)+'" y="'+(y-z/2).toFixed(1)+'" width="'+z+'" height="'+z+'" transform="rotate('+r+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';
+const leaf1=(x,y,r,c,z)=>'<path transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+r+') scale('+(z||1)+')" d="M0 0Q6 -7 14 0Q6 7 0 0Z" fill="'+c+'"/>';
+const MENUART={none:()=>'',
+  bunting:(w,h)=>swag(w,h,15,6,(x,y,i,a)=>'<g transform="translate('+x.toFixed(1)+' '+y.toFixed(1)+') rotate('+(a*.6).toFixed(1)+')"><path d="M-10 0H10L0 23Z" fill="'+FLAGC[i%6]+'"/><path d="M-10 0H10L8.300 4H-8.300Z" fill="rgba(0,0,0,.13)"/><path d="M-6.500 5.500L0 19L6.500 5.500" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="1.1" stroke-dasharray="2.400 2"/></g>','#8a5a2c'),
+  lights:(w,h)=>swag(w,h,17,6,(x,y,i)=>'<g class="mbulb" style="animation-delay:-'+(i*.7%3).toFixed(1)+'s"><circle cx="'+x.toFixed(1)+'" cy="'+(y+9).toFixed(1)+'" r="13" fill="'+BULBC[i%4]+'" opacity=".3"/><rect x="'+(x-2.6).toFixed(1)+'" y="'+y.toFixed(1)+'" width="5.200" height="5" rx="1.200" fill="#4a3524"/><circle cx="'+x.toFixed(1)+'" cy="'+(y+9.5).toFixed(1)+'" r="6" fill="'+BULBC[i%4]+'"/><circle cx="'+(x-1.8).toFixed(1)+'" cy="'+(y+7.5).toFixed(1)+'" r="1.800" fill="#fff" opacity=".85"/></g>','#4a3524',2),
+  spring:(w,h)=>swag(w,h,13,9,(x,y,i)=>leaf1(x,y,40+i*47,'#6da544')+leaf1(x,y,190+i*31,'#8cc45c')+(i%2?'':pic1(['img/0ee8d5cfb454.webp','img/d1db9953f9ee.webp','img/be151ce84576.webp'][(i/2|0)%3],x,y+3,25,i*20%50-25)),'#5d8f3a',3),
+  harvest:(w,h)=>swag(w,h,13,9,(x,y,i)=>leaf1(x,y,40+i*47,['#d9772b','#b8482a','#e2a73a'][i%3],1.15)+leaf1(x,y,190+i*31,['#e2a73a','#d9772b','#b8482a'][i%3],1.15)+(i%3===1?pic1(i%2?'img/6af61bc4f488.webp':'img/3cc94a2a5eb6.webp',x,y+6,25,0):''),'#7a5228',3)};
+const MOREPV={
+  tag:k=>'<div class="pvtag">'+(k==='none'?'<img class="flip" alt="" draggable="false" src="'+MD[BUD.who]+'">':'<span class="btag" data-tag="'+k+'">'+budName().replace(/</g,'&lt;')+'</span>')+'</div>',
+  bed:k=>'<div class="pvbed">'+bedSvg(k)+'<img class="flip" alt="" draggable="false" src="'+MD[BUD.who]+'"></div>',
+  pcs:k=>'<div class="pvpcs" data-pcs="'+k+'">'+[1,2,3,4].map(tile).join('')+'</div>',
+  trail:k=>'<svg class="pvtr" viewBox="0 0 120 76"><rect width="120" height="76" rx="10" fill="#6ea33c"/><g fill="none" stroke-linecap="round"><path d="M-6 58C30 58 40 20 126 20" stroke="#e2c38a" stroke-width="24"/><path d="M-6 58C30 58 40 20 126 20" stroke="#f6e3b8" stroke-width="16"/></g>'+trimPaths(k,'M-6 74C38 74 50 36 126 36M-6 42C22 42 30 4 126 4')+'</svg>',
+  menu:k=>'<div class="pvmenu"><svg viewBox="0 0 120 40" preserveAspectRatio="none">'+(k==='none'?'':'<g transform="translate(0 2) scale(.75)">'+MENUART[k](160,1)+'</g>')+'</svg></div>',
+  quilt:k=>'<div class="pvq" data-quilt="'+k+'"><i></i><i></i><i></i><i></i></div>'};
+// ---- the buddy's name, tag and bed ----
+const budName=()=>(J.names&&J.names[BUD.who])||BUDNAME[BUD.who];
+const cleanName=s=>String(s||'').replace(/[<>&"]/g,'').replace(/\s+/g,' ').trim().slice(0,10);
+const tagEl=document.createElement('span'),bedEl=document.createElement('div');tagEl.className='btag';bedEl.className='bbed';BUD.box.append(bedEl,tagEl);
+function paintBuddyBits(){const t=lookOf('tag'),b=lookOf('bed');tagEl.hidden=t==='none';tagEl.dataset.tag=t;tagEl.textContent=budName();if(bedEl.dataset.k!==b){bedEl.dataset.k=b;bedEl.innerHTML=b==='none'?'':bedSvg(b)}}
+// ---- the front page ----
+const homeDeco=document.createElement('div');homeDeco.id='hdeco';homeDeco.setAttribute('aria-hidden','true');$h('home').prepend(homeDeco);
+function paintHomeDeco(){const k=lookOf('menu');if(homeDeco.dataset.k===k)return;homeDeco.dataset.k=k;
+  const fall=k==='spring'?['#ffc4dc','#ffe3ee','#ff9fc4']:k==='harvest'?['#d9772b','#e2a73a','#b8482a']:null;
+  homeDeco.innerHTML=k==='none'?'':'<svg viewBox="0 0 400 62" preserveAspectRatio="xMidYMin meet">'+MENUART[k](400,2)+'</svg>'+(fall?[...Array(9)].map((_,i)=>'<i style="left:'+(5+i*11)+'%;background:'+fall[i%3]+';animation-duration:'+(9+i*37%6)+'s;animation-delay:-'+(i*53%14)+'s"></i>').join(''):'')}
+// ---- trims beside the map road ----
+const TRIMS={stone:[['#7d786c',11,'0 12.500',0],['#aaa496',8.5,'0 12.500',0],['#cdc8ba',3.5,'0 12.500',1]],
+  flower:[['#4f8a36',5,'',0],['#fff',9.5,'0 36',0],['#ff9fc4',9.5,'0 36',12],['#ffe27a',9.5,'0 36',24],['#e08a1e',3.6,'0 12',0]],
+  fence:[['rgba(40,50,10,.35)',14,'5 8',-1.5,1],['#f2ead8',12,'5 8',0,1],['#fff',3.2,'',0]],
+  lights:[['#4a3524',1.7,'',0],...BULBC.flatMap((c,i)=>[[c,17,'0 88',i*22,0,.32],[c,8,'0 88',i*22]]),['#fff',2.6,'0 22',0]]};
+function trimPaths(k,d){return(TRIMS[k]||[]).map(([c,w,da,o,butt,op])=>'<path class="trim" d="'+d+'" style="fill:none;stroke:'+c+';stroke-width:'+w+';stroke-linejoin:round;stroke-linecap:'+(butt?'butt':'round')+(da?';stroke-dasharray:'+da+';stroke-dashoffset:'+-o:'')+(op?';opacity:'+op:'')+'"/>').join('')}
+// a line that keeps the same distance from the road all the way, with a gap at every bridge
+function roadSide(px,off){let d='',on=false;const gaps=Object.keys(TRAIL).filter(j=>TRAIL[j]==='brook').map(j=>trailPt(+j,px));
+  for(let i=1;i<MAPN;i++){const a=px(i-1),b=mapY(i-1),x=px(i),y=mapY(i),m=(b+y)/2;for(let s=i===1?0:1;s<=14;s++){const t=s/14,u=1-t,X=a*(u*u*u+3*u*u*t)+x*(3*u*t*t+t*t*t),Y=b*u*u*u+3*m*u*u*t+3*m*u*t*t+y*t*t*t,dx=6*u*t*(x-a),dy=3*u*u*(m-b)+3*t*t*(y-m),n=Math.hypot(dx,dy)||1,PX=X-dy/n*off,PY=Y+dx/n*off;
+      if(gaps.some(q=>Math.hypot(q.x-X,q.y-Y)<42)){on=false;continue}d+=(on?'L':'M')+PX.toFixed(1)+' '+PY.toFixed(1);on=true}}
+  return d}
+{const d0=drawMap;drawMap=function(){const r=d0.apply(this,arguments),R=$h('wmroad'),Wd=R.clientWidth||innerWidth,px=i=>mapX(i)*Wd/100,k=lookOf('trail'),v=R.querySelector('svg');
+  if(k!=='none'){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.innerHTML=[21,-21].map(o=>trimPaths(k,roadSide(px,o))).join('');v.insertBefore(g,v.querySelector('.bdg'))}
+  // a present you gave stands on that neighbor's sign
+  if(B2){const W=R.querySelectorAll('.wmb');for(const c in KEEPS.gft)if(J.own['gft:'+c]&&W[c-1])W[c-1].insertAdjacentHTML('beforeend','<img class="wmgift" alt="" draggable="false" src="'+KEEPS.gft[c][2]+'">')}
+  return r}}
+// ---- the shop: extra rows and buttons ----
+{const p0=paintCoinShop;paintCoinShop=function(){if(!shelfOpen(coinTab))coinTab='bud';p0.apply(this,arguments);const L=$h('cslist');
+  if(coinTab==='tag'&&lookOf('tag')!=='none'){L.insertAdjacentHTML('afterbegin','<div class="csname"><label for="csnm">Your '+BUDNAME[BUD.who].toLowerCase()+'\'s name</label><input id="csnm" maxlength="10" autocomplete="off" spellcheck="false" enterkeyhint="done"><button class="bpbtn" data-name="1">Save</button></div>');const i=$h('csnm');i.value=(J.names&&J.names[BUD.who])||'';i.placeholder=BUDNAME[BUD.who];i.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();i.blur();shopMore({dataset:{name:1}})}}}
+  if(coinTab==='gft')[...L.children].forEach((e,i)=>{const k=Object.keys(KEEPS.gft)[i];if(J.own['gft:'+k]){const s=e.querySelector('.cson');s.outerHTML='<button class="hpill" data-note="'+k+'">Read the note</button>'}else if(!gftMet(k)){e.classList.add('later');e.querySelector('img').style.filter='brightness(0) opacity(.35)';e.querySelector('b').textContent='Someone new';const b=e.querySelector('button');if(b)b.outerHTML='<i class="cson">You will meet soon</i>'}});
+  if(coinTab==='bud'&&J.names)[...L.children].forEach((e,i)=>{const n=J.names[Object.keys(BUDS)[i]];if(n&&J.own[Object.keys(BUDS)[i]])e.querySelector('b').textContent=n})}}
+// the buttons only these shelves have; true when it was one of them
+function shopMore(b){const D=b.dataset;
+  if(D.name){J.names=J.names||{};const n=cleanName($h('csnm').value);if(n)J.names[BUD.who]=n;else delete J.names[BUD.who];saveJ();FX.earn();paintBuddyBits();paintCoinShop();$h('csmsg').textContent=n?'Hello, '+n+'!':'Back to '+BUDNAME[BUD.who]+'.';return true}
+  if(D.note){initAudio();FX.page();gftNote(D.note);return true}
+  return false}
+function gftNote(k){const t=GFTSAY[k],i=t.lastIndexOf('. ')<0?t.lastIndexOf('! '):Math.max(t.lastIndexOf('. '),t.lastIndexOf('! ')),o=funBox('<div class="gfn"><img alt="" draggable="false" src="'+KEEPS.gft[k][2]+'"><p>'+t.slice(0,i+1)+'</p><i>'+t.slice(i+2)+'</i></div><div class="bpbtn" role="button">Aww!</div>');o.onclick=e=>{if(e.target===o||e.target.closest('.bpbtn')){FX.back();o.remove()}}}
+// ---- the sticker book: pages and postcards from the shop come last, and pay no bonus ----
+{const b0=paintBook;paintBook=function(){b0.apply(this,arguments);const L=$h('pclist'),P=Object.keys(SHOPSTK).filter(k=>J.own['stk:'+k]);
+  if(P.length)$h('pchead').insertAdjacentHTML('beforebegin',P.map(k=>'<h4>'+KEEPS.stk[k][0].replace(' page','')+'<i>from the shop</i></h4><div class="pcrow">'+SHOPSTK[k].map((s,i)=>'<div class="stk" data-xs="'+k+':'+i+'"><img alt="" draggable="false" src="'+s[0]+'"><b>'+s[1]+'</b></div>').join('')+'</div>').join(''));
+  if(J.own['pcd:old'])L.insertAdjacentHTML('beforeend','<h4>'+KEEPS.pcd.old[0]+'<i>from the shop</i></h4><div class="pcrow">'+SHOPPCD.old.map((c,i)=>'<div class="pcard" data-xc="'+i+'"><img alt="" draggable="false" src="'+c[0]+'"><b>'+c[1]+'</b></div>').join('')+'</div>')}}
+$h('pclist').addEventListener('click',e=>{const s=e.target.closest('[data-xs]'),c=e.target.closest('[data-xc]');if(!s&&!c)return;e.stopPropagation();FX.page();
+  if(s){const[k,i]=s.dataset.xs.split(':'),v=SHOPSTK[k][i];$h('pcbig').innerHTML='<div class="stbig"><img alt="" draggable="false" src="'+v[0]+'"><b>'+v[1]+'</b><i>'+KEEPS.stk[k][0].replace(' page','')+'</i></div><small>Tap to close</small>'}
+  else{const v=SHOPPCD.old[c.dataset.xc];$h('pcbig').innerHTML='<div class="pcard"><img alt="" draggable="false" src="'+v[0]+'"><b>'+v[1]+'</b><p>“'+v[2]+'”<i>G.</i></p></div><small>Tap to close</small>'}
+  $h('pcbig').classList.add('show')},true);
+// everything follows what is chosen
+{const a0=applyLooks;applyLooks=function(){a0.apply(this,arguments);paintBuddyBits();paintHomeDeco()};const b0=budPick;budPick=function(){b0.apply(this,arguments);paintBuddyBits()}}
+applyLooks();
 
 // ---- "keep the farm on your home screen": shown once, on the main menu, after a few levels ----
 let installAsk=null;
