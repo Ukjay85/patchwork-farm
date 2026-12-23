@@ -893,6 +893,12 @@ body[data-brd=wood] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){back
 #goal.g4{gap:2px;padding:5px 4px}#goal.g4 .chip{flex-direction:column;gap:1px;text-align:center}#goal.g4 .ci .ic{width:24px;height:24px}#goal.g4 .cratechip{width:22px;height:22px}#goal.g4 .icechip,#goal.g4 .deepchip{width:22px;height:24px;background-size:contain,19px 19px}#goal.g4 .beechip,#goal.g4 .scoreic{width:23px;height:23px}#goal.g4 small{font-size:11px}#goal.g4 b{font-size:13.5px}
 #goal.g2 .schip{gap:5px;flex-grow:1.25}#goal.g2 .schip b{font-size:15px}
 @media (max-width:400px){#goal.g2 .schip .scoreic{width:27px;height:27px}#goal.g2 .schip b{font-size:13.5px;letter-spacing:-.2px}#goal.g2 .schip small{font-size:12px}}
+/* report a problem */
+#srep{grid-column:1/-1}
+.repo .bbox{max-height:100%;overflow-y:auto}.repk{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0 10px}
+.repk button{margin:0;padding:9px 4px;border:2px solid rgba(255,227,160,.3);border-radius:14px;background:rgba(255,236,200,.1);color:#ffe9d6;font:700 14px/1.15 inherit;font-family:inherit;cursor:pointer}.repk span{display:block;font-size:24px;margin-bottom:4px}.repk button[aria-checked=true]{background:#ffd66b;border-color:#ffd66b;color:#4a2408}
+.funb .rept{display:block;width:100%;box-sizing:border-box;padding:10px 12px;border:2px solid #ffcf8a;border-radius:12px;background:#fff8ea;color:#3a1c10;font:500 16px/1.35 inherit;font-family:inherit;resize:none;user-select:text;-webkit-user-select:text}.rept::placeholder{color:#7d6450}
+.repd{margin-top:9px;text-align:left;font-size:14px;color:#ffe9d6}.repd summary{padding:7px 2px;font-weight:700;color:#ffe08a;cursor:pointer}.repd p{margin:4px 0;line-height:1.3;overflow-wrap:anywhere}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -916,7 +922,7 @@ body[data-brd=wood] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){back
 <div class="srow"><span class="sn"><img class="ui" alt="" draggable="false" src="img/bb3f0846a6cf.webp">Hints<small>Pulse a match when you pause</small></span><button class="tog" role="switch" data-s="hints" aria-label="Hints"></button></div>
 <div class="srow"><span class="sn"><img class="ui" alt="" draggable="false" src="img/cb900b97e8ea.webp">Farm buddy<small>A friend beside the board</small></span><button class="tog" role="switch" data-s="bud" aria-label="Farm buddy"></button></div>
 <div class="srow"><span class="sn">💥 Screen shake</span><button class="tog" role="switch" data-s="shake" aria-label="Screen shake"></button></div>
-<div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
+<div class="sbtns"><button id="sredo" class="hpill">↺ Restart this level</button><button id="shome" class="hpill"><img class="ui" alt="" draggable="false" src="img/57ba48ab5304.webp">Main menu</button><button id="sfun" class="hpill">📋 Send my results</button><button id="srep" class="hpill">🐞 Report a problem</button><button id="sdone" class="bpbtn" style="grid-column:1/-1;margin:0">Done</button><button id="swipe" class="hpill">Erase progress and start over</button></div>
 </div></div>
 <div id="story"><div class="sbox"><div id="spics"><img alt="" draggable="false" src="img/976e7f5a9d88.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/806860978053.webp" style="object-position:50% 70%"><img alt="" draggable="false" src="img/0a9477f589df.webp" style="object-position:50% 20%"><img alt="" draggable="false" src="img/0cb8bb6c740d.webp" style="object-position:50% 45%"><img alt="" draggable="false" src="img/c3eeac659a33.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/b7bd2dd25dd0.webp" style="object-position:50% 35%"><img alt="" draggable="false" src="img/ccd29846b0bb.webp" style="object-position:50% 30%"><img alt="" draggable="false" src="img/eaa4c15efaed.webp" style="object-position:50% 8%"><img alt="" draggable="false" loading="lazy" src="img/91e6876f3874.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/a99816fbf0a7.webp" style="object-position:50% 40%"><img alt="" draggable="false" loading="lazy" src="img/bfda0d176742.webp" style="object-position:50% 40%"><img alt="" draggable="false" src="img/6970adace2aa.webp" style="object-position:50% 70%"><img alt="" draggable="false" loading="lazy" src="img/5fa161f20f40.webp" style="object-position:50% 30%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/3fff87ecb971.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a83446cdb9db.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/68a4d3b1362d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/a7165f66655d.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/5d46125e8317.webp" style="object-position:50% 50%"><img alt="" draggable="false" loading="lazy" src="img/2c205cb3b634.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/202f7871cbf4.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a8afd78ff066.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/7e0bf5420fb9.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/a063013810b8.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/5a4196792b78.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/da0bd9915fc0.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/2498259b9b85.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/f310dbe021aa.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/656ba952525e.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/14551b788753.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/3764d38276a5.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/daeffbca04d3.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/985db5853623.webp" style="object-position:50% 60%"><img alt="" draggable="false" loading="lazy" src="img/f6e78db2e474.webp" style="object-position:50% 60%"><div id="sskip" role="button">Skip</div></div><div class="stext"><div id="swords"></div><div id="sdots"></div><div id="snext" class="bpbtn"></div></div></div></div>
 <div id="askt"><div id="askring" role="button" aria-label="How to play"></div><div id="askcard" class="bbox"><div class="pt">See here for instructions</div><p>Tap the <b class="askq">?</b> any time. It explains the rules, the power-ups and how to clear what is in your way.</p><div class="prow"><div id="askshow" class="bpbtn half">Show me</div><div id="askok" class="bpbtn half">Got it</div></div></div><svg id="askarr" viewBox="0 0 40 64" aria-hidden="true"><path d="M14 3h12v32h11L20 61 3 35h11z"/></svg></div>
@@ -958,6 +964,23 @@ body[data-brd=wood] #board .cell:not(.deco):not(.blk):not(.dry):not(.onriv){back
 <div id="upd">✨ Update ready<b>Tap to get it</b></div>
 <div id="cele"><div id="cpan"><div id="clv"></div><div id="cti">Complete!</div><div id="cst"></div><div id="cinfo"></div><div id="cgo" class="bpbtn">Continue</div></div></div>
 <div id="ghost"></div><canvas id="fx"></canvas>
+<script>
+// Runs before the game and on its own, so it still works if the game cannot start.
+// It remembers the last few errors (for "Report a problem"), and says so if the game did not finish loading.
+window.ERRS=[];try{ERRS=JSON.parse(localStorage.getItem('mw-errs')||'[]');if(!Array.isArray(ERRS))ERRS=[]}catch(e){}
+window.errAdd=function(m){m=String(m||'').slice(0,160);if(!m||/AbortError|NotAllowedError|ResizeObserver/.test(m))return;window.ERRNEW=1;ERRS=ERRS.filter(function(x){return x.m!==m}).concat({m:m,d:new Date().toISOString().slice(0,16)}).slice(-4);try{localStorage.setItem('mw-errs',JSON.stringify(ERRS))}catch(e){}};
+addEventListener('error',function(e){if(e.message)errAdd(e.message+' @'+(e.lineno||0)+':'+(e.colno||0))});
+addEventListener('unhandledrejection',function(e){var r=e.reason;errAdd('promise: '+(r&&r.name||'')+' '+(r&&r.message||r||''))});
+addEventListener('load',function(){setTimeout(function(){
+  if(window.BOOTED||document.getElementById('nostart'))return;
+  var d=document.createElement('div');d.id='nostart';d.setAttribute('role','alert');d.style.cssText='position:fixed;left:12px;right:12px;bottom:16px;z-index:99;background:#5a1a2c;color:#fff3df;border:3px solid #ffcf8a;border-radius:18px;padding:16px;font:600 16px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.6)';
+  var b='width:auto;margin:12px 5px 0;padding:11px 18px;border:0;border-radius:12px;font:800 16px system-ui,sans-serif;color:#fff;background:';
+  d.innerHTML='<div>The game did not start properly. Your progress is safe.</div><button style="'+b+'#4f8f27">Try again</button><button style="'+b+'#c8560c">Copy a report</button><textarea readonly rows="4" aria-label="Report" style="display:none;width:100%;box-sizing:border-box;margin-top:10px;border-radius:10px;padding:8px;font:13px system-ui,sans-serif;user-select:text;-webkit-user-select:text"></textarea>';
+  document.body.appendChild(d);var q=d.querySelectorAll('button'),t=d.querySelector('textarea');q[0].onclick=function(){location.reload()};
+  q[1].onclick=function(){t.value='Patchwork Farm did not start\nErrors: '+(ERRS.map(function(x){return x.d+' '+x.m}).join(' | ')||'none')+'\nPhone: '+navigator.userAgent;t.style.display='block';t.focus();t.select();var ok=function(){q[1].textContent='Copied!'};
+    try{navigator.clipboard.writeText(t.value).then(ok,function(){if(document.execCommand('copy'))ok()})}catch(e){if(document.execCommand('copy'))ok()}};
+},2500)});
+</script>
 <script>
 const W=9,H=10,N=W*H,MAX=5;
 // 1-5 repair chain, 6/7 hay bale (row/column), 8 toolbox, 9 magnet, 10 hen, 11+ supplies (match to collect, shown only on some levels)
@@ -1131,7 +1154,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='0c24dc6bc0';
+const VERSION='6993f8f5cd';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -9321,6 +9344,36 @@ setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},1500);
   // a lock left over from an unfinished celebration must not keep the board frozen
   if(busy&&!CEL&&performance.now()-nextAt>1100&&!document.querySelector('#build.show,#cele.show')&&typeof RSG!=='undefined'&&!RSG)busy=false;
   const r=s0.apply(this,arguments);setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},900);return r}}
+
+// ---- Report a problem (in Settings): the player says what happened, the game adds the details that help ----
+// SUPPORT: the public support email. While it is empty the report goes through the phone's share sheet, or is copied.
+const SUPPORT='';
+const REPK=[['bug','🐞','Something broke'],['shop','🪙','Coins or shop'],['idea','💡','An idea']];
+let repKind='bug',repDraft='';
+function repDetails(){
+  const u=navigator.userAgent,ph=(/\(([^)]*)\)/.exec(u)||[])[1]||'unknown',br=(/(SamsungBrowser|EdgA?|Firefox|CriOS|Chrome|Version)\/[\d]+/.exec(u)||[])[0]||'',L=LEVELS[lvl],on=[...document.querySelectorAll('.show[id]')].map(e=>e.id).filter(i=>i!=='set').join(', ');
+  return[['Game version',VERSION.slice(0,10)],['Book and level',(B2?'Two':'One')+', level '+lvlNo+(RP?' (played again)':'')],['Moves left',moves+(L?' of '+L.m:'')],
+    ['Goals',L?L.o.map((o,k)=>o.k+' '+(o.k==='score'?score:prog[k]||0)+'/'+o.n).join(', '):'none'],['Game state',[busy&&'busy',falling&&'falling',over&&'over',J.won===lvlNo&&'won'].filter(Boolean).join(', ')||'ready'],['Open screen',on||'level'],
+    ['Stars and coins',J.stars+' and '+J.coins],['Phone',ph+(br?', '+br:'')],['Screen',innerWidth+' x '+innerHeight],['Recent errors',ERRS.length?ERRS.map(e=>e.d+' '+e.m).join(' | ')+(window.ERRNEW?'':' (from before)'):'none']];
+}
+function repText(kind,words,D){return'Patchwork Farm: '+REPK.find(k=>k[0]===kind)[2]+'\n\n'+words.trim()+'\n\n---\n'+D.map(d=>d[0]+': '+d[1]).join('\n')}
+function openReport(){
+  const D=repDetails(),esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
+  const o=funBox('<div class="pt">Report a problem</div><div class="repk" role="radiogroup" aria-label="What is it about?">'+REPK.map(k=>'<button role="radio" data-k="'+k[0]+'"><span>'+k[1]+'</span>'+k[2]+'</button>').join('')+'</div><textarea class="rept" rows="4" maxlength="600" aria-label="What happened?"></textarea><details class="repd"><summary>What else gets sent</summary><div>'+D.map(d=>'<p><b>'+d[0]+'</b> '+esc(d[1])+'</p>').join('')+'</div></details><p class="fup">Your name is not added.</p><div class="prow"><div class="bpbtn half" data-a="x" role="button">Cancel</div><div class="bpbtn half" data-a="s" role="button">Send</div></div>');
+  o.classList.add('repo');const a=o.querySelector('textarea'),s=o.querySelector('[data-a=s]'),say=t=>o.querySelector('.fup').textContent=t;a.value=repDraft;a.oninput=()=>repDraft=a.value;
+  const pick=k=>{repKind=k;o.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-checked',b.dataset.k===k));a.placeholder=k==='idea'?'What would you like to see in the game?':k==='shop'?'What were you buying, and what went wrong?':'What happened? What were you doing just before?'};pick(repKind);
+  const thanks=t=>{repDraft='';o.firstChild.innerHTML='<div class="pt">Thank you!</div><p class="fup">'+t+'</p><div class="bpbtn" data-a="x" role="button">Done</div>'};
+  const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch(x){const z=document.createElement('textarea');z.value=t;o.firstChild.appendChild(z);z.select();let ok=false;try{ok=document.execCommand('copy')}catch(y){}z.remove();return ok}};
+  o.onclick=async e=>{const k=e.target.closest('[data-k]'),b=e.target.closest('[data-a]');if(k){FX.pick();pick(k.dataset.k);return}if(!b)return;if(b.dataset.a==='x'){FX.back();o.remove();return}
+    if(a.value.trim().length<3){FX.back();say('Please write a few words first.');a.focus();return}
+    FX.pick();const t=repText(repKind,a.value,D);
+    if(SUPPORT){location.href='mailto:'+SUPPORT+'?subject='+encodeURIComponent('Patchwork Farm: '+REPK.find(q=>q[0]===repKind)[2])+'&body='+encodeURIComponent(t);thanks('Your email app should open with the report filled in. Tap send there. If it does not open, write to '+SUPPORT+'.');return}
+    if(navigator.share){try{await navigator.share({title:'Patchwork Farm report',text:t});thanks('Reports like yours make the game better.');return}catch(x){if(x&&x.name==='AbortError')return}}
+    if(await copy(t))thanks('Your report is copied. Paste it into a message to the person who gave you the game.');else say('It could not be copied. Please take a picture of this screen instead.')};
+}
+$h('srep').onclick=()=>{FX.pick();closeSet();openReport()};
+// the whole game has loaded: the "did not start" message in index.html stays away
+window.BOOTED=1;
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/1c5cc6e774ac.webp", "img/9afce97bedde.webp", "img/b497a78b4d52.webp", "img/2522b2696f17.webp", "img/d6429ad1f852.webp", "img/ff6ddeeb839c.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
