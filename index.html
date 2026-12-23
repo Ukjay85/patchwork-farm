@@ -1116,7 +1116,7 @@ if(B2&&!J.b100){J.b100=1;if(J.lvlNo>90){J.lvlNo=91;J.won=null;J.mapAt=91;b2New=t
 if(!B2&&J.ch>8)J.ch=8;
 const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J))}catch(e){}};
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='6e93d390ee';
+const VERSION='affcdf6b07';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -1256,6 +1256,8 @@ function renderBuild(pi){
   document.getElementById('blist').innerHTML=C.parts.map((p,k)=>{const on=bGot(k);return '<button class="br'+(on?' done':bStars()>=p.c?' can':'')+(k===nx?' next':'')+'" data-i="'+k+'"'+(on?' disabled':'')+'>'+(k===nx?'<svg class="bw" viewBox="-10 -10 20 20" aria-hidden="true"><path d="M-4.600 4.600L1.200 -1.200M0 -4.600A3.600 3.600 0 1 0 4.600 0"/></svg>':'')+'<span>'+p.n.replace(' and ',' & ')+'</span><b>'+(on?'✓':p.c+' <i>★</i>')+'</b></button>'}).join('');
   if(C.paint)C.paint();
 }
+// coin amounts live here, at the very start: the main menu paints the coin count while the game is still loading
+const COINSRC='img/57365481ac60.webp',COIN={start:250,lvl:[15,20,25],mg:[10,15,20],daily:15,chapter:50,page:100,back:15,replay:5};
 
 // ---- Book Two, chapters 3 to 9: which mini game comes after which level, and what the neighbor says ----
 // level: [game, round, words]. Three for each chapter, none before level 103. Winning the level offers it on the farm screen
@@ -4107,9 +4109,9 @@ function budOn(){document.body.classList.toggle('bud',!!SET.bud)}
 })();
 
 // ---- coins: earned by playing, spent only on looks (never on moves, tools, stars or repairs) ----
-const COINSRC='img/57365481ac60.webp',COIN={start:250,lvl:[15,20,25],mg:[10,15,20],daily:15,chapter:50,page:100,back:15,replay:5},BUDCOST={dog:0,cat:999,pig:999,rabbit:999};
+const BUDCOST={dog:0,cat:999,pig:999,rabbit:999};
 let COINGOT=0;
-const coinPic=()=>'<img class="ui coini" alt="" draggable="false" src="'+COINSRC+'">',coinTag=()=>'<span class="coinc">'+coinPic()+'<b>'+J.coins+'</b></span>';
+function coinPic(){return '<img class="ui coini" alt="" draggable="false" src="'+COINSRC+'">'}function coinTag(){return '<span class="coinc">'+coinPic()+'<b>'+J.coins+'</b></span>'}
 // a save from before coins gets 15 for every level already won, once; the dog is always yours
 function coinInit(){if(J.coins===undefined){J.coins=COIN.back*(J.won||0);J.cpaid=J.ch||0}if(!J.cgift){J.cgift=1;J.coins+=COIN.start}if(!J.own)J.own={dog:1};if(!J.look)J.look={}}
 // the stars-and-coins pill, the same on every screen
@@ -9255,6 +9257,26 @@ let backOn=false;
 const armBack=()=>{if(!backOn)try{history.pushState({farm:1},'');backOn=true}catch(e){}};
 document.addEventListener('click',armBack,true);
 addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
+
+// ---- safety nets around the win: a finished level always gets its celebration, and nothing can leave the board locked ----
+const goalsDone=()=>{const L=LEVELS[lvl];return !!L&&L.o.length>0&&L.o.every((o,k)=>(o.k==='score'?score:prog[k]||0)>=o.n)};
+// every goal met but no celebration running: start it now
+function winIfDone(){if(over||busy||CEL||J.won===lvlNo||!goalsDone()||$h('home').classList.contains('show'))return false;noteMerge(0,0,0);return busy}
+// 1. whenever the board comes to rest, check the goals once more
+{const f0=finishFall;finishFall=function(){f0.apply(this,arguments);if(!falling&&!busy&&!over)winIfDone()}}
+// 2. if anything goes wrong while the celebration starts, the panel and its Continue button still come up
+{const c0=celebrate;celebrate=function(n,bonus,earn){let bad=false;try{c0.apply(this,arguments)}catch(e){bad=true}
+  busy=true;if(!CEL)CEL={on:true,T:[]};const c=CEL,o=$h('cele');
+  setTimeout(()=>{if(CEL!==c||o.classList.contains('show'))return;try{const R=board.getBoundingClientRect(),p=$h('cpan');p.style.left=R.left+'px';p.style.top=R.top+'px';p.style.width=R.width+'px';p.style.minHeight=R.height+'px';$h('clv').textContent='Level '+n;$h('cst').innerHTML=[0,1,2].map(k=>'<i'+(k<earn?' class="in"':'')+'><b>★</b></i>').join('');if(!$h('cinfo').textContent)$h('cinfo').textContent='+'+earn+' ⭐'}catch(e){}
+    o.className='show';['cinfo','cgo'].forEach(i=>$h(i).classList.add('in'));c.ready=true},bad?200:3200)}}
+// 3. the back arrow during a celebration acts like Continue, so the win is never left half finished
+{const l0=leaveLevel;leaveLevel=function(){if(CEL&&!RP){CEL.ready=true;endCele();return}return l0.apply(this,arguments)}}
+// 4. a level that opens with its goals already met (an old save) celebrates after a moment
+setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},1500);
+{const s0=startPlay;startPlay=function(){
+  // a lock left over from an unfinished celebration must not keep the board frozen
+  if(busy&&!CEL&&!document.querySelector('#build.show,#cele.show')&&typeof RSG!=='undefined'&&!RSG)busy=false;
+  const r=s0.apply(this,arguments);setTimeout(()=>{if(!$h('home').classList.contains('show'))winIfDone()},900);return r}}
 
 </script>
 <script>window.boardArt=["img/67420812b845.webp", "img/89174606c691.webp", "img/f7e96616944c.webp", "img/34c5f667d074.webp", "img/2d37433ce72e.webp", "img/7f48ef559e01.webp", "img/c8f5ac5c69e4.webp", "img/a7bd0b7e29af.webp", "img/845a0049d870.webp", "img/bb65c907f676.webp", "img/85a97d158c3a.webp", "img/0fa5b955239a.webp", "img/0dc37b50f2ae.webp", "img/2041ba2443ca.webp", "img/1933ccbe012b.webp", "img/86775e3e7d30.webp", "img/e64a36f52bcb.webp", "img/5c8dd674d50b.webp", "img/6af61bc4f488.webp", "img/3cc94a2a5eb6.webp", "img/05c0014f89fc.webp", "img/4bdbe6250bc9.webp", "img/bd6d88f7cf35.webp", "img/30ba55f3b6db.webp", "img/51aa43d42296.webp", "img/21ced4991b58.webp", "img/1c5cc6e774ac.webp", "img/9afce97bedde.webp", "img/b497a78b4d52.webp", "img/2522b2696f17.webp", "img/d6429ad1f852.webp", "img/ff6ddeeb839c.webp", "img/4b3e7625fbf8.webp", "img/9f074bc08feb.webp", "img/5afc47f693ba.webp", "img/0d1a481219a5.webp", "img/fc96b0422f23.webp", "img/e7bad5e20cb4.webp", "img/cd3107f14cfe.webp", "img/b3dace5df4b5.webp", "img/c15eccd6f154.webp", "img/2ec3a8a60403.webp", "img/435764269236.webp", "img/921ebc48185c.webp", "img/6bda547b9711.webp", "img/a06e54335e85.webp", "img/2ae34b826f9a.webp", "img/ac5d39cc5034.webp", "img/6d1c05585e66.webp", "img/07bc76e2e30a.webp", "img/53ee2cffe57d.webp"].map(s=>{const i=new Image();i.src=s;return i})</script>
