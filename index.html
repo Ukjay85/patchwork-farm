@@ -1215,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='56d48cf255';
+const VERSION='b134761bfc';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -9621,6 +9621,15 @@ let backOn=false;
 const armBack=()=>{if(!backOn)try{history.pushState({farm:1},'');backOn=true}catch(e){}};
 document.addEventListener('click',armBack,true);
 addEventListener('popstate',()=>{if(!backOn)return;backOn=false;if(goBack())armBack()});
+
+// ---- the tester menu stays open: a game, puzzle, story or quilt opened from it comes back to it when it closes (the user asked).
+// Only the tester menu's own Close, or the back button on it, leaves it. Trial levels already come back by themselves ----
+let TSTW=null;const TSTWINS=['mg','pipe','sort','ham','slide','hunt','quilt','story'];
+function tstBack(){if(!TSTW||ARC||seen(TSTW)||seen('tester'))return;TSTW=null;if(!RP&&!BT)openTester()}
+{const ot=openTester;openTester=function(){TSTW=null;ot.apply(this,arguments);const t=$h('tlist'),oc=t.onclick;
+  t.onclick=e=>{oc(e);if(e.target.dataset.t===undefined)return;const find=()=>{if(!TSTW&&!seen('tester'))TSTW=TSTWINS.find(seen)||null};find();setTimeout(find,350)}}
+ const gb=goBack;goBack=function(){const r=gb();setTimeout(tstBack,0);return r}}
+document.addEventListener('click',()=>setTimeout(tstBack,0),true); /* on the way down: some buttons stop the click going back up */
 
 // ---- safety nets around the win: a finished level always gets its celebration, and nothing can leave the board locked ----
 const goalsDone=()=>{const L=LEVELS[lvl];return !!L&&L.o.length>0&&L.o.every((o,k)=>(o.k==='score'?score:prog[k]||0)>=o.n)};
