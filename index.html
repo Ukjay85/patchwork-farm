@@ -1091,7 +1091,7 @@ const LEVELS=[
  {m:22,st:0.55,x:[14],f:[13],c:0,ic:0,hi:7,o:[{k:'ice',n:7},{k:'collect',t:14,n:28}]},
  {m:22,st:0.55,hard:1,x:[],f:[14, 12],c:6,ic:0,hi:0,o:[{k:'crates',n:6},{k:'make',t:5,n:2}]},
  {m:24,st:0.55,x:[14],f:[12],c:0,ic:4,hi:5,o:[{k:'ice',n:9},{k:'collect',t:14,n:21},{k:'make',t:4,n:3}]},
- {m:22,st:0.55,x:[15],f:[11],c:0,ic:0,hi:0,mow:6,o:[{k:'collect',t:15,n:20},{k:'mow',n:6,gr:1}]},
+ {m:25,st:0.55,x:[15],f:[11],c:0,ic:0,hi:0,mow:6,o:[{k:'collect',t:15,n:20},{k:'mow',n:6,gr:1}]},
  {m:17,st:0.55,x:[],f:[15,11],c:0,ic:0,hi:0,h:4,o:[{k:'hay',n:4},{k:'make',t:3,n:6}]},
  {m:23,st:0.55,x:[16],f:[15],c:0,ic:7,hi:0,o:[{k:'ice',n:7},{k:'collect',t:16,n:28}]},
  {m:22,st:0.55,x:[15],f:[12],c:0,ic:0,hi:0,h:5,o:[{k:'hay',n:5},{k:'collect',t:15,n:22}]},
@@ -1119,7 +1119,7 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:15,f:[17,18],mud:MS[2],a:'q',s:1,o:[{k:'mud',n:9},{k:'make',t:4,n:3}]},
  {m:20,x:[18],f:[17],h:4,a:'',s:2,o:[{k:'hay',n:4},{k:'collect',t:18,n:22}]},
  {m:18,x:[18],f:[11],mud:MS[3],a:'t',s:0,o:[{k:'mud',n:9},{k:'collect',t:18,n:28}]},
- {m:20,x:[17],f:[18],a:'wq',s:4,mow:8,o:[{k:'collect',t:17,n:20},{k:'mow',n:8,gr:1}]},
+ {m:25,x:[17],f:[18],a:'wq',s:4,mow:6,o:[{k:'collect',t:17,n:20},{k:'mow',n:6,gr:1}]},
  {m:15,hard:2,x:[17],f:[18],mud:MS[4],a:'',s:0,o:[{k:'mud',n:14},{k:'collect',t:17,n:34}]},
  {m:18,x:[18],f:[17],mud:MS[1],hi:4,a:'',s:0,o:[{k:'mud',n:9},{k:'ice',n:4},{k:'collect',t:18,n:20}]},
  // chapter 6: vines and pumpkins
@@ -1135,7 +1135,7 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:20,f:[19,11],v:5,vg:1,hi:4,a:'',s:2,o:[{k:'vine',n:5},{k:'ice',n:4},{k:'make',t:5,n:1}]},
  // chapter 7: baskets and apples
  {m:15,f:[20],a:'',s:3,o:[{k:'basket',n:2},{k:'make',t:3,n:5}]},
- {m:19,x:[20],f:[11],a:'q',s:3,mow:7,o:[{k:'basket',n:2},{k:'mow',n:7,gr:1}]},
+ {m:23,x:[20],f:[11],a:'q',s:3,mow:6,o:[{k:'basket',n:2},{k:'mow',n:6,gr:1}]},
  {m:19,x:[20],f:[11],v:6,vg:1,a:'t',s:2,o:[{k:'vine',n:6},{k:'collect',t:20,n:24}]},
  {m:20,f:[20,11],c:5,a:'',s:3,o:[{k:'basket',n:3},{k:'crates',n:5}]},
  {m:20,f:[20,19],ic:9,a:'t',s:2,o:[{k:'basket',n:3},{k:'ice',n:9}]},
@@ -1148,7 +1148,7 @@ const MS=LEVELS.splice(MUD0).map(L=>L.mud);
  {m:16,x:[24],f:[11],k:3,a:'',s:3,o:[{k:'lock',n:3},{k:'make',t:3,n:5}]},
  {m:16,x:[24],f:[23],k:4,ic:7,a:'t',s:2,o:[{k:'lock',n:4},{k:'ice',n:7}]},
  {m:18,x:[23],f:[11],c:5,a:'w',s:4,o:[{k:'crates',n:5},{k:'collect',t:23,n:24}]},
- {m:21,x:[24],f:[23,11],k:4,a:'q',s:2,mow:7,o:[{k:'lock',n:4},{k:'mow',n:7,gr:1}]},
+ {m:25,x:[24],f:[23,11],k:4,a:'q',s:2,mow:5,o:[{k:'lock',n:4},{k:'mow',n:5,gr:1}]},
  {m:19,x:[24],f:[23],k:5,h:4,a:'',s:1,o:[{k:'lock',n:5},{k:'hay',n:4}]},
  {m:23,x:[23],f:[11],a:'t',s:3,o:[{k:'basket',n:3},{k:'collect',t:23,n:22}]},
  {m:16,x:[24],f:[23],k:5,v:5,vg:1,a:'',s:1,o:[{k:'lock',n:5},{k:'vine',n:5}]},
@@ -1215,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='625bb8017d';
+const VERSION='2d45193194';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -2924,16 +2924,16 @@ function boardShape(sh,K,R){
 // Trying the same level again keeps the same thing. J.grew remembers the last picks as [level, thing], newest last.
 // L.mow = patches to start with, L.tall = how many start full grown, L.grow = changes after a move that leaves them alone (1 if left out).
 // MOW holds 1 for small and 2 for full grown (it lives in 00_core.js, with the kind in MKIND, so a saved level keeps them).
-// A match on a patch takes one size off, a blast or the hammer takes it all. A match right beside one holds them all back for that move.
+// A match that includes a patch's piece takes one size off, a blast or the hammer takes it all. Any such match holds them all back for that move. The piece under a patch cannot be moved.
 // The user's rule: never on a board that already moves (waterfall, river, belt, tunnels, wind, wagons).
 // Adding one: a picture with a clear background, the words, how often it spreads (sp) instead of getting bigger, and where it fits (ok).
 const warm=L=>!L.winter&&!L.fall,GROWS={
-  grass:{t:'Growing grass',go:'Mow the grass',few:'Mow',tip:'Mow the grass before it takes over!',sp:.6},
-  daisy:{t:'Daisies',go:'Pick the daisies',few:'Pick',tip:'Pick the daisies before they take over!',img:'img/d1db9953f9ee.webp',sp:.6,ok:warm},
-  poppy:{t:'Poppies',go:'Pick the poppies',few:'Pick',tip:'Pick the poppies before they take over!',img:'img/1e4399503454.webp',sp:.6,ok:warm},
-  lavender:{t:'Lavender',go:'Cut the lavender',few:'Cut',tip:'Cut the lavender before it takes over!',img:SCENE.lav,wide:1,sp:.6,ok:warm},
-  dandelion:{t:'Dandelions',go:'Pull the dandelions',few:'Pull',tip:'Pull the dandelions. Their seeds can land anywhere!',img:THING.weeds,wide:1,sp:.5,far:1,ok:L=>warm(L)&&!L.s},
-  pumpkin:{t:'Pumpkins',go:'Pick the pumpkins',few:'Pick',tip:'Pick the pumpkins while they are small!',img:SI.pumpkin,wide:1,sp:.35,ok:L=>!L.winter&&(L.fall||L.mv||typeof lvl==='number')&&![...L.x,...L.f].includes(19)},
+  grass:{t:'Growing grass',go:'Mow the grass',few:'Mow',tip:'Mow the grass: it holds any piece it reaches!',sp:.6},
+  daisy:{t:'Daisies',go:'Pick the daisies',few:'Pick',tip:'Pick the daisies: they hold any piece they reach!',img:'img/d1db9953f9ee.webp',sp:.6,ok:warm},
+  poppy:{t:'Poppies',go:'Pick the poppies',few:'Pick',tip:'Pick the poppies: they hold any piece they reach!',img:'img/1e4399503454.webp',sp:.6,ok:warm},
+  lavender:{t:'Lavender',go:'Cut the lavender',few:'Cut',tip:'Cut the lavender: it holds any piece it reaches!',img:SCENE.lav,wide:1,sp:.6,ok:warm},
+  dandelion:{t:'Dandelions',go:'Pull the dandelions',few:'Pull',tip:'Pull the dandelions. They hold pieces, and their seeds land anywhere!',img:THING.weeds,wide:1,sp:.5,far:1,ok:L=>warm(L)&&!L.s},
+  pumpkin:{t:'Pumpkins',go:'Pick the pumpkins',few:'Pick',tip:'Pick the pumpkins: they hold any piece they reach!',img:SI.pumpkin,wide:1,sp:.35,ok:L=>!L.winter&&(L.fall||L.mv||typeof lvl==='number')&&![...L.x,...L.f].includes(19)},
   vine:{t:'Vines',go:'Cut the vines',few:'Cut',tip:'Cut the vines before they spread!',ok:L=>typeof lvl==='string'||lvl>40}};
 let growForce='';
 const GREST=3;
@@ -2950,26 +2950,33 @@ function growPick(L){
   return a[Math.random()*a.length|0];
 }
 let mown=false;
+// a piece the growth has reached cannot be moved (the user's rule, 23 Dec 2026). It is held the way ice holds one, under its own number,
+// so swaps, hints, the shuffle and the falling all leave it be. A match that includes it takes one size off (cutting from beside as well made every level too easy: 83 to 95% wins).
+const GLOCK=6;
+function growLock(){for(let k=0;k<N;k++){const on=!!MOW&&MOW[k]>0&&K[k]===0;if(on){if(!ICE[k])ICE[k]=GLOCK}else if(ICE[k]===GLOCK)ICE[k]=0}}
+{const c0=clearIce;clearIce=function(a,direct){if(!MOW)return c0.apply(this,arguments);return c0.call(this,[...a].filter(k=>ICE[k]!==GLOCK),direct)}}
+board.addEventListener('pointerdown',e=>{if(!MOW||busy||falling||boost||(typeof sliding!=='undefined'&&sliding))return;const i=cellAt(e.clientX,e.clientY);if(i===null||ICE[i]!==GLOCK||!(g[i]>0)||isPU(g[i])||(sel!==null&&sel!==i&&adj(sel,i)))return;
+  e.stopPropagation();resetHint();const G=GROWS[MKIND]||GROWS.grass;msg.textContent='🌱 The '+G.t.toLowerCase().replace('growing ','')+' '+(/s$/.test(G.t)&&MKIND!=='grass'?'hold':'holds')+' this piece. Bring 2 more like it next to it to '+G.few.toLowerCase()+' '+(/s$/.test(G.t)&&MKIND!=='grass'?'them':'it')+'.';FX.stuck();buzz(20)},true);
 const mowLeft=()=>MOW?MOW.filter((v,k)=>v>0&&K[k]===0).length:0;
 const mowGoal=()=>{if(MOW)LEVELS[lvl].o.forEach((o,k)=>{if(o.k==='mow')prog[k]=Math.max(0,o.n-mowLeft())})};
 function plantMow(L){
   MOW=Array(N).fill(0);const free=k=>K[k]===0&&!ICE[k]&&!MOW[k]&&k>=W*2,all=[...Array(N).keys()],pick=a=>a[Math.random()*a.length|0];let n=0;
   for(let s=0;s<2;s++){const k=pick(all.filter(k=>free(k)&&round8(k).every(q=>!MOW[q])));if(k!==undefined){MOW[k]=1;n++}}
   while(n<L.mow){const k=pick(all.filter(k=>free(k)&&side(k).some(q=>MOW[q])));if(k===undefined)break;MOW[k]=1;n++}
-  mix(all.filter(k=>MOW[k])).slice(0,L.tall||0).forEach(k=>MOW[k]=2);mowGoal();
+  mix(all.filter(k=>MOW[k])).slice(0,L.tall||0).forEach(k=>MOW[k]=2);growLock();mowGoal();
 }
 function mowDown(list,all){
   if(!MOW)return 0;let n=0;new Set(list).forEach(k=>{if(!MOW[k]||K[k]!==0)return;MOW[k]=all?0:MOW[k]-1;n++;score+=10;const m=mid(k);spray(m.x,m.y,9,{k:'leaf',cols:['#8ed14a','#4f9a24','#c9ee7a'],v:[60,210],up:150,s:[4,9],d:[.5,.9],g:520})});
-  if(n){mown=true;mowGoal();FX.grass()}return n;
+  if(n){mown=true;growLock();mowGoal();FX.grass()}return n;
 }
-// once for every move, from boardTurn: a small one gets bigger, or a new one sprouts. Never more than 6 squares over the start
+// once for every move, from boardTurn: a small one gets bigger, or a new one sprouts. Never more than 3 squares over the start (it was 6 before growth held its piece)
 function growMow(){
   const L=LEVELS[lvl],GR=GROWS[MKIND]||GROWS.grass;if(!mowLeft()||goalsDone())return false;const all=[...Array(N).keys()],pick=a=>a[Math.random()*a.length|0],up=[];
   for(let i=0;i<(L.grow||1);i++){
-    const lo=all.filter(k=>MOW[k]===1&&K[k]===0&&!up.includes(k)),nx=mowLeft()<L.mow+6?all.filter(k=>K[k]===0&&!MOW[k]&&(GR.far?!ICE[k]&&k>=W:side(k).some(q=>MOW[q]&&K[q]===0))):[];
+    const lo=all.filter(k=>MOW[k]===1&&K[k]===0&&!up.includes(k)),nx=mowLeft()<L.mow+3?all.filter(k=>K[k]===0&&!MOW[k]&&(GR.far?!ICE[k]&&k>=W:side(k).some(q=>MOW[q]&&K[q]===0))):[];
     const k=pick(nx.length&&(!lo.length||Math.random()<GR.sp)?nx:lo);if(k===undefined)break;MOW[k]++;up.push(k)}
   if(!up.length)return false;
-  mowGoal();FX.grass();growNew=up;render();growNew=[];msg.textContent=GR.img?'🌱 '+(GR.wide&&MKIND==='lavender'?'The lavender grew':'More '+GR.t.toLowerCase())+'! Match on them to '+GR.few.toLowerCase()+' them.':'🌱 The grass grew! Match on it to mow it.';
+  growLock();mowGoal();FX.grass();growNew=up;render();growNew=[];msg.textContent=GR.img?'🌱 '+(GR.wide&&MKIND==='lavender'?'The lavender grew':'More '+GR.t.toLowerCase())+'! Match the pieces they hold to '+GR.few.toLowerCase()+' them.':'🌱 The grass grew! Match the pieces it holds to mow it.';
   return true;
 }
 {const l0=loadBoard;loadBoard=function(){const L=LEVELS[lvl];MOW=null;MKIND='';mown=false;if(!L.mow)return l0.apply(this,arguments);
@@ -2984,7 +2991,7 @@ function growMow(){
 function growPic(k){const G=GROWS[k];return'<span class="cratechip">'+(G&&G.img?'<img alt="" src="'+G.img+'">':'<i class="grasschip mowchip"></i>')+'</span>'}
 {const c0=chip;chip=function(o,p,few){if(o.k!=='mow')return c0.apply(this,arguments);const n=MOW?mowLeft():Math.max(0,o.n-p),GR=GROWS[MKIND]||GROWS.grass;
   return'<div class="chip'+(n?'':' ok')+'"><span class="ci">'+growPic(MKIND)+'</span><div><small>'+(few>1?GR.t.replace('Growing grass','Grass'):GR.go)+'</small><b>'+(n?n+' left':'✔ Done')+'</b></div></div>'}}
-{const r0=render;render=function(){const r=r0.apply(this,arguments);board.classList.toggle('mowing',!!MOW);if(MOW)cells.forEach((c,i)=>{if(MOW[i]&&K[i]===0)c.classList.add('grown','mow'+MOW[i])});growDraw();return r}}
+{const r0=render;render=function(){growLock();const r=r0.apply(this,arguments);board.classList.toggle('mowing',!!MOW);if(MOW)cells.forEach((c,i)=>{if(MOW[i]&&K[i]===0){c.classList.remove('ice','ice'+GLOCK);c.classList.add('grown','mow'+MOW[i])}});growDraw();return r}}
 // every growing level opens with the warning in the speech bubble (the user asked for it). Book Two tips carry it as {grow}; Challenge levels keep their own line
 {const t0=levelTip;levelTip=function(){const t=t0.apply(this,arguments),L=LEVELS[lvl];if(!L.mow||!MKIND||L.hard||t.includes(GROWS[MKIND].tip))return t;return(lvlNo===21?'🪵 Match boards for the barn. ':'')+'🌱 '+GROWS[MKIND].tip}}
 // ---- growing together (the user's rule): neighbors share one patch of ground, and the plants stand on the borders between squares, never one per box.
@@ -3214,7 +3221,7 @@ const MUD2=MS[4],B1=(y,w,r)=>({b:[[r||0,y,w]],ice:[]}),
   BRB=mix2([[2,3,3],[3,3,3],[2,4,2]],[[6,3,0],[6,3,1],[7,3,0],[7,3,1]],([y,a,c],[y2,w,r])=>join(bridge(y,a,c),{b:[[r,y2,w]],ice:[]}));
 const MORE={
  // chapter 3: the beekeeper's cottage, in spring. New: bee swarms. Seasons run in order: spring 3-4, summer 5-6, fall 7, winter 8, spring again 9
- 101:{name:'Lavender Lane',tip:'🍯 Match honey jars to collect them. {grow}',m:18,x:[27],f:[11],a:'q',mow:8,o:[{k:'collect',t:27,n:22},{k:'mow',n:8,gr:1}]},
+ 101:{name:'Lavender Lane',tip:'🍯 Match honey jars to collect them. {grow}',m:22,x:[27],f:[11],a:'q',mow:6,o:[{k:'collect',t:27,n:22},{k:'mow',n:6,gr:1}]},
  102:{name:'Storm Damage',tip:'The storm left crates and mud everywhere!',m:17,x:[27],f:[25],c:4,a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'crates',n:4},{k:'collect',t:27,n:16}]},
  103:{name:'Meet the Bees',tip:'🐝 Match right beside a swarm to shoo the bees home.',m:15,f:[27],sw:1,a:'',o:[{k:'bee',n:5},{k:'make',t:3,n:4}]},
  104:{name:'Busy Bees',sh:['diamond','wells'],tip:'🐝 Two swarms at once. Shoo them home and collect the honey.',m:16,x:[27],f:[11],sw:2,a:'t',o:[{k:'bee',n:8},{k:'collect',t:27,n:18}]},
@@ -3238,7 +3245,7 @@ const MORE={
  120:{name:'Closing Time',tip:'Last orders of the day!',m:26,x:[28,27],f:[26],a:'t',o:[{k:'collect',t:28,n:22},{k:'collect',t:27,n:22}]},
  // chapter 5: the schoolhouse, in summer
  121:{name:'First Day',tip:'🔔 Match school bells to collect them.',m:17,x:[29],f:[11],a:'q',o:[{k:'collect',t:29,n:26}]},
- 122:{name:'Overgrown Yard',sh:['u','wells'],tip:'🌱 The yard ran wild all summer! {grow}',m:18,x:[29],f:[11],mow:9,tall:3,a:'',o:[{k:'mow',n:9,gr:1},{k:'collect',t:29,n:16}]},
+ 122:{name:'Overgrown Yard',sh:['u','wells'],tip:'🌱 The yard ran wild all summer! {grow}',m:21,x:[29],f:[11],mow:7,tall:2,a:'',o:[{k:'mow',n:7,gr:1},{k:'collect',t:29,n:16}]},
  123:{name:'Lunch Baskets',sh:['stairs','hourglass'],tip:'🧺 Bring the lunch baskets down to the glowing bottom row.',m:22,x:[29],f:[27],a:'',o:[{k:'basket',n:3},{k:'collect',t:29,n:14}]},
  124:{name:'The Long Wall',tip:'🎀 Ring up a score while you collect the bells.',m:18,x:[29],f:[11],o:[{k:'collect',t:29,n:24},{k:'score',n:2500}],boards:[[3,5],[4,5],[5,5],[3,4],[4,4],[5,4],[6,4]].map(([y,w])=>B1(y,w,y%2))},
  125:{name:'Desk Pile',sh:['rooms','diamond'],tip:'📦 Crates and dark ice. Dark ice needs a match that uses its piece.',m:16,x:[29],f:[11],c:5,hi:4,a:'',o:[{k:'crates',n:5},{k:'ice',n:4},{k:'collect',t:29,n:14}]},
@@ -3278,7 +3285,7 @@ const MORE={
  155:{name:"Grandpa's Story",winter:1,tip:'☕ A warm story by the stove. Match tins to collect them.',m:17,x:[28],f:[11],a:'q',o:[{k:'collect',t:28,n:26},{k:'score',n:2500}]},
  // chapter 9: Mae's flower farm, in spring again: the year comes full circle
  156:{name:'Breaking Ground',tip:'🟤 Wash away the mud so the flowers can grow.',m:16,x:[32],f:[11],a:'',mud:MUD1,o:[{k:'mud',n:9},{k:'collect',t:32,n:20}]},
- 157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 Spring is here and the bees are back! Shoo them home. {grow}',m:17,f:[32],sw:2,a:'t',mow:10,o:[{k:'bee',n:6},{k:'mow',n:10,gr:1}]},
+ 157:{name:'The Bees Come Back',sh:['rooms','hourglass'],tip:'🐝 Spring is here and the bees are back! Shoo them home. {grow}',m:20,f:[32],sw:2,a:'t',mow:10,o:[{k:'bee',n:6},{k:'mow',n:10,gr:1}]},
  158:{name:'Last Frost',m:18,x:[32],f:[11],o:[{k:'wall',n:0},{k:'collect',t:32,n:22}],boards:BRB},
  159:{name:'The Whole Valley Helps',sh:['wells','diamond'],hard:2,m:10,x:[32],f:[27],c:5,v:5,vg:2,sw:1,a:'',o:[{k:'crates',n:5},{k:'vine',n:5},{k:'bee',n:5},{k:'collect',t:32,n:20}]},
  160:{name:'Full Bloom',tip:'🎆 Flowers everywhere! Make power-ups for fireworks.',m:26,x:[32],f:[26,27],a:'',o:[{k:'collect',t:32,n:30},{k:'make',t:4,n:3}]}};
@@ -3943,7 +3950,7 @@ const FIRST={
   snow:['<span class="snowchip"></span>','New! Snow drifts','Snow covers a piece so it cannot move. Make a match right beside it to brush the snow off. Leave it too long and more snow falls!'],
   icl:['<span class="iclchip"></span>','New! Icicles','The number counts down your moves. At 0 the icicle drips and freezes the top piece below it. Match that piece with two more like it to free it.']
 };
-const growCard=k=>GROWS[k].t==='Vines'?'Match right beside a vine to cut it. Leave them alone and they spread!':'Match on them to clear them. A move that never touches them lets them grow! Big ones take two matches, but a power-up clears them at once.'+(GROWS[k].far?' Their seeds can land anywhere!':'');
+const growCard=k=>GROWS[k].t==='Vines'?'Match right beside a vine to cut it. Leave them alone and they spread!':'A piece they reach cannot be moved. Bring 2 more like it next to it to clear them. A move that never touches them lets them grow! Big ones take two matches.'+(GROWS[k].far?' Their seeds can land anywhere!':'');
 Object.keys(GROWS).forEach(k=>{if(k!=='vine')FIRST['gr_'+k]=[growPic(k),'New! '+GROWS[k].t,growCard(k)]});
 function firstCard(){
   if(busy||over||$h('home').classList.contains('show')||$h('wmap').classList.contains('show')||$h('first').classList.contains('show')||$h('askt').classList.contains('show'))return;
@@ -9718,7 +9725,7 @@ const MOVE_L={
   pic:'wagon',card:'Match beside a wagon to load it with hay. When it is full it rolls away and sweeps a path clear!'},
  305:{name:'Windy Day',wind:3,maps:WINDM,m:14,x:[14],f:[20],nc:4,o:[{k:'crates',n:4},{k:'collect',t:14,n:24}],
   pic:'wind',card:'The wind blows new pieces in from the side instead of the top. Every 3 moves it turns around. The sign shows which way!'},
- 306:{name:'Growing Garden',mow:10,m:18,x:[14],f:[11],a:'',o:[{k:'mow',n:10,gr:1},{k:'collect',t:14,n:20}],pic:'grow'}};
+ 306:{name:'Growing Garden',mow:10,m:21,x:[14],f:[11],a:'',o:[{k:'mow',n:10,gr:1},{k:'collect',t:14,n:20}],pic:'grow'}};
 const MOVERS=Object.keys(MOVE_L).map(Number);
 Object.entries(MOVE_L).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:[],c:0,ic:0,hi:0,mv:1},L));
 const MVL=()=>{const L=LEVELS[lvl];return L&&L.mv?L:null};
