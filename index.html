@@ -939,8 +939,8 @@ body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradie
 /* boards that move: five trial levels */
 .mvb{position:relative;pointer-events:none;min-width:0;min-height:0}.mvb svg{display:block;width:100%;height:100%;overflow:visible}
 #board .belt{z-index:0;margin:-1.5px}#board .cell.onbelt{background:none;box-shadow:none;z-index:1}#board .cell.onbelt .p{width:76%;height:76%}
-.btread{animation:tread 1.2s linear infinite}@keyframes tread{to{stroke-dashoffset:-25}}.bar{animation:barw 1.6s ease-in-out infinite}@keyframes barw{50%{opacity:.55}}
-#board .hole{z-index:2;cursor:pointer}#board .ttrail{z-index:0;pointer-events:none}#board .ttrail.ttop{z-index:2;opacity:.9}#board .hole.lone svg{left:-9%;top:-9%;width:118%;height:118%} /* a burrow with pieces all round it keeps to its own square */#board .hole{z-index:3}#board .ttrail svg{position:absolute;inset:0;width:100%;height:100%}.twd{animation:twd 1s linear infinite}@keyframes twd{to{stroke-dashoffset:-24}}.tw{animation:twin 1.1s ease-in-out 3}@keyframes twin{50%{filter:brightness(1.7)}}.tw.tshow{animation:twin .5s ease-in-out 4}.hole.tshow svg{animation:hpop .5s ease-in-out 4}@keyframes hpop{50%{transform:scale(1.18)}}.tunpic{align-items:center;gap:0}.tunpic i{width:34px;height:0;border-top:6px dotted #4aa3ff;margin:14px 2px 0}#board .hole svg{position:absolute;left:-24%;top:-26%;width:148%;height:148%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.hv{animation:hvd 1.1s ease-in-out infinite}@keyframes hvd{50%{transform:translateY(9px)}}
+.btread{animation:tread 1.2s linear infinite}@keyframes tread{to{stroke-dashoffset:-25}}.bar{animation:barw 1.6s ease-in-out infinite}@keyframes barw{50%{opacity:.8}}
+#board .hole{z-index:2;cursor:pointer;pointer-events:auto}#board .hole svg{pointer-events:none} /* .mvb turns taps off; a burrow takes them on its own square only, not where its picture spills over */#board .ttrail{z-index:0;pointer-events:none}#board .ttrail.ttop{z-index:2;opacity:.9}#board .hole.lone svg{left:-9%;top:-9%;width:118%;height:118%} /* a burrow with pieces all round it keeps to its own square */#board .hole{z-index:3}#board .ttrail svg{position:absolute;inset:0;width:100%;height:100%}.twd{animation:twd 1s linear infinite}@keyframes twd{to{stroke-dashoffset:-24}}.tw{animation:twin 1.1s ease-in-out 3}@keyframes twin{50%{filter:brightness(1.7)}}.tw.tshow{animation:twin .5s ease-in-out 4}.hole.tshow svg{animation:hpop .5s ease-in-out 4}@keyframes hpop{50%{transform:scale(1.18)}}.tunpic{align-items:center;gap:0}.tunpic i{width:34px;height:0;border-top:6px dotted #4aa3ff;margin:14px 2px 0}#board .hole svg{position:absolute;left:-24%;top:-26%;width:148%;height:148%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.hv{animation:hvd 1.1s ease-in-out infinite}@keyframes hvd{50%{transform:translateY(9px)}}
 #board .gusts{z-index:3;margin:-1.5px;overflow:hidden}#board.wl .gusts{transform:scaleX(-1)}.gust{opacity:0;stroke-dasharray:90 400;animation:gust 2.6s linear infinite}@keyframes gust{0%{stroke-dashoffset:90;opacity:0}25%{opacity:.6}70%{opacity:.5}100%{stroke-dashoffset:-260;opacity:0;transform:translateX(110px)}}
 #board .wsign{z-index:4}#board .wsign>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);display:flex;align-items:center;gap:5px;height:34px;padding:0 8px 0 4px;border-radius:11px;background:linear-gradient(#a8703a,#7d4a1f);box-shadow:inset 0 0 0 2px #5c3412,0 3px 6px rgba(0,0,0,.4);color:#fff3d6;white-space:nowrap}#board .wsign img{height:36px;width:36px;margin-top:-8px}.wsign b{font-size:24px;line-height:1}.wsign i{font-style:normal;font-weight:800;font-size:14px;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;background:#fff3d6;color:#5c3412}
 #board .cell.soil,#board .cell.grass{box-shadow:none;border-radius:5px}#board.field .cell.soil .p,#board.field .cell.grass .p{width:80%;height:80%}
@@ -1215,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='9621ca054d';
+const VERSION='2cced59651';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -9719,9 +9719,9 @@ const TUNM=[
  ['...___...','.........','.........','..#...#..','..#...#..','.........','.........','.........','.........','.........']];
 const MOVE_L={
  301:{name:'Rabbit Tunnels',tn:1,maps:TUNM,m:18,x:[14],f:[11],nc:4,o:[{k:'crates',n:4},{k:'collect',t:14,n:24}],
-  pic:'tunnel',card:'Pieces that fall into a burrow run along the dotted trail and drop out of the burrow with the same color. Tap a burrow to see where it leads!'},
+  pic:'tunnel',card:'Pieces that fall into a dark burrow drop out of the glowing burrow with the same color. The dotted trail joins each pair. Clear the piece under a glowing burrow to pull more through!'},
  302:{name:'The Packing Belt',cv:1,m:10,x:[20],f:[11],a:'',o:[{k:'collect',t:20,n:30}],
-  pic:'belt',card:'After every move the belt carries its pieces one square along. Watch the arrows: it can line up matches for you!'},
+  pic:'belt',card:'After every move, once your match has settled, the belt carries its pieces one square along the arrows. It can line up matches for you! Pieces beside the belt stay put.'},
  303:{name:'Green the Field',soil:1,m:14,x:[14],f:[11],c:3,a:'',o:[{k:'grass',n:48}],
   pic:'grass',card:'Match on dry soil that touches grass and the grass spreads. Work outward from the green patch to cover the field.'},
  304:{name:'Harvest Wagons',wg:4,m:14,x:[14],f:[11],a:'gg',o:[{k:'wagon',n:2},{k:'collect',t:14,n:18}],
@@ -9776,7 +9776,7 @@ function mapLayout(L){
 {const l0=loadBoard;loadBoard=function(){
   TUNL=ROOF=SOIL=BELT=null;WIND=0;WAG=[];HOLES=[];layout.mv=null;const r=l0.apply(this,arguments),L=MVL();if(!L)return r;mvAt=moves;
   if(layout.mv){TUNL=layout.mv.T;ROOF=layout.mv.R;HOLES=layout.mv.ho}
-  if(layout.mv&&layout.mv.far){moves=Math.max(8,moves-TUNEASY);mvAt=moves} /* a full board with burrows dropped in is easier than the shaped ones, so it gets fewer moves (not when a saved game is loaded) */
+  if(layout.mv&&layout.mv.far){moves=Math.max(8,moves-TUNEASY+(Math.min(...layout.mv.far)<5?1:0)); /* close pairs play a little harder: one move back */mvAt=moves} /* a full board with burrows dropped in is easier than the shaped ones, so it gets fewer moves (not when a saved game is loaded) */
   if(L.wind)WIND=Math.random()<.5?1:-1;
   if(L.cv){const o=BELTM.map((b,i)=>[i,Math.random()<.5?[...b].reverse():b]).map(([i,b])=>[i,Math.random()<.5?b.map(k=>(k/W|0)*W+W-1-k%W):b]).filter(([i,b])=>b.every(k=>K[k]===0)&&(i!==lastBelt||BELTM.length<2));if(o.length){const[i,b]=o[Math.random()*o.length|0];BELT=b;lastBelt=i;BLOOK=(BLOOK+1+(Math.random()*(BELTLOOK.length-1)|0))%BELTLOOK.length}}
   if(L.soil){SOIL=K.map(v=>v===0||v===3?1:0);const mid_=[...Array(N).keys()].filter(k=>{const x=k%W,y=k/W|0;return x>1&&x<W-2&&y>2&&y<H-3&&round8(k).every(q=>SOIL[q])}),s=mid_[Math.random()*mid_.length|0]??40;[s,...side(s)].forEach(k=>{if(SOIL[k])SOIL[k]=2})}
@@ -9810,10 +9810,12 @@ function beltTurn(){
 }
 // after every move, once the pieces have settled: the belt runs, or the wind may turn
 {const a0=afterMove;afterMove=function(){const L=MVL();
-  if(L&&(BELT||WIND)&&moves<mvAt&&!over){const G=g,A=arguments;setTimeout(()=>{if(g!==G)return;if(over||busy||falling||drag||moves>=mvAt){a0.apply(null,A);return}mvAt=moves;
+  if(L&&(BELT||WIND)&&moves<mvAt&&!over){const G=g,A=arguments,run=()=>{if(g!==G)return;if(over||drag||moves>=mvAt){a0.apply(null,A);return}
+    if(busy||falling){setTimeout(run,120);return} /* wait for the pieces to settle: handing this early call on started the out-of-moves timer, which could end the game just before the belt's last turn (found by the helper's play test, 24 Dec 2026) */
+    mvAt=moves;
     if(BELT&&beltTurn()){falling=true;setTimeout(()=>{if(g===G)finishFall()},360);return}
     if(WIND&&moves>0&&(L.m+xtra-moves)%L.wind===0){WIND=-WIND;msg.textContent='💨 The wind turned! Now it blows to the '+(WIND>0?'right.':'left.');FX.grass();render()}
-    a0.apply(null,A)},150);return}
+    a0.apply(null,A)};setTimeout(run,150);return}
   return a0.apply(this,arguments)}}
 const windLeft=L=>{const u=L.m+xtra-moves;return L.wind-u%L.wind};
 // ---- green the field ----
@@ -9854,31 +9856,34 @@ function rollWagons(){
   return'<div class="chip'+(ok?' ok':'')+'"><span class="ci"><span class="cratechip">'+(gr?'<i class="grasschip"></i>':'<img alt="" src="img/dba3158c609c.webp">')+'</span></span><div><small>'+lb+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}}
 // ---- drawing ----
 // a burrow: the painted mound (Kling, cut out by art_source/board_moves/make_burrow.py) with a rim in its tunnel's color around the opening.
-// The way in has an arrow above it going down into the hole, the way out an arrow underneath it dropping out (the user asked why both looked the same)
+// The way in is a dark hole, the way out glows in its color (the helper could not tell them apart at a glance). The way in has an arrow above it going down into the hole, the way out an arrow underneath it dropping out (the user asked why both looked the same)
 const holeSvg=(l,out)=>{const c=TCOL[l],y=out?66:12,n=out?26:30; /* pieces always fall, so both arrows point down: the way in has its arrow above, dropping into the hole; the way out has it underneath, dropping out */return'<svg viewBox="0 0 100 100"><image href="img/a6f73a671ff2.webp" x="-13" y="22" width="126" height="55.7"/>'
-  +'<ellipse cx="50" cy="57" rx="20.5" ry="17" fill="none" stroke="'+c[1]+'" stroke-width="6.5"/><ellipse cx="50" cy="56.5" rx="20.5" ry="17" fill="none" stroke="'+c[0]+'" stroke-width="4.5"/>'
+  +(out?'<ellipse cx="50" cy="57" rx="19" ry="15.5" fill="'+c[0]+'"/><ellipse cx="50" cy="60" rx="12" ry="8" fill="#fff" opacity=".55"/>':'')+'<ellipse cx="50" cy="57" rx="20.5" ry="17" fill="none" stroke="'+c[1]+'" stroke-width="6.5"/><ellipse cx="50" cy="56.5" rx="20.5" ry="17" fill="none" stroke="'+c[0]+'" stroke-width="4.5"/>'
   +'<g class="hv" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="'+c[1]+'" stroke-width="10.5"><path d="M50 '+y+'v'+n+'"/><path d="M40 '+(y+n-9)+'l10 10 10-10"/></g><g stroke="#fff" stroke-width="6"><path d="M50 '+y+'v'+n+'"/><path d="M40 '+(y+n-9)+'l10 10 10-10"/></g></g></svg>'};
 // the dotted trail from each way in to its way out, through the gaps where it can. The dots run the way the pieces go
 function tunnelWays(){
-  const by={};HOLES.forEach(h=>(by[h.l]=by[h.l]||{})[h.out?'out':'in']=h.k);const holes=new Set(HOLES.map(h=>h.k)),o={};
-  for(const l in by){const a=by[l].in,b=by[l].out;if(a===undefined||b===undefined)continue;let path=null;
-    for(const through of[false,true]){const from={[a]:-1},q=[a];while(q.length&&from[b]===undefined){const k=q.shift();for(const n of side(k)){if(from[n]!==undefined||K[n]!==1||(n!==b&&!through&&holes.has(n)))continue;from[n]=k;q.push(n)}}
-      if(from[b]!==undefined){path=[];for(let k=b;k!==-1;k=from[k])path.unshift(k);break}}
-    if(!path){path=[a];const s=Math.sign(b%W-a%W),t=Math.sign((b/W|0)-(a/W|0));let k=a;while(k%W!==b%W){k+=s;path.push(k)}while(k!==b){k+=t*W;path.push(k)}}
-    o[l]=path}
+  const by={};HOLES.forEach(h=>(by[h.l]=by[h.l]||{})[h.out?'out':'in']=h.k);const holes=new Set(HOLES.map(h=>h.k)),o={},used=new Set();
+  // shortest way over the squares that pass(k) allows; the two ends are always allowed
+  const walk=(a,b,pass)=>{const from={[a]:-1},q=[a];while(q.length&&from[b]===undefined){const k=q.shift();for(const n of side(k)){if(from[n]!==undefined||(n!==b&&!pass(n)))continue;from[n]=k;q.push(n)}}
+    if(from[b]===undefined)return null;const p=[];for(let k=b;k!==-1;k=from[k])p.unshift(k);return p};
+  for(const l in by){const a=by[l].in,b=by[l].out;if(a===undefined||b===undefined)continue;
+    // first through the gaps alone (the dug tunnel of the drawn boards), then anywhere but never through another burrow and, if it can be helped, not along the other trail
+    // (the helper's play test, 24 Dec 2026: a trail through the other tunnel's burrow read as leading into it)
+    const path=walk(a,b,n=>K[n]===1&&!holes.has(n))||walk(a,b,n=>!holes.has(n)&&!used.has(n))||walk(a,b,n=>!holes.has(n))||[a,b];
+    path.forEach(k=>used.add(k));o[l]=path}
   return o;
 }
 function trailSvg(top){
   const ways=tunnelWays(),sh={a:-9,b:9,c:0};let h='';
   for(const l in ways){const d='M'+ways[l].map(k=>(k%W*100+50+sh[l])+' '+((k/W|0)*100+58+sh[l])).join('L');
-    h+='<g class="tw tw'+l+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(top?'<path class="twd" d="'+d+'" stroke="#2a1408" stroke-width="15" stroke-dasharray="2 22" opacity=".75"/>':'<path d="'+d+'" stroke="#3a2110" stroke-width="34" opacity=".55"/><path d="'+d+'" stroke="#6b4423" stroke-width="26"/>')+'<path class="twd" d="'+d+'" stroke="'+TCOL[l][0]+'" stroke-width="9" stroke-dasharray="2 22"/></g>'}
+    h+='<g class="tw tw'+l+'" fill="none" stroke-linecap="round" stroke-linejoin="round">'+(top?'<path class="twd" d="'+d+'" stroke="#fff" stroke-width="17" stroke-dasharray="2 22"/>':'<path d="'+d+'" stroke="#3a2110" stroke-width="34" opacity=".55"/><path d="'+d+'" stroke="#6b4423" stroke-width="26"/>')+'<path class="twd" d="'+d+'" stroke="'+TCOL[l][top?1:0]+'" stroke-width="'+(top?11:9)+'" stroke-dasharray="2 22"/></g>'}
   return'<svg viewBox="0 0 '+W*100+' '+H*100+'" preserveAspectRatio="none">'+h+'</svg>';
 }
-function tunnelTell(l){msg.textContent='🐇 What falls into this burrow drops out of the other burrow with the same color.';board.querySelectorAll('.tshow').forEach(e=>e.classList.remove('tshow'));void board.offsetWidth;board.querySelectorAll('.hole.h'+l+',.tw'+l).forEach(e=>e.classList.add('tshow'));FX.hint()}
+function tunnelTell(l){msg.textContent='What falls into the dark burrow drops out of the glowing one with the same color. Clear under the glowing one to pull pieces through.';board.querySelectorAll('.tshow').forEach(e=>e.classList.remove('tshow'));void board.offsetWidth;board.querySelectorAll('.hole.h'+l+',.tw'+l).forEach(e=>e.classList.add('tshow'));FX.hint()}
 function beltSvg(){
   const C=BELTLOOK[BLOOK],P=BELT.map(k=>[k%W*100+50,(k/W|0)*100+50]),d='M'+P.map(p=>p.join(' ')).join('L')+'Z';let ar='';
-  P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3;ar+='<path transform="translate('+(p[0]+q[0])/2+' '+(p[1]+q[1])/2+') rotate('+a.toFixed(0)+')" d="M-6-17L10 0L-6 17"/>'});
-  return'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke-linejoin="round"><path d="'+d+'" stroke="'+C[0]+'" stroke-width="118"/><path d="'+d+'" stroke="'+C[1]+'" stroke-width="108"/><path d="'+d+'" stroke="'+C[2]+'" stroke-width="90"/><path class="btread" d="'+d+'" stroke="'+C[3]+'" stroke-width="86" stroke-dasharray="'+C[5]+'"/></g><g class="bar" fill="none" stroke="'+C[4]+'" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">'+ar+'</g></svg>';
+  P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3;ar+='<path transform="translate('+(p[0]+q[0])/2+' '+(p[1]+q[1])/2+') rotate('+a.toFixed(0)+')" d="M-9-23L13 0L-9 23"/>'});
+  return'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke-linejoin="round"><path d="'+d+'" stroke="'+C[0]+'" stroke-width="118"/><path d="'+d+'" stroke="'+C[1]+'" stroke-width="108"/><path d="'+d+'" stroke="'+C[2]+'" stroke-width="90"/><path class="btread" d="'+d+'" stroke="'+C[3]+'" stroke-width="86" stroke-dasharray="'+C[5]+'"/></g><g class="bar" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="'+C[0]+'" stroke-width="27">'+ar+'</g><g stroke="'+C[4]+'" stroke-width="15">'+ar+'</g></g></svg>';
 }
 const windSvg=()=>'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">'+[[90,120],[360,60],[210,330],[560,250],[40,560],[430,520],[700,430],[150,800],[520,770],[760,700],[330,930]].map(([x,y],i)=>'<path class="gust" style="animation-delay:-'+(i*.37%2.6).toFixed(2)+'s" d="M'+x+' '+y+'q60-26 120 0t120 0"/>').join('')+'</g></svg>';
 function moverBuild(L){
@@ -9887,7 +9892,7 @@ function moverBuild(L){
   if(BELT)add('belt',beltSvg(),all,1);
   if(L.wind){add('gusts',windSvg(),all);const x=K.findIndex((v,k)=>k<W&&v===1&&k%W>1);add('wsign','<div><img alt="" src="img/1ed107cb2107.webp"><b></b><i></i></div>','1/'+(x+1)+'/span 1/span 3')}
   if(HOLES.length){add('ttrail',trailSvg(),all,1);add('ttrail ttop',trailSvg(1),all)} /* the dots again on top, so a trail that runs under pieces still shows */
-  HOLES.forEach(h=>{add('hole h'+h.l+' '+(h.out?'out':'in')+(side(h.k).filter(q=>K[q]===0).length>2?' lone':''),holeSvg(h.l,h.out),(h.k/W|0)+1+'/'+(h.k%W+1)).onclick=()=>tunnelTell(h.l)});
+  HOLES.forEach(h=>{add('hole h'+h.l+' '+(h.out?'out':'in')+(side(h.k).filter(q=>K[q]===0).length>2||h.k%W===0||h.k%W===W-1?' lone':''),holeSvg(h.l,h.out),(h.k/W|0)+1+'/'+(h.k%W+1)).onclick=()=>tunnelTell(h.l)});
 }
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const L=MVL();
   if(mvBuilt!==K&&(L||mvBuilt)){moverBuild(L);mvBuilt=L?K:null}
@@ -9901,7 +9906,7 @@ function moverBuild(L){
     e.style.setProperty('--h',w.n?(.42+.58*w.n/w.need).toFixed(2):0);e.querySelector('b').textContent=w.need-w.n||'✔'});
 }catch(e){}return r}}
 // ---- opening one from the tester menu ----
-const MOVEPIC={tunnel:()=>'<span class="mvpic tunpic">'+holeSvg('a',0)+'<i></i>'+holeSvg('a',1)+'</span>',belt:()=>'<span class="mvpic beltpic"><i>➜</i><i>➜</i><i>➜</i></span>',grass:()=>'<span class="cratechip"><i class="grasschip"></i></span>',grow:()=>MKIND==='vine'?'<img alt="" src="'+THING.vine+'">':growPic(MKIND),wagon:()=>'<img alt="" src="img/dba3158c609c.webp">',wind:()=>'<img alt="" src="img/1ed107cb2107.webp">'};
+const MOVEPIC={tunnel:()=>'<span class="mvpic tunpic">'+holeSvg('a',0)+'<i></i>'+holeSvg('a',1)+'</span>',belt:()=>{const C=BELTLOOK[BLOOK]||BELTLOOK[0],i='<i style="color:'+C[4]+';text-shadow:0 0 3px '+C[0]+',0 0 3px '+C[0]+'">➜</i>';return'<span class="mvpic beltpic" style="background:repeating-linear-gradient(90deg,'+C[3]+' 0 4px,'+C[2]+' 4px 16px);box-shadow:0 0 0 5px '+C[1]+',0 0 0 7px '+C[0]+'">'+i+i+i+'</span>'},grass:()=>'<span class="cratechip"><i class="grasschip"></i></span>',grow:()=>MKIND==='vine'?'<img alt="" src="'+THING.vine+'">':growPic(MKIND),wagon:()=>'<img alt="" src="img/dba3158c609c.webp">',wind:()=>'<img alt="" src="img/1ed107cb2107.webp">'};
 const moverSeen={};
 function moverCard(n){const L=LEVELS['b'+n];$h('fpic').innerHTML=MOVEPIC[L.pic]();$h('fname').textContent='New! '+(L.mow?GROWS[MKIND].t:L.name);$h('ftxt').textContent=L.mow?growCard(MKIND):L.card;$h('first').classList.add('show');FX.hint()}
 function playMover(n){startReplay(n,{trial:1,after:()=>openTester(),msg:LEVELS['b'+n].name+'!'});if(!moverSeen[n]){moverSeen[n]=1;moverCard(n)}}
