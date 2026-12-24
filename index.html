@@ -63,7 +63,7 @@ html,body{margin:0;background:#5a3322;min-height:100%;color:#fff;font-family:sys
 @keyframes ember{0%{transform:translate(0,0);opacity:0}10%{opacity:.95}100%{transform:translate(24px,-560px);opacity:0}}
 @keyframes glowp{50%{opacity:.8}}
 #build{position:fixed;inset:0;z-index:18;display:none;align-items:center;justify-content:center;background:rgba(30,6,14,.85);padding:10px}
-#build.show{display:flex}
+#build.show{display:flex;animation:bldin .35s ease-out both}#build.show>.bbox{animation:bldup .45s cubic-bezier(.2,1.1,.4,1) both}@keyframes bldin{from{opacity:0}}@keyframes bldup{from{transform:translateY(34px) scale(.96);opacity:0}}@media (prefers-reduced-motion:reduce){#build.show,#build.show>.bbox{animation:none}}
 .bbox{width:min(94vw,440px);background:linear-gradient(180deg,#5a1a2a,#2e0c16);border:3px solid #ffcf8a;border-radius:24px;padding:16px;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.6)}
 #bt{font-size:22px;font-weight:900;color:#ffd75e}
 #bhead{display:flex;justify-content:center;align-items:baseline;gap:14px;margin:2px 0 8px}#bs{font-size:20px;font-weight:800}
@@ -940,7 +940,7 @@ body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradie
 .mvb{position:relative;pointer-events:none;min-width:0;min-height:0}.mvb svg{display:block;width:100%;height:100%;overflow:visible}
 #board .belt{z-index:0;margin:-1.5px}#board .cell.onbelt{background:none;box-shadow:none;z-index:1}#board .cell.onbelt .p{width:76%;height:76%}
 .btread{animation:tread 1.2s linear infinite}@keyframes tread{to{stroke-dashoffset:-25}}.bar{animation:barw 1.6s ease-in-out infinite}@keyframes barw{50%{opacity:.55}}
-#board .hole{z-index:2}#board .hole svg{position:absolute;left:-24%;top:-26%;width:148%;height:148%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.hv{animation:hvd 1.3s ease-in-out infinite}@keyframes hvd{50%{transform:translateY(7px)}}
+#board .hole{z-index:2;cursor:pointer}#board .ttrail{z-index:0;pointer-events:none}#board .ttrail svg{position:absolute;inset:0;width:100%;height:100%}.twd{animation:twd 1s linear infinite}@keyframes twd{to{stroke-dashoffset:-24}}.tw{animation:twin 1.1s ease-in-out 3}@keyframes twin{50%{filter:brightness(1.7)}}.tw.tshow{animation:twin .5s ease-in-out 4}.hole.tshow svg{animation:hpop .5s ease-in-out 4}@keyframes hpop{50%{transform:scale(1.18)}}.tunpic{align-items:center;gap:0}.tunpic i{width:34px;height:0;border-top:6px dotted #4aa3ff;margin:14px 2px 0}#board .hole svg{position:absolute;left:-24%;top:-26%;width:148%;height:148%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}.hv{animation:hvd 1.1s ease-in-out infinite}@keyframes hvd{50%{transform:translateY(9px)}}
 #board .gusts{z-index:3;margin:-1.5px;overflow:hidden}#board.wl .gusts{transform:scaleX(-1)}.gust{opacity:0;stroke-dasharray:90 400;animation:gust 2.6s linear infinite}@keyframes gust{0%{stroke-dashoffset:90;opacity:0}25%{opacity:.6}70%{opacity:.5}100%{stroke-dashoffset:-260;opacity:0;transform:translateX(110px)}}
 #board .wsign{z-index:4}#board .wsign>div{position:absolute;left:50%;top:50%;transform:translate(-50%,-56%);display:flex;align-items:center;gap:5px;height:34px;padding:0 8px 0 4px;border-radius:11px;background:linear-gradient(#a8703a,#7d4a1f);box-shadow:inset 0 0 0 2px #5c3412,0 3px 6px rgba(0,0,0,.4);color:#fff3d6;white-space:nowrap}#board .wsign img{height:36px;width:36px;margin-top:-8px}.wsign b{font-size:24px;line-height:1}.wsign i{font-style:normal;font-weight:800;font-size:14px;min-width:20px;height:20px;line-height:20px;border-radius:10px;text-align:center;background:#fff3d6;color:#5c3412}
 #board .cell.soil,#board .cell.grass{box-shadow:none;border-radius:5px}#board.field .cell.soil .p,#board.field .cell.grass .p{width:80%;height:80%}
@@ -948,11 +948,11 @@ body[data-quilt=star] #qgrid,.csi .pvq[data-quilt=star]{background:radial-gradie
 #board .cell.grass,.grasschip{background:radial-gradient(circle at 12% 88%,#fff 0 1.5px,transparent 2px),radial-gradient(circle at 90% 10%,#ffe27a 0 1.7px,transparent 2.2px),repeating-linear-gradient(80deg,rgba(30,90,10,.35) 0 2px,transparent 2px 6px),#6fbe35}
 #board .cell.grass::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:26%;z-index:2;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12V6l2 3 2-7 2 7 3-4 1 4 3-8 2 8 3-3 2 3 2-6 2 6 3-5 2 5 3-7 2 7 2-4 2 4 2-6 2 8v3z' fill='%234f9a24'/%3E%3C/svg%3E") center/100% 100%}
 .grasschip{display:block;width:100%;height:100%;border-radius:7px;box-shadow:inset 0 0 0 2px #3f7d1c}
-.area.wagon>div{position:absolute;inset:-4%;transform-origin:50% 50%}.area.wagon.flip>div{transform:scaleX(-1)}#board .area.wagon img{left:0;top:0;width:100%;height:100%;object-fit:contain}
+.area.wagon>div{position:absolute;height:132%;aspect-ratio:1;top:-31%;left:50%;transform:translateX(-50%)}.area.wagon.flip>div{transform:translateX(-50%) scaleX(-1)}#board .area.wagon img{left:0;top:0;width:100%;height:100%;object-fit:contain}
 #board .area.wagon .wh{z-index:1;transform-origin:39% 52%;transform:scale(var(--h,0));transition:transform .45s cubic-bezier(.3,1.5,.5,1);filter:none}
 .area.wagon b{position:absolute;right:2%;bottom:4%;z-index:3;min-width:25px;height:25px;line-height:25px;border-radius:13px;text-align:center;font-size:16px;font-weight:800;color:#5a2d00;background:#ffd75e;box-shadow:0 0 0 2px #fff3cf,0 2px 4px rgba(0,0,0,.5)}.area.wagon.flip b{right:auto;left:2%}.area.wagon.rolling{z-index:5}.area.wagon.rolling b{display:none}
 .mvpic{display:flex;gap:10px}.mvpic svg{width:84px;height:84px}.beltpic{gap:0;padding:0 8px;border-radius:12px;background:repeating-linear-gradient(90deg,#4b4745 0 4px,#33302f 4px 16px);box-shadow:0 0 0 5px #a9713a,0 0 0 7px #4d2c12}.beltpic i{font-style:normal;font-size:34px;line-height:58px;color:#ffd35a;padding:0 8px}
-@media (prefers-reduced-motion:reduce){.btread,.bar,.hv,.gust{animation:none}.gust{opacity:.45;stroke-dasharray:none}}
+@media (prefers-reduced-motion:reduce){.btread,.bar,.hv,.gust,.twd,.tw{animation:none}.gust{opacity:.45;stroke-dasharray:none}}
 /* things that grow: one patch of ground for neighbors, plants on the borders (drawn by growDraw) */
 .mowchip{position:relative}.mowchip::after{content:"";position:absolute;inset:22% 0 0;border-radius:0 0 7px 7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 40' preserveAspectRatio='none'%3E%3Cpath d='M0 40V16Q3 8 4 3Q8 12 8 24Q9 10 14 0Q16 12 15 26Q18 12 24 6Q24 16 22 27Q27 10 33 2Q33 14 30 27Q35 14 41 7Q41 17 38 27Q43 10 49 1Q50 14 47 26Q52 14 57 5Q59 12 60 18V40z' fill='%233d8420'/%3E%3Cpath d='M0 40V24Q4 18 6 11Q9 20 9 30Q13 16 19 11Q19 22 17 31Q23 18 28 12Q28 24 26 32Q32 18 37 13Q37 24 35 31Q41 18 45 12Q46 23 44 31Q50 20 54 13Q57 20 60 28V40z' fill='%2374c23a'/%3E%3C/svg%3E") center/100% 100%}
 #board .cell.grown,#board .cell.vine{background:none!important;box-shadow:none!important}#board .cell.sel.grown{box-shadow:0 0 0 3px #1f2a33,0 0 14px 4px rgba(255,255,255,.8)!important}
@@ -1215,7 +1215,7 @@ const saveJ=()=>{try{localStorage.setItem('mw-journey',JSON.stringify(J));if(J.c
     const o=['mw-journey-b1','mw-journey-b2'].map(read).filter(s=>s&&s.coins!==undefined);
     if(o.length){if(J.coins===undefined)J.cpaid=J.ch||0;J.coins=Math.max(J.coins||0,...o.map(s=>s.coins||0));J.cgift=1;J.own=Object.assign({dog:1},...o.map(s=>s.own||{}),J.own||{});J.look=Object.assign({},...o.map(s=>s.look||{}),J.look||{});if(!J.bud){const b=o.find(s=>s.bud);if(b)J.bud=b.bud}saveJ()}}}
 // the level in play is saved after every move, so a closed app picks up where it stopped
-const VERSION='b134761bfc';
+const VERSION='625bb8017d';
 // a reload for an update drops you straight back on the board
 let RESUME=false;try{RESUME=sessionStorage.getItem('mw-resume')==='1';sessionStorage.removeItem('mw-resume')}catch(e){}
 // RP is set while an old level is being replayed from the map (or the daily puzzle is on): the story level waits untouched
@@ -9686,16 +9686,22 @@ window.BOOTED=1;
 // Each is an ordinary level with one extra: tn (tunnels), cv (a belt), soil (dry ground), wg (wagons) wind (moves before the wind turns) or mow (things that grow, see 22_growing.js).
 // map: hand-drawn boards, ten rows of nine. '.' a square, '_' a gap, '#' a mossy rock two squares tall, '=' a gap no new piece comes from, a/b/c the way into a tunnel, A/B/C the way out. Half the time a board is mirrored.
 SCENE.wagon='img/0964a324a880.webp';
-ASZ.g=[2,2,['wagon']];
+ASZ.g=[3,2,['wagon']];
 const TUNM=[
- ['.........','.........','.........','.........','_a_B_A_b_','___._.___','__.....__','_......._','.........','.........'],
+ ['.........','.........','.........','.........','_a_A_B_b_','___._.___','__.....__','_......._','.........','.........'],
  ['.........','.........','.........','.........','_a_A_b_B_','___.___._','__..._...','_........','.........','.........'],
  ['...._=A=B','...._=.=.','...._....','...._....','...._....','...._....','...._....','...._....','_a_b_....','_____....'],
- ['___...___','__.....__','_......._','.........','.........','_a__b__c_','_B__A__C_','_.__.__._','.........','.........']],
+ ['___...___','__.....__','_......._','.........','.........','_a_____b_','___A_B___','___._.___','__.....__','_......._']], // a way in is never right above another tunnel's way out: that read as one hole (the user found the first set confusing)
  BELTM=[ // the belt's squares, in the order it runs
  [2,3,4,5,6,15,24,33,42,51,60,59,58,57,56,47,38,29,20,11].map(k=>k+9),
  [9,10,11,20,29,38,39,40,41,32,23,14,15,16,17,26,35,44,53,62,61,60,59,58,57,56,55,54,45,36,27,18].map(k=>k+9),
- [10,11,12,21,30,39,48,57,56,55,46,37,28,19].map(k=>k+9)],
+ [10,11,12,21,30,39,48,57,56,55,46,37,28,19].map(k=>k+9),
+ ...(()=>{ // drawn by rule: around the whole board, down the middle, and wiggles up and down or side to side
+  const ring=(x0,y0,x1,y1)=>{const P=[];for(let x=x0;x<=x1;x++)P.push([x,y0]);for(let y=y0+1;y<=y1;y++)P.push([x1,y]);for(let x=x1-1;x>=x0;x--)P.push([x,y1]);for(let y=y1-1;y>y0;y--)P.push([x0,y]);return P},
+   wig=(c0,n,r0,r1)=>{const P=[];for(let i=0;i<n;i++){const top=i===0||i===n-1?r0:r0+2,dn=i%2===0;for(let y=dn?top:r1;dn?y<=r1:y>=top;y+=dn?1:-1)P.push([c0+i,y])}for(let x=c0+n-2;x>c0;x--)P.push([x,r0]);return P},
+   k=P=>P.map(([x,y])=>y*9+x),turn=P=>P.map(([x,y])=>[y,x]);
+  return[k(ring(0,1,8,9)),k(ring(3,1,5,9)),k(ring(1,2,7,8)),k(ring(0,4,8,6)),k(wig(1,6,1,8)),k(wig(0,4,1,9)),k(wig(4,4,1,9)),k(turn(wig(2,6,1,7))),k(turn(wig(1,4,0,8)))]})()],
+ BELTLOOK=[['#5a3313','#e0a552','#6b5f57','#857769','#fff3a6','6 19'],['#3d2a1a','#8d6238','#b98a4e','#8f6534','#fff8d8','4 21'],['#2f4d22','#d9c27a','#4f7f3a','#6fa04e','#fffbe0','10 15'],['#6b2318','#f0c98a','#a8452f','#c86a4a','#fff3a6','2 23']],
  WINDM=[
  ['...___...','.........','.........','.........','.........','.........','.........','.........','.........','.........'],
  ['__.___.__','_......._','.........','.........','.........','.........','.........','.........','_......._','__.....__'],
@@ -9703,12 +9709,12 @@ const TUNM=[
  ['...___...','.........','.........','..#...#..','..#...#..','.........','.........','.........','.........','.........']];
 const MOVE_L={
  301:{name:'Rabbit Tunnels',tn:1,maps:TUNM,m:18,x:[14],f:[11],nc:4,o:[{k:'crates',n:4},{k:'collect',t:14,n:24}],
-  pic:'tunnel',card:'Pieces that reach a burrow pop out of the burrow with the same color. Clear pieces below the way out to pull more through!'},
+  pic:'tunnel',card:'Pieces that fall into a burrow run along the dotted trail and drop out of the burrow with the same color. Tap a burrow to see where it leads!'},
  302:{name:'The Packing Belt',cv:1,m:10,x:[20],f:[11],a:'',o:[{k:'collect',t:20,n:30}],
   pic:'belt',card:'After every move the belt carries its pieces one square along. Watch the arrows: it can line up matches for you!'},
  303:{name:'Green the Field',soil:1,m:14,x:[14],f:[11],c:3,a:'',o:[{k:'grass',n:48}],
   pic:'grass',card:'Match on dry soil that touches grass and the grass spreads. Work outward from the green patch to cover the field.'},
- 304:{name:'Harvest Wagons',wg:4,m:12,x:[14],f:[11],a:'gg',o:[{k:'wagon',n:2},{k:'collect',t:14,n:18}],
+ 304:{name:'Harvest Wagons',wg:4,m:14,x:[14],f:[11],a:'gg',o:[{k:'wagon',n:2},{k:'collect',t:14,n:18}],
   pic:'wagon',card:'Match beside a wagon to load it with hay. When it is full it rolls away and sweeps a path clear!'},
  305:{name:'Windy Day',wind:3,maps:WINDM,m:14,x:[14],f:[20],nc:4,o:[{k:'crates',n:4},{k:'collect',t:14,n:24}],
   pic:'wind',card:'The wind blows new pieces in from the side instead of the top. Every 3 moves it turns around. The sign shows which way!'},
@@ -9716,7 +9722,7 @@ const MOVE_L={
 const MOVERS=Object.keys(MOVE_L).map(Number);
 Object.entries(MOVE_L).forEach(([n,L])=>LEVELS['b'+n]=Object.assign({st:.5,x:[],f:[],c:0,ic:0,hi:0,mv:1},L));
 const MVL=()=>{const L=LEVELS[lvl];return L&&L.mv?L:null};
-let HOLES=[],BELT=null,mvAt=0,mvBuilt=null,lastMap={};
+let HOLES=[],BELT=null,BLOOK=0,lastBelt=-1,mvAt=0,mvBuilt=null,lastMap={};
 const TCOL={a:['#4aa3ff','#1f5fae'],b:['#ff7a59','#b23a1e'],c:['#c77dff','#7a3bb0']};
 // can a falling piece get to every square? Works out the same rules the fall uses, without playing it
 function mvFed(K,T,R,dir){
@@ -9748,9 +9754,9 @@ function mapLayout(L){
   TUNL=ROOF=SOIL=BELT=null;WIND=0;WAG=[];HOLES=[];layout.mv=null;const r=l0.apply(this,arguments),L=MVL();if(!L)return r;mvAt=moves;
   if(layout.mv){TUNL=layout.mv.T;ROOF=layout.mv.R;HOLES=layout.mv.ho}
   if(L.wind)WIND=Math.random()<.5?1:-1;
-  if(L.cv){const o=BELTM.map(b=>Math.random()<.5?[...b].reverse():b).map(b=>Math.random()<.5?b.map(k=>(k/W|0)*W+W-1-k%W):b).filter(b=>b.every(k=>K[k]===0));if(o.length)BELT=o[Math.random()*o.length|0]}
+  if(L.cv){const o=BELTM.map((b,i)=>[i,Math.random()<.5?[...b].reverse():b]).map(([i,b])=>[i,Math.random()<.5?b.map(k=>(k/W|0)*W+W-1-k%W):b]).filter(([i,b])=>b.every(k=>K[k]===0)&&(i!==lastBelt||BELTM.length<2));if(o.length){const[i,b]=o[Math.random()*o.length|0];BELT=b;lastBelt=i;BLOOK=(BLOOK+1+(Math.random()*(BELTLOOK.length-1)|0))%BELTLOOK.length}}
   if(L.soil){SOIL=K.map(v=>v===0||v===3?1:0);const mid_=[...Array(N).keys()].filter(k=>{const x=k%W,y=k/W|0;return x>1&&x<W-2&&y>2&&y<H-3&&round8(k).every(q=>SOIL[q])}),s=mid_[Math.random()*mid_.length|0]??40;[s,...side(s)].forEach(k=>{if(SOIL[k])SOIL[k]=2})}
-  if(L.wg)AR.filter(a=>a.k==='wagon').forEach(a=>{const c=a.x+a.w/2,left=c>W/2||(c===W/2&&Math.random()<.5);WAG.push({x:a.x,y:a.y,ks:[0,1,W,W+1].map(d=>a.y*W+a.x+d),n:0,need:L.wg,d:left?-1:1,a})});
+  if(L.wg)AR.filter(a=>a.k==='wagon').forEach(a=>{const c=a.x+a.w/2,left=c>W/2||(c===W/2&&Math.random()<.5);WAG.push({x:a.x,y:a.y,ks:[0,1,2,W,W+1,W+2].map(d=>a.y*W+a.x+d),n:0,need:L.wg,d:left?-1:1,a})});
   return r}}
 // ---- tunnels: down one hole and up out of its partner ----
 function tunnelMove(a,k,step){
@@ -9801,8 +9807,8 @@ const besideWagon=list=>{const S=new Set(list);return WAG.filter(w=>!w.gone&&w.k
 function rollWagons(){
   const go=WAG.filter(w=>!w.gone&&w.n>=w.need);if(!go.length)return false;
   falling=true;resetHint();const hit=new Set();
-  for(const w of go){w.gone=true;const x1=w.d>0?w.x+1:w.x;w.path=[];for(let x=x1+w.d;x>=0&&x<W;x+=w.d)for(const y of[w.y,w.y+1]){const k=y*W+x;if(K[k]===2)continue;hit.add(k);w.path.push(k)}
-    const e=w.a.e;if(e&&e.animate){e.classList.add('rolling');const D=(w.d>0?W-w.x+1:-(w.x+3))*STEP();e.animate([{transform:'none'},{transform:'translate('+-w.d*8+'px,0)',offset:.18},{transform:'translate('+D+'px,0)'}],{duration:900,easing:'ease-in',fill:'forwards'})}}
+  for(const w of go){w.gone=true;const x1=w.d>0?w.x+2:w.x;w.path=[];for(let x=x1+w.d;x>=0&&x<W;x+=w.d)for(const y of[w.y,w.y+1]){const k=y*W+x;if(K[k]===2)continue;hit.add(k);w.path.push(k)}
+    const e=w.a.e;if(e&&e.animate){e.classList.add('rolling');const D=(w.d>0?W-w.x+1:-(w.x+4))*STEP();e.animate([{transform:'none'},{transform:'translate('+-w.d*8+'px,0)',offset:.18},{transform:'translate('+D+'px,0)'}],{duration:900,easing:'ease-in',fill:'forwards'})}}
   FX.roll();buzz([30,30,60]);msg.textContent='🌾 A full load! Off it goes.';const G=g;
   setTimeout(()=>{if(g!==G)return;let n=0;const iced=[];
     greenUp(hit);hit.forEach(k=>{if(K[k]===3){burst(k,['#c98b4b','#8a5a2b','#e0b27a','#6b4220'],12);K[k]=0;g[k]=0;n++}else if(K[k]===5)hitHay(k);else if(K[k]===6)clearMud(k);else if(K[k]===7)clearVine(k);
@@ -9823,11 +9829,33 @@ function rollWagons(){
 {const c0=chip;chip=function(o,p,few){if(o.k!=='grass'&&o.k!=='wagon')return c0.apply(this,arguments);const d=Math.min(p,o.n),ok=d>=o.n,gr=o.k==='grass',lb=gr?(few>2?'Green':'Green the field'):few>1?'Fill':'Fill the wagons';
   return'<div class="chip'+(ok?' ok':'')+'"><span class="ci"><span class="cratechip">'+(gr?'<i class="grasschip"></i>':'<img alt="" src="img/dba3158c609c.webp">')+'</span></span><div><small>'+lb+'</small><b>'+(ok?'✔ Done':d+'/'+o.n)+'</b></div></div>'}}
 // ---- drawing ----
-const holeSvg=(l,out)=>'<svg viewBox="0 0 100 100"><path d="M4 66Q8 '+(out?30:26)+' 50 24Q92 '+(out?30:26)+' 96 66Q92 92 50 94Q8 92 4 66Z" fill="#7a4e2a"/><path d="M8 58Q14 32 50 30Q86 32 92 58Q84 40 50 39Q16 40 8 58Z" fill="#a8743f"/><g fill="#5c9a34"><path d="M2 70q4-16 8-2q4-18 9 0q3-12 7 2l-4 10H6z"/><path d="M74 72q4-16 8-2q4-18 9 0q3-12 7 2l-4 10H78z"/></g><ellipse cx="50" cy="62" rx="33" ry="22" fill="'+TCOL[l][1]+'"/><ellipse cx="50" cy="61" rx="33" ry="21" fill="'+TCOL[l][0]+'"/><ellipse cx="50" cy="63" rx="26" ry="16" fill="#1f1009"/><ellipse cx="50" cy="68" rx="21" ry="10" fill="#0d0603"/><path class="hv" d="M40 '+(out?60:56)+'l10 9 10-9" fill="none" stroke="'+TCOL[l][0]+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// a burrow: a mound of earth with a rim in its tunnel's color. The way in has an arrow going down into it, the way out an arrow dropping out underneath
+const holeSvg=(l,out)=>{const c=TCOL[l],id='hg'+l+(out?1:0);return'<svg viewBox="0 0 100 100"><defs><radialGradient id="'+id+'" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#b98450"/><stop offset=".6" stop-color="#8a5a30"/><stop offset="1" stop-color="#5c3818"/></radialGradient><radialGradient id="'+id+'d" cx=".5" cy=".75" r=".7"><stop offset="0" stop-color="#050201"/><stop offset=".7" stop-color="#1c0e07"/><stop offset="1" stop-color="#3a2110"/></radialGradient></defs>'
+  +'<ellipse cx="50" cy="88" rx="44" ry="9" fill="rgba(0,0,0,.28)"/><path d="M3 70Q5 30 50 24Q95 30 97 70Q94 92 50 94Q6 92 3 70Z" fill="url(#'+id+')" stroke="#4a2c12" stroke-width="2.5"/><path d="M14 46Q30 30 50 29Q70 30 86 46" fill="none" stroke="#d6a870" stroke-width="3" stroke-linecap="round" opacity=".7"/>'
+  +'<g fill="#7a4e2a"><circle cx="15" cy="74" r="3.2"/><circle cx="84" cy="77" r="2.6"/><circle cx="76" cy="38" r="2.2"/></g>'
+  +'<ellipse cx="50" cy="63" rx="34" ry="23" fill="'+c[1]+'"/><ellipse cx="50" cy="61.5" rx="34" ry="22" fill="'+c[0]+'"/><ellipse cx="50" cy="63" rx="27" ry="17" fill="url(#'+id+'d)"/>'
+  +'<g fill="#5fa436" stroke="#356b1c" stroke-width="1.6" stroke-linejoin="round"><path d="M1 78q3-17 7-3q3-21 8-1q4-14 7 3l-3 9H5z"/><path d="M76 80q3-17 7-3q3-21 8-1q4-14 7 3l-3 9H80z"/></g>'
+  +'<g class="hv" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"><path d="M50 '+(out?56:44)+'v'+(out?20:18)+'" stroke="'+c[1]+'" stroke-width="10.5"/><path d="M39 '+(out?70:56)+'l11 10 11-10" stroke="'+c[1]+'" stroke-width="10.5"/><path d="M50 '+(out?56:44)+'v'+(out?20:18)+'"/><path d="M39 '+(out?70:56)+'l11 10 11-10"/></g></svg>'};
+// the dotted trail from each way in to its way out, through the gaps where it can. The dots run the way the pieces go
+function tunnelWays(){
+  const by={};HOLES.forEach(h=>(by[h.l]=by[h.l]||{})[h.out?'out':'in']=h.k);const holes=new Set(HOLES.map(h=>h.k)),o={};
+  for(const l in by){const a=by[l].in,b=by[l].out;if(a===undefined||b===undefined)continue;let path=null;
+    for(const through of[false,true]){const from={[a]:-1},q=[a];while(q.length&&from[b]===undefined){const k=q.shift();for(const n of side(k)){if(from[n]!==undefined||K[n]!==1||(n!==b&&!through&&holes.has(n)))continue;from[n]=k;q.push(n)}}
+      if(from[b]!==undefined){path=[];for(let k=b;k!==-1;k=from[k])path.unshift(k);break}}
+    o[l]=path||[a,b]}
+  return o;
+}
+function trailSvg(){
+  const ways=tunnelWays(),sh={a:-9,b:9,c:0};let h='';
+  for(const l in ways){const d='M'+ways[l].map(k=>(k%W*100+50+sh[l])+' '+((k/W|0)*100+58+sh[l])).join('L');
+    h+='<g class="tw tw'+l+'" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'" stroke="#3a2110" stroke-width="34" opacity=".55"/><path d="'+d+'" stroke="#6b4423" stroke-width="26"/><path class="twd" d="'+d+'" stroke="'+TCOL[l][0]+'" stroke-width="9" stroke-dasharray="2 22"/></g>'}
+  return'<svg viewBox="0 0 '+W*100+' '+H*100+'" preserveAspectRatio="none">'+h+'</svg>';
+}
+function tunnelTell(l){msg.textContent='🐇 What falls into this burrow drops out of the other burrow with the same color.';board.querySelectorAll('.tshow').forEach(e=>e.classList.remove('tshow'));void board.offsetWidth;board.querySelectorAll('.hole.h'+l+',.tw'+l).forEach(e=>e.classList.add('tshow'));FX.hint()}
 function beltSvg(){
-  const P=BELT.map(k=>[k%W*100+50,(k/W|0)*100+50]),d='M'+P.map(p=>p.join(' ')).join('L')+'Z';let ar='';
+  const C=BELTLOOK[BLOOK],P=BELT.map(k=>[k%W*100+50,(k/W|0)*100+50]),d='M'+P.map(p=>p.join(' ')).join('L')+'Z';let ar='';
   P.forEach((p,i)=>{const q=P[(i+1)%P.length],a=Math.atan2(q[1]-p[1],q[0]-p[0])*57.3;ar+='<path transform="translate('+(p[0]+q[0])/2+' '+(p[1]+q[1])/2+') rotate('+a.toFixed(0)+')" d="M-6-17L10 0L-6 17"/>'});
-  return'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke-linejoin="round"><path d="'+d+'" stroke="#5a3313" stroke-width="118"/><path d="'+d+'" stroke="#e0a552" stroke-width="108"/><path d="'+d+'" stroke="#6b5f57" stroke-width="90"/><path class="btread" d="'+d+'" stroke="#857769" stroke-width="86" stroke-dasharray="6 19"/></g><g class="bar" fill="none" stroke="#fff3a6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">'+ar+'</g></svg>';
+  return'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke-linejoin="round"><path d="'+d+'" stroke="'+C[0]+'" stroke-width="118"/><path d="'+d+'" stroke="'+C[1]+'" stroke-width="108"/><path d="'+d+'" stroke="'+C[2]+'" stroke-width="90"/><path class="btread" d="'+d+'" stroke="'+C[3]+'" stroke-width="86" stroke-dasharray="'+C[5]+'"/></g><g class="bar" fill="none" stroke="'+C[4]+'" stroke-width="15" stroke-linecap="round" stroke-linejoin="round">'+ar+'</g></svg>';
 }
 const windSvg=()=>'<svg viewBox="0 0 900 1000" preserveAspectRatio="none"><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round">'+[[90,120],[360,60],[210,330],[560,250],[40,560],[430,520],[700,430],[150,800],[520,770],[760,700],[330,930]].map(([x,y],i)=>'<path class="gust" style="animation-delay:-'+(i*.37%2.6).toFixed(2)+'s" d="M'+x+' '+y+'q60-26 120 0t120 0"/>').join('')+'</g></svg>';
 function moverBuild(L){
@@ -9835,7 +9863,8 @@ function moverBuild(L){
   const add=(cls,h,area,first)=>{const e=document.createElement('div');e.className='mvb '+cls;e.style.gridArea=area;e.innerHTML=h;first?board.insertBefore(e,board.firstChild):board.appendChild(e);return e},all='1/1/span '+H+'/span '+W;
   if(BELT)add('belt',beltSvg(),all,1);
   if(L.wind){add('gusts',windSvg(),all);const x=K.findIndex((v,k)=>k<W&&v===1&&k%W>1);add('wsign','<div><img alt="" src="img/1ed107cb2107.webp"><b></b><i></i></div>','1/'+(x+1)+'/span 1/span 3')}
-  HOLES.forEach(h=>add('hole '+(h.out?'out':'in'),holeSvg(h.l,h.out),(h.k/W|0)+1+'/'+(h.k%W+1)));
+  if(HOLES.length)add('ttrail',trailSvg(),all,1);
+  HOLES.forEach(h=>{add('hole h'+h.l+' '+(h.out?'out':'in'),holeSvg(h.l,h.out),(h.k/W|0)+1+'/'+(h.k%W+1)).onclick=()=>tunnelTell(h.l)});
 }
 {const r0=render;render=function(){const r=r0.apply(this,arguments);try{const L=MVL();
   if(mvBuilt!==K&&(L||mvBuilt)){moverBuild(L);mvBuilt=L?K:null}
@@ -9849,7 +9878,7 @@ function moverBuild(L){
     e.style.setProperty('--h',w.n?(.42+.58*w.n/w.need).toFixed(2):0);e.querySelector('b').textContent=w.need-w.n||'✔'});
 }catch(e){}return r}}
 // ---- opening one from the tester menu ----
-const MOVEPIC={tunnel:()=>'<span class="mvpic">'+holeSvg('a',0)+holeSvg('a',1)+'</span>',belt:()=>'<span class="mvpic beltpic"><i>➜</i><i>➜</i><i>➜</i></span>',grass:()=>'<span class="cratechip"><i class="grasschip"></i></span>',grow:()=>MKIND==='vine'?'<img alt="" src="'+THING.vine+'">':growPic(MKIND),wagon:()=>'<img alt="" src="img/dba3158c609c.webp">',wind:()=>'<img alt="" src="img/1ed107cb2107.webp">'};
+const MOVEPIC={tunnel:()=>'<span class="mvpic tunpic">'+holeSvg('a',0)+'<i></i>'+holeSvg('a',1)+'</span>',belt:()=>'<span class="mvpic beltpic"><i>➜</i><i>➜</i><i>➜</i></span>',grass:()=>'<span class="cratechip"><i class="grasschip"></i></span>',grow:()=>MKIND==='vine'?'<img alt="" src="'+THING.vine+'">':growPic(MKIND),wagon:()=>'<img alt="" src="img/dba3158c609c.webp">',wind:()=>'<img alt="" src="img/1ed107cb2107.webp">'};
 const moverSeen={};
 function moverCard(n){const L=LEVELS['b'+n];$h('fpic').innerHTML=MOVEPIC[L.pic]();$h('fname').textContent='New! '+(L.mow?GROWS[MKIND].t:L.name);$h('ftxt').textContent=L.mow?growCard(MKIND):L.card;$h('first').classList.add('show');FX.hint()}
 function playMover(n){startReplay(n,{trial:1,after:()=>openTester(),msg:LEVELS['b'+n].name+'!'});if(!moverSeen[n]){moverSeen[n]=1;moverCard(n)}}
